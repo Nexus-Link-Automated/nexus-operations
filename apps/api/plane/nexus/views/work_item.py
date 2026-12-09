@@ -14,10 +14,11 @@ ProjectWorklogSummary, IntakeWorkItem, Role).
 import json
 import uuid
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
-from django.db.models import Q, Sum
+from django.db.models import Count, Q, Sum
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -715,7 +716,7 @@ class WorkLogEndpoint(_IssueScoped, NexusProjectAPIView):
 
     def get(self, request, slug, project_id, issue_id):
         issue = self.get_issue(request, slug, project_id, issue_id)
-        logs = WorkItemWorkLog.objects.filter(issue=issue, project_id=project_id).order_by("-created_at")
+        logs = WorkItemWorkLog.objects.filter(issue=issue, project_id=project_id).order_by("-logged_on", "-created_at")
         return Response(WorkItemWorkLogSerializer(logs, many=True).data)
 
     def post(self, request, slug, project_id, issue_id):
@@ -765,6 +766,179 @@ class ProjectWorklogSummaryEndpoint(NexusProjectAPIView):
             logs = logs.filter(issue__created_by=request.user)
         totals = logs.values("issue_id").annotate(total=Sum("duration")).order_by("-total", "issue_id")
         return Response([{"issue_id": str(row["issue_id"]), "duration": row["total"]} for row in totals])
+
+
+# --------------------------------------------------------------------------- time reports
+
+REPORT_DEFAULT_DAYS = 7
+REPORT_MAX_DAYS = 366
+# Entries a report returns at most; totals always cover every entry in the range.
+REPORT_MAX_ENTRIES = 5000
+
+
+class ReportRangeError(ValueError):
+    pass
+
+
+def report_range(request) -> tuple[date, date]:
+    """The inclusive `date_from`..`date_to` (YYYY-MM-DD) of a time report: the last seven days by default."""
+
+    def parse(name):
+        raw = request.GET.get(name)
+        if not raw:
+            return None
+        try:
+            return date.fromisoformat(raw)
+        except ValueError:
+            raise ReportRangeError(f"{name} must be a date (YYYY-MM-DD).") from None
+
+    date_to = parse("date_to")
+    date_from = parse("date_from")
+    if date_to is None:
+        date_to = max(timezone.now().date(), date_from) if date_from else timezone.now().date()
+    if date_from is None:
+        date_from = date_to - timedelta(days=REPORT_DEFAULT_DAYS - 1)
+    if date_from > date_to:
+        raise ReportRangeError("date_from must not be after date_to.")
+    if (date_to - date_from).days + 1 > REPORT_MAX_DAYS:
+        raise ReportRangeError(f"A report covers at most {REPORT_MAX_DAYS} days.")
+    return date_from, date_to
+
+
+def _flag(request, name) -> bool:
+    return str(request.GET.get(name, "")).lower() in ("1", "true", "yes")
+
+
+def work_log_entry(log) -> dict:
+    """A work log with the work item it was logged on (`log` with `issue` and `project` selected)."""
+    return {
+        **WorkItemWorkLogSerializer(log).data,
+        "work_item": {
+            "id": str(log.issue_id),
+            "name": log.issue.name,
+            "sequence_id": log.issue.sequence_id,
+            "project_id": str(log.project_id),
+            "project_identifier": log.project.identifier,
+        },
+    }
+
+
+def _entries(logs) -> tuple[list[dict], bool]:
+    rows = list(logs.select_related("issue", "project").order_by("-logged_on", "-created_at")[: REPORT_MAX_ENTRIES + 1])
+    return [work_log_entry(log) for log in rows[:REPORT_MAX_ENTRIES]], len(rows) > REPORT_MAX_ENTRIES
+
+
+class MyWorkLogsEndpoint(NexusAPIView):
+    """GET ~/my-worklogs/?date_from=&date_to=: the caller's own time across the workspace, newest day first.
+
+    Only work items the caller can still view count (as in the workspace work item list). Any workspace member may
+    read their own time; guests rarely have any, since logging time needs a member role in the project.
+    """
+
+    permission_classes = [WorkspaceEntityPermission]
+
+    def get(self, request, slug):
+        try:
+            date_from, date_to = report_range(request)
+        except ReportRangeError as exc:
+            return self.error(str(exc))
+        visible = Issue.objects.filter(workspace__slug=slug).filter(visible_issue_q(request.user)).values("id")
+        logs = WorkItemWorkLog.objects.filter(
+            workspace__slug=slug,
+            logged_by=request.user,
+            logged_on__range=(date_from, date_to),
+            issue_id__in=visible,
+        )
+        totals = logs.aggregate(duration=Sum("duration"), entries=Count("id"))
+        entries, truncated = _entries(logs)
+        return Response(
+            {
+                "date_from": date_from,
+                "date_to": date_to,
+                "total_duration": totals["duration"] or 0,
+                "entry_count": totals["entries"],
+                "truncated": truncated,
+                "results": entries,
+            }
+        )
+
+
+class ProjectWorklogReportEndpoint(NexusProjectAPIView):
+    """GET .../projects/<id>/worklog-report/?date_from=&date_to=[&member_id=][&include_entries=true]
+
+    Time logged in the project over a date range: the total, then per member and per work item (each with its
+    members), and with `include_entries` every entry (for a CSV export). Visible to the project's members as the
+    summary is: a guest who may only see their own work items gets only the time logged on those.
+    """
+
+    def get(self, request, slug, project_id):
+        project = self.get_project()
+        try:
+            date_from, date_to = report_range(request)
+        except ReportRangeError as exc:
+            return self.error(str(exc))
+        logs = WorkItemWorkLog.objects.filter(
+            workspace__slug=slug,
+            project_id=project_id,
+            issue__deleted_at__isnull=True,
+            logged_on__range=(date_from, date_to),
+        )
+        if is_restricted_guest(request.user.id, project_id, slug):
+            logs = logs.filter(issue__created_by=request.user)
+        if member_id := request.GET.get("member_id"):
+            if _uuid(member_id) is None:
+                return self.error("member_id must be a user id.")
+            logs = logs.filter(logged_by_id=member_id)
+
+        totals = logs.aggregate(duration=Sum("duration"), entries=Count("id"))
+        by_member = [
+            {"member_id": _str_id(row["logged_by_id"]), "duration": row["duration"], "entry_count": row["entries"]}
+            for row in logs.values("logged_by_id")
+            .annotate(duration=Sum("duration"), entries=Count("id"))
+            .order_by("-duration", "logged_by_id")
+        ]
+        item_members = defaultdict(list)
+        for row in (
+            logs.values("issue_id", "logged_by_id")
+            .annotate(duration=Sum("duration"))
+            .order_by("-duration", "logged_by_id")
+        ):
+            item_members[row["issue_id"]].append(
+                {"member_id": _str_id(row["logged_by_id"]), "duration": row["duration"]}
+            )
+        by_work_item = [
+            {
+                "work_item": {
+                    "id": str(row["issue_id"]),
+                    "name": row["issue__name"],
+                    "sequence_id": row["issue__sequence_id"],
+                    "project_id": str(project.id),
+                    "project_identifier": project.identifier,
+                },
+                "duration": row["duration"],
+                "entry_count": row["entries"],
+                "members": item_members[row["issue_id"]],
+            }
+            for row in logs.values("issue_id", "issue__name", "issue__sequence_id")
+            .annotate(duration=Sum("duration"), entries=Count("id"))
+            .order_by("-duration", "issue__sequence_id")
+        ]
+        body = {
+            "project_id": str(project.id),
+            "date_from": date_from,
+            "date_to": date_to,
+            "total_duration": totals["duration"] or 0,
+            "entry_count": totals["entries"],
+            "by_member": by_member,
+            "by_work_item": by_work_item,
+        }
+        if _flag(request, "include_entries"):
+            body["entries"], body["truncated"] = _entries(logs)
+        return Response(body)
+
+
+def _str_id(value) -> str | None:
+    return str(value) if value is not None else None
 
 
 # --------------------------------------------------------------------------- intake status

@@ -2,13 +2,21 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""URL routes for the work_item feature group, mounted under /api/v1/."""
+"""URL routes for the work_item feature group, mounted under /api/v1/.
+
+The time tracking routes are also mounted under /api/ for the web app's session (`plane.nexus.urls.app`), through
+`worklog_routes`, as the customer routes are.
+"""
+
+from collections.abc import Callable
 
 from django.urls import path
 
 from plane.nexus.views.work_item import (
     ArchivedWorkItemListEndpoint,
     IntakeStatusEndpoint,
+    MyWorkLogsEndpoint,
+    ProjectWorklogReportEndpoint,
     ProjectWorklogSummaryEndpoint,
     RoleEndpoint,
     WorkItemArchiveEndpoint,
@@ -23,6 +31,38 @@ from plane.nexus.views.work_item import (
 WS = "workspaces/<str:slug>/"
 PROJECT = WS + "projects/<uuid:project_id>/"
 WORK_ITEM = PROJECT + "work-items/<uuid:issue_id>/"
+
+
+def worklog_routes(wrap: Callable[[type], type] = lambda view: view, prefix: str = "nexus") -> list:
+    """Time tracking: a work item's logs, the project summary and report, and the caller's own time."""
+    return [
+        path(
+            WORK_ITEM + "worklogs/",
+            wrap(WorkLogEndpoint).as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-work-logs",
+        ),
+        path(
+            WORK_ITEM + "worklogs/<uuid:pk>/",
+            wrap(WorkLogEndpoint).as_view(http_method_names=["patch", "delete"]),
+            name=f"{prefix}-work-log",
+        ),
+        path(
+            PROJECT + "total-worklogs/",
+            wrap(ProjectWorklogSummaryEndpoint).as_view(http_method_names=["get"]),
+            name=f"{prefix}-project-worklog-summary",
+        ),
+        path(
+            PROJECT + "worklog-report/",
+            wrap(ProjectWorklogReportEndpoint).as_view(http_method_names=["get"]),
+            name=f"{prefix}-project-worklog-report",
+        ),
+        path(
+            WS + "my-worklogs/",
+            wrap(MyWorkLogsEndpoint).as_view(http_method_names=["get"]),
+            name=f"{prefix}-my-worklogs",
+        ),
+    ]
+
 
 urlpatterns = [
     path(WS + "work-items/", WorkspaceWorkItemListEndpoint.as_view(http_method_names=["get"]), name="nexus-work-items"),
@@ -66,21 +106,7 @@ urlpatterns = [
         WorkItemRelationEndpoint.as_view(http_method_names=["delete"]),
         name="nexus-work-item-relation",
     ),
-    path(
-        WORK_ITEM + "worklogs/",
-        WorkLogEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-work-logs",
-    ),
-    path(
-        WORK_ITEM + "worklogs/<uuid:pk>/",
-        WorkLogEndpoint.as_view(http_method_names=["patch", "delete"]),
-        name="nexus-work-log",
-    ),
-    path(
-        PROJECT + "total-worklogs/",
-        ProjectWorklogSummaryEndpoint.as_view(http_method_names=["get"]),
-        name="nexus-project-worklog-summary",
-    ),
+    *worklog_routes(),
     path(
         PROJECT + "intake-issues/<uuid:issue_id>/status/",
         IntakeStatusEndpoint.as_view(http_method_names=["patch"]),
