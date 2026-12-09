@@ -1,0 +1,68 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import { uniqueName, type WorkItem } from "../support/api";
+import { expect, test } from "../support/fixtures";
+
+test("a work item is created, edited, commented on and deleted", async ({ page, api, seed }) => {
+  const name = uniqueName("Checkout button does nothing");
+  const renamed = `${name} on Safari`;
+  const comment = uniqueName("Reproduced on the staging build");
+
+  // Create, from the project's work item list.
+  await page.goto(`/${seed.workspace.slug}/projects/${seed.project.id}/issues`);
+  await page.getByRole("button", { name: "Add work item" }).click();
+  const createDialog = page.getByRole("dialog", { name: "Create new work item" });
+  await createDialog.locator("#name").fill(name);
+  await createDialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Work item created successfully")).toBeVisible();
+  await expect(createDialog).toBeHidden();
+
+  // Open its full page from the list row.
+  const row = page.locator('a[id^="issue-"]', { hasText: name });
+  await expect(row).toBeVisible();
+  const workItemId = (await row.getAttribute("id"))!.replace(/^issue-/, "");
+  await page.goto((await row.getAttribute("href"))!);
+
+  // Title: saved after a short debounce.
+  const title = page.locator("#title-input");
+  await expect(title).toHaveValue(name);
+  await title.fill(renamed);
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+
+  // State.
+  const stateSelect = page.getByTestId("work-item-state-select");
+  await expect(stateSelect).toContainText("Backlog");
+  await stateSelect.click();
+  await page.getByRole("option", { name: "In Progress" }).click();
+  await expect(stateSelect).toContainText("In Progress");
+
+  await expect
+    .poll(async () => {
+      const item = await api.get<WorkItem & { state: string }>(api.projectPath(`work-items/${workItemId}/`));
+      return item.name;
+    })
+    .toBe(renamed);
+
+  // Comment.
+  const editor = page.locator(`#editor-container-add_comment_${workItemId} .ProseMirror`);
+  await editor.click();
+  await editor.pressSequentially(comment);
+  await page.getByRole("button", { name: "Comment", exact: true }).click();
+  await expect(page.getByText("Comment created successfully")).toBeVisible();
+  await expect(page.locator(".ProseMirror", { hasText: comment }).first()).toBeVisible();
+
+  // Delete.
+  await page.getByRole("button", { name: "Options" }).click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  const confirm = page.getByRole("alertdialog", { name: "Delete Work item" });
+  await confirm.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByText("Work item deleted successfully")).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/projects/${seed.project.id}/issues`));
+
+  const gone = await api.context.get(api.projectPath(`work-items/${workItemId}/`));
+  expect(gone.status()).toBe(404);
+});
