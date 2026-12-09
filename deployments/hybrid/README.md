@@ -240,7 +240,7 @@ Expect to do this on every upstream merge that adds a migration to `db` or `lice
 `bootstrap.sh` installs two timers from `systemd/`:
 
 - `nexus-ops-backup.timer` runs `backup.sh` nightly at 03:30 UTC (up to 15 minutes later, at random), and at the next boot if the server was off then.
-- `nexus-ops-backup-verify.timer` runs `restore.sh verify latest` on Sundays at 05:00 UTC.
+- `nexus-ops-backup-verify.timer` runs `restore.sh verify latest` on Sundays at 05:00 UTC. A test missed while the server was off is not caught up at boot, where it would compete with the stack starting, and a backup that comes due during a test waits for it.
 
 Both run at low CPU and idle I/O priority. The heavy part of the dump runs inside the database container, so that priority covers the archiving and checksumming on the host. Check on them with `systemctl list-timers 'nexus-ops-backup*'` and `journalctl -u nexus-ops-backup -u nexus-ops-backup-verify`.
 
@@ -274,7 +274,7 @@ Before dumping, `backup.sh` checks the free space where the backup is written: i
 
 ### Failures and alerts
 
-`backup.sh` exits 0 for a good backup, 75 when another backup, verify or restore holds the lock (`.lock` in `BACKUP_DIR`), and 1 for anything else. A failed run keeps no backup, and skips rotation and retention.
+`backup.sh` exits 0 for a good backup, 75 when another backup, verify or restore holds the lock (`.lock` in `BACKUP_DIR`), 129/130/143 when stopped by a signal, and 1 for anything else. A run that fails before its backup is complete keeps nothing, and skips rotation and retention. If only the upload or `BACKUP_POST_HOOK` fails, the local backup is kept and rotated as usual, but the run still counts as failed. Rotation never removes the backup its own run wrote, even if the clock was wrong. The lock is an `flock`, so it is released when the process ends, including after a crash or a reboot.
 
 Every run that gets past checking its settings and taking the lock writes `status.json` (or `BACKUP_STATUS_FILE`): `status` (`ok` or `failed`), the step that failed, the error, the backup's path and size, and `last_success_stamp` and `last_success_at`, which a failed run carries over. A monitor can alert on a failed status or on a last success older than a day. `restore.sh verify` writes `verify-status.json` next to it.
 
@@ -282,7 +282,7 @@ If `BACKUP_ALERT_WEBHOOK_URL` is set, a failed backup or verify POSTs that JSON 
 
 ### Restore test
 
-`restore.sh verify` checks the checksums and the archives, then starts a throwaway Postgres container with no network, from the image the backup was made with (from the manifest; older backups use `plane-db`'s image in the compose file). It lists the dump with `pg_restore --list`, restores it, and compares the number of tables, the row counts of the key tables and the number of uploaded objects with the manifest. The container and its volume are removed afterwards, whether it passed or not. Any difference fails the verify.
+`restore.sh verify` checks the checksums and the archives, then starts a throwaway Postgres container with no network, one CPU and `BACKUP_VERIFY_MEMORY`, from the image the backup was made with (from the manifest; older backups use `plane-db`'s image in the compose file). It lists the dump with `pg_restore --list`, restores it, and compares the number of tables, the row counts of the key tables and the number of uploaded objects with the manifest. The container and its volume are removed afterwards, whether it passed or not. Any difference fails the verify.
 
 ### Settings
 
