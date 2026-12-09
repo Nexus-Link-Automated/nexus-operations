@@ -1,0 +1,31 @@
+# Nightly backup: backup.sh. bootstrap.sh installs this with @INSTALL_DIR@ replaced by
+# the directory that holds backup.sh. Settings come from the .env next to backup.sh
+# and, if it exists, /etc/nexus-ops/backup.env (see README.md, Backups).
+[Unit]
+Description=Nexus Operations nightly backup
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/nexus-ops/backup.env
+ExecStart=@INSTALL_DIR@/backup.sh
+TimeoutStartSec=3h
+# The backup reads every volume; keep it from starving the application. The dump runs
+# inside the database container, so these apply to the archiving and checksumming
+# done here.
+Nice=10
+CPUSchedulingPolicy=batch
+IOSchedulingClass=idle
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
