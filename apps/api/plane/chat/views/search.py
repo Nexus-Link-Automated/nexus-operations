@@ -13,13 +13,13 @@ from plane.chat.permissions import visible_channels
 from plane.chat.references import references_for
 from plane.chat.search import readable_messages, search_messages, snippet_segments, to_tsquery_text, with_snippet
 from plane.chat.serializers import MessageSearchQuerySerializer, MessageSerializer, SearchChannelSerializer
-from plane.chat.views.base import ChatBaseEndpoint, annotate_messages
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint, annotate_messages
 
 DEFAULT_LIMIT = 20
 MAX_LIMIT = 50
 
 
-class MessageSearchEndpoint(ChatBaseEndpoint):
+class MessageSearchMixin:
     rate_limits = {"GET": "search"}
 
     def get(self, request, slug):
@@ -80,3 +80,11 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
                 "has_more": has_more,
             }
         )
+
+
+class MessageSearchEndpoint(MessageSearchMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageSearchAPIEndpoint(MessageSearchMixin, ChatPublicEndpoint):
+    pass
