@@ -28,6 +28,10 @@ import type { IChatStore } from "./chat.store";
 import { ChatStore } from "./chat.store";
 import type { IBotMemberStore } from "./bot-member.store";
 import { BotMemberStore } from "./bot-member.store";
+import type { ITimeLogStore } from "./time-log.store";
+import { TimeLogStore } from "./time-log.store";
+import type { IPageCollectionStore } from "./page-collection.store";
+import { PageCollectionStore } from "./page-collection.store";
 import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
@@ -115,6 +119,8 @@ export class CoreRootStore {
   timelineStore: ITimelineStore;
   agentChat: IAgentChatStore;
   chat: IChatStore;
+  timeLog: ITimeLogStore;
+  pageCollection: IPageCollectionStore;
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
   botMember: IBotMemberStore;
@@ -152,6 +158,8 @@ export class CoreRootStore {
     this.timelineStore = new TimeLineStore(this);
     this.agentChat = new AgentChatStore();
     this.chat = new ChatStore();
+    this.timeLog = new TimeLogStore();
+    this.pageCollection = new PageCollectionStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
@@ -195,6 +203,8 @@ export class CoreRootStore {
     // Close the chat socket before dropping the store.
     this.chat.stop();
     this.chat = new ChatStore();
+    this.timeLog = new TimeLogStore();
+    this.pageCollection = new PageCollectionStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
