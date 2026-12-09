@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Kunden",
+    "add": "Kunde hinzufügen",
+    "search_placeholder": "Nach Name, E-Mail, Website oder Branche suchen",
+    "load_failed": "Kunden konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "sort": {
+      "label": "Kunden sortieren",
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "name_asc": "Name (A bis Z)",
+      "name_desc": "Name (Z bis A)",
+      "updated": "Zuletzt aktualisiert",
+      "requests": "Meiste Anfragen",
+      "employees": "Meiste Mitarbeitende"
+    },
+    "filter": {
+      "property": "Nach Eigenschaft filtern",
+      "value": "Wert",
+      "clear": "Filter zurücksetzen"
+    },
+    "columns": {
+      "name": "Name",
+      "stage": "Phase",
+      "contract_status": "Vertrag",
+      "domain": "Branche",
+      "employees": "Mitarbeitende",
+      "requests": "Anfragen",
+      "updated": "Aktualisiert"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "E-Mail",
+      "website_url": "Website",
+      "domain": "Branche",
+      "employees": "Mitarbeitende",
+      "stage": "Phase",
+      "contract_status": "Vertragsstatus",
+      "revenue": "Jahresumsatz",
+      "description": "Beschreibung"
+    },
+    "stage": {
+      "lead": "Lead",
+      "sales_qualified_lead": "Vertriebsqualifizierter Lead",
+      "contract_negotiation": "Vertragsverhandlung",
+      "closed_won": "Gewonnen",
+      "closed_lost": "Verloren"
+    },
+    "contract_status": {
+      "active": "Aktiv",
+      "pre_contract": "Vorvertraglich",
+      "signed": "Unterzeichnet",
+      "inactive": "Inaktiv"
+    },
+    "empty": {
+      "title": "Noch keine Kunden",
+      "description": "Fügen Sie die Unternehmen hinzu, mit denen Sie arbeiten, um ihre Anfragen und die Arbeitselemente für sie zu verfolgen.",
+      "no_match": "Keine Kunden entsprechen dieser Suche oder diesem Filter."
+    },
+    "pagination": {
+      "summary": "{from}–{to} von {total}"
+    },
+    "form": {
+      "create_title": "Kunde hinzufügen",
+      "edit_title": "{name} bearbeiten",
+      "create": "Kunde hinzufügen",
+      "creating": "Wird hinzugefügt...",
+      "save": "Speichern",
+      "saving": "Wird gespeichert...",
+      "custom_properties": "Benutzerdefinierte Eigenschaften",
+      "validation": {
+        "name_required": "Geben Sie dem Kunden einen Namen.",
+        "email_invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "url_invalid": "Geben Sie eine gültige Webadresse ein.",
+        "employees_invalid": "Geben Sie eine ganze Zahl an Mitarbeitenden ein.",
+        "number_invalid": "{name} muss eine Zahl sein.",
+        "required": "{name} ist erforderlich."
+      }
+    },
+    "value": {
+      "yes": "Ja",
+      "no": "Nein",
+      "not_set": "Nicht festgelegt",
+      "select": "Auswählen",
+      "comma_separated": "Trennen Sie mehrere Werte durch Kommas.",
+      "unsupported": "Wird über die API oder einen Agenten festgelegt."
+    },
+    "toasts": {
+      "created": "Kunde hinzugefügt",
+      "create_failed": "Kunde konnte nicht hinzugefügt werden",
+      "updated": "Kunde gespeichert",
+      "update_failed": "Kunde konnte nicht gespeichert werden",
+      "values_failed": "Der Kunde wurde gespeichert, seine benutzerdefinierten Eigenschaften jedoch nicht",
+      "deleted": "Kunde gelöscht",
+      "delete_failed": "Kunde konnte nicht gelöscht werden"
+    },
+    "delete_dialog": {
+      "title": "{name} löschen?",
+      "description": "Seine Anfragen, Werte benutzerdefinierter Eigenschaften und Verknüpfungen zu Arbeitselementen werden ebenfalls gelöscht. Die Arbeitselemente selbst bleiben erhalten.",
+      "confirm": "Löschen",
+      "confirming": "Wird gelöscht..."
+    },
+    "detail": {
+      "back": "Alle Kunden",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "not_found": "Dieser Kunde existiert nicht oder wurde gelöscht.",
+      "tabs": {
+        "overview": "Übersicht",
+        "requests": "Anfragen",
+        "work_items": "Arbeitselemente"
+      },
+      "overview": {
+        "details": "Details",
+        "added": "Hinzugefügt",
+        "custom_properties": "Benutzerdefinierte Eigenschaften",
+        "no_properties": "Noch keine benutzerdefinierten Eigenschaften.",
+        "manage_properties": "Eigenschaften verwalten"
+      }
+    },
+    "requests": {
+      "add": "Anfrage hinzufügen",
+      "empty": "Noch keine Anfragen von diesem Kunden.",
+      "load_failed": "Anfragen konnten nicht geladen werden.",
+      "added": "Hinzugefügt {time}",
+      "linked_items": "Arbeitselemente",
+      "no_items": "Noch keine Arbeitselemente.",
+      "actions": {
+        "convert": "Arbeitselement erstellen",
+        "link_items": "Arbeitselemente verknüpfen",
+        "edit": "Bearbeiten",
+        "delete": "Löschen"
+      },
+      "form": {
+        "create_title": "Anfrage hinzufügen",
+        "edit_title": "{name} bearbeiten",
+        "name": "Anfrage",
+        "name_placeholder": "Was der Kunde angefragt hat",
+        "name_required": "Geben Sie der Anfrage einen Namen.",
+        "link": "Link",
+        "description": "Details"
+      },
+      "convert_dialog": {
+        "title": "Arbeitselement aus „{name}“ erstellen",
+        "description": "Das Arbeitselement wird über diese Anfrage mit dem Kunden verknüpft.",
+        "project": "Projekt",
+        "project_placeholder": "Projekt auswählen",
+        "project_required": "Wählen Sie das Projekt aus, in dem das Arbeitselement erstellt werden soll.",
+        "no_projects": "Sie sind in keinem Projekt Mitglied, in dem Sie Arbeitselemente hinzufügen können.",
+        "name": "Titel des Arbeitselements",
+        "create": "Arbeitselement erstellen",
+        "creating": "Wird erstellt..."
+      },
+      "toasts": {
+        "created": "Anfrage hinzugefügt",
+        "create_failed": "Anfrage konnte nicht hinzugefügt werden",
+        "updated": "Anfrage gespeichert",
+        "update_failed": "Anfrage konnte nicht gespeichert werden",
+        "deleted": "Anfrage gelöscht",
+        "delete_failed": "Anfrage konnte nicht gelöscht werden",
+        "converted": "Arbeitselement {id} erstellt",
+        "convert_failed": "Arbeitselement konnte nicht erstellt werden",
+        "linked": "Arbeitselemente mit der Anfrage verknüpft",
+        "link_failed": "Arbeitselemente konnten nicht verknüpft werden",
+        "unlinked": "Verknüpfung des Arbeitselements mit der Anfrage aufgehoben",
+        "unlink_failed": "Verknüpfung des Arbeitselements konnte nicht aufgehoben werden"
+      },
+      "delete_dialog": {
+        "title": "Anfrage „{name}“ löschen?",
+        "description": "Die darüber verknüpften Arbeitselemente werden vom Kunden getrennt, aber nicht gelöscht.",
+        "confirm": "Löschen",
+        "confirming": "Wird gelöscht..."
+      }
+    },
+    "work_items": {
+      "empty": "Mit diesem Kunden sind noch keine Arbeitselemente verknüpft.",
+      "load_failed": "Verknüpfte Arbeitselemente konnten nicht geladen werden.",
+      "link": "Arbeitselemente verknüpfen",
+      "unlink": "Verknüpfung aufheben",
+      "unlinking": "Verknüpfung wird aufgehoben...",
+      "unlink_aria": "Verknüpfung von {id} aufheben",
+      "columns": {
+        "name": "Arbeitselement",
+        "state": "Status",
+        "priority": "Priorität"
+      },
+      "unlink_dialog": {
+        "title": "Verknüpfung von {id} aufheben?",
+        "description": "Das Arbeitselement wird vom Kunden und von all seinen Anfragen getrennt. Das Arbeitselement selbst bleibt erhalten."
+      },
+      "toasts": {
+        "linked": "Arbeitselemente verknüpft",
+        "link_failed": "Arbeitselemente konnten nicht verknüpft werden",
+        "unlinked": "Verknüpfung des Arbeitselements aufgehoben",
+        "unlink_failed": "Verknüpfung des Arbeitselements konnte nicht aufgehoben werden"
+      }
+    },
+    "properties": {
+      "title": "Kundeneigenschaften",
+      "description": "Benutzerdefinierte Felder, die jeder Kunde hat, z. B. Tarif, Stufe oder Account Manager.",
+      "add": "Eigenschaft hinzufügen",
+      "empty": "Noch keine Kundeneigenschaften.",
+      "load_failed": "Kundeneigenschaften konnten nicht geladen werden.",
+      "options_count": "{count, plural, one{# Option} other{# Optionen}}",
+      "columns": {
+        "name": "Eigenschaft",
+        "type": "Typ",
+        "required": "Erforderlich",
+        "multi": "Mehrere Werte",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Sichtbar",
+        "inactive": "Ausgeblendet"
+      },
+      "actions": {
+        "edit": "Bearbeiten",
+        "delete": "Löschen"
+      },
+      "type": {
+        "TEXT": "Text",
+        "DECIMAL": "Zahl",
+        "BOOLEAN": "Ja oder Nein",
+        "DATETIME": "Datum",
+        "OPTION": "Optionen",
+        "RELATION": "Beziehung",
+        "URL": "Webadresse",
+        "EMAIL": "E-Mail",
+        "FILE": "Datei"
+      },
+      "relation_type": {
+        "USER": "Mitglied des Arbeitsbereichs",
+        "ISSUE": "Arbeitselement"
+      },
+      "form": {
+        "create_title": "Kundeneigenschaft hinzufügen",
+        "edit_title": "{name} bearbeiten",
+        "display_name": "Name",
+        "display_name_placeholder": "Zum Beispiel: Tarif",
+        "name_required": "Geben Sie der Eigenschaft einen Namen.",
+        "description": "Beschreibung",
+        "type": "Typ",
+        "type_locked": "Der Typ kann nach dem Erstellen der Eigenschaft nicht mehr geändert werden.",
+        "relation_type": "Bezieht sich auf",
+        "options": "Optionen",
+        "option_label": "Option {number}",
+        "option_placeholder": "Name der Option",
+        "add_option": "Option hinzufügen",
+        "remove_option": "Option {name} entfernen",
+        "options_required": "Fügen Sie mindestens eine Option hinzu.",
+        "duplicate_option": "Zwei Optionen haben denselben Namen.",
+        "required": "Erforderlich",
+        "multi": "Mehrere Werte erlauben",
+        "active": "Bei Kunden anzeigen",
+        "active_hint": "Eine ausgeblendete Eigenschaft behält ihre Werte, wird aber weder angezeigt noch bearbeitet."
+      },
+      "option_dialog": {
+        "title": "Option {name} entfernen?",
+        "description": "Kunden, die „{name}“ ausgewählt haben, verlieren diesen Wert. Dies kann nicht rückgängig gemacht werden.",
+        "confirm": "Option entfernen"
+      },
+      "toasts": {
+        "created": "Eigenschaft hinzugefügt",
+        "create_failed": "Eigenschaft konnte nicht hinzugefügt werden",
+        "updated": "Eigenschaft gespeichert",
+        "update_failed": "Eigenschaft konnte nicht gespeichert werden",
+        "deleted": "Eigenschaft gelöscht",
+        "delete_failed": "Eigenschaft konnte nicht gelöscht werden",
+        "option_removed": "Option entfernt",
+        "option_remove_failed": "Option konnte nicht entfernt werden"
+      },
+      "delete_dialog": {
+        "title": "Eigenschaft {name} löschen?",
+        "description": "Die Werte aller Kunden für diese Eigenschaft werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.",
+        "confirm": "Löschen",
+        "confirming": "Wird gelöscht..."
+      }
+    },
+    "panel": {
+      "title": "Kunden",
+      "add": "Kunde verknüpfen",
+      "empty": "Keine Kunden verknüpft.",
+      "load_failed": "Kunden konnten nicht geladen werden.",
+      "search_placeholder": "Kunden suchen",
+      "results": "Zu verknüpfende Kunden",
+      "no_results": "Keine Kunden gefunden.",
+      "unlink_aria": "Verknüpfung mit {name} aufheben",
+      "linked": "Mit {name} verknüpft",
+      "link_failed": "Kunde konnte nicht verknüpft werden",
+      "unlinked": "Verknüpfung mit {name} aufgehoben",
+      "unlink_failed": "Verknüpfung mit dem Kunden konnte nicht aufgehoben werden"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Ein Kunde mit diesem Namen existiert bereits.",
+      "PROPERTY_NAME_EXISTS": "Eine Kundeneigenschaft mit diesem Namen existiert bereits.",
+      "PROJECT_FORBIDDEN": "Nur Mitglieder dieses Projekts können darin Arbeitselemente erstellen.",
+      "PROJECT_NOT_FOUND": "Dieses Projekt existiert nicht oder wurde archiviert.",
+      "LINK_NOT_FOUND": "Dieses Arbeitselement ist nicht mit dem Kunden verknüpft.",
+      "forbidden": "Sie haben keine Berechtigung dafür.",
+      "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    }
+  }
+}
