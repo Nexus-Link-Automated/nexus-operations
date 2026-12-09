@@ -51,6 +51,10 @@ logger = logging.getLogger(__name__)
 DEFAULT_MAX_DEPTH = 3
 MAX_ATTEMPTS = 3
 SCHEDULE_BATCH = 100
+# Longer than a run may take (the task's hard time limit), so a RUNNING run older than this was lost with its worker.
+RUN_STALE_SECONDS = 180
+# A queued run waits at most a minute for its retry; one queued this long lost its task message.
+QUEUED_STALE_SECONDS = 300
 
 
 class RetryableActionError(Exception):
@@ -304,6 +308,8 @@ def run_due_schedules(now=None) -> int:
         due = list(
             AutomationRule.objects.select_for_update(skip_locked=True, of=("self",))
             .filter(trigger_type=SCHEDULE, enabled=True, next_run_at__isnull=False, next_run_at__lte=now)
+            # Not for a project that was archived or deleted (Plane deletes projects softly; the rule stays).
+            .filter(Q(project__isnull=True) | Q(project__deleted_at__isnull=True, project__archived_at__isnull=True))
             .select_related("workspace", "project")
             .order_by("next_run_at")[:SCHEDULE_BATCH]
         )
@@ -326,6 +332,23 @@ def run_due_schedules(now=None) -> int:
             if run is not None:
                 _queue_execution(run)
                 count += 1
+    return count
+
+
+def recover_stale_runs(now=None) -> int:
+    """Queue again the runs whose task was lost: queued for long, or running past any run's time. Each resumes
+    where it stopped (the actions that succeeded are not repeated) until it runs out of attempts."""
+    now = now or timezone.now()
+    stale = AutomationRun.objects.filter(
+        Q(status=RunStatus.QUEUED, updated_at__lt=now - timedelta(seconds=QUEUED_STALE_SECONDS))
+        | Q(status=RunStatus.RUNNING, updated_at__lt=now - timedelta(seconds=RUN_STALE_SECONDS))
+    ).values_list("pk", flat=True)[:SCHEDULE_BATCH]
+    count = 0
+    for run_id in stale:
+        from plane.automation.tasks import execute_automation_run
+
+        execute_automation_run.delay(str(run_id))
+        count += 1
     return count
 
 
@@ -379,6 +402,9 @@ def execute(run_id) -> AutomationRun | None:
         run = AutomationRun.objects.select_for_update().filter(pk=run_id).first()
         if run is None or run.is_finished:
             return run
+        # Another worker is on it (a duplicate delivery); a run left RUNNING longer than a run may take is resumed.
+        if run.status == RunStatus.RUNNING and run.updated_at > timezone.now() - timedelta(seconds=RUN_STALE_SECONDS):
+            return run
         if run.attempts >= MAX_ATTEMPTS:
             return _finish(run, RunStatus.FAILED, run.error or "Gave up after repeated failures.")
         run.status = RunStatus.RUNNING
@@ -392,6 +418,8 @@ def execute(run_id) -> AutomationRun | None:
     event = run.event or {}
     if not rule.enabled and event.get("kind") != MANUAL:
         return _finish(run, RunStatus.SKIPPED, "The rule was switched off.")
+    if rule.project_id and (rule.project.deleted_at or rule.project.archived_at):
+        return _finish(run, RunStatus.SKIPPED, "The rule's project was archived or deleted.")
     spec = run.definition or definition(rule)
 
     issue = None

@@ -835,3 +835,74 @@ class TestDryRunAndHistory:
             actions=[{"type": "set_priority", "config": {"priority": "low"}}],
         )
         assert client.get(rules_url(None, f"{rule.id}/runs/")).status_code == 200
+
+
+@pytest.mark.contract
+class TestLostTasks:
+    def test_a_running_run_is_left_to_its_worker_until_it_is_stale(self, admin, issue, project, eager):
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=SET_HIGH)
+        run = AutomationRun.objects.create(
+            rule=rule,
+            workspace=project.workspace,
+            project=project,
+            issue=issue,
+            event_id="manual:x",
+            trigger_type="manual",
+            event={
+                "id": "manual:x",
+                "kind": "manual",
+                "issue_id": str(issue.id),
+                "workspace_id": str(project.workspace_id),
+            },
+            status=RunStatus.RUNNING,
+            attempts=1,
+        )
+        assert engine.execute(run.id).status == RunStatus.RUNNING  # another worker has it
+        AutomationRun.objects.filter(pk=run.pk).update(updated_at=timezone.now() - timedelta(minutes=10))
+        with eager.flow():
+            assert engine.recover_stale_runs() == 1
+        run.refresh_from_db()
+        issue.refresh_from_db()
+        assert run.status == RunStatus.SUCCEEDED and run.attempts == 2 and issue.priority == "high"
+
+    def test_a_queued_run_whose_message_was_lost_is_queued_again(self, admin, issue, project, eager):
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=SET_HIGH)
+        [run] = [
+            engine._record(
+                rule,
+                {
+                    "id": "manual:y",
+                    "kind": "manual",
+                    "issue_id": str(issue.id),
+                    "workspace_id": str(project.workspace_id),
+                },
+            )
+        ]
+        assert engine.recover_stale_runs() == 0  # just queued
+        AutomationRun.objects.filter(pk=run.pk).update(updated_at=timezone.now() - timedelta(minutes=10))
+        with eager.flow():
+            assert engine.recover_stale_runs() == 1
+        run.refresh_from_db()
+        assert run.status == RunStatus.SUCCEEDED
+
+
+@pytest.mark.contract
+class TestProjectGone:
+    def test_schedule_of_an_archived_project_does_not_run(self, admin, project, eager):
+        rule = make_rule(
+            project,
+            owner=admin[0],
+            trigger_type="schedule",
+            trigger_config={"cron": "* * * * *", "timezone": "UTC"},
+            actions=[{"type": "create_work_item", "config": {"name": "tick"}}],
+        )
+        type(project).objects.filter(pk=project.pk).update(archived_at=timezone.now())
+        with eager.flow():
+            assert engine.run_due_schedules(now=rule.next_run_at + timedelta(seconds=1)) == 0
+
+    def test_queued_run_of_a_deleted_project_is_skipped(self, admin, issue, project):
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=SET_HIGH)
+        run = engine._record(rule, {"id": "manual:z", "kind": "manual", "workspace_id": str(project.workspace_id)})
+        type(project).objects.filter(pk=project.pk).update(deleted_at=timezone.now())
+        run = engine.execute(run.id)
+        assert run.status == RunStatus.SKIPPED and "archived or deleted" in run.error

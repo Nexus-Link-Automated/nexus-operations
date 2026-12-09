@@ -51,8 +51,9 @@ def execute_automation_run(self, run_id):
 
 @shared_task
 def run_scheduled_automations():
-    """Every minute: run the schedule rules that are due (`engine.run_due_schedules`)."""
-    return engine.run_due_schedules()
+    """Every minute: run the schedule rules that are due (`engine.run_due_schedules`), and queue again any run whose
+    task was lost (`engine.recover_stale_runs`)."""
+    return engine.run_due_schedules() + engine.recover_stale_runs()
 
 
 @shared_task

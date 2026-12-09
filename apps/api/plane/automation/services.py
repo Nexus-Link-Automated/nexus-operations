@@ -160,7 +160,11 @@ def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> Au
     if any(key in data for key in DEFINITION_FIELDS):
         definition = check_definition(
             data.get("trigger_type", rule.trigger_type),
-            data.get("trigger_config", rule.trigger_config if "trigger_type" not in data else {}),
+            # A new trigger type starts from an empty config; the same one keeps its config unless one is sent.
+            data.get(
+                "trigger_config",
+                rule.trigger_config if data.get("trigger_type", rule.trigger_type) == rule.trigger_type else {},
+            ),
             data.get("conditions", rule.conditions),
             data.get("actions", rule.actions),
             scope,
