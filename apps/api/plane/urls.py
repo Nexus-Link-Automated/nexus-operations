@@ -22,6 +22,8 @@ urlpatterns = [
     path("api/v1/", include("plane.api.urls")),
     # Nexus additions: endpoints the paid plans serve. Mounted after Plane's own so they never shadow one.
     path("api/v1/", include("plane.nexus.urls")),
+    # The web app's routes for the Nexus screens (customers), the same paths under /api/ with the session cookie.
+    path("api/", include("plane.nexus.urls.app")),
     # Coding jobs on work items: the public API (above) and the web app's routes (below).
     path("api/v1/", include("plane.coding.urls.api")),
     path("api/", include("plane.coding.urls.app")),
