@@ -147,7 +147,7 @@ class AutomationRuleTestMixin(_Throttled, AutomationEndpointMixin):
         if not serializer.is_valid():
             return self.invalid(serializer.errors)
         issue = self.issue_from(serializer.validated_data.get("work_item_id"))
-        return Response(engine.dry_run(rule, issue))
+        return Response(engine.dry_run(rule, issue, actor=request.user))
 
 
 class AutomationDraftTestMixin(_Throttled, AutomationEndpointMixin):
@@ -160,7 +160,7 @@ class AutomationDraftTestMixin(_Throttled, AutomationEndpointMixin):
         scope = services.scope_for(self.access, request)
         rule = services.draft_rule(self.access, data, scope)
         issue = self.issue_from(data.get("work_item_id"))
-        return Response(engine.dry_run(rule, issue))
+        return Response(engine.dry_run(rule, issue, actor=request.user))
 
 
 class AutomationRuleRunMixin(_Throttled, AutomationEndpointMixin):

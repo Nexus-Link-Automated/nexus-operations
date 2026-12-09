@@ -505,7 +505,7 @@ def _json_safe(value):
 # --------------------------------------------------------------------------- dry run
 
 
-def dry_run(rule: AutomationRule, issue=None, event: dict | None = None) -> dict:
+def dry_run(rule: AutomationRule, issue=None, event: dict | None = None, actor=None) -> dict:
     """What the rule would do now on `issue`, changing nothing: whether the trigger matches `event` (if given), each
     comparison, and each action's plan or the reason it would fail."""
     event = event or {
@@ -514,7 +514,8 @@ def dry_run(rule: AutomationRule, issue=None, event: dict | None = None) -> dict
         "workspace_id": str(rule.workspace_id),
         "project_id": str(issue.project_id) if issue is not None else None,
         "issue_id": str(issue.id) if issue is not None else None,
-        "actor_id": None,
+        # The person testing stands in for whoever would make the change.
+        "actor_id": str(actor.id) if actor is not None else None,
         "changes": [],
         "automation": None,
     }
