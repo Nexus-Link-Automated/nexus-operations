@@ -1,0 +1,204 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""Checking and saving rules. The views check who may; this checks what the rule says."""
+
+from django.db import transaction
+
+from plane.automation import actions as _actions  # noqa: F401  (registers the action types)
+from plane.automation import conditions as conditions_module
+from plane.automation import engine
+from plane.automation.exceptions import Forbidden, InvalidRule
+from plane.automation.models import AutomationRule
+from plane.automation.registry import ACTIONS, TRIGGERS, ConfigError, RuleScopeContext
+
+MAX_ACTIONS = 20
+MAX_RULES_PER_SCOPE = 100
+
+DEFINITION_FIELDS = ("trigger_type", "trigger_config", "conditions", "actions")
+
+
+def _prefixed(prefix: str, errors: dict) -> dict:
+    return {(f"{prefix}.{key}" if key else prefix): value for key, value in errors.items()}
+
+
+def check_definition(trigger_type, trigger_config, conditions, actions, scope: RuleScopeContext) -> dict:
+    """The rule's trigger, conditions and actions as they will be stored, or InvalidRule with every problem."""
+    errors: dict[str, str] = {}
+    cleaned: dict = {"trigger_type": trigger_type, "conditions": {}, "actions": []}
+
+    trigger = TRIGGERS.get(trigger_type)
+    if trigger is None:
+        errors["trigger_type"] = f"Unknown trigger. Use one of {', '.join(TRIGGERS)}."
+    else:
+        try:
+            cleaned["trigger_config"] = trigger.validate(trigger_config or {}, scope)
+        except ConfigError as error:
+            errors.update(_prefixed("trigger_config", error.errors))
+
+    try:
+        cleaned["conditions"] = conditions_module.validate(conditions)
+    except ConfigError as error:
+        errors.update(_prefixed("conditions", error.errors))
+    if trigger is not None and not trigger.provides_work_item and _uses_work_item(cleaned["conditions"]):
+        errors.setdefault("conditions", "This trigger has no work item to compare.")
+
+    if not isinstance(actions, list) or not actions:
+        errors["actions"] = "Give at least one action."
+        actions = []
+    elif len(actions) > MAX_ACTIONS:
+        errors["actions"] = f"At most {MAX_ACTIONS} actions."
+        actions = []
+    has_item = trigger is not None and trigger.provides_work_item
+    for index, action in enumerate(actions):
+        where = f"actions[{index}]"
+        if not isinstance(action, dict) or set(action) - {"type", "config"} or "type" not in action:
+            errors[where] = 'Each action is {"type": ..., "config": {...}}.'
+            continue
+        action_type = ACTIONS.get(action["type"])
+        if action_type is None:
+            errors[f"{where}.type"] = f"Unknown action. Use one of {', '.join(ACTIONS)}."
+            continue
+        if action_type.sensitive and scope.agent_session and not _unchanged(action, scope.previous_actions):
+            raise Forbidden(
+                f"An agent session cannot add or change a '{action_type.key}' action.", code="AGENT_SESSION_NOT_ALLOWED"
+            )
+        if action_type.needs_work_item and not has_item:
+            errors[where] = (
+                f"'{action_type.key}' needs a work item: this trigger has none (add create_work_item before it)."
+            )
+            continue
+        raw = action.get("config") or {}
+        if isinstance(raw, dict):
+            # What the API shows of a write-only secret, sent back unchanged by an edit form.
+            raw = {key: value for key, value in raw.items() if key != "has_secret"}
+        try:
+            config = action_type.validate(raw, scope)
+        except ConfigError as error:
+            errors.update(_prefixed(f"{where}.config", error.errors))
+            continue
+        has_item = has_item or action_type.provides_work_item
+        cleaned["actions"].append({"type": action_type.key, "config": config})
+    if errors:
+        raise InvalidRule(errors)
+    return cleaned
+
+
+def _uses_work_item(conditions) -> bool:
+    if not conditions:
+        return False
+    if isinstance(conditions, dict):
+        if "all" in conditions or "any" in conditions:
+            return any(_uses_work_item(item) for item in conditions.get("all", conditions.get("any", [])))
+        field = conditions.get("field", "")
+        return not (field.startswith("event.") or field.startswith("customer_request."))
+    return False
+
+
+def _unchanged(action: dict, previous_actions) -> bool:
+    """Whether a sensitive action is one the rule already had, untouched (no new secret, same settings)."""
+    config = action.get("config") or {}
+    if "secret" in config:
+        return False
+    for old in previous_actions or []:
+        if not isinstance(old, dict) or old.get("type") != action.get("type"):
+            continue
+        old_config = {key: value for key, value in (old.get("config") or {}).items() if key != "secret"}
+        if old_config == {key: value for key, value in config.items() if key != "has_secret"} or (
+            old_config.get("url") == config.get("url")
+            and old_config.get("include_work_item", True) == config.get("include_work_item", True)
+        ):
+            return True
+    return False
+
+
+def scope_for(access, request, rule: AutomationRule | None = None) -> RuleScopeContext:
+    from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL, APIToken
+
+    token = getattr(request, "auth", None)
+    agent_session = (
+        isinstance(token, str) and APIToken.objects.filter(token=token, label=AGENT_SESSION_TOKEN_LABEL).exists()
+    )
+    return RuleScopeContext(
+        workspace=access.workspace,
+        project=access.project,
+        user=request.user,
+        agent_session=agent_session,
+        previous_actions=list(rule.actions) if rule is not None else [],
+    )
+
+
+def create_rule(access, data: dict, scope: RuleScopeContext) -> AutomationRule:
+    queryset = AutomationRule.objects.filter(workspace=access.workspace, project=access.project)
+    if queryset.count() >= MAX_RULES_PER_SCOPE:
+        raise InvalidRule(
+            {"": f"At most {MAX_RULES_PER_SCOPE} rules per {'project' if access.project else 'workspace'}."}
+        )
+    definition = check_definition(
+        data.get("trigger_type"), data.get("trigger_config"), data.get("conditions"), data.get("actions"), scope
+    )
+    with transaction.atomic():
+        rule = AutomationRule(
+            workspace=access.workspace,
+            project=access.project,
+            name=data["name"],
+            description=data.get("description", ""),
+            enabled=data.get("enabled", True),
+            run_on_automation_events=data.get("run_on_automation_events", False),
+            owner=access.user,
+            **definition,
+        )
+        if "max_runs_per_hour" in data:
+            rule.max_runs_per_hour = data["max_runs_per_hour"]
+        rule.next_run_at = engine.schedule_next(rule)
+        rule.save()
+    return rule
+
+
+def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> AutomationRule:
+    if any(key in data for key in DEFINITION_FIELDS):
+        definition = check_definition(
+            data.get("trigger_type", rule.trigger_type),
+            data.get("trigger_config", rule.trigger_config if "trigger_type" not in data else {}),
+            data.get("conditions", rule.conditions),
+            data.get("actions", rule.actions),
+            scope,
+        )
+        for key, value in definition.items():
+            setattr(rule, key, value)
+    for key in ("name", "description", "enabled", "run_on_automation_events", "max_runs_per_hour"):
+        if key in data:
+            setattr(rule, key, data[key])
+    with transaction.atomic():
+        rule.next_run_at = engine.schedule_next(rule)
+        rule.save()
+    return rule
+
+
+def draft_rule(access, data: dict, scope: RuleScopeContext) -> AutomationRule:
+    """An unsaved rule from a definition, for a dry run of what the builder shows."""
+    definition = check_definition(
+        data.get("trigger_type"), data.get("trigger_config"), data.get("conditions"), data.get("actions"), scope
+    )
+    rule = AutomationRule(
+        workspace=access.workspace,
+        project=access.project,
+        name=data.get("name") or "Draft rule",
+        owner=access.user,
+        **definition,
+    )
+    return rule
+
+
+def public_actions(actions) -> list:
+    shown = []
+    for action in actions or []:
+        if not isinstance(action, dict):
+            continue
+        action_type = ACTIONS.get(action.get("type"))
+        config = action.get("config") or {}
+        shown.append(
+            {"type": action.get("type"), "config": action_type.public_config(config) if action_type else config}
+        )
+    return shown

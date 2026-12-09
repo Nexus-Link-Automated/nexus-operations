@@ -118,6 +118,14 @@ app.conf.beat_schedule = {
         "task": "plane.coding.tasks.expire_coding_jobs",
         "schedule": crontab(),  # Every minute
     },
+    "check-every-minute-to-run-scheduled-automations": {
+        "task": "plane.automation.tasks.run_scheduled_automations",
+        "schedule": crontab(),  # Every minute
+    },
+    "purge-old-automation-runs": {
+        "task": "plane.automation.tasks.purge_automation_runs",
+        "schedule": crontab(hour=4, minute=50),  # Daily at 04:50 UTC
+    },
     "purge-old-coding-history": {
         "task": "plane.coding.tasks.purge_coding_history",
         "schedule": crontab(hour=4, minute=40),  # Daily at 04:40 UTC

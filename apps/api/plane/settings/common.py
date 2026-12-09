@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.automation",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -495,6 +496,8 @@ CELERY_IMPORTS = (
     "plane.chat.export",
     # coding jobs whose machine went quiet or ran out of time
     "plane.coding.tasks",
+    # automation rules: events, runs, schedules
+    "plane.automation.tasks",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
@@ -518,6 +521,11 @@ GITHUB_APP_PRIVATE_KEY_PATH = os.environ.get("GITHUB_APP_PRIVATE_KEY_PATH", "")
 GITHUB_APP_ALLOWED_OWNERS = os.environ.get("GITHUB_APP_ALLOWED_OWNERS", "")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
+
+# Automation rules (plane.automation): how deep a chain of rules setting each other off may go, and how long run
+# logs are kept.
+AUTOMATION_MAX_DEPTH = os.environ.get("AUTOMATION_MAX_DEPTH", "3")
+AUTOMATION_RUN_RETENTION_DAYS = os.environ.get("AUTOMATION_RUN_RETENTION_DAYS", "30")
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")

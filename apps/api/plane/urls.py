@@ -25,6 +25,9 @@ urlpatterns = [
     # Coding jobs on work items: the public API (above) and the web app's routes (below).
     path("api/v1/", include("plane.coding.urls.api")),
     path("api/", include("plane.coding.urls.app")),
+    # Automation rules: the public API (above) and the web app's routes (below).
+    path("api/v1/", include("plane.automation.urls.api")),
+    path("api/", include("plane.automation.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     path("auth/", include("plane.authentication.urls")),

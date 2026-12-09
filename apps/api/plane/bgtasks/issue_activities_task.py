@@ -17,6 +17,7 @@ from django.utils import timezone
 # Module imports
 from plane.app.serializers import IssueActivitySerializer
 from plane.bgtasks.notification_task import notifications
+from plane.automation.events import queue_work_item_event
 from plane.chat.project_feed import queue_state_changes
 from plane.db.models import (
     CommentReaction,
@@ -1560,7 +1561,9 @@ def issue_activity(
     notification=False,
     origin=None,
     intake=None,
+    automation=None,
 ):
+    """`automation` is set when an automation rule's action made the change (`plane.automation.events`)."""
     try:
         issue_activities = []
 
@@ -1631,6 +1634,17 @@ def issue_activity(
         issue_activities_created = IssueActivity.objects.bulk_create(issue_activities)
         # State changes go to the chat channels linked to the project (plane.chat.project_feed).
         queue_state_changes(issue_activities_created)
+        # Automation rules listening for this kind of change run after commit (plane.automation.events).
+        queue_work_item_event(
+            type,
+            issue_activities_created,
+            issue_id=issue_id,
+            project_id=project_id,
+            workspace_id=workspace_id,
+            actor_id=actor_id,
+            requested_data=requested_data,
+            automation=automation,
+        )
 
         if notification:
             notifications.delay(

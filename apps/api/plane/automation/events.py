@@ -1,0 +1,202 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""The events rules react to, and the one place they are noticed.
+
+Plane records every change to a work item in the `issue_activity` Celery task, however it was made: the web app, the
+public API, the MCP server, an agent, the coding agent bot or a rule's own actions. When a run has saved its
+activities it calls `queue_work_item_event`, which turns them into one event and, once the run's transaction commits,
+hands it to `dispatch_automation_event` (only when the workspace has an enabled rule listening for that kind, so
+workspaces without automations cost one indexed query). Customer requests are noticed by a `post_save` receiver
+(`plane.automation.signals`).
+
+An event is plain JSON:
+
+    {"id": "activity:<uuid>", "kind": "work_item.updated", "workspace_id", "project_id", "issue_id", "actor_id",
+     "changes": [{"field", "old", "new", "old_id", "new_id"}], "comment": {"id", "text"},
+     "customer_request": {"id", "name", "customer_id"}, "automation": {"depth", "rule_id", "run_id"} | null, "at"}
+
+`id` is stable for the change it describes (the first activity's id, the comment's id, the work item's id when
+created), so a run is recorded once per rule however often the event is delivered. `automation` is set when a rule's
+action made the change: the engine uses it for loop protection.
+"""
+
+import json
+import logging
+
+from django.db import transaction
+from django.utils import timezone
+
+from plane.utils.exception_logger import log_exception
+
+logger = logging.getLogger(__name__)
+
+WORK_ITEM_CREATED = "work_item.created"
+WORK_ITEM_UPDATED = "work_item.updated"
+COMMENT_CREATED = "comment.created"
+CUSTOMER_REQUEST_CREATED = "customer_request.created"
+SCHEDULE = "schedule"
+MANUAL = "manual"
+
+EVENT_KINDS = (WORK_ITEM_CREATED, WORK_ITEM_UPDATED, COMMENT_CREATED, CUSTOMER_REQUEST_CREATED)
+
+# Activity fields that are not changes a rule can react to.
+_IGNORED_FIELDS = {"comment", "issue", "link", "attachment", "reaction", "vote", "archived_at", None}
+_COMMENT_TEXT_MAX = 2000
+
+
+def _str(value):
+    return None if value in (None, "") else str(value)
+
+
+def _changes(activities) -> list[dict]:
+    from plane.db.models import State
+
+    changes = []
+    state_ids = set()
+    for activity in activities:
+        if activity.verb != "updated" or activity.field in _IGNORED_FIELDS:
+            continue
+        change = {
+            "field": activity.field,
+            "old": _str(activity.old_value),
+            "new": _str(activity.new_value),
+            "old_id": _str(activity.old_identifier),
+            "new_id": _str(activity.new_identifier),
+        }
+        if activity.field == "state":
+            state_ids.update(filter(None, (change["old_id"], change["new_id"])))
+        changes.append(change)
+    if state_ids:
+        groups = {
+            str(pk): group for pk, group in State.all_state_objects.filter(pk__in=state_ids).values_list("pk", "group")
+        }
+        for change in changes:
+            if change["field"] == "state":
+                change["old_group"] = groups.get(change["old_id"] or "")
+                change["new_group"] = groups.get(change["new_id"] or "")
+    return changes
+
+
+def _plain(html_text: str) -> str:
+    from plane.utils.html_processor import strip_tags
+
+    try:
+        return strip_tags(html_text or "")[:_COMMENT_TEXT_MAX]
+    except Exception:
+        return ""
+
+
+def build_work_item_event(type, activities, issue_id, project_id, workspace_id, actor_id, requested_data, automation):
+    """The event for one `issue_activity` run, or None if it is nothing a rule reacts to."""
+    base = {
+        "workspace_id": str(workspace_id),
+        "project_id": str(project_id),
+        "issue_id": _str(issue_id),
+        "actor_id": _str(actor_id),
+        "automation": automation if isinstance(automation, dict) else None,
+        "at": timezone.now().isoformat(),
+    }
+    if not issue_id:
+        return None
+    if type == "issue.activity.created":
+        return {**base, "id": f"created:{issue_id}", "kind": WORK_ITEM_CREATED, "changes": []}
+    if type == "issue.activity.updated":
+        changes = _changes(activities)
+        if not changes:
+            return None
+        first = min(activities, key=lambda activity: str(activity.pk))
+        return {**base, "id": f"activity:{first.pk}", "kind": WORK_ITEM_UPDATED, "changes": changes}
+    if type == "comment.activity.created":
+        try:
+            data = json.loads(requested_data) if isinstance(requested_data, str) else (requested_data or {})
+        except ValueError:
+            data = {}
+        comment_id = _str(data.get("id"))
+        if not comment_id:
+            created = [a for a in activities if a.field == "comment" and a.issue_comment_id]
+            comment_id = _str(created[0].issue_comment_id) if created else None
+        if not comment_id:
+            return None
+        return {
+            **base,
+            "id": f"comment:{comment_id}",
+            "kind": COMMENT_CREATED,
+            "changes": [],
+            "comment": {"id": comment_id, "text": _plain(data.get("comment_html", ""))},
+        }
+    return None
+
+
+def listening(kind: str, workspace_id, project_id=None) -> bool:
+    """Whether an enabled rule in the workspace (this project's, or a workspace rule) listens for `kind`."""
+    from django.db.models import Q
+
+    from plane.automation.models import AutomationRule
+    from plane.automation.triggers import TRIGGERS
+
+    trigger_types = [key for key, trigger in TRIGGERS.items() if kind in trigger.events]
+    scope = Q(project__isnull=True)
+    if project_id:
+        scope |= Q(project_id=project_id)
+    return AutomationRule.objects.filter(
+        scope, workspace_id=workspace_id, enabled=True, trigger_type__in=trigger_types
+    ).exists()
+
+
+def _queue(event: dict) -> None:
+    def send():
+        from plane.automation.tasks import dispatch_automation_event
+
+        try:
+            dispatch_automation_event.delay(event)
+        except Exception as error:
+            log_exception(error)
+
+    transaction.on_commit(send)
+
+
+def queue_work_item_event(
+    type, activities, issue_id, project_id, workspace_id, actor_id, requested_data=None, automation=None
+) -> None:
+    """Called by `issue_activity` once it has saved a run's activities. Never raises."""
+    try:
+        event = build_work_item_event(
+            type, activities, issue_id, project_id, workspace_id, actor_id, requested_data, automation
+        )
+        if event is None or not listening(event["kind"], workspace_id, project_id):
+            return
+        _queue(event)
+    except Exception as error:
+        log_exception(error)
+
+
+def queue_customer_request_event(customer_request) -> None:
+    """Called when a customer request is created. Never raises."""
+    try:
+        if not listening(CUSTOMER_REQUEST_CREATED, customer_request.workspace_id):
+            return
+        from crum import get_current_user
+
+        user = get_current_user()
+        _queue(
+            {
+                "id": f"customer_request:{customer_request.pk}",
+                "kind": CUSTOMER_REQUEST_CREATED,
+                "workspace_id": str(customer_request.workspace_id),
+                "project_id": None,
+                "issue_id": None,
+                "actor_id": _str(getattr(user, "pk", None)) if user and user.is_authenticated else None,
+                "changes": [],
+                "customer_request": {
+                    "id": str(customer_request.pk),
+                    "name": customer_request.name,
+                    "customer_id": str(customer_request.customer_id),
+                },
+                "automation": None,
+                "at": timezone.now().isoformat(),
+            }
+        )
+    except Exception as error:
+        log_exception(error)

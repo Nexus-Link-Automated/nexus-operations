@@ -92,6 +92,11 @@ class MessageSerializer(BaseSerializer):
 
             visible_keys = {reference["id"]: reference["key"] for reference in data["references"]}
             data["body_html"] = thread_body_for_reader(message, visible_keys)
+        elif message.system_event == MessageSystemEvent.AUTOMATION and message.removed_at is None:
+            from plane.automation.actions.notify import body_for_reader as automation_body_for_reader
+
+            visible_keys = {reference["id"]: reference["key"] for reference in data["references"]}
+            data["body_html"] = automation_body_for_reader(message, visible_keys)
         return data
 
     def get_references(self, message):

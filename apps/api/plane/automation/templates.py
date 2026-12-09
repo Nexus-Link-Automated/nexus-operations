@@ -1,0 +1,77 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""Text templates in comment, message and work item actions: `{{work_item.name}}` and the like.
+
+Only the names in `VARIABLES` exist; anything else renders as nothing. There are no expressions, filters or loops.
+Values are plain text: `to_html` escapes the rendered text into paragraphs, so a work item title can never become
+markup in a comment or a message.
+"""
+
+import html
+import re
+
+from django.utils import timezone
+
+__all__ = ["VARIABLES", "render", "to_html", "variables_for"]
+
+VARIABLES = {
+    "work_item.name": "The work item's title",
+    "work_item.key": "Its key, such as APP-42",
+    "work_item.url": "A link to it in the web app",
+    "work_item.state": "Its state's name",
+    "work_item.priority": "Its priority",
+    "project.name": "The project's name",
+    "rule.name": "This rule's name",
+    "actor.name": "Who made the change that set the rule off",
+    "event.comment": "The new comment, as plain text (comment_added)",
+    "customer_request.name": "The customer request's title (customer_request_created)",
+    "now.date": "Today's date (UTC)",
+}
+
+_PATTERN = re.compile(r"\{\{\s*([a-z_]+(?:\.[a-z_]+)*)\s*\}\}")
+MAX_TEMPLATE = 5000
+
+
+def variables_for(rule, issue, event, origin: str = "") -> dict:
+    from plane.db.models import User
+
+    values = {"rule.name": rule.name, "now.date": timezone.now().date().isoformat()}
+    if issue is not None:
+        project = issue.project
+        values.update(
+            {
+                "work_item.name": issue.name,
+                "work_item.key": f"{project.identifier}-{issue.sequence_id}",
+                "work_item.url": (
+                    f"{origin.rstrip('/')}/{issue.workspace.slug}/browse/{project.identifier}-{issue.sequence_id}/"
+                    if origin
+                    else ""
+                ),
+                "work_item.state": issue.state.name if issue.state_id else "",
+                "work_item.priority": issue.priority or "none",
+                "project.name": project.name,
+            }
+        )
+    elif rule.project_id:
+        values["project.name"] = rule.project.name
+    actor_id = (event or {}).get("actor_id")
+    if actor_id:
+        actor = User.objects.filter(pk=actor_id).only("display_name", "first_name").first()
+        values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
+    values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
+    values["customer_request.name"] = ((event or {}).get("customer_request") or {}).get("name") or ""
+    return values
+
+
+def render(template: str, values: dict) -> str:
+    return _PATTERN.sub(lambda match: str(values.get(match.group(1), "")), template or "")
+
+
+def to_html(text: str) -> str:
+    """Plain text as HTML paragraphs: each blank-line-separated block a <p>, single newlines as <br>."""
+    blocks = [block for block in re.split(r"\n\s*\n", (text or "").strip()) if block.strip()]
+    if not blocks:
+        return "<p></p>"
+    return "".join("<p>" + html.escape(block.strip()).replace("\n", "<br>") + "</p>" for block in blocks)
