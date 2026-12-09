@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from fastmcp import FastMCP
+from plane.api.base_resource import BaseResource
 from plane.models.customers import (
     CreateCustomer,
     Customer,
@@ -34,7 +35,7 @@ STAGES = ("lead", "sales_qualified_lead", "contract_negotiation", "closed_won", 
 CONTRACT_STATUSES = ("active", "pre_contract", "signed", "inactive")
 
 ACTIONS = (
-    Action("list", (), ("query", "cursor", "per_page"), read=True),
+    Action("list", (), ("query", "workitem_id", "property_filter", "cursor", "per_page"), read=True),
     Action("retrieve", ("customer_id",), read=True),
     Action(
         "create",
@@ -94,7 +95,8 @@ FOOTER = (
     'domain is the customer\'s industry, shown as "Industry" in Plane -- the website goes in '
     f"website_url. stage renders as one of: {', '.join(STAGES)}. contract_status renders as one "
     f"of: {', '.join(CONTRACT_STATUSES)}. Both are stored free-form; anything else is kept but "
-    "not displayed. revenue is annual revenue as a string."
+    "not displayed. revenue is annual revenue as a string. property_filter: <property_id>:<value> items "
+    "(OPTION: option id), all must match."
 )
 
 LEGACY = {
@@ -110,6 +112,23 @@ LEGACY_UNMAPPED = {
     "manage_customer_work_items": "took action='link'|'unlink', which collides with the dispatch "
     "key: use manage_workitems with link_ids or unlink_ids",
 }
+
+
+class CustomerEndpoints(BaseResource):
+    """Customer endpoints plane-sdk has no method for (shared with customer_request and customer_property)."""
+
+    def __init__(self, config: Any) -> None:
+        super().__init__(config, "/workspaces/")
+
+    def convert_request(self, workspace_slug: str, customer_id: str, request_id: str, data: dict[str, Any]) -> Any:
+        return self._post(f"{workspace_slug}/customers/{customer_id}/requests/{request_id}/convert", data)
+
+    def delete_property_option(self, workspace_slug: str, property_id: str, option_id: str) -> None:
+        self._delete(f"{workspace_slug}/customer-properties/{property_id}/options/{option_id}")
+
+
+def customer_endpoints(client: Any) -> CustomerEndpoints:
+    return CustomerEndpoints(client.config)
 
 
 def register(mcp: FastMCP) -> None:
@@ -144,6 +163,8 @@ def register(mcp: FastMCP) -> None:
         unlink_ids: IdList = "",
         search: str = "",
         query: str = "",
+        workitem_id: str = "",
+        property_filter: IdList = "",
         external_source: str = "",
         external_id: str = "",
         cursor: str = "",
@@ -153,7 +174,16 @@ def register(mcp: FastMCP) -> None:
         customers = client.customers
 
         if action == "list":
-            return customers.list(workspace_slug=workspace_slug, params=page_params(cursor, per_page, query=query))
+            return customers.list(
+                workspace_slug=workspace_slug,
+                params=page_params(
+                    cursor,
+                    per_page,
+                    query=query,
+                    work_item_id=workitem_id,
+                    property_filter=coerce_list(property_filter),
+                ),
+            )
 
         if action == "create":
             if not name:
