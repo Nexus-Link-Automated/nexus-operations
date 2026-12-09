@@ -1,0 +1,27 @@
+{
+  "name": "e2e",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Playwright end-to-end tests that drive the web app in a real browser against a seeded stack",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "report": "playwright show-report",
+    "stack:up": "bash bin/stack-up.sh",
+    "stack:down": "bash bin/stack-down.sh",
+    "check:lint": "oxlint --max-warnings=0 .",
+    "check:types": "tsc --noEmit",
+    "check:format": "oxfmt --check .",
+    "fix:lint": "oxlint --fix .",
+    "fix:format": "oxfmt .",
+    "clean": "rm -rf .turbo node_modules test-results playwright-report .auth"
+  },
+  "devDependencies": {
+    "@plane/typescript-config": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
