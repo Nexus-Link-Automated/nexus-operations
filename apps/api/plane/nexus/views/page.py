@@ -41,22 +41,31 @@ therefore changes who can see it, so only the page's owner may do that; and a pa
 that leaves a private collection without moving into another one (the collection
 is deleted, or the page is removed from it) becomes private to its owner rather
 than visible to the whole workspace.
+
+A collection can also hold project pages, which is how the web app's project Pages
+screen groups them. Filing never changes who can see a project page: its project's
+rules decide that alone, and a private collection only hides the collection itself
+(its name, members and the filter) from non-members. Filing, moving or removing a
+project page takes a member role in one of the page's projects, as editing it does.
 """
 
 import json
 import logging
 import time
+import uuid
 from datetime import datetime
 
 import redis
 from django.db import connection, transaction
 from django.db.models import Case, Exists, IntegerField, OuterRef, Q, When
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import BasePermission
 from rest_framework.response import Response
 
+from plane.api.views.issue import guest_cannot_view_issue
 from plane.api.views.estimate import (
     EstimatePointDetailAPIEndpoint,
     EstimatePointListCreateAPIEndpoint,
@@ -252,6 +261,49 @@ def project_pages(user, slug, project_id, role):
     return qs.filter(Q(owned_by=user) | Q(access=Page.PUBLIC_ACCESS))
 
 
+def member_project_pages(user, slug):
+    """Project pages the user may see in every project of the workspace they belong to, by `project_pages`' rules."""
+    memberships = ProjectMember.objects.filter(
+        workspace__slug=slug, member=user, is_active=True, project__archived_at__isnull=True
+    )
+    full = memberships.filter(Q(role__gt=GUEST) | Q(project__guest_view_all_features=True)).values("project_id")
+    own_only = memberships.filter(role=GUEST, project__guest_view_all_features=False).values("project_id")
+    return annotate_pages(Page.objects.filter(workspace__slug=slug, is_global=False)).filter(
+        Exists(ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id__in=full))
+        & (Q(owned_by=user) | Q(access=Page.PUBLIC_ACCESS))
+        | Exists(ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id__in=own_only)) & Q(owned_by=user)
+    )
+
+
+def filable_page_ids(user, slug):
+    """Ids of the pages a collection can show to `user`: their visible workspace pages and project pages."""
+    return Page.objects.filter(
+        Q(pk__in=wiki_pages(user, slug).values("id")) | Q(pk__in=member_project_pages(user, slug).values("id"))
+    ).values("id")
+
+
+def project_page_blockers(user, slug, page_ids):
+    """Project pages among `page_ids` that `user` holds no member role for: filing, moving or removing one needs an
+    admin or member role in one of its projects, as editing it does."""
+    writable = ProjectMember.objects.filter(
+        workspace__slug=slug, member=user, is_active=True, role__in=(ADMIN, MEMBER)
+    ).values("project_id")
+    return [
+        str(page_id)
+        for page_id in Page.objects.filter(pk__in=page_ids, is_global=False)
+        .exclude(Exists(ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id__in=writable)))
+        .values_list("id", flat=True)
+    ]
+
+
+def _is_uuid(value) -> bool:
+    try:
+        uuid.UUID(str(value))
+    except ValueError:
+        return False
+    return True
+
+
 def descendant_ids(page_id):
     with connection.cursor() as cursor:
         cursor.execute(
@@ -283,8 +335,11 @@ def private_collection_blockers(user, page_ids, target):
         )
     )
     blockers = []
+    # Only workspace pages: a collection never changes who can see a project page.
     for page_id in (
-        Page.objects.filter(pk__in=ids, access=Page.PUBLIC_ACCESS).exclude(owned_by=user).values_list("id", flat=True)
+        Page.objects.filter(pk__in=ids, access=Page.PUBLIC_ACCESS, is_global=True)
+        .exclude(owned_by=user)
+        .values_list("id", flat=True)
     ):
         source = current.get(page_id)
         if source != target.id and (target.id in private or source in private):
@@ -293,9 +348,10 @@ def private_collection_blockers(user, page_ids, target):
 
 
 def keep_private(page_ids):
-    """Pages leaving a private collection for no other collection stay hidden from
-    the workspace: their access becomes private, so only their owners see them."""
-    Page.objects.filter(pk__in=page_ids, access=Page.PUBLIC_ACCESS).update(access=Page.PRIVATE_ACCESS)
+    """Workspace pages leaving a private collection for no other collection stay hidden
+    from the workspace: their access becomes private, so only their owners see them.
+    Project pages keep their access: the collection never hid them."""
+    Page.objects.filter(pk__in=page_ids, access=Page.PUBLIC_ACCESS, is_global=True).update(access=Page.PRIVATE_ACCESS)
 
 
 # ── Pages ────────────────────────────────────────────────────────────────────
@@ -546,16 +602,25 @@ class ProjectPageListEndpoint(ProjectPageScope, NexusAPIView):
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         data = serializer.validated_data
-        if data.get("collection_id"):
-            return self.error("Collections hold workspace pages only. Omit project_id, or omit collection_id.")
         html, error = clean_html(data["description_html"])
         if error:
             return self.error(error)
-        parent = None
+        parent, collection = None, None
         if data.get("parent_id"):
             parent = self.visible_pages(request).filter(pk=data["parent_id"]).first()
             if parent is None:
                 return self.error("Parent page not found", http_status=status.HTTP_404_NOT_FOUND)
+            link = PageCollection.objects.filter(page=parent).select_related("collection").first()
+            collection = link.collection if link else None
+        elif data.get("collection_id"):
+            if workspace_role(request.user, slug) in (ADMIN, MEMBER):
+                collection = visible_collections(request.user, slug).filter(pk=data["collection_id"]).first()
+            if collection is None:
+                return self.error("Collection not found", http_status=status.HTTP_404_NOT_FOUND)
+            if collection_user_access(collection, request.user) != MEMBER_EDIT:
+                return self.error(
+                    "You do not have edit access to this collection.", http_status=status.HTTP_403_FORBIDDEN
+                )
 
         # The same rows PageSerializer.create writes for the web app.
         with transaction.atomic():
@@ -567,6 +632,8 @@ class ProjectPageListEndpoint(ProjectPageScope, NexusAPIView):
                 created_by_id=page.created_by_id,
                 updated_by_id=page.updated_by_id,
             )
+            if collection is not None:
+                PageCollection.objects.create(workspace_id=page.workspace_id, collection=collection, page=page)
         page_transaction.delay(new_description_html=html, old_description_html=None, page_id=str(page.id))
         return self.respond(request, page.id, status.HTTP_201_CREATED)
 
@@ -614,29 +681,40 @@ class _WorkItemPageRows:
 class WorkItemPageEndpoint(NexusAPIView):
     permission_classes = [ProjectEntityPermission]
 
-    def get_issue(self, work_item_id):
-        return get_object_or_404(
+    def get_issue(self, request, work_item_id):
+        issue = get_object_or_404(
             Issue.objects, pk=work_item_id, project_id=self.project_id, workspace__slug=self.workspace_slug
         )
+        # A work item a restricted guest cannot view is missing for them, as everywhere in the API.
+        if guest_cannot_view_issue(request.user.id, issue, self.workspace_slug):
+            raise Http404
+        return issue
+
+    def visible_page_ids(self, request):
+        """Pages the caller may see that a link can point at: this project's, and workspace pages for members."""
+        slug, project_id = self.workspace_slug, self.project_id
+        role = project_role(request.user, slug, project_id)
+        ids = Q(pk__in=project_pages(request.user, slug, project_id, role).values("id"))
+        if workspace_role(request.user, slug) in (ADMIN, MEMBER):
+            ids |= Q(pk__in=wiki_pages(request.user, slug).values("id"))
+        return Page.objects.filter(ids).values("id")
 
     def links(self, request, issue):
-        return (
-            WorkItemPage.objects.filter(
-                issue=issue,
-                project_id=self.project_id,
-                workspace__slug=self.workspace_slug,
-                page__deleted_at__isnull=True,
-            )
-            .filter(Q(page__owned_by=request.user) | Q(page__access=Page.PUBLIC_ACCESS))
-            .select_related("page")
-        )
+        # Only links to pages the caller can see: a linked page's name is not shown to anyone who cannot open it.
+        return WorkItemPage.objects.filter(
+            issue=issue,
+            project_id=self.project_id,
+            workspace__slug=self.workspace_slug,
+            page__deleted_at__isnull=True,
+            page_id__in=self.visible_page_ids(request),
+        ).select_related("page")
 
     def get(self, request, slug, project_id, work_item_id):
-        issue = self.get_issue(work_item_id)
+        issue = self.get_issue(request, work_item_id)
         return self.paginated(request, self.links(request, issue).order_by("-created_at"), _WorkItemPageRows)
 
     def post(self, request, slug, project_id, work_item_id):
-        issue = self.get_issue(work_item_id)
+        issue = self.get_issue(request, work_item_id)
         serializer = WorkItemPageCreateSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -657,11 +735,11 @@ class WorkItemPageEndpoint(NexusAPIView):
 
 class WorkItemPageDetailEndpoint(WorkItemPageEndpoint):
     def get(self, request, slug, project_id, work_item_id, work_item_page_id):
-        issue = self.get_issue(work_item_id)
+        issue = self.get_issue(request, work_item_id)
         return Response(work_item_page_data(get_object_or_404(self.links(request, issue), pk=work_item_page_id)))
 
     def delete(self, request, slug, project_id, work_item_id, work_item_page_id):
-        issue = self.get_issue(work_item_id)
+        issue = self.get_issue(request, work_item_id)
         link = get_object_or_404(self.links(request, issue), pk=work_item_page_id)
         link.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
@@ -685,6 +763,13 @@ class _CollectionBase(NexusAPIView):
 
     def forbidden(self, what="edit this collection"):
         return self.error(f"You do not have permission to {what}.", http_status=status.HTTP_403_FORBIDDEN)
+
+    def not_project_member(self, page_ids):
+        return self.error(
+            "Filing a project page takes a member role in its project. Not a member for: " + ", ".join(page_ids),
+            code="NOT_PROJECT_MEMBER",
+            http_status=status.HTTP_403_FORBIDDEN,
+        )
 
 
 class CollectionListEndpoint(_CollectionBase):
@@ -735,15 +820,19 @@ class CollectionDetailEndpoint(_CollectionBase):
         if collection.owned_by_id != request.user.id and workspace_role(request.user, slug) != ADMIN:
             return self.forbidden("delete this collection")
         archive = request.query_params.get("archive_pages", "true").lower() != "false"
-        if collection.access == COLLECTION_PRIVATE:
-            archive = True
         now = timezone.now()
         with transaction.atomic():
             links = PageCollection.objects.filter(collection=collection)
             page_ids = list(links.values_list("page_id", flat=True))
-            if archive:
-                for page_id in page_ids:
-                    unarchive_archive_page_and_descendants(page_id, datetime.now())
+            to_archive = page_ids
+            if not archive:
+                # A private collection's workspace pages are archived anyway: unfiled, the whole workspace
+                # would see them. Project pages are seen by their project either way.
+                private = collection.access == COLLECTION_PRIVATE
+                to_archive = list(Page.objects.filter(pk__in=page_ids, is_global=True).values_list("id", flat=True))
+                to_archive = to_archive if private else []
+            for page_id in to_archive:
+                unarchive_archive_page_and_descendants(page_id, datetime.now())
             if collection.access == COLLECTION_PRIVATE:
                 keep_private(page_ids)
             links.update(deleted_at=now)
@@ -834,8 +923,13 @@ def _file_with_descendants(link, collection):
 class CollectionPageListEndpoint(_CollectionBase):
     def get(self, request, slug, collection_id):
         collection = self.get_collection(request, collection_id)
-        visible = wiki_pages(request.user, slug).filter(archived_at__isnull=True).values("id")
-        rows = PageCollection.objects.filter(collection=collection, page_id__in=visible).select_related("page")
+        visible = Page.objects.filter(pk__in=filable_page_ids(request.user, slug), archived_at__isnull=True)
+        if project_id := request.query_params.get("project_id"):
+            if not _is_uuid(project_id):
+                return self.error("project_id must be a project id.")
+            visible = visible.filter(Exists(ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id=project_id)))
+        rows = PageCollection.objects.filter(collection=collection, page_id__in=visible.values("id"))
+        rows = rows.select_related("page")
         parent_id = request.query_params.get("parent_id")
         rows = rows.filter(page__parent_id=parent_id) if parent_id else rows.filter(page__parent__isnull=True)
         if search := request.query_params.get("search"):
@@ -851,12 +945,16 @@ class CollectionPageListEndpoint(_CollectionBase):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         page_ids = list(dict.fromkeys(serializer.validated_data["page_ids"]))
         sort_orders = serializer.validated_data.get("sort_orders") or {}
-        pages = {page.id: page for page in wiki_pages(request.user, slug).filter(pk__in=page_ids)}
-        missing = [str(pid) for pid in page_ids if pid not in pages]
+        found = set(
+            Page.objects.filter(pk__in=page_ids)
+            .filter(pk__in=filable_page_ids(request.user, slug))
+            .values_list("id", flat=True)
+        )
+        missing = [str(pid) for pid in page_ids if pid not in found]
         if missing:
-            return self.error(
-                f"Workspace page(s) not found: {', '.join(missing)}", http_status=status.HTTP_404_NOT_FOUND
-            )
+            return self.error(f"Page(s) not found: {', '.join(missing)}", http_status=status.HTTP_404_NOT_FOUND)
+        if not_member := project_page_blockers(request.user, slug, page_ids):
+            return self.not_project_member(not_member)
         elsewhere = PageCollection.objects.filter(page_id__in=page_ids).exclude(collection=collection)
         if elsewhere.exists():
             names = ", ".join(str(row.page_id) for row in elsewhere)
@@ -896,7 +994,7 @@ class CollectionPageListEndpoint(_CollectionBase):
 class CollectionPageDetailEndpoint(_CollectionBase):
     def get_link(self, request, collection_id, page_collection_id):
         collection = self.get_collection(request, collection_id)
-        visible = wiki_pages(request.user, self.workspace_slug).values("id")
+        visible = filable_page_ids(request.user, self.workspace_slug)
         row = get_object_or_404(
             PageCollection.objects, pk=page_collection_id, collection=collection, page_id__in=visible
         )
@@ -906,6 +1004,8 @@ class CollectionPageDetailEndpoint(_CollectionBase):
         collection, row = self.get_link(request, collection_id, page_collection_id)
         if collection_user_access(collection, request.user) != MEMBER_EDIT:
             return self.forbidden()
+        if not_member := project_page_blockers(request.user, slug, [row.page_id]):
+            return self.not_project_member(not_member)
         serializer = CollectionPageUpdateSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -936,6 +1036,8 @@ class CollectionPageDetailEndpoint(_CollectionBase):
         collection, row = self.get_link(request, collection_id, page_collection_id)
         if collection_user_access(collection, request.user) != MEMBER_EDIT:
             return self.forbidden()
+        if not_member := project_page_blockers(request.user, slug, [row.page_id]):
+            return self.not_project_member(not_member)
         with transaction.atomic():
             children = PageCollection.objects.filter(page_id__in=descendant_ids(row.page_id), collection=collection)
             if collection.access == COLLECTION_PRIVATE:
@@ -946,11 +1048,20 @@ class CollectionPageDetailEndpoint(_CollectionBase):
 
 
 class CollectionPageSearchEndpoint(_CollectionBase):
-    """Workspace pages that can be added: visible, not archived, filed nowhere."""
+    """Pages that can be added: visible, not archived, filed nowhere. Workspace pages, or with `project_id` that
+    project's pages."""
 
     def get(self, request, slug, collection_id):
         self.get_collection(request, collection_id)
-        pages = wiki_pages(request.user, slug).filter(archived_at__isnull=True, nexus_collection_id__isnull=True)
+        if project_id := request.query_params.get("project_id"):
+            if not _is_uuid(project_id):
+                return self.error("project_id must be a project id.")
+            pages = member_project_pages(request.user, slug).filter(
+                Exists(ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id=project_id))
+            )
+        else:
+            pages = wiki_pages(request.user, slug)
+        pages = pages.filter(archived_at__isnull=True, nexus_collection_id__isnull=True)
         if search := request.query_params.get("search"):
             pages = pages.filter(name__icontains=search)
         return Response(
@@ -959,6 +1070,24 @@ class CollectionPageSearchEndpoint(_CollectionBase):
                 for page in pages.order_by("name")[:100]
             ]
         )
+
+
+class ProjectPageCollectionsEndpoint(NexusAPIView):
+    """GET .../projects/<id>/page-collections/: the collection each of the project's pages is filed in, as plane-sdk
+    `CollectionPage` rows, for the pages the caller can see and the collections visible to them. The web app's project
+    Pages screen filters by it. Project members who are workspace admins or members, as for collections."""
+
+    permission_classes = [ProjectEntityPermission, WikiPermission]
+
+    def get(self, request, slug, project_id):
+        role = project_role(request.user, slug, project_id)
+        pages = project_pages(request.user, slug, project_id, role).values("id")
+        rows = PageCollection.objects.filter(
+            workspace__slug=slug,
+            page_id__in=pages,
+            collection_id__in=visible_collections(request.user, slug).values("id"),
+        ).order_by("sort_order", "created_at")
+        return Response([collection_page_data(row) for row in rows])
 
 
 # ── Estimates (Plane's own public views, unregistered in CE) ─────────────────

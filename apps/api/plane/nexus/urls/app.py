@@ -10,8 +10,10 @@ Only the feature groups the web app has screens for are mounted here; each serve
 
 from plane.nexus.views.base import session_view
 
+from .page import collection_routes
 from .work_item import worklog_routes
 
 urlpatterns = [
     *worklog_routes(session_view, prefix="nexus-app"),
+    *collection_routes(session_view, prefix="nexus-app"),
 ]
