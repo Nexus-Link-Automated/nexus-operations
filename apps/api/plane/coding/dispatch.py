@@ -36,6 +36,7 @@ from plane.coding.models import (
     EVENT_TEXT_MAX,
     MAX_EVENTS_PER_JOB,
     CodingJob,
+    CodingJobChanges,
     CodingJobEvent,
     CodingMachine,
     JobOutcome,
@@ -43,7 +44,10 @@ from plane.coding.models import (
     MachineState,
     ProjectCodingSettings,
 )
-from plane.coding.outcomes import apply_result
+from plane.coding import github
+from plane.coding.audit import record
+from plane.coding.outcomes import CODE_OUTCOMES, CRM_FIELDS, Applied, apply_result, reported_part, validate_result
+from plane.coding.publish import no_pr_reason
 from plane.db.models import Issue, ProjectMember, WorkspaceMember
 from plane.utils.host import base_host
 
@@ -52,6 +56,7 @@ logger = logging.getLogger("plane.coding")
 __all__ = [
     "ACK_WINDOW",
     "DEADLINE_GRACE",
+    "PUBLISH_WINDOW",
     "SILENT_WINDOW",
     "Handout",
     "apply_machine_result",
@@ -72,7 +77,11 @@ ACK_WINDOW = timedelta(seconds=60)
 SILENT_WINDOW = timedelta(minutes=3)
 # The machine stops a job at its deadline and reports it; the CRM ends it itself this long after, if it has not.
 DEADLINE_GRACE = timedelta(minutes=2)
+# A job whose result arrived with changes is ended as a job error when its pull request is not open after this long.
+PUBLISH_WINDOW = timedelta(minutes=15)
 PROGRESS_MAX = 500
+# A job on a machine: running, or waiting there for the answer to its agent's question.
+ON_MACHINE = (JobStatus.RUNNING, JobStatus.NEEDS_INPUT)
 
 
 def job_timeout() -> timedelta:
@@ -186,10 +195,14 @@ def heartbeat_jobs(machine: CodingMachine, running) -> Handout:
         mine = list(
             CodingJob.all_objects.select_for_update(of=("self",))
             .select_related("issue", "issue__project", "workspace")
-            .filter(ran_on=machine, status=JobStatus.RUNNING)
+            .filter(ran_on=machine, status__in=ON_MACHINE)
         )
+        # A job whose result arrived is the CRM's now (it is opening the pull request): the machine is done with it,
+        # whether or not it still lists it.
+        publishing = {str(job.id) for job in mine if job.result_received_at is not None}
+        mine = [job for job in mine if job.result_received_at is None]
         mine_ids = {str(job.id) for job in mine}
-        handout.cancel = sorted(running - mine_ids)
+        handout.cancel = sorted(running - mine_ids - publishing)
         still_running = 0
         for job in mine:
             if str(job.id) in running:
@@ -256,11 +269,37 @@ def heartbeat_jobs(machine: CodingMachine, running) -> Handout:
                     ]
                 )
                 handout.jobs.append(_order(job))
+                record(
+                    job.workspace_id,
+                    "job.handed_out",
+                    "job",
+                    job.id,
+                    actor_name=f"machine {machine.name}",
+                    project_id=job.project_id,
+                    machine=str(machine.id),
+                )
                 free -= 1
     # Outside the handout's transaction, so one job's outcome cannot undo the handout.
     for job, reason in ended:
         _end(job, reason)
+    _add_clone_access(handout.jobs)
     return handout
+
+
+def _add_clone_access(orders: list) -> None:
+    """A read-only token for each order whose repository is a private GitHub repository the App is installed on.
+    Asked for outside the handout's transaction: GitHub is not called while rows are locked."""
+    tokens = {}
+    for order in orders:
+        url = order["repo_url"]
+        if url not in tokens:
+            try:
+                tokens[url] = github.clone_token(url)
+            except Exception:  # never fail the handout: the clone reports what went wrong
+                logger.exception("coding: no clone token for a handout")
+                tokens[url] = None
+        if tokens[url] is not None:
+            order["clone_token"] = tokens[url].token
 
 
 def end_queued_for(machine: CodingMachine, reason: str) -> int:
@@ -288,7 +327,7 @@ def record_events(machine: CodingMachine, batches: list[dict]) -> list[str]:
         with transaction.atomic():
             job = (
                 CodingJob.all_objects.select_for_update(of=("self",))
-                .filter(pk=job_id, ran_on=machine, status=JobStatus.RUNNING)
+                .filter(pk=job_id, ran_on=machine, status__in=ON_MACHINE)
                 .first()
             )
             if job is None:
@@ -314,29 +353,125 @@ def record_events(machine: CodingMachine, batches: list[dict]) -> list[str]:
     return ended
 
 
-def apply_machine_result(machine: CodingMachine, job_id, result):
-    """Apply the machine's result for a job it ran. Applying the same result again changes nothing."""
+def apply_machine_result(
+    machine: CodingMachine, job_id, result, changes: dict | None = None, *, changes_note: str = ""
+) -> Applied:
+    """Take the machine's result for a job it ran. Sending the same result again changes nothing.
+
+    An outcome with code and `changes` is applied once the CRM has pushed the changes and opened the pull request
+    (`plane.coding.publish`, in a task); until then the job stays running. Without changes, or when the project
+    cannot have pull requests, the outcome is applied now, and its comment says why there is no pull request.
+    """
     job = _machine_job(machine, job_id)
-    return apply_result(job, result)
+    if isinstance(result, dict):
+        crm_only = [key for key in CRM_FIELDS if key in result]
+        if crm_only:
+            raise InvalidResult({key: ["Set by the CRM, never reported by a machine."] for key in crm_only})
+    data = validate_result(job.action, result)
+    machine_name = f"machine {machine.name}"
+    # A result already on its way to a pull request is the job's result: the same one again changes nothing, any
+    # other is refused (apply_result refuses it too, under the job's lock).
+    if job.result_received_at is not None and job.outcome is None:
+        pending = CodingJobChanges.objects.filter(job=job).values_list("result", flat=True).first()
+        if pending == data:
+            return Applied(job, changed=False)
+        raise Conflict("This job already has a different result.", code="RESULT_ALREADY_APPLIED")
+    if JobOutcome(data["outcome"]) not in CODE_OUTCOMES:
+        return apply_result(job, data, from_machine=True, actor_name=machine_name)
+    if not changes:
+        if changes_note:
+            reason = changes_note
+        elif data.get("changed_files"):
+            reason = "the machine did not send the changed files to the CRM"
+        else:
+            reason = "the job changed no files"
+        return apply_result(job, data, no_pr_reason=reason, from_machine=True, actor_name=machine_name)
+    reason = no_pr_reason(job.project_id)
+    if reason:
+        return apply_result(job, data, no_pr_reason=reason, from_machine=True, actor_name=machine_name)
+
+    from plane.coding.tasks import publish_coding_job
+
+    with transaction.atomic():
+        job = CodingJob.all_objects.select_for_update(of=("self",)).get(pk=job.pk)
+        if job.outcome is not None:
+            if reported_part(job.result) == data:
+                return Applied(job, changed=False)
+            raise Conflict("This job already has a different result.", code="RESULT_ALREADY_APPLIED")
+        if not job.is_active:
+            raise Conflict("This job has ended.", code="JOB_NOT_ACTIVE")
+        if job.result_received_at is not None:
+            pending = CodingJobChanges.objects.filter(job=job).values_list("result", flat=True).first()
+            if pending == data:
+                return Applied(job, changed=False)
+            raise Conflict("This job already has a different result.", code="RESULT_ALREADY_APPLIED")
+        CodingJobChanges.objects.create(
+            job=job, base_commit=changes["base_commit"], files=changes["files"], result=data
+        )
+        now = timezone.now()
+        job.result_received_at = now
+        job.progress = "Opening a pull request."
+        job.progress_at = now
+        job.save(update_fields=["result_received_at", "progress", "progress_at", "updated_at"])
+        job_id = str(job.id)
+        transaction.on_commit(lambda: publish_coding_job.delay(job_id))
+    return Applied(job, changed=True)
+
+
+DEFAULT_QUEUE_TTL = timedelta(hours=24)
+
+
+def queue_ttl() -> timedelta | None:
+    """How long a job waits for a machine; None (no limit) when set to 0 or less."""
+    hours = getattr(settings, "CODING_JOB_QUEUE_TTL_HOURS", None)
+    try:
+        value = float(hours) if hours not in (None, "") else None
+    except (TypeError, ValueError):
+        return DEFAULT_QUEUE_TTL
+    if value is None:
+        return DEFAULT_QUEUE_TTL
+    return timedelta(hours=value) if value > 0 else None
 
 
 def expire_jobs(now=None) -> int:
-    """End running jobs whose machine went silent or was removed, or whose deadline passed. Returns how many."""
+    """End running jobs whose machine went silent or was removed, or whose deadline passed, and queued jobs no machine
+    took in time (`CODING_JOB_QUEUE_TTL_HOURS`, 24). Returns how many."""
     now = now or timezone.now()
+    count = 0
+    ttl = queue_ttl()
+    stale = CodingJob.objects.filter(status=JobStatus.QUEUED, created_at__lt=now - ttl) if ttl else []
+    for job in stale:
+        hours = round(ttl.total_seconds() / 3600)
+        _end(
+            job,
+            f"No machine took the job within {hours} hours. Check that a machine of the person who started it is "
+            "online and signed in to the agent, then retry.",
+        )
+        count += 1
     candidates = (
-        CodingJob.all_objects.filter(status=JobStatus.RUNNING)
+        CodingJob.all_objects.filter(status__in=ON_MACHINE)
         .filter(
-            Q(ran_on__isnull=True)
-            | Q(ran_on__last_seen_at__lt=now - SILENT_WINDOW)
-            | Q(ran_on__state=MachineState.REVOKED)
-            | Q(deadline_at__lt=now - DEADLINE_GRACE)
+            (
+                Q(result_received_at__isnull=True)
+                & (
+                    Q(ran_on__isnull=True)
+                    | Q(ran_on__last_seen_at__lt=now - SILENT_WINDOW)
+                    | Q(ran_on__state=MachineState.REVOKED)
+                    # The deadline does not run while the job waits for an answer (`plane.coding.questions`).
+                    | (Q(status=JobStatus.RUNNING) & Q(deadline_at__lt=now - DEADLINE_GRACE))
+                )
+            )
+            # The machine is done with a job whose result arrived; only the pull request can be late.
+            | Q(result_received_at__lt=now - PUBLISH_WINDOW)
         )
         .select_related("ran_on")
     )
-    count = 0
     for job in candidates:
         name = job.ran_on_name or "running it"
-        if job.deadline_at and job.deadline_at < now - DEADLINE_GRACE:
+        if job.result_received_at is not None:
+            where = f" on {job.ran_on_name}" if job.ran_on_name else " on the machine"
+            reason = f"Could not open the pull request: it took too long. The changes stay in the job's folder{where}."
+        elif job.status == JobStatus.RUNNING and job.deadline_at and job.deadline_at < now - DEADLINE_GRACE:
             minutes = int((job.deadline_at - job.started_at).total_seconds() // 60) if job.started_at else None
             reason = f"The job ran out of time ({minutes} minutes)." if minutes else "The job ran out of time."
         elif job.ran_on is None:
@@ -350,4 +485,6 @@ def expire_jobs(now=None) -> int:
             count += 1
         except CodingError:  # pragma: no cover - logged, the next run tries again
             logger.exception("coding: could not end job %s", job.id)
+    # Changes of jobs that ended while they waited for their pull request (cancelled, timed out) are not kept.
+    CodingJobChanges.objects.filter(job__outcome__isnull=False).delete(soft=False)
     return count

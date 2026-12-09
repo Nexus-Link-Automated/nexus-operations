@@ -12,7 +12,7 @@ import path from "node:path";
 import type { Logger } from "../logger.ts";
 import type { JobOrder } from "./orders.ts";
 import type { AgentId } from "./report.ts";
-import { withoutNul } from "./files.ts";
+import { isCommit } from "./changes.ts";
 import { defaultCommandRunner, type CommandRunner } from "./system.ts";
 import { MACHINE_VERSION } from "./version.ts";
 
@@ -38,21 +38,34 @@ export const CONTAINER_REPO = "/job/work/repo";
 export const CONTAINER_HOME = "/job/home";
 export const CONTAINER_OUT = "/job/out";
 export const CONTAINER_RESULT_FILE = "/job/out/result.json";
+/** Where the agent writes a question for the CRM (`{"question": "..."}`) before it ends its turn. */
+export const CONTAINER_QUESTION_FILE = "/job/out/question.json";
 /** Where `collectChanges` writes the job's changes as a patch (`git diff --binary`). */
 export const CONTAINER_PATCH_FILE = "/job/out/changes.patch";
+/** Where `collectChanges` lists the changed files (`git diff --raw -z --no-renames`). */
+export const CONTAINER_CHANGES_LIST = "/job/out/changes.list";
 /** Where the job image keeps the adapters (`machine/job-image/Dockerfile`). */
 export const ADAPTER_BIN: Record<AgentId, string> = {
   codex: "/opt/nexus/acp/dist/bin/codex.mjs",
   claude: "/opt/nexus/acp/dist/bin/claude.mjs",
 };
 export const IMAGE_REPOSITORY = "nexus-machine-job";
+/** The job image's egress proxy (`machine/job-image/egress-proxy.mjs`) and where job containers reach it. */
+export const EGRESS_PROXY_SCRIPT = "/opt/nexus/egress-proxy.mjs";
+export const EGRESS_ALIAS = "nexus-egress";
+export const EGRESS_PORT = 3128;
+/** `docker network inspect` → "true isolated" for the jobs' network as it must be. */
+export const NETWORK_FORMAT = '{{.Internal}} {{index .Options "com.docker.network.bridge.gateway_mode_ipv4"}}';
+/** `docker inspect` of the proxy → "<running> <image> <network> <network> ... " */
+export const PROXY_FORMAT =
+  "{{.State.Running}} {{.Config.Image}} {{range $name, $_ := .NetworkSettings.Networks}}{{$name}} {{end}}";
 export const LABEL_MACHINE = "nexus-machine.machine";
 export const LABEL_JOB = "nexus-machine.job";
+export const LABEL_EGRESS = "nexus-machine.egress";
 
 const CLONE_TIMEOUT_MS = 10 * 60_000;
 const SHORT_TIMEOUT_MS = 60_000;
 const BUILD_TIMEOUT_MS = 45 * 60_000;
-const MAX_CHANGED_FILES = 200;
 
 export interface JobDirs {
   readonly root: string;
@@ -79,15 +92,23 @@ export interface AgentProcess {
 
 export interface JobSandbox {
   start(): Promise<void>;
-  clone(repoUrl: string, branch: string, signal: AbortSignal): Promise<void>;
+  /**
+   * Clones the repository and returns the commit it starts from, read before the agent runs. A
+   * `token` (a read-only one, for a private repository) reaches git only by name, for that clone.
+   */
+  clone(repoUrl: string, branch: string, signal: AbortSignal, token?: string): Promise<string>;
   startAgent(agent: AgentId, env: AgentEnv): AgentProcess;
   /**
-   * Paths (relative to the repository) the job added, changed or removed; also writes the changes
-   * as a patch to `CONTAINER_PATCH_FILE`. Git runs inside the container, never on the host: the
-   * agent could have written the repository's git config and hooks.
+   * Lists what the job added, changed or removed since `baseCommit` (commits the agent made
+   * included) into `CONTAINER_CHANGES_LIST` (`git diff --raw -z`), and writes the changes as a
+   * patch to `CONTAINER_PATCH_FILE`. Both are read only after `destroy`. Git runs inside the
+   * container, never on the host: the agent could have written the repository's git config and hooks.
    */
-  collectChanges(): Promise<string[]>;
-  /** Stops everything the job started. Idempotent. */
+  collectChanges(baseCommit: string): Promise<void>;
+  /**
+   * Stops everything the job started and removes its container. Throws a `SandboxError` when the
+   * container is still there afterwards: nothing it wrote may be read then. Idempotent once it worked.
+   */
   destroy(): Promise<void>;
 }
 
@@ -105,6 +126,39 @@ export interface SandboxProvider {
   create(order: JobOrder, dirs: JobDirs): JobSandbox;
   /** Removes job containers a previous run of the service left behind. Returns how many. */
   removeLeftovers(): Promise<number>;
+  /** The service is stopping: removes what jobs left and the egress proxy. Never throws. */
+  shutdown?(): Promise<void>;
+}
+
+/**
+ * How job containers reach the network. `proxy` (the default): an internal Docker network of this machine's, whose
+ * only way out is the egress proxy (public addresses, ports 80 and 443): no LAN, no host, no cloud metadata. `open`
+ * (`NEXUS_MACHINE_JOB_EGRESS=open`): Docker's default network, as before.
+ */
+export type EgressMode = "proxy" | "open";
+
+export interface EgressNames {
+  readonly network: string;
+  readonly proxy: string;
+}
+
+export function egressNames(machineId: string): EgressNames {
+  const short = machineId.replace(/[^A-Za-z0-9]/g, "").slice(0, 12) || "machine";
+  return { network: `nexus-jobs-${short}`, proxy: `nexus-egress-${short}` };
+}
+
+/** What a job container gets so its tools use the proxy (curl, git, npm, pip, Codex, Claude, Node with the flag). */
+export function proxyEnv(): Record<string, string> {
+  const url = `http://${EGRESS_ALIAS}:${EGRESS_PORT}`;
+  return {
+    HTTP_PROXY: url,
+    HTTPS_PROXY: url,
+    http_proxy: url,
+    https_proxy: url,
+    NO_PROXY: "localhost,127.0.0.1,::1",
+    no_proxy: "localhost,127.0.0.1,::1",
+    NODE_USE_ENV_PROXY: "1",
+  };
 }
 
 export class SandboxError extends Error {}
@@ -152,6 +206,10 @@ export interface DockerOptions {
   /** `--memory` and `--cpus` for each job container (`NEXUS_MACHINE_JOB_MEMORY`, `NEXUS_MACHINE_JOB_CPUS`). */
   readonly memory?: string;
   readonly cpus?: string;
+  /** `proxy` unless `NEXUS_MACHINE_JOB_EGRESS=open`. */
+  readonly egress?: EgressMode;
+  /** More ports the proxy allows besides 80 and 443 (`NEXUS_MACHINE_EGRESS_PORTS`, e.g. `22,8443`). */
+  readonly egressPorts?: string;
 }
 
 /** The `docker run` arguments for a job's container. Exported for tests: it is where the isolation is. */
@@ -165,8 +223,17 @@ export function containerArgs(options: {
   readonly gid: number;
   readonly memory?: string;
   readonly cpus?: string;
+  /** The internal network to join (egress through the proxy only); left out, Docker's default network. */
+  readonly network?: string;
 }): string[] {
   const { dirs } = options;
+  const network = options.network
+    ? [
+        "--network",
+        options.network,
+        ...Object.entries(proxyEnv()).flatMap(([name, value]) => ["--env", `${name}=${value}`]),
+      ]
+    : [];
   return [
     "run",
     "--detach",
@@ -198,6 +265,7 @@ export function containerArgs(options: {
     `HOME=${CONTAINER_HOME}`,
     "--env",
     "GIT_TERMINAL_PROMPT=0",
+    ...network,
     "--workdir",
     CONTAINER_WORK,
     options.image,
@@ -254,8 +322,102 @@ export class DockerSandboxProvider implements SandboxProvider {
       log.info("machine-service: job image ready", { image });
     }
     this.#image = image;
+    if (this.#egress === "proxy") {
+      const reason = await this.#startEgress(image);
+      if (reason) {
+        this.#status = { ready: false, reason };
+        return this.#status;
+      }
+    }
     this.#status = { ready: true };
     return this.#status;
+  }
+
+  get #egress(): EgressMode {
+    return this.#options.egress ?? "proxy";
+  }
+
+  /** The machine's internal network and its egress proxy, (re)made when missing. A reason when it cannot. */
+  async #startEgress(image: string): Promise<string | undefined> {
+    const { network, proxy } = egressNames(this.#options.machineId);
+    const label = `${LABEL_MACHINE}=${this.#options.machineId}`;
+    const exists = await this.#docker(["network", "inspect", "--format", NETWORK_FORMAT, network]);
+    if (exists.code !== 0) {
+      // Internal (no route out) and with an isolated gateway (no address on the host's side), so a job reaches neither
+      // the internet nor this computer except through the proxy. The isolated gateway needs Docker 28 or later.
+      const made = await this.#docker([
+        "network",
+        "create",
+        "--internal",
+        "--opt",
+        "com.docker.network.bridge.gateway_mode_ipv4=isolated",
+        "--opt",
+        "com.docker.network.bridge.gateway_mode_ipv6=isolated",
+        "--label",
+        label,
+        network,
+      ]);
+      if (made.code !== 0) {
+        return "the jobs' isolated Docker network could not be created (it needs Docker 28 or later)";
+      }
+    } else if (exists.stdout.trim() !== "true isolated") {
+      return `the Docker network ${network} exists but is not internal and isolated; remove it and restart`;
+    }
+    const running = await this.#docker(["inspect", "--format", PROXY_FORMAT, proxy]);
+    if (running.code === 0 && running.stdout.trim().startsWith(`true ${image} `)) {
+      if (running.stdout.includes(` ${network} `)) return undefined;
+      // Running, but not on the jobs' network (a connect that failed earlier): connect it now.
+      const joined = await this.#docker(["network", "connect", "--alias", EGRESS_ALIAS, network, proxy]);
+      return joined.code === 0 ? undefined : "the jobs' egress proxy could not join their network";
+    }
+    await this.#docker(["rm", "--force", proxy]);
+    const started = await this.#docker([
+      "run",
+      "--detach",
+      "--name",
+      proxy,
+      "--label",
+      label,
+      "--label",
+      `${LABEL_EGRESS}=true`,
+      "--user",
+      "65534:65534",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--read-only",
+      "--pids-limit",
+      "256",
+      "--memory",
+      "256m",
+      // Back after a Docker restart; its log (one line per refusal) cannot fill the disk.
+      "--restart",
+      "unless-stopped",
+      "--log-opt",
+      "max-size=10m",
+      "--log-opt",
+      "max-file=2",
+      ...(this.#options.egressPorts && /^\d{1,5}(,\d{1,5})*$/.test(this.#options.egressPorts)
+        ? ["--env", `NEXUS_EGRESS_PORTS=${this.#options.egressPorts}`]
+        : []),
+      image,
+      "node",
+      EGRESS_PROXY_SCRIPT,
+    ]);
+    if (started.code !== 0) return "the jobs' egress proxy could not be started";
+    const joined = await this.#docker(["network", "connect", "--alias", EGRESS_ALIAS, network, proxy]);
+    if (joined.code !== 0) return "the jobs' egress proxy could not join their network";
+    this.#options.log.info("machine-service: job egress goes through the proxy (public addresses, ports 80 and 443)");
+    return undefined;
+  }
+
+  async shutdown(): Promise<void> {
+    await this.removeLeftovers().catch(() => 0);
+    if (this.#egress !== "proxy") return;
+    const { network, proxy } = egressNames(this.#options.machineId);
+    await this.#docker(["rm", "--force", proxy]).catch(() => undefined);
+    await this.#docker(["network", "rm", network]).catch(() => undefined);
   }
 
   async removeLeftovers(): Promise<number> {
@@ -265,6 +427,9 @@ export class DockerSandboxProvider implements SandboxProvider {
       "--quiet",
       "--filter",
       `label=${LABEL_MACHINE}=${this.#options.machineId}`,
+      // Job containers only: the egress proxy is kept, and remade by `prepare` when it is not right.
+      "--filter",
+      `label=${LABEL_JOB}`,
     ]);
     const ids = listed.code === 0 ? listed.stdout.split(/\s+/).filter(Boolean) : [];
     if (ids.length) await this.#docker(["rm", "--force", ...ids]);
@@ -273,7 +438,10 @@ export class DockerSandboxProvider implements SandboxProvider {
 
   create(order: JobOrder, dirs: JobDirs): JobSandbox {
     if (!this.#image) throw new SandboxError("The job image is not ready.");
-    return new DockerSandbox(this.#options, this.#run, this.#image, order, dirs);
+    const image = this.#image;
+    // Each job checks its way out first: the proxy may have stopped (a Docker restart) since `prepare`.
+    const ensureEgress = async () => (this.#egress === "proxy" ? this.#startEgress(image) : undefined);
+    return new DockerSandbox(this.#options, this.#run, image, order, dirs, ensureEgress);
   }
 }
 
@@ -287,7 +455,17 @@ class DockerSandbox implements JobSandbox {
   #destroyed = false;
   readonly #children = new Set<ChildProcess>();
 
-  constructor(options: DockerOptions, run: CommandRunner, image: string, order: JobOrder, dirs: JobDirs) {
+  readonly #ensureEgress: () => Promise<string | undefined>;
+
+  constructor(
+    options: DockerOptions,
+    run: CommandRunner,
+    image: string,
+    order: JobOrder,
+    dirs: JobDirs,
+    ensureEgress: () => Promise<string | undefined>
+  ) {
+    this.#ensureEgress = ensureEgress;
     this.#options = options;
     this.#run = run;
     this.#image = image;
@@ -301,6 +479,8 @@ class DockerSandbox implements JobSandbox {
   }
 
   async start(): Promise<void> {
+    const egress = await this.#ensureEgress();
+    if (egress) throw new SandboxError(`The job cannot reach the network: ${egress}.`);
     const args = containerArgs({
       name: this.#name,
       image: this.#image,
@@ -311,6 +491,9 @@ class DockerSandbox implements JobSandbox {
       gid: this.#options.gid ?? process.getgid?.() ?? 1000,
       ...(this.#options.memory ? { memory: this.#options.memory } : {}),
       ...(this.#options.cpus ? { cpus: this.#options.cpus } : {}),
+      ...((this.#options.egress ?? "proxy") === "proxy"
+        ? { network: egressNames(this.#options.machineId).network }
+        : {}),
     });
     const result = await this.#docker(args);
     if (result.code !== 0) {
@@ -318,11 +501,16 @@ class DockerSandbox implements JobSandbox {
     }
   }
 
-  async clone(repoUrl: string, branch: string, signal: AbortSignal): Promise<void> {
+  async clone(repoUrl: string, branch: string, signal: AbortSignal, token?: string): Promise<string> {
     if (signal.aborted) throw new SandboxError("Stopped before the repository was cloned.");
-    const result = await this.#docker(
+    // A token goes to git as an extra header for the repository's own host only, through variables passed by name:
+    // never on a command line, never in the clone's git config.
+    const access = token ? cloneAccess(repoUrl, token) : undefined;
+    const result = await this.#run(
+      "docker",
       [
         "exec",
+        ...(access ? Object.keys(access).flatMap((name) => ["--env", name]) : []),
         this.#name,
         "git",
         // https only, whatever the repository's submodules or redirects ask for.
@@ -340,15 +528,29 @@ class DockerSandbox implements JobSandbox {
         repoUrl,
         CONTAINER_REPO,
       ],
-      CLONE_TIMEOUT_MS,
-      signal
+      { timeoutMs: CLONE_TIMEOUT_MS, env: { ...this.#options.env, ...access }, signal }
     );
     if (result.code !== 0) {
-      throw new SandboxError(
-        `Could not clone the repository (${firstLine(result.stderr) || "git failed"}). A private repository needs ` +
-          "repository access, which jobs do not have yet."
-      );
+      const hint = token
+        ? ""
+        : " A private repository needs the CRM's GitHub App installed on it, so the job gets read access.";
+      throw new SandboxError(`Could not clone the repository (${firstLine(result.stderr) || "git failed"}).${hint}`);
     }
+    const head = await this.#docker([
+      "exec",
+      this.#name,
+      "git",
+      "-c",
+      "core.fsmonitor=false",
+      "-C",
+      CONTAINER_REPO,
+      "rev-parse",
+      "--verify",
+      "HEAD^{commit}",
+    ]);
+    const base = head.stdout.trim();
+    if (head.code !== 0 || !isCommit(base)) throw new SandboxError("Could not read the cloned repository's commit.");
+    return base;
   }
 
   startAgent(agent: AgentId, env: AgentEnv): AgentProcess {
@@ -376,38 +578,35 @@ class DockerSandbox implements JobSandbox {
     return { stdin: child.stdin!, stdout: child.stdout!, exited, stderrTail: () => lines.join("\n") };
   }
 
-  async collectChanges(): Promise<string[]> {
-    // A fixed script, nothing from the job in it. Untracked files are added as intent-to-add so the diff shows them.
+  async collectChanges(baseCommit: string): Promise<void> {
+    if (!isCommit(baseCommit)) return;
+    // A fixed script; the only value in it is the commit the machine itself read after the clone. Untracked files are
+    // added as intent-to-add so the diff shows them (a lock the agent left would stop that, so it goes); the diff is
+    // against that commit, so commits the agent made count. Both go to files, read once the container is gone.
+    const git = "git -c core.fsmonitor=false -c core.hooksPath=/dev/null";
     await this.#docker([
       "exec",
       this.#name,
       "sh",
       "-c",
-      `cd ${CONTAINER_REPO} && rm -f ${CONTAINER_PATCH_FILE} && git add --all --intent-to-add . >/dev/null 2>&1; ` +
-        `git -c core.fsmonitor=false diff --binary --no-ext-diff --no-color HEAD > ${CONTAINER_PATCH_FILE}`,
+      `cd ${CONTAINER_REPO} && rm -f ${CONTAINER_PATCH_FILE} ${CONTAINER_CHANGES_LIST} .git/index.lock && ` +
+        `${git} add --all --intent-to-add . >/dev/null 2>&1; ` +
+        `${git} diff --raw -z --no-renames --no-abbrev --no-ext-diff ${baseCommit} > ${CONTAINER_CHANGES_LIST}; ` +
+        `${git} diff --binary --no-ext-diff --no-textconv --no-color ${baseCommit} > ${CONTAINER_PATCH_FILE}`,
     ]);
-    const result = await this.#docker([
-      "exec",
-      this.#name,
-      "git",
-      "-c",
-      "core.fsmonitor=false",
-      "-C",
-      CONTAINER_REPO,
-      "status",
-      "--porcelain=v1",
-      "-z",
-      "--untracked-files=all",
-    ]);
-    return result.code === 0 ? parsePorcelain(result.stdout) : [];
   }
 
   async destroy(): Promise<void> {
     if (this.#destroyed) return;
-    this.#destroyed = true;
     // Removing the container ends everything in it, the agent included; the `docker exec` clients then exit.
     await this.#docker(["rm", "--force", this.#name]);
     for (const child of this.#children) child.kill("SIGKILL");
+    // Only a container that is really gone lets the service read what it wrote.
+    const still = await this.#docker(["inspect", "--format", "{{.Id}}", this.#name]);
+    if (still.code === 0) {
+      throw new SandboxError("Could not remove the job's container, so nothing it wrote was read.");
+    }
+    this.#destroyed = true;
   }
 }
 
@@ -415,19 +614,13 @@ function firstLine(text: string): string {
   return (text.split("\n").find((line) => line.trim()) ?? "").trim().slice(0, 300);
 }
 
-/** `git status --porcelain=v1 -z` → paths; a rename lists its new path. */
-export function parsePorcelain(output: string): string[] {
-  const files: string[] = [];
-  const entries = output.split("\0");
-  for (let i = 0; i < entries.length; i++) {
-    const entry = entries[i] as string;
-    if (entry.length < 4) continue;
-    // The CRM takes paths of up to 500 characters.
-    const name = withoutNul(entry.slice(3)).slice(0, 500);
-    if (name.trim()) files.push(name);
-    // Renames and copies are followed by the old path.
-    if (/[RC]/.test(entry.slice(0, 2))) i++;
-    if (files.length >= MAX_CHANGED_FILES) break;
-  }
-  return files;
+/** The variables that give git a read token for `repoUrl`'s host, for one command. */
+export function cloneAccess(repoUrl: string, token: string): Record<string, string> {
+  const origin = new URL(repoUrl).origin;
+  const basic = Buffer.from(`x-access-token:${token}`).toString("base64");
+  return {
+    GIT_CONFIG_COUNT: "1",
+    GIT_CONFIG_KEY_0: `http.${origin}/.extraHeader`,
+    GIT_CONFIG_VALUE_0: `Authorization: Basic ${basic}`,
+  };
 }

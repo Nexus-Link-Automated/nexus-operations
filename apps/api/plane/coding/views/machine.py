@@ -25,7 +25,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
-from plane.coding import dispatch, machines
+from plane.coding import a2a, dispatch, machines
+from plane.coding.audit import record
 from plane.coding.exceptions import CodingError, Forbidden, NotFound
 from plane.coding.models import HEARTBEAT_SECONDS, CodingMachine
 from plane.coding.serializers import (
@@ -34,6 +35,7 @@ from plane.coding.serializers import (
     JobEventsSerializer,
     JobResultSerializer,
     JoinSerializer,
+    AddMachineSerializer,
     MachineNameSerializer,
 )
 from plane.db.models import Workspace, WorkspaceMember
@@ -94,11 +96,22 @@ class _WorkspaceMachines(CodingEndpointMixin):
         return machine
 
     def get_own_machine(self) -> CodingMachine:
+        """A machine the caller manages: their own, or, for a workspace admin, a bot member's. A bot never manages
+        machines, its own included: an admin adds and approves them for it."""
         machine = self.get_machine()
+        if self.request.user.is_bot:
+            raise Forbidden("A bot member's machines are managed by workspace admins.", code="BOT_NOT_ALLOWED")
+        if machine.owner.is_bot:
+            if not self.is_admin:
+                raise Forbidden("Only workspace admins manage a bot member's machines.")
+            return machine
         if machine.owner_id != self.request.user.id:
             raise Forbidden("Only the machine's owner can do this.")
         self.require_member()
         return machine
+
+    def audit(self, action: str, machine, **details) -> None:
+        record(self.workspace.id, action, "machine", machine.id, actor=self.request.user, **details)
 
     @staticmethod
     def payload(machine, **extra) -> dict:
@@ -113,13 +126,24 @@ class CodingMachineListMixin(_WorkspaceMachines):
         return Response(CodingMachineSerializer(mine, many=True).data)
 
     def post(self, request, slug):
-        """Add a machine. The answer carries `join_code` (and `join_code_expires_at`): shown once, never again."""
-        self.require_member()
+        """Add a machine. The answer carries `join_code` (and `join_code_expires_at`): shown once, never again.
+
+        `owner` (a bot member's id) adds one for that bot: workspace admins only. A bot cannot add machines."""
         self.refuse_agent_sessions()
-        serializer = MachineNameSerializer(data=request.data)
+        if request.user.is_bot:
+            raise Forbidden("A bot member's machines are added by workspace admins.", code="BOT_NOT_ALLOWED")
+        serializer = AddMachineSerializer(data=request.data)
         if not serializer.is_valid():
             return self.invalid(serializer.errors)
-        machine, code = machines.add_machine(self.workspace, request.user, serializer.validated_data["name"])
+        data = serializer.validated_data
+        owner = request.user
+        if data.get("owner"):
+            self.require_admin()
+            owner = machines.bot_owner(self.workspace, data["owner"])
+        else:
+            self.require_member()
+        machine, code = machines.add_machine(self.workspace, owner, data["name"])
+        self.audit("machine.added", machine, name=machine.name, owner=str(owner.id))
         return Response(self.payload(machine, join_code=code), status=status.HTTP_201_CREATED)
 
 
@@ -142,13 +166,17 @@ class CodingMachineDetailMixin(_WorkspaceMachines):
             return self.invalid(serializer.errors)
         machine.name = serializer.validated_data["name"]
         machine.save(update_fields=["name", "updated_at"])
+        self.audit("machine.renamed", machine, name=machine.name)
         return Response(self.payload(machine))
 
     def delete(self, request, slug, machine_id):
-        """Remove for good. The owner only; the machine's key stops working at once."""
+        """Remove for good. The owner only (a workspace admin for a bot's); the machine's key stops working at once."""
         machine = self.get_machine()
-        if machine.owner_id != request.user.id:
+        if request.user.is_bot or (
+            machine.owner_id != request.user.id and not (machine.owner.is_bot and self.is_admin)
+        ):
             raise Forbidden("Only the machine's owner can remove it. Admins can revoke it.")
+        self.audit("machine.removed", machine, name=machine.name)
         machines.remove(machine)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -158,14 +186,18 @@ class CodingMachineApproveMixin(_WorkspaceMachines):
         """Approve a machine that has joined, so it can take jobs. The owner only."""
         machine = self.get_own_machine()
         self.refuse_agent_sessions()
-        return Response(self.payload(machines.approve(machine)))
+        machine = machines.approve(machine)
+        self.audit("machine.approved", machine, name=machine.name, hostname=machine.hostname)
+        return Response(self.payload(machine))
 
 
 class CodingMachineRevokeMixin(_WorkspaceMachines):
     def post(self, request, slug, machine_id):
         """Cut a machine off: its key stops working and it gets no jobs. Workspace admins only."""
         self.require_admin()
-        return Response(self.payload(machines.revoke(self.get_machine(), request.user)))
+        machine = machines.revoke(self.get_machine(), request.user)
+        self.audit("machine.revoked", machine, name=machine.name)
+        return Response(self.payload(machine))
 
 
 # The machine's own endpoints.
@@ -287,13 +319,53 @@ class MachineJobResultEndpoint(_MachineEndpoint):
     throttle_classes = [_JobResultThrottle]
 
     def post(self, request, job_id):
-        """The job's result. The same result again changes nothing; a job that has ended otherwise is 409."""
+        """The job's result, with the files it changed. The same result again changes nothing; a job that has ended
+        otherwise is 409. With changes, the job stays `running` until the CRM has opened its pull request."""
         machine = machines.authenticate_key(_bearer(request))
         serializer = JobResultSerializer(data=request.data)
         if not serializer.is_valid():
             return self.invalid(serializer.errors)
-        applied = dispatch.apply_machine_result(machine, job_id, serializer.validated_data["result"])
+        data = serializer.validated_data
+        applied = dispatch.apply_machine_result(
+            machine, job_id, data["result"], data.get("changes"), changes_note=data.get("changes_note", "")
+        )
         job = applied.job
         return Response(
             {"job_id": str(job.id), "status": job.status, "outcome": job.outcome, "changed": applied.changed}
         )
+
+
+class _A2AThrottle(_HeartbeatThrottle):
+    scope = "coding_machine_a2a"
+    # A machine reads each waiting job's task every few seconds.
+    rate = "3600/hour"
+
+
+class MachineA2AEndpoint(_MachineEndpoint):
+    """The CRM agent's A2A endpoint (`plane.coding.a2a`): JSON-RPC 2.0, authenticated by the machine's key."""
+
+    throttle_classes = [_A2AThrottle]
+
+    def handle_exception(self, exc):
+        from rest_framework.exceptions import ParseError
+
+        if isinstance(exc, ParseError):
+            return Response(a2a._error(None, a2a.PARSE_ERROR, "The body is not JSON."))
+        return super().handle_exception(exc)
+
+    def post(self, request):
+        machine = machines.authenticate_key(_bearer(request))
+        answer = a2a.handle(machine, request.data)
+        if answer is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response(answer)
+
+
+class A2AAgentCardEndpoint(APIView):
+    """The CRM agent's A2A agent card. Public: it says what the agent does and how to authenticate, nothing else."""
+
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response(a2a.agent_card())

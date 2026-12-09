@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { CrmClient } from "../src/machine/client.ts";
 import { runJob, shapeResult, type JobEnd } from "../src/machine/job.ts";
 import { JobManager } from "../src/machine/jobs.ts";
+import { a2aAsker, type Ask } from "../src/machine/questions.ts";
 import { parseOrder, type JobOrder } from "../src/machine/orders.ts";
 import type { Capabilities } from "../src/machine/report.ts";
 import {
@@ -46,11 +47,18 @@ const ORDER = {
  * folder with one file and the agent is `fixtures/fake-coding-agent.ts`. Container paths in the
  * agent's env are mapped to the job's folders, as the container's mounts would.
  */
+const BASE_COMMIT = "c".repeat(40);
+const FIX_CHANGES = {
+  base_commit: BASE_COMMIT,
+  files: [{ path: "fix.txt", mode: "100644", content: Buffer.from("fixed\n").toString("base64") }],
+};
+
 class ProcessSandboxes implements SandboxProvider {
   ready = true;
-  created: { order: JobOrder; dirs: JobDirs; destroyed: boolean; env?: AgentEnv }[] = [];
+  created: { order: JobOrder; dirs: JobDirs; destroyed: boolean; env?: AgentEnv; token?: string | undefined }[] = [];
   agentMode = "fixed";
   cloneError: string | undefined;
+  destroyFails = false;
 
   status() {
     return { ready: this.ready };
@@ -73,13 +81,15 @@ class ProcessSandboxes implements SandboxProvider {
       value.replace(/^\/job\/(work|home|out)/, (_m, part: "work" | "home" | "out") => dirs[part]);
     return {
       start: async () => undefined,
-      clone: async () => {
+      clone: async (_url, _branch, _signal, token) => {
+        record.token = token;
         if (this.cloneError) {
           const { SandboxError } = await import("../src/machine/sandbox.ts");
           throw new SandboxError(this.cloneError);
         }
         mkdirSync(repo, { recursive: true });
         writeFileSync(path.join(repo, "README.md"), "app\n");
+        return BASE_COMMIT;
       },
       startAgent: (_agent, env): AgentProcess => {
         record.env = env;
@@ -97,12 +107,19 @@ class ProcessSandboxes implements SandboxProvider {
         const exited = new Promise<number | null>((resolve) => child.once("exit", (code) => resolve(code)));
         return { stdin: child.stdin, stdout: child.stdout, exited, stderrTail: () => stderr.slice(-500) };
       },
-      collectChanges: async () => {
+      collectChanges: async (base) => {
+        expect(base).toBe(BASE_COMMIT);
         const files = readdirSync(repo).filter((name) => name !== "README.md");
         if (files.length) writeFileSync(path.join(dirs.out, "changes.patch"), `+${files.join("\n+")}\n`);
-        return files;
+        const zero = "0".repeat(40);
+        const raw = files.map((file) => `:000000 100644 ${zero} ${"1".repeat(40)} A\0${file}\0`).join("");
+        writeFileSync(path.join(dirs.out, "changes.list"), raw);
       },
       destroy: async () => {
+        if (this.destroyFails) {
+          const { SandboxError } = await import("../src/machine/sandbox.ts");
+          throw new SandboxError("Could not remove the job's container, so nothing it wrote was read.");
+        }
         record.destroyed = true;
         for (const child of children) child.kill("SIGKILL");
       },
@@ -137,7 +154,12 @@ function jobsRoot() {
   return path.join(home, "jobs");
 }
 
-async function run(job: JobOrder, stop = new AbortController().signal, events: { kind: string; text: string }[] = []) {
+async function run(
+  job: JobOrder,
+  stop = new AbortController().signal,
+  events: { kind: string; text: string }[] = [],
+  ask?: Ask
+) {
   return runJob(
     job,
     {
@@ -147,6 +169,7 @@ async function run(job: JobOrder, stop = new AbortController().signal, events: {
       log: memoryLogger(),
       emit: (e) => events.push(e),
       cancelGraceMs: 2_000,
+      ...(ask ? { ask } : {}),
     },
     stop
   );
@@ -162,6 +185,8 @@ describe("running one job", () => {
     const events: { kind: string; text: string }[] = [];
     const end = await run(order(), undefined, events);
     expect(resultOf(end)).toEqual({ outcome: "fixed", summary: "Added a null check.", changed_files: ["fix.txt"] });
+    // The changed files go to the CRM, which pushes them and opens the pull request.
+    expect((end as Extract<JobEnd, { kind: "result" }>).changes).toEqual(FIX_CHANGES);
     const texts = events.map((e) => `${e.kind}: ${e.text}`);
     expect(texts).toContain("message: Looking at the bug. Found it.");
     expect(texts).toContain("tool: Run the tests");
@@ -218,6 +243,16 @@ describe("running one job", () => {
     expect(resultOf(end).reason).toMatch(/^Claude is not signed in on this machine/);
   });
 
+  it("reads nothing the container wrote when the container could not be removed", async () => {
+    sandboxes.destroyFails = true;
+    const end = await run(order());
+    expect(resultOf(end)).toEqual({
+      outcome: "job_error",
+      reason: "Could not remove the job's container, so nothing it wrote was read.",
+    });
+    expect((end as Extract<JobEnd, { kind: "result" }>).changes).toBeUndefined();
+  });
+
   it("stopped by the CRM: the agent is cancelled, the container removed, and nothing is reported", async () => {
     sandboxes.agentMode = "wait";
     const stop = new AbortController();
@@ -236,6 +271,93 @@ describe("running one job", () => {
     expect(resultOf(await run(job))).toEqual({ outcome: "job_error", reason: "The job ran out of time (1 second)." });
     expect(Date.now() - started).toBeLessThan(10_000);
     expect(sandboxes.created[0]!.destroyed).toBe(true);
+  });
+});
+
+describe("questions to the CRM", () => {
+  it("asks the CRM the agent's question and gives it the answer in the same session", async () => {
+    sandboxes.agentMode = "ask";
+    const asked: string[] = [];
+    const events: { kind: string; text: string }[] = [];
+    const end = await run(order(), undefined, events, async (jobId, question) => {
+      expect(jobId).toBe(JOB_ID);
+      asked.push(question);
+      return "The answer, from the CRM agent: web.";
+    });
+    expect(asked).toEqual(["Web or mobile login?"]);
+    expect(resultOf(end)).toMatchObject({ outcome: "fixed", summary: "The answer, from the CRM agent: web." });
+    const texts = events.map((e) => e.text);
+    expect(texts).toContain("Asked the CRM: Web or mobile login?");
+    expect(texts).toContain("Got an answer; the agent goes on.");
+  });
+
+  it("does not count the time it waits against the job's limit", async () => {
+    sandboxes.agentMode = "ask";
+    const job = { ...order(), timeoutSeconds: 2 };
+    const end = await run(job, undefined, [], async () => {
+      await new Promise((resolve) => setTimeout(resolve, 2_500));
+      return "web";
+    });
+    expect(resultOf(end).outcome).toBe("fixed");
+  });
+
+  it("without an answer (the job ended meanwhile) the agent's turn is the last", async () => {
+    sandboxes.agentMode = "ask";
+    const end = await run(order(), undefined, [], async () => undefined);
+    expect(resultOf(end).reason).toMatch(/without writing a result/);
+  });
+});
+
+describe("the A2A asker", () => {
+  it("sends the question as a message on the job's task and reads the answer back with tasks/get", async () => {
+    const requests: Record<string, unknown>[] = [];
+    let polls = 0;
+    const client = {
+      a2a: async (_key: string, request: Record<string, unknown>) => {
+        requests.push(request);
+        if (request.method === "message/send") {
+          return { kind: "ok" as const, value: { jsonrpc: "2.0", id: request.id, result: { kind: "task" } } };
+        }
+        polls += 1;
+        const sent = (requests[0]!.params as { message: { messageId: string } }).message.messageId;
+        const history =
+          polls < 2 ? [] : [{ role: "agent", metadata: { question_message_id: sent, prompt: "The answer is web." } }];
+        return {
+          kind: "ok" as const,
+          value: { jsonrpc: "2.0", id: request.id, result: { status: { state: "working" }, history } },
+        };
+      },
+    };
+    const ask = a2aAsker(client, "nxm_key", { pollMs: 1, sleep: async () => undefined });
+    expect(await ask(JOB_ID, "Web or mobile?", new AbortController().signal)).toBe("The answer is web.");
+    const message = (requests[0]!.params as { message: Record<string, unknown> }).message;
+    expect(message).toMatchObject({ role: "user", taskId: JOB_ID, parts: [{ kind: "text", text: "Web or mobile?" }] });
+    expect(requests.slice(1).every((r) => r.method === "tasks/get")).toBe(true);
+  });
+
+  it("a refused question tells the agent to go on, and an ended task ends the wait", async () => {
+    const refused = a2aAsker(
+      {
+        a2a: async (_key, request) => ({
+          kind: "ok",
+          value: { jsonrpc: "2.0", id: request.id, error: { code: -32600, message: "A job asks at most 3 questions" } },
+        }),
+      },
+      "k",
+      { sleep: async () => undefined }
+    );
+    expect(await refused(JOB_ID, "?", new AbortController().signal)).toMatch(/could not be asked .*at most 3/);
+    const ended = a2aAsker(
+      {
+        a2a: async (_key, request) => ({
+          kind: "ok",
+          value: { jsonrpc: "2.0", id: request.id, result: { status: { state: "canceled" }, history: [] } },
+        }),
+      },
+      "k",
+      { sleep: async () => undefined }
+    );
+    expect(await ended(JOB_ID, "?", new AbortController().signal)).toBeUndefined();
   });
 });
 
@@ -304,6 +426,7 @@ describe("the job manager", () => {
     expect(results[0]!.headers.authorization).toBe(`Bearer ${KEY}`);
     expect(results[0]!.body).toEqual({
       result: { outcome: "fixed", summary: "Added a null check.", changed_files: ["fix.txt"] },
+      changes: FIX_CHANGES,
     });
     const lines = posted(crm.requests, "/jobs/events/").flatMap((r) =>
       (r.body as { jobs: { id: string; events: { text: string }[] }[] }).jobs.flatMap((j) => j.events)
@@ -413,6 +536,39 @@ describe("the job manager", () => {
     await jobs.idle();
     const bodies = posted(crm.requests, "/result/").map((r) => (r.body as { result: { outcome: string } }).result);
     expect(bodies.map((b) => b.outcome)).toEqual(["fixed", "job_error"]);
+  });
+
+  it("sends the outcome without the changed files when the CRM refuses them", async () => {
+    const answers = [
+      { status: 400, body: { code: "INVALID", errors: { changes: ["bad"] } } },
+      { status: 200, body: { status: "finished", outcome: "fixed", changed: true } },
+    ];
+    crm.respond = (request) =>
+      request.url.endsWith("/result/") ? (answers.shift() ?? { status: 409 }) : { status: 200, body: { ended: [] } };
+    const jobs = manager();
+    jobs.accept([ORDER]);
+    await jobs.idle();
+    const bodies = posted(crm.requests, "/result/").map((r) => r.body as Record<string, unknown>);
+    expect(bodies[0]!.changes).toEqual(FIX_CHANGES);
+    expect(bodies[1]).toEqual({
+      result: { outcome: "fixed", summary: "Added a null check.", changed_files: ["fix.txt"] },
+      changes_note: "the CRM did not accept the changed files",
+    });
+  });
+
+  it("clones with the order's read token, and refuses an order with a malformed one", async () => {
+    const withToken = parseOrder({ ...ORDER, clone_token: "ghs_readonly123" });
+    if (!withToken.ok) throw new Error(withToken.error);
+    await run(withToken.order);
+    expect(sandboxes.created[0]!.token).toBe("ghs_readonly123");
+    expect(parseOrder({ ...ORDER, clone_token: "bad token\n" }).ok).toBe(false);
+    // GitHub's installation tokens are longer than 255 characters now.
+    const longToken = `ghs_${"aB3_.-".repeat(64)}`;
+    expect(longToken.length).toBeGreaterThan(380);
+    expect(parseOrder({ ...ORDER, clone_token: longToken }).ok).toBe(true);
+    expect(parseOrder({ ...ORDER, clone_token: "x".repeat(4097) }).ok).toBe(false);
+    await run(order());
+    expect(sandboxes.created[1]!.token).toBeUndefined();
   });
 
   it("refuses a job it cannot read with a job error, and takes none while the job image is not ready", async () => {

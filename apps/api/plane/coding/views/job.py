@@ -6,10 +6,13 @@
 
 from functools import cached_property
 
+from django.conf import settings
 from rest_framework import status
+from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.response import Response
 
-from plane.coding.exceptions import NotFound
+from plane.coding.exceptions import Forbidden, NotFound
+from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL, APIToken
 from plane.coding.models import CodingAction, CodingJob, JobStatus
 from plane.coding.serializers import (
     CodingJobEventSerializer,
@@ -17,6 +20,8 @@ from plane.coding.serializers import (
     RetryJobSerializer,
     StartJobSerializer,
 )
+from plane.coding.questions import answer
+from plane.coding.serializers import AnswerSerializer
 from plane.coding.services import cancel_job, retry_job, start_job
 
 from .base import CodingEndpointMixin
@@ -39,10 +44,32 @@ class _WorkItemJobs(CodingEndpointMixin):
         return job
 
 
-class CodingJobListMixin(_WorkItemJobs):
+class _StartThrottle(SimpleRateThrottle):
+    """Starting and retrying jobs: `CODING_JOB_STARTS_PER_HOUR` (60) per person, besides the limit on active jobs."""
+
+    scope = "coding_job_start"
+
+    def get_rate(self):
+        return f"{getattr(settings, 'CODING_JOB_STARTS_PER_HOUR', 60)}/hour"
+
+    def allow_request(self, request, view):
+        if request.method != "POST":
+            return True
+        return super().allow_request(request, view)
+
+    def get_cache_key(self, request, view):
+        return f"{self.scope}:{request.user.pk}" if request.user and request.user.is_authenticated else None
+
+
+class _Starts:
+    def get_throttles(self):
+        return [*super().get_throttles(), _StartThrottle()]
+
+
+class CodingJobListMixin(_Starts, _WorkItemJobs):
     def get(self, request, slug, project_id, issue_id):
         """The work item's jobs, newest first. Filter with `status` and `action`."""
-        queryset = CodingJob.objects.filter(issue=self.issue)
+        queryset = CodingJob.objects.filter(issue=self.issue).prefetch_related("questions__answered_by")
         errors = {}
         for field, choices in (("status", JobStatus), ("action", CodingAction)):
             value = request.GET.get(field)
@@ -92,7 +119,7 @@ class CodingJobCancelMixin(_WorkItemJobs):
         return Response(CodingJobSerializer(cancel_job(job, request.user)).data)
 
 
-class CodingJobRetryMixin(_WorkItemJobs):
+class CodingJobRetryMixin(_Starts, _WorkItemJobs):
     def post(self, request, slug, project_id, issue_id, job_id):
         """Start a new job like this one (`retry_of` points back), if it was cancelled or ended in a job error."""
         job = self.get_job()
@@ -124,3 +151,21 @@ class CodingJobEventsMixin(_WorkItemJobs):
                 "has_more": len(events) > EVENTS_PAGE,
             }
         )
+
+
+class CodingJobAnswerMixin(_WorkItemJobs):
+    def post(self, request, slug, project_id, issue_id, job_id):
+        """Answer the question the job's coding agent is waiting on: the person who started the job, or any member
+        of the project. The first answer counts."""
+        job = self.get_job()
+        self.access.require_write()
+        # An in-app agent works from text anyone in the workspace can write; its answer would steer the coding agent.
+        token = getattr(request, "auth", None)
+        if isinstance(token, str) and APIToken.objects.filter(token=token, label=AGENT_SESSION_TOKEN_LABEL).exists():
+            raise Forbidden("An agent session cannot answer a coding job's question.", code="AGENT_SESSION_NOT_ALLOWED")
+        serializer = AnswerSerializer(data=request.data)
+        if not serializer.is_valid():
+            return self.invalid(serializer.errors)
+        answer(job, serializer.validated_data["text"], request.user)
+        job.refresh_from_db()
+        return Response(CodingJobSerializer(job).data)

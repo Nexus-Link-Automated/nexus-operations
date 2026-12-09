@@ -302,7 +302,8 @@ To remove it: `systemctl --user disable --now nexus-machine`, then delete the fi
 2. A fresh folder `~/.local/share/nexus-machine/jobs/<job id>/` (0700, `$XDG_DATA_HOME` honoured)
    with `work/`, `home/` and `out/`, and a container from the job image:
    - as your uid, `--cap-drop ALL`, `no-new-privileges`, a pids limit (`NEXUS_MACHINE_JOB_MEMORY`
-     and `NEXUS_MACHINE_JOB_CPUS` add `--memory` and `--cpus`), on Docker's default network;
+     and `NEXUS_MACHINE_JOB_CPUS` add `--memory` and `--cpus`), on the machine's internal Docker
+     network (see "Network" below);
    - only those three folders mounted (`/job/work`, `/job/home` as `HOME`, `/job/out`): never your
      home, SSH keys, other sign-ins, the docker socket or the machine's key.
 3. The agent's sign-in, and nothing else:
@@ -315,35 +316,83 @@ To remove it: `systemctl --user disable --now nexus-machine`, then delete the fi
    - Keys reach the agent by name through `docker exec --env NAME`, never on a command line. The
      agent can read its own sign-in inside the container; nothing else of yours is there.
 4. `git clone --depth 50 --single-branch --branch <branch>` of the https repository into
-   `/job/work/repo` (https only, no credentials: a private repository fails until jobs get
-   repository access).
+   `/job/work/repo` (https only). For a private GitHub repository the order carries a read-only
+   token from the CRM's GitHub App (`clone_token`, contents: read, that repository only, ended by
+   GitHub after an hour): it reaches git as an extra header for the repository's host, through
+   `GIT_CONFIG_*` variables passed by name to that one `git clone`, never on a command line and
+   never in the clone's git config. Right after the clone, before the agent starts, the machine
+   reads the commit it starts from.
 5. `node /opt/nexus/acp/dist/bin/<agent>.mjs` via `docker exec -i`, driven over ACP: a session in
    the repository in `yolo` mode (nobody approves steps during a job; the container is the
    boundary) and one prompt with the CRM's instructions. Progress (messages, tools run, failures,
    the plan) goes to the CRM in batches every 3 s.
-6. The agent writes its result to `/job/out/result.json` (`NEXUS_RESULT_FILE`). Inside the
-   container, the machine writes the changes as a patch (`git diff --binary`) and lists the
-   changed files; then the container is removed, and only then is anything it wrote read: as a
-   regular file only (never through a link, never a FIFO), with a size limit. The machine keeps
-   only the fields the outcome allows (never `pr_url`), cuts them to the CRM's limits, adds
+6. When the agent needs information it cannot find, it may write `{"question": "..."}` to
+   `/job/out/question.json` (`NEXUS_QUESTION_FILE`) and end its turn. The machine reads it (as a
+   regular file, then removes it), sends it to the CRM agent over A2A (`message/send` on the job's
+   task), reads the answer back with `tasks/get` every 5 s, and gives the agent the answer the CRM
+   wrote as its next prompt in the same session. The job's time limit stops while it waits. At most
+   3 questions per job; a question written next to a result is not asked.
+7. The agent writes its result to `/job/out/result.json` (`NEXUS_RESULT_FILE`). Inside the
+   container, the machine lists what changed since the starting commit (`git diff --raw`, so
+   commits the agent made count too; nested repositories are left out) and writes the changes as a
+   patch (`git diff --binary`); then the container is removed (and checked to be gone: if it is
+   not, nothing it wrote is read and the job ends as a job error), and only then is anything it
+   wrote read: as a regular file only
+   (never through a link, never a FIFO), with a size limit. The machine keeps only the fields the
+   outcome allows (never `pr_url` or a branch), cuts them to the CRM's limits, adds
    `changed_files`, and sends it. No result, a broken one, a crash, a failed clone, a missing
    sign-in or the time limit become a `job_error` with the reason.
-7. The job's folder is removed. A job that changed code keeps only
-   `jobs/<job id>/changes.patch` (there is no pull request yet; apply it in your own clone with
-   `git apply`), for 7 days and at most 20 jobs. The clone itself never stays: its git config and
-   hooks were written by the agent, and git on your computer would run them.
+8. With an outcome that has code (`fixed`, `test_written`, `test_passed`, `bug_found`), the
+   machine also sends the changed files: the starting commit and each file's new content and mode
+   (or that it was deleted), read on your computer from the clone after the container is gone.
+   Each path is checked (inside the repository, nothing under `.git`), the clone's folder and every
+   folder on the way must be real folders under the clone (no symlinks), and a file is opened
+   without following links and must turn out to be under the clone; a symlink is sent as a symlink. At most 200
+   files and 3 MB in all; past that, or when a file cannot be read, the machine sends the outcome
+   without the files and says why. **The CRM, not the machine, pushes them**: to the job's own
+   branch (`nexus/<action>/<job>`) with its GitHub App, and opens the pull request. No token that
+   can write to the repository ever reaches the machine.
+9. The job's folder is removed. A job that changed code keeps only
+   `jobs/<job id>/changes.patch` for 7 days and at most 20 jobs (apply it in your own clone with
+   `git apply` when the pull request could not be opened). The clone itself never stays: its git
+   config and hooks were written by the agent, and git on your computer would run them.
 
 A job stays in `running` until its result is delivered; while the CRM cannot be reached the job
 keeps running, progress is kept (up to 500 lines per job) and the result is retried. Progress lines
-the CRM refuses (400) are dropped rather than sent again. When the CRM
+the CRM refuses (400) are dropped rather than sent again; changed files it refuses are dropped and
+the outcome is sent again without them. When the CRM
 ends a job, the agent gets `session/cancel` and 10 s, then its container is removed and no result is
 sent. A restarted service removes containers a previous run left (they cannot be reattached), and
 everything but `changes.patch` from their folders; the CRM ends those jobs as job errors. Folders a
 job made read-only are made writable and removed; one that still cannot be removed is logged.
 
-The container is on Docker's default bridge network: it reaches the internet (the agents' APIs,
-package registries, the repository) and also whatever that network reaches, such as your LAN and,
-on a cloud VM, its metadata endpoint. Limiting that is part of hardening (Step 8).
+A service that stops, also because its key no longer works (exit 78), removes the containers its
+jobs left and the egress proxy before it exits.
+
+### Network
+
+Job containers sit on an internal Docker network of this machine's (`nexus-jobs-<machine>`, made
+with `--internal` and an isolated gateway: no route anywhere, and no address on this computer's
+side, so not even this computer is reachable). It needs **Docker 28 or later**; on an older Docker
+no job runs until it is upgraded (or egress is opened, below). Their only way out is the **egress
+proxy**, a container from the job image (`machine/job-image/egress-proxy.mjs`, as `nobody`,
+read-only, no capabilities, restarted with Docker, log capped at 20 MB) that is on that network as
+`nexus-egress` and on Docker's default one. Each job checks the proxy before it starts. Job
+containers get `HTTP_PROXY`, `HTTPS_PROXY` (and `NODE_USE_ENV_PROXY=1`), which git, curl, npm, pip,
+Codex and Claude follow; tools that ignore them cannot connect at all. The proxy forwards HTTPS
+(`CONNECT`) and plain HTTP only to **public IPv4 addresses** on ports **80 and 443**: it resolves
+the name itself (IPv4 only), refuses private, loopback, link-local (cloud metadata), carrier-grade
+NAT, multicast and other special ranges (IP literals in IPv6 form are judged the same way), and
+connects to the address it checked. So a job reaches the agents' APIs, package registries and the
+repository, but not your LAN or a cloud VM's metadata endpoint. One thing it does not know: if this
+computer has a public IPv4 address of its own, services on it that listen on ports 80 or 443 are
+reachable like any public address. Refusals are logged by the proxy (`docker logs
+nexus-egress-<machine>`), at most one line a second.
+
+- `NEXUS_MACHINE_EGRESS_PORTS=22,8443` (in the env file) allows more ports besides 80 and 443,
+  still to public addresses only. Tools that ignore proxy settings cannot connect at all.
+- `NEXUS_MACHINE_JOB_EGRESS=open` puts job containers back on Docker's default network, where they
+  also reach your LAN and the host. Only for a machine that has nothing else on its network.
 
 ### What it reports
 

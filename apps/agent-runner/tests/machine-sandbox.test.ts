@@ -18,7 +18,16 @@ import { readRegularFile, removeAll } from "../src/machine/files.ts";
 import { makeJobDirs, pruneJobDirs } from "../src/machine/job.ts";
 import { parseOrder } from "../src/machine/orders.ts";
 import { ProgressCondenser } from "../src/machine/progress.ts";
-import { containerArgs, DockerSandboxProvider, imageTag, parsePorcelain } from "../src/machine/sandbox.ts";
+import { isRepoPath, parseRawDiff, readChanges } from "../src/machine/changes.ts";
+import {
+  cloneAccess,
+  containerArgs,
+  DockerSandboxProvider,
+  egressNames,
+  imageTag,
+  NETWORK_FORMAT,
+} from "../src/machine/sandbox.ts";
+import type { CommandRunner } from "../src/machine/system.ts";
 import { stageSignIn } from "../src/machine/signins.ts";
 import { fakeRunner, memoryLogger } from "./machine-helpers.ts";
 
@@ -89,6 +98,7 @@ describe("the job container", () => {
 
       const ready = new DockerSandboxProvider({
         machineId: "m-1",
+        egress: "open",
         contextDir: context,
         env: { PATH: "/usr/bin" },
         log: memoryLogger(),
@@ -127,6 +137,7 @@ describe("the job container", () => {
     });
     const provider = new DockerSandboxProvider({
       machineId: "m-1",
+      egress: "open",
       contextDir: context,
       env: {},
       log: memoryLogger(),
@@ -138,7 +149,9 @@ describe("the job container", () => {
 
   it("removes containers a previous run left behind, for this machine only", async () => {
     const run = fakeRunner({
-      "docker ps --all --quiet --filter label=nexus-machine.machine=m-1": { stdout: "abc\ndef\n" },
+      "docker ps --all --quiet --filter label=nexus-machine.machine=m-1 --filter label=nexus-machine.job": {
+        stdout: "abc\ndef\n",
+      },
       "docker rm --force abc def": {},
     });
     const provider = new DockerSandboxProvider({
@@ -152,14 +165,206 @@ describe("the job container", () => {
     expect(run.calls).toContain("docker rm --force abc def");
   });
 
-  it("reads changed files from git status", () => {
-    expect(parsePorcelain(" M app/auth.py\0?? tests/new.py\0R  new.py\0old.py\0")).toEqual([
-      "app/auth.py",
-      "tests/new.py",
-      "new.py",
+  it("lists changed files from git diff --raw, leaving nested repositories out", () => {
+    const z = "0".repeat(40);
+    const o = "1".repeat(40);
+    const raw =
+      `:100644 100644 ${o} ${o} M\0app/auth.py\0:000000 100644 ${z} ${o} A\0tests/new.py\0` +
+      `:100644 000000 ${o} ${z} D\0old.py\0:100644 120000 ${o} ${o} T\0link\0` +
+      `:000000 160000 ${z} ${o} A\0vendor/lib\0:100644 100644 ${o} ${o} U\0conflict\0`;
+    expect(parseRawDiff(raw)).toEqual({
+      entries: [
+        { status: "M", path: "app/auth.py" },
+        { status: "A", path: "tests/new.py" },
+        { status: "D", path: "old.py" },
+        { status: "T", path: "link" },
+      ],
+      nested: 1,
+    });
+    expect(parseRawDiff("")).toEqual({ entries: [], nested: 0 });
+  });
+
+  it("clones a private repository with the token passed by name, for the repository's host only", async () => {
+    const calls: { args: readonly string[]; env: NodeJS.ProcessEnv | undefined }[] = [];
+    const run: CommandRunner = async (_file, args, options) => {
+      calls.push({ args, env: options.env });
+      if (args.includes("rev-parse")) return { code: 0, stdout: `${"b".repeat(40)}\n`, stderr: "" };
+      if (args[0] === "version") return { code: 0, stdout: "28.1.1", stderr: "" };
+      return { code: 0, stdout: "", stderr: "" };
+    };
+    const context = path.join(dir, "job-image");
+    mkdirSync(context);
+    writeFileSync(path.join(context, "Dockerfile"), "FROM scratch\n");
+    const provider = new DockerSandboxProvider({
+      machineId: "m-1",
+      contextDir: context,
+      env: {},
+      log: memoryLogger(),
+      run,
+    });
+    await provider.prepare(new AbortController().signal);
+    const sandbox = provider.create(parsedOrder(), DIRS);
+    const base = await sandbox.clone("https://github.com/example/app", "main", new AbortController().signal, "ghs_abc");
+    expect(base).toBe("b".repeat(40));
+    const clone = calls.find((call) => call.args.includes("clone"))!;
+    expect(clone.args.join(" ")).not.toContain("ghs_abc");
+    expect(clone.args).toContain("GIT_CONFIG_VALUE_0");
+    expect(clone.env!.GIT_CONFIG_KEY_0).toBe("http.https://github.com/.extraHeader");
+    expect(Buffer.from(clone.env!.GIT_CONFIG_VALUE_0!.split(" ").at(-1)!, "base64").toString()).toBe(
+      "x-access-token:ghs_abc"
+    );
+    // The next command (reading the commit) gets no token.
+    const head = calls.find((call) => call.args.includes("rev-parse"))!;
+    expect(head.env?.GIT_CONFIG_VALUE_0).toBeUndefined();
+    // Without a token, nothing extra.
+    calls.length = 0;
+    await sandbox.clone("https://github.com/example/app", "main", new AbortController().signal);
+    expect(calls[0]!.args).not.toContain("GIT_CONFIG_VALUE_0");
+    expect(cloneAccess("https://git.example.com/a/b", "t").GIT_CONFIG_KEY_0).toBe(
+      "http.https://git.example.com/.extraHeader"
+    );
+  });
+});
+
+describe("the jobs' egress", () => {
+  it("puts job containers on the machine's internal network, with the proxy as their way out", async () => {
+    const context = path.join(dir, "job-image");
+    mkdirSync(context);
+    writeFileSync(path.join(context, "Dockerfile"), "FROM scratch\n");
+    const image = imageTag(context);
+    const names = egressNames("m-1");
+    const run = fakeRunner({
+      "docker version --format {{.Server.Version}}": { stdout: "28.1.1" },
+      [`docker image inspect --format {{.Id}} ${image}`]: { stdout: "sha256:x" },
+      [`docker network create --internal --opt com.docker.network.bridge.gateway_mode_ipv4=isolated --opt com.docker.network.bridge.gateway_mode_ipv6=isolated --label nexus-machine.machine=m-1 ${names.network}`]:
+        {},
+      [`docker rm --force ${names.proxy}`]: {},
+      [`docker run --detach --name ${names.proxy} --label nexus-machine.machine=m-1 --label nexus-machine.egress=true --user 65534:65534 --cap-drop ALL --security-opt no-new-privileges --read-only --pids-limit 256 --memory 256m --restart unless-stopped --log-opt max-size=10m --log-opt max-file=2 ${image} node /opt/nexus/egress-proxy.mjs`]:
+        { stdout: "c1" },
+      [`docker network connect --alias nexus-egress ${names.network} ${names.proxy}`]: {},
+      [`docker network rm ${names.network}`]: {},
+    });
+    const provider = new DockerSandboxProvider({
+      machineId: "m-1",
+      contextDir: context,
+      env: {},
+      log: memoryLogger(),
+      run,
+    });
+    expect((await provider.prepare(new AbortController().signal)).ready).toBe(true);
+    const args = containerArgs({
+      name: "n",
+      image,
+      machineId: "m-1",
+      jobId: "j",
+      dirs: DIRS,
+      uid: 1000,
+      gid: 1000,
+      network: names.network,
+    }).join(" ");
+    expect(args).toContain(`--network ${names.network}`);
+    expect(args).toContain("--env HTTPS_PROXY=http://nexus-egress:3128");
+    // Gone when the service stops.
+    await provider.shutdown();
+    expect(run.calls).toContain(`docker rm --force ${names.proxy}`);
+    expect(run.calls).toContain(`docker network rm ${names.network}`);
+  });
+
+  it("is not ready when the network cannot be made, and refuses a network that is not internal", async () => {
+    const context = path.join(dir, "job-image");
+    mkdirSync(context);
+    writeFileSync(path.join(context, "Dockerfile"), "FROM scratch\n");
+    const names = egressNames("m-1");
+    const base = {
+      "docker version --format {{.Server.Version}}": { stdout: "28.1.1" },
+      [`docker image inspect --format {{.Id}} ${imageTag(context)}`]: { stdout: "sha256:x" },
+    };
+    const failing = new DockerSandboxProvider({
+      machineId: "m-1",
+      contextDir: context,
+      env: {},
+      log: memoryLogger(),
+      run: fakeRunner(base),
+    });
+    expect((await failing.prepare(new AbortController().signal)).reason).toMatch(/isolated Docker network/);
+    const open = new DockerSandboxProvider({
+      machineId: "m-1",
+      contextDir: context,
+      env: {},
+      log: memoryLogger(),
+      run: fakeRunner({
+        ...base,
+        // Internal, but with a gateway on the host's side: jobs could reach this computer.
+        [`docker network inspect --format ${NETWORK_FORMAT} ${names.network}`]: { stdout: "true <no value>" },
+      }),
+    });
+    expect((await open.prepare(new AbortController().signal)).reason).toMatch(/not internal and isolated/);
+  });
+});
+
+describe("the changes sent for a pull request", () => {
+  const BASE = "a".repeat(40);
+
+  it("reads each changed file's content and mode, and lists deletions", () => {
+    const repo = path.join(dir, "repo");
+    mkdirSync(path.join(repo, "app"), { recursive: true });
+    writeFileSync(path.join(repo, "app", "auth.py"), "fixed\n");
+    writeFileSync(path.join(repo, "run.sh"), "#!/bin/sh\n");
+    chmodSync(path.join(repo, "run.sh"), 0o755);
+    writeFileSync(path.join(repo, "bin.dat"), Buffer.from([0, 255, 1]));
+    symlinkSync("app/auth.py", path.join(repo, "link"));
+    const read = readChanges(repo, BASE, [
+      { status: "M", path: "app/auth.py" },
+      { status: "A", path: "run.sh" },
+      { status: "A", path: "bin.dat" },
+      { status: "T", path: "link" },
+      { status: "D", path: "old.txt" },
     ]);
-    expect(parsePorcelain("")).toEqual([]);
-    expect(parsePorcelain(`?? ${"d/".repeat(300)}f\0`)[0]).toHaveLength(500);
+    expect(read).toEqual({
+      ok: true,
+      changes: {
+        base_commit: BASE,
+        files: [
+          { path: "app/auth.py", mode: "100644", content: Buffer.from("fixed\n").toString("base64") },
+          { path: "run.sh", mode: "100755", content: Buffer.from("#!/bin/sh\n").toString("base64") },
+          { path: "bin.dat", mode: "100644", content: "AP8B" },
+          { path: "link", mode: "120000", content: Buffer.from("app/auth.py").toString("base64") },
+          { path: "old.txt", deleted: true },
+        ],
+      },
+    });
+  });
+
+  it("never reads through a linked folder, outside the clone, or past the size limit", () => {
+    const repo = path.join(dir, "repo");
+    mkdirSync(repo);
+    mkdirSync(path.join(dir, "secret"));
+    writeFileSync(path.join(dir, "secret", "key"), "private");
+    symlinkSync(path.join(dir, "secret"), path.join(repo, "linked"));
+    expect(readChanges(repo, BASE, [{ status: "A", path: "linked/key" }])).toEqual({
+      ok: false,
+      note: "the changed file linked/key is behind a symbolic link",
+    });
+    for (const bad of ["../secret/key", ".git/config", "/etc/passwd", "a/./b"]) {
+      expect(isRepoPath(bad)).toBe(false);
+      expect(readChanges(repo, BASE, [{ status: "A", path: bad }]).ok).toBe(false);
+    }
+    writeFileSync(path.join(repo, "big"), Buffer.alloc(3 * 1024 * 1024 + 1));
+    const big = readChanges(repo, BASE, [{ status: "A", path: "big" }]);
+    expect(big.ok === false && big.note).toMatch(/larger than 3 MB/);
+    expect(readChanges(repo, "HEAD", [{ status: "D", path: "x" }]).ok).toBe(false);
+    expect(readChanges(repo, BASE, [])).toEqual({ ok: false, note: "the job changed no files" });
+    // A clone swapped for a link to somewhere else (the owner's home) is never read.
+    const swapped = path.join(dir, "swapped");
+    symlinkSync(path.join(dir, "secret"), swapped);
+    expect(readChanges(swapped, BASE, [{ status: "A", path: "key" }])).toEqual({
+      ok: false,
+      note: "the job's clone is not a folder",
+    });
+    // A note stays within what the CRM takes, however long the path.
+    const long = `${"d/".repeat(240)}f`;
+    const noted = readChanges(repo, BASE, [{ status: "A", path: long }]);
+    expect(noted.ok === false && noted.note.length).toBeLessThanOrEqual(300);
   });
 });
 

@@ -22,19 +22,21 @@ ACTIONS = (
     Action(
         "add",
         ("name",),
+        ("owner",),
         note="returns join_code, shown once: pass it to the machine service's join command, never store it; "
-        "single use, 30 min",
+        "single use, 30 min; owner: a bot_member id (admins)",
     ),
     Action("rename", ("machine_id", "name"), note="the owner"),
     Action("approve", ("machine_id",), note="the owner, after it joins"),
     Action("remove", ("machine_id",), destructive=True, note="the owner; for good"),
     Action("revoke", ("machine_id",), destructive=True, note="workspace admins"),
+    Action("audit", (), ("filter", "before"), read=True, note="workspace admins; coding audit trail, newest first"),
 )
 
 # Kept short: the whole listing has a size budget (tests/tools/test_conformance.py).
 FOOTER = (
     "state: pending -> awaiting_approval (joined; check hostname, then approve) -> active; revoked is final. "
-    "At most 20 per person; guests have none."
+    "At most 20 per person; guests have none. audit filter: job, machine, bot, question, settings, or e.g. job.started."
 )
 
 LEGACY: dict[str, str] = {}
@@ -56,8 +58,8 @@ class CodingMachines(BaseResource):
     def retrieve(self, workspace_slug: str, machine_id: str) -> Any:
         return self._get(f"{workspace_slug}/coding-machines/{machine_id}")
 
-    def create(self, workspace_slug: str, name: str) -> Any:
-        return self._post(f"{workspace_slug}/coding-machines", {"name": name})
+    def create(self, workspace_slug: str, name: str, owner: str = "") -> Any:
+        return self._post(f"{workspace_slug}/coding-machines", {"name": name, **({"owner": owner} if owner else {})})
 
     def rename(self, workspace_slug: str, machine_id: str, name: str) -> Any:
         return self._patch(f"{workspace_slug}/coding-machines/{machine_id}", {"name": name})
@@ -71,6 +73,9 @@ class CodingMachines(BaseResource):
     def revoke(self, workspace_slug: str, machine_id: str) -> Any:
         return self._post(f"{workspace_slug}/coding-machines/{machine_id}/revoke")
 
+    def audit(self, workspace_slug: str, params: dict[str, str]) -> Any:
+        return self._get(f"{workspace_slug}/coding-audit", params=params)
+
 
 def coding_machines(client: Any) -> CodingMachines:
     return CodingMachines(client.config)
@@ -83,16 +88,19 @@ def register(mcp: FastMCP) -> None:
         annotations=build_annotations(TITLE, ACTIONS),
     )
     def coding_machine(
-        action: Literal["list", "list_all", "get", "add", "rename", "approve", "remove", "revoke"],
+        action: Literal["list", "list_all", "get", "add", "rename", "approve", "remove", "revoke", "audit"],
         machine_id: str = "",
         name: str = "",
+        owner: str = "",
+        filter: str = "",
+        before: str = "",
     ) -> dict[str, Any] | list[dict[str, Any]] | str | None:
         name = name.strip()
         if action == "add":
             error = needs(action, name=name)
         elif action == "rename":
             error = needs(action, machine_id=machine_id, name=name)
-        elif action not in ("list", "list_all"):
+        elif action not in ("list", "list_all", "audit"):
             error = needs(action, machine_id=machine_id)
         else:
             error = None
@@ -105,8 +113,13 @@ def register(mcp: FastMCP) -> None:
                 return api.list(workspace_slug)
             if action == "list_all":
                 return api.list_all(workspace_slug)
+            if action == "audit":
+                params = {"before": before} if before else {}
+                if filter:
+                    params["action"] = filter
+                return api.audit(workspace_slug, params)
             if action == "add":
-                return api.create(workspace_slug, name)
+                return api.create(workspace_slug, name, owner) if owner else api.create(workspace_slug, name)
             if action == "get":
                 return api.retrieve(workspace_slug, machine_id)
             if action == "rename":

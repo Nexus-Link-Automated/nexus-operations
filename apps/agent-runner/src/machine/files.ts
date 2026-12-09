@@ -12,6 +12,7 @@ import {
   lstatSync,
   openSync,
   readdirSync,
+  readlinkSync,
   readSync,
   rmSync,
 } from "node:fs";
@@ -24,12 +25,14 @@ import path from "node:path";
  * never block, never read past a limit and never throw.
  */
 
-/** The file's text when it is a regular file of at most `maxBytes`; otherwise why not. */
-export function readRegularFile(
+/** The file's bytes when it is a regular file of at most `maxBytes`; otherwise why not. */
+export function readRegularBytes(
   file: string,
-  maxBytes: number
+  maxBytes: number,
+  /** When set, the opened file must be inside this (real) folder, whatever links were on the way. */
+  within?: string
 ):
-  | { readonly ok: true; readonly text: string }
+  | { readonly ok: true; readonly bytes: Buffer; readonly executable: boolean }
   | { readonly ok: false; readonly missing: boolean; readonly error: string } {
   let fd: number;
   try {
@@ -42,6 +45,9 @@ export function readRegularFile(
   try {
     const stat = fstatSync(fd);
     if (!stat.isFile()) return { ok: false, missing: false, error: "not a regular file" };
+    if (within !== undefined && !openedWithin(fd, within)) {
+      return { ok: false, missing: false, error: "outside the job's folder" };
+    }
     if (stat.size > maxBytes) return { ok: false, missing: false, error: "too large" };
     const buffer = Buffer.alloc(Math.min(stat.size, maxBytes));
     let read = 0;
@@ -50,12 +56,34 @@ export function readRegularFile(
       if (count === 0) break;
       read += count;
     }
-    return { ok: true, text: buffer.subarray(0, read).toString("utf8") };
+    return { ok: true, bytes: buffer.subarray(0, read), executable: (stat.mode & 0o111) !== 0 };
   } catch {
     return { ok: false, missing: false, error: "unreadable" };
   } finally {
     closeSync(fd);
   }
+}
+
+/** Where an open file really is (Linux `/proc/self/fd`); without `/proc` the caller's other checks stand alone. */
+function openedWithin(fd: number, folder: string): boolean {
+  let real: string;
+  try {
+    real = readlinkSync(`/proc/self/fd/${fd}`);
+  } catch {
+    return true;
+  }
+  return real.startsWith(folder.endsWith(path.sep) ? folder : `${folder}${path.sep}`);
+}
+
+/** The file's text when it is a regular file of at most `maxBytes`; otherwise why not. */
+export function readRegularFile(
+  file: string,
+  maxBytes: number
+):
+  | { readonly ok: true; readonly text: string }
+  | { readonly ok: false; readonly missing: boolean; readonly error: string } {
+  const read = readRegularBytes(file, maxBytes);
+  return read.ok ? { ok: true, text: read.bytes.toString("utf8") } : read;
 }
 
 /** Makes every folder under `dir` writable by its owner (never through a symlink), so it can be removed. */

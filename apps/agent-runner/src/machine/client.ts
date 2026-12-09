@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import type { JobChanges } from "./changes.ts";
 import type { About, Capabilities } from "./report.ts";
 import { MACHINE_VERSION } from "./version.ts";
 
@@ -16,6 +17,7 @@ import { MACHINE_VERSION } from "./version.ts";
 export const JOIN_PATH = "/api/v1/coding-machines/join/";
 export const HEARTBEAT_PATH = "/api/v1/coding-machines/heartbeat/";
 export const EVENTS_PATH = "/api/v1/coding-machines/jobs/events/";
+export const A2A_PATH = "/api/v1/coding-machines/a2a/";
 export const resultPath = (jobId: string) => `/api/v1/coding-machines/jobs/${encodeURIComponent(jobId)}/result/`;
 
 /** A request that has not answered after this long is given up and retried. */
@@ -62,6 +64,14 @@ export interface JobEventBatch {
 export interface EventsAnswer {
   /** Jobs that are no longer running on this machine: stop them. */
   readonly ended: readonly string[];
+}
+
+/** What the machine sends when a job ends: its result, and the files it changed for the pull request. */
+export interface ResultBody {
+  readonly result: Record<string, unknown>;
+  readonly changes?: JobChanges;
+  /** Why changed files are not sent (too large, ...): the CRM says it on the work item. */
+  readonly changes_note?: string;
 }
 
 export interface ResultAnswer {
@@ -160,8 +170,8 @@ export class CrmClient {
     return { kind: "ok", value: { ended: strings(result.value.ended) } };
   }
 
-  async result(key: string, jobId: string, body: unknown, signal?: AbortSignal): Promise<CrmResult<ResultAnswer>> {
-    const result = await this.#post(resultPath(jobId), { result: body }, key, signal);
+  async result(key: string, jobId: string, body: ResultBody, signal?: AbortSignal): Promise<CrmResult<ResultAnswer>> {
+    const result = await this.#post(resultPath(jobId), body, key, signal);
     if (result.kind !== "ok") return result;
     const answer = result.value;
     return {
@@ -172,6 +182,15 @@ export class CrmClient {
         changed: answer.changed === true,
       },
     };
+  }
+
+  /** One A2A JSON-RPC request to the CRM agent (`apps/api/plane/coding/a2a.py`); the answer is the JSON-RPC response. */
+  async a2a(
+    key: string,
+    request: Record<string, unknown>,
+    signal?: AbortSignal
+  ): Promise<CrmResult<Record<string, unknown>>> {
+    return this.#post(A2A_PATH, request, key, signal);
   }
 
   async #post(

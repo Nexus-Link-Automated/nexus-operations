@@ -31,6 +31,11 @@ ACTIONS = (
         ("agent", "machine"),
         note="only a cancelled or job_error job; starts a new job",
     ),
+    Action(
+        "answer",
+        ("project_id", "workitem_id", "job_id", "text"),
+        note="a needs_input job's open question",
+    ),
     Action("settings_get", ("project_id",), read=True),
     Action(
         "settings_update",
@@ -38,6 +43,7 @@ ACTIONS = (
         ("enabled", "repo_url", "default_branch", "ready_state_id", "failed_state_id", "in_review_state_id"),
         note="project admins; only what you pass changes",
     ),
+    Action("repository", ("project_id",), read=True, note="can jobs open pull requests"),
 )
 
 FOOTER = (
@@ -86,11 +92,19 @@ class CodingJobs(BaseResource):
     ) -> Any:
         return self._post(f"{self._jobs(workspace_slug, project_id, work_item_id)}/{job_id}/retry", data)
 
+    def answer(
+        self, workspace_slug: str, project_id: str, work_item_id: str, job_id: str, data: Mapping[str, Any]
+    ) -> Any:
+        return self._post(f"{self._jobs(workspace_slug, project_id, work_item_id)}/{job_id}/answer", data)
+
     def get_settings(self, workspace_slug: str, project_id: str) -> Any:
         return self._get(f"{workspace_slug}/projects/{project_id}/coding-settings")
 
     def update_settings(self, workspace_slug: str, project_id: str, data: Mapping[str, Any]) -> Any:
         return self._patch(f"{workspace_slug}/projects/{project_id}/coding-settings", data)
+
+    def repository(self, workspace_slug: str, project_id: str) -> Any:
+        return self._get(f"{workspace_slug}/projects/{project_id}/coding-settings/repository")
 
 
 def coding_jobs(client: Any) -> CodingJobs:
@@ -130,7 +144,18 @@ def register(mcp: FastMCP) -> None:
         annotations=build_annotations(TITLE, ACTIONS),
     )
     def coding_job(
-        action: Literal["list", "get", "events", "start", "cancel", "retry", "settings_get", "settings_update"],
+        action: Literal[
+            "list",
+            "get",
+            "events",
+            "start",
+            "cancel",
+            "retry",
+            "answer",
+            "settings_get",
+            "settings_update",
+            "repository",
+        ],
         project_id: str = "",
         workitem_id: str = "",
         job_id: str = "",
@@ -145,6 +170,7 @@ def register(mcp: FastMCP) -> None:
         ready_state_id: str = "",
         failed_state_id: str = "",
         in_review_state_id: str = "",
+        text: str = "",
         cursor: str = "",
         per_page: int = 0,
         after: int = 0,
@@ -162,6 +188,8 @@ def register(mcp: FastMCP) -> None:
         try:
             if action == "settings_get":
                 return api.get_settings(workspace_slug, project_id)
+            if action == "repository":
+                return api.repository(workspace_slug, project_id)
             if action == "settings_update":
                 data: dict[str, Any] = {}
                 if enabled is not None:
@@ -201,6 +229,10 @@ def register(mcp: FastMCP) -> None:
                 return api.events(workspace_slug, project_id, workitem_id, job_id, params)
             if action == "cancel":
                 return api.cancel(workspace_slug, project_id, workitem_id, job_id)
+            if action == "answer":
+                if error := needs(action, text=text):
+                    return error
+                return api.answer(workspace_slug, project_id, workitem_id, job_id, {"text": text})
             data = {"agent": agent} if agent else {}
             return api.retry(workspace_slug, project_id, workitem_id, job_id, {**data, **_machine(machine)})
         except HttpError as exc:
