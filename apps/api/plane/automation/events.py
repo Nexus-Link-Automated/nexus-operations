@@ -114,14 +114,16 @@ def build_work_item_event(type, activities, issue_id, project_id, workspace_id, 
         except ValueError:
             data = {}
         comment_id = _str(data.get("id"))
-        if not comment_id:
-            created = [a for a in activities if a.field == "comment" and a.issue_comment_id]
-            comment_id = _str(created[0].issue_comment_id) if created else None
-        if not comment_id:
+        created = [a for a in activities if a.field == "comment"]
+        if not comment_id and created and created[0].issue_comment_id:
+            comment_id = _str(created[0].issue_comment_id)
+        # The public API's comment POST sends no id: the activity it saved names the change instead.
+        event_id = f"comment:{comment_id}" if comment_id else (f"activity:{created[0].pk}" if created else None)
+        if not event_id:
             return None
         return {
             **base,
-            "id": f"comment:{comment_id}",
+            "id": event_id,
             "kind": COMMENT_CREATED,
             "changes": [],
             "comment": {"id": comment_id, "text": _plain(data.get("comment_html", ""))},
@@ -134,7 +136,8 @@ def listening(kind: str, workspace_id, project_id=None) -> bool:
     from django.db.models import Q
 
     from plane.automation.models import AutomationRule
-    from plane.automation.triggers import TRIGGERS
+    from plane.automation import triggers  # noqa: F401  (registers the trigger types)
+    from plane.automation.registry import TRIGGERS
 
     trigger_types = [key for key, trigger in TRIGGERS.items() if kind in trigger.events]
     scope = Q(project__isnull=True)
