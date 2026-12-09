@@ -8,6 +8,7 @@ Search, sort, property and work item filters on the customer list; turning a req
 property option; and the session routes under /api/ that mirror /api/v1/.
 """
 
+import json
 from unittest import mock
 from uuid import uuid4
 
@@ -466,3 +467,93 @@ class TestWebAppRoutes:
             mock.patch("plane.nexus.views.customer.model_activity"),
         ):
             assert bot.post(url, {"project_id": str(project.id)}, format="json").status_code == 201
+
+
+@pytest.mark.contract
+class TestReviewFindings:
+    """Gaps found in review of the Customers screens' API additions."""
+
+    def test_create_without_upsert_never_overwrites_an_existing_customer(
+        self, client, create_user, workspace, ws_url, app_url
+    ):
+        acme = Customer.objects.create(workspace=workspace, name="Acme", email="keep@acme.test")
+        for api, url in ((client, ws_url("customers/")), (_browser(create_user), app_url("customers/"))):
+            res = api.post(f"{url}?upsert=false", {"name": "ACME", "email": "new@acme.test"}, format="json")
+            assert res.status_code == 400 and res.data["code"] == "CUSTOMER_NAME_EXISTS", res.data
+        acme.refresh_from_db()
+        assert acme.email == "keep@acme.test"
+        Customer.objects.filter(pk=acme.pk).update(external_source="crm", external_id="1")
+        res = client.post(
+            f"{ws_url('customers/')}?upsert=false",
+            {"name": "Other", "external_source": "crm", "external_id": "1"},
+            format="json",
+        )
+        assert res.status_code == 400 and res.data["code"] == "CUSTOMER_EXTERNAL_ID_EXISTS"
+        assert Customer.objects.count() == 1
+        # A new name is created; the default (plane-sdk) behaviour still upserts.
+        assert client.post(f"{ws_url('customers/')}?upsert=false", {"name": "Beta"}, format="json").status_code == 201
+        res = client.post(ws_url("customers/"), {"name": "acme", "email": "new@acme.test"}, format="json")
+        assert res.status_code == 200 and str(res.data["id"]) == str(acme.id)
+
+    def test_work_item_filter_lists_the_customers_of_an_archived_work_item(
+        self, client, make_user, ws_url, workspace, project, customers
+    ):
+        item = make_issue(project, "Shipped")
+        CustomerWorkItem.objects.create(workspace=workspace, customer=customers[0], issue=item)
+        Issue.objects.filter(pk=item.pk).update(archived_at=timezone.now())
+        assert ids(client.get(ws_url("customers/"), {"work_item_id": str(item.id)})) == [str(customers[0].id)]
+        # Still only for those who can view it.
+        _, project_guest = make_user(MEMBER, workspace=workspace, project=project, project_role=GUEST)
+        assert ids(project_guest.get(ws_url("customers/"), {"work_item_id": str(item.id)})) == []
+        # And an archived work item cannot be linked.
+        res = client.post(ws_url(f"customers/{customers[1].id}/issues/"), {"issue_ids": [str(item.id)]}, format="json")
+        assert res.status_code == 400
+
+    def test_unlink_needs_a_work_item_the_caller_can_view(self, client, make_user, ws_url, workspace, project):
+        customer = Customer.objects.create(workspace=workspace, name="Acme")
+        hidden = make_issue(project, "Not theirs")
+        CustomerWorkItem.objects.create(workspace=workspace, customer=customer, issue=hidden)
+        _, project_guest = make_user(MEMBER, workspace=workspace, project=project, project_role=GUEST)
+        _, not_in_project = make_user(MEMBER, workspace=workspace)
+        url = ws_url(f"customers/{customer.id}/issues/{hidden.id}/")
+        for api in (project_guest, not_in_project):
+            res = api.delete(url)
+            assert res.status_code == 404 and res.data["code"] == "LINK_NOT_FOUND"
+        assert CustomerWorkItem.objects.filter(customer=customer, issue=hidden).exists()
+        assert client.delete(url).status_code == 204
+
+    def test_convert_rejects_a_non_string_name(self, client, ws_url, project, customer_request, activity):
+        url = convert_url(ws_url, customer_request)
+        for body in ({"name": 123}, {"name": ["x"]}, {"description_html": {"a": 1}}):
+            res = client.post(url, {"project_id": str(project.id), **body}, format="json")
+            assert res.status_code == 400, (body, res.status_code)
+        assert not Issue.objects.filter(project=project).exists()
+
+    def test_convert_records_the_assignees_as_the_web_create_does(
+        self, client, ws_url, project, create_user, customer_request, activity, django_capture_on_commit_callbacks
+    ):
+        with django_capture_on_commit_callbacks(execute=True):
+            res = client.post(
+                convert_url(ws_url, customer_request),
+                {"project_id": str(project.id), "assignee_ids": [str(create_user.id)]},
+                format="json",
+            )
+        assert res.status_code == 201, res.data
+        issue_activity, _ = activity
+        requested = json.loads(issue_activity.delay.call_args.kwargs["requested_data"])
+        assert requested["assignee_ids"] == [str(create_user.id)]
+
+    def test_property_filter_values_must_fit_the_type(self, client, ws_url, workspace, customers):
+        vip = CustomerProperty.objects.create(
+            workspace=workspace, name="vip", display_name="VIP", property_type="BOOLEAN"
+        )
+        tier = CustomerProperty.objects.create(
+            workspace=workspace, name="tier", display_name="Tier", property_type="OPTION"
+        )
+        gold = CustomerPropertyOption.objects.create(workspace=workspace, property=tier, name="Gold")
+        value(workspace, customers[0], tier, str(gold.id), gold)
+        for bad in (f"{vip.id}:yes", f"{tier.id}:Gold"):
+            assert client.get(ws_url("customers/"), {"property_filter": bad}).status_code == 400, bad
+        # An option id in any case.
+        res = client.get(ws_url("customers/"), {"property_filter": f"{tier.id}:{str(gold.id).upper()}"})
+        assert ids(res) == [str(customers[0].id)]

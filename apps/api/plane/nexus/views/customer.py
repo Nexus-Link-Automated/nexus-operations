@@ -106,6 +106,13 @@ class CustomerBaseView(NexusAPIView):
             id__in=Issue.objects.filter(visible_issue_q(self.request.user)).values("id"),
         )
 
+    def viewable_issues(self):
+        """Every work item in this workspace the requesting user can view, archived ones and their projects' included
+        (`visible_issues` is only the live ones, which links may be made to)."""
+        return Issue.objects.filter(workspace__slug=self.workspace_slug).filter(
+            id__in=Issue.objects.filter(visible_issue_q(self.request.user)).values("id")
+        )
+
     def resolve_issues(self, raw):
         """(issue ids, error) for a list of work item ids; every id must be a visible work item."""
         ids = _uuid_list(raw)
@@ -178,8 +185,10 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
         if work_item_id:
             if _uuid_list([work_item_id]) is None:
                 return self.error("work_item_id must be a UUID.")
+            # Any work item the caller can view, archived ones included: the archived work item's page lists its
+            # customers too (read-only). Only live work items can be linked.
             links = CustomerWorkItem.objects.filter(
-                issue_id=work_item_id, issue_id__in=self.visible_issues().filter(pk=work_item_id).values("id")
+                issue_id=work_item_id, issue_id__in=self.viewable_issues().filter(pk=work_item_id).values("id")
             )
             queryset = queryset.filter(pk__in=links.values("customer_id"))
 
@@ -226,7 +235,14 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
                 if prop.property_type in ("TEXT", "URL", "EMAIL"):
                     match |= Q(value__icontains=value)
                 elif prop.property_type == "BOOLEAN":
+                    if value.lower() not in ("true", "false"):
+                        return queryset, f"Customer property {prop_id} is yes/no: filter it by true or false."
                     match |= Q(value="True" if value.lower() == "true" else "False")
+                elif prop.property_type == "OPTION":
+                    option_ids = _uuid_list([value])
+                    if option_ids is None:
+                        return queryset, f"Customer property {prop_id} is an option: filter it by an option id."
+                    match |= Q(value=option_ids[0])
                 else:
                     match |= Q(value=value)
             held = CustomerPropertyValue.objects.filter(property=prop).filter(match)
@@ -234,7 +250,11 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
         return queryset, None
 
     def post(self, request, slug):
-        """Upsert: match on external_source + external_id, else on name; create only when neither matches."""
+        """Upsert: match on external_source + external_id, else on name; create only when neither matches.
+
+        `?upsert=false` only creates: a match is refused (CUSTOMER_NAME_EXISTS / CUSTOMER_EXTERNAL_ID_EXISTS) instead
+        of updated, so an "add customer" form never overwrites an existing customer that has the same name.
+        """
         workspace = self.get_workspace()
         if not isinstance(request.data, dict):
             return self.error("Send a JSON object.")
@@ -242,13 +262,21 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
         name = (data.get("name") or "").strip() if isinstance(data.get("name"), str) else ""
         if not name:
             return self.error("name is required.")
+        upsert = request.GET.get("upsert", "true").lower() != "false"
 
         existing = None
         source, external_id = data.get("external_source"), data.get("external_id")
         if source and external_id:
             existing = self.customers().filter(external_source=source, external_id=external_id).first()
+            if existing is not None and not upsert:
+                return self.error(
+                    "A customer with this external_source and external_id already exists.",
+                    "CUSTOMER_EXTERNAL_ID_EXISTS",
+                )
         if existing is None:
             existing = self.customers().filter(name__iexact=name).first()
+            if existing is not None and not upsert:
+                return self.error("A customer with this name already exists.", "CUSTOMER_NAME_EXISTS")
 
         serializer = CustomerSerializer(
             existing, data=data, partial=existing is not None, context={"workspace_id": workspace.id}
@@ -385,7 +413,10 @@ class CustomerWorkItemDetailAPIEndpoint(CustomerWorkItemAPIEndpoint):
     def delete(self, request, slug, customer_id, issue_id):
         """Unlink a work item: only the link made via customer_request_id when given, else every link."""
         customer = self.get_customer(customer_id)
-        links = CustomerWorkItem.objects.filter(customer=customer, issue_id=issue_id)
+        # A work item the caller cannot view is treated as not linked, as the link endpoints and lists treat it.
+        links = CustomerWorkItem.objects.filter(
+            customer=customer, issue_id=issue_id, issue_id__in=self.viewable_issues().filter(pk=issue_id).values("id")
+        )
         customer_request = self.get_request(customer)
         if customer_request is not None:
             links = links.filter(customer_request=customer_request)
@@ -496,6 +527,9 @@ class CustomerRequestConvertAPIEndpoint(CustomerRequestBaseView):
                 status.HTTP_403_FORBIDDEN,
             )
 
+        for key in ("name", "description_html"):
+            if body.get(key) is not None and not isinstance(body[key], str):
+                return self.error(f"{key} must be a string.")
         data = {
             "name": (body.get("name") or "").strip() or customer_request.name,
             "description_html": body.get("description_html") or customer_request.description_html or "<p></p>",
@@ -531,9 +565,11 @@ class CustomerRequestConvertAPIEndpoint(CustomerRequestBaseView):
     def record_created(request, issue, data):
         """The activity and webhook events the public work item create sends."""
         origin = base_host(request=request, is_app=True)
+        # `assignee_ids` as the web app's create sends it, so the assignees get their activity and notifications.
+        activity_data = {**data, "assignee_ids": [str(pk) for pk in issue.assignees.values_list("id", flat=True)]}
         issue_activity.delay(
             type="issue.activity.created",
-            requested_data=json.dumps(data, cls=DjangoJSONEncoder),
+            requested_data=json.dumps(activity_data, cls=DjangoJSONEncoder),
             actor_id=str(request.user.id),
             issue_id=str(issue.id),
             project_id=str(issue.project_id),
