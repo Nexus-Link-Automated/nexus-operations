@@ -11,12 +11,14 @@ on:
     paths:
       - "apps/web/**"
       - "apps/api/**"
-      - "apps/live/**"
       - "apps/chat-gateway/**"
       - "packages/**"
       - "e2e/**"
+      - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - "turbo.json"
+      - ".node-version"
       - ".github/workflows/e2e.yml"
 
 concurrency:
@@ -107,8 +109,15 @@ jobs:
           restore-keys: |
             turbo-e2e-web-${{ runner.os }}-
 
-      # The production bundle, with every base URL empty: the app calls its own origin.
+      # The production bundle, built with apps/web/Dockerfile.web's defaults: every base URL empty
+      # (the app calls its own origin) and the same base paths.
       - name: Build the web app
+        env:
+          VITE_ADMIN_BASE_PATH: /god-mode
+          VITE_LIVE_BASE_PATH: /live
+          VITE_SPACE_BASE_PATH: /spaces
+          VITE_AGENT_BRIDGE_BASE_PATH: /agents
+          VITE_CHAT_GATEWAY_BASE_PATH: /chat
         run: pnpm turbo run build --filter=web
 
       - name: Cache Playwright browsers

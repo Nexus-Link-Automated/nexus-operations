@@ -4,7 +4,8 @@ Playwright specs that drive the web app in a real Chromium against a real, seede
 the Django API and Celery worker (production image), the chat gateway, Postgres, Valkey,
 RabbitMQ and MinIO, all behind one Caddy proxy that also serves the web app's production
 bundle. CI runs them on every pull request that touches the web app, the API, the chat
-gateway, the live server or a shared package (`.github/workflows/e2e.yml`).
+gateway, a shared package or the workspace setup (`.github/workflows/e2e.yml`). Add a path
+there when the stack gains a service (the live server, for instance).
 
 ```
 e2e/
@@ -25,10 +26,12 @@ You need Docker with Compose v2, Node (see `.node-version`) with Corepack, and a
 free memory: the web build alone takes 4 to 6 GB, and the stack about 2 GB.
 
 ```bash
-# 1. Dependencies and the web bundle (every base URL empty: the app calls its own origin)
+# 1. Dependencies and the web bundle (every base URL empty: the app calls its own origin;
+#    the base paths are Dockerfile.web's, as in CI)
 corepack enable pnpm
 pnpm install --filter=web... --filter=e2e...
-NODE_OPTIONS=--max-old-space-size=6144 pnpm turbo run build --filter=web
+VITE_ADMIN_BASE_PATH=/god-mode VITE_LIVE_BASE_PATH=/live VITE_SPACE_BASE_PATH=/spaces \
+  NODE_OPTIONS=--max-old-space-size=6144 pnpm turbo run build --filter=web
 
 # 2. Chromium for Playwright
 (cd e2e && pnpm exec playwright install --with-deps chromium)
