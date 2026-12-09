@@ -44,6 +44,15 @@ count_upload_objects() {
   fi
 }
 
+# Exits with a clear message when a command the scripts need is missing, such as jq on
+# a server set up before the scripts needed it (bootstrap.sh installs it).
+require_commands() {
+  local cmd
+  for cmd in "$@"; do
+    command -v "$cmd" >/dev/null 2>&1 || { echo "$(basename "$0") needs $cmd, which is not installed." >&2; exit 1; }
+  done
+}
+
 now_iso() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 
 # Writes a file so that a reader sees either the old content or the new, never part.

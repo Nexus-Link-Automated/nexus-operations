@@ -64,6 +64,7 @@ set +a
 
 # shellcheck source-path=SCRIPTDIR source=backup-lib.sh
 . "$here/backup-lib.sh"
+require_commands docker jq flock
 
 backup_dir="${BACKUP_DIR:-}"
 remote="${BACKUP_REMOTE:-}"
@@ -189,6 +190,11 @@ finish() {
   fi
 }
 trap finish EXIT
+# bash runs the EXIT trap on a fatal signal too, but with $? still 0, so a run that
+# systemd stops (TimeoutStartSec, shutdown) would not be reported as failed.
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 if [ -n "$remote" ]; then
   # These backups include every secret in .env, so plain storage is not acceptable.
@@ -373,13 +379,16 @@ chmod 600 "$stage/SHA256SUMS"
 
 # --- Keep it ----------------------------------------------------------------------
 if [ -n "$backup_dir" ]; then
-  # A rename within one filesystem: the backup appears complete or not at all.
+  # A rename within one filesystem: the backup appears complete or not at all. The
+  # files reach the disk first, so a crash cannot leave a "complete" backup of empty files.
   step="storing the backup"
+  sync "$stage" "$stage"/*
   mv -T "$stage" "$backup_dir/$stamp"
   stage=""
   final="$backup_dir/$stamp"
   ln -sfn "$stamp" "$backup_dir/.latest.tmp"
   mv -T "$backup_dir/.latest.tmp" "$backup_dir/latest"
+  sync "$backup_dir"
   echo "Backup $stamp written to $final"
 fi
 source_dir="${final:-$stage}"
@@ -411,6 +420,9 @@ rotate_local() {
   pick "$keep_daily" day
   pick "$keep_weekly" week
   pick "$keep_monthly" month
+  # The backup this run wrote is never removed, even when the clock was behind the
+  # names of older backups.
+  keep[$stamp]=1
   for name in "${names[@]}"; do
     if [ -z "${keep[$name]:-}" ]; then
       rm -rf "${backup_dir:?}/$name"
@@ -441,7 +453,9 @@ fi
 
 if [ -n "$post_hook" ]; then
   step="running BACKUP_POST_HOOK"
-  "$post_hook" "$final"
+  # Without the lock's descriptor: a hook that leaves a process running in the
+  # background must not keep every later backup from starting.
+  "$post_hook" "$final" 9>&-
 fi
 
 if [ "$workspaces_oversized" -eq 1 ]; then

@@ -36,6 +36,7 @@ suffix="$$$RANDOM"
 test_db="backup_e2e_$suffix"
 test_bucket="backup-e2e-$suffix"
 volume_project="nexus-backup-e2e-$suffix"
+other_verify="backup-e2e-other-verify-$suffix"
 work="$(mktemp -d)"
 holder=""
 cleanup() {
@@ -45,6 +46,7 @@ cleanup() {
   if [ -f "$work/volume-compose.yml" ]; then
     docker compose -p "$volume_project" -f "$work/volume-compose.yml" down -v >/dev/null 2>&1 || true
   fi
+  docker rm -f -v "$other_verify" >/dev/null 2>&1 || true
   docker ps -aq --filter label=nexus-ops.restore-verify=1 --filter "name=nexus-ops-restore-verify" \
     | while read -r id; do docker rm -f -v "$id" >/dev/null 2>&1 || true; done
   rm -rf "$work"
@@ -95,7 +97,7 @@ backup() { "$vps/backup.sh" >"$work/out" 2>&1; }
 verify() { "$vps/restore.sh" verify "$@" >"$work/out" 2>&1; }
 field() { jq -r "$1" "$BACKUP_DIR/status.json"; }
 names() { (cd "$BACKUP_DIR" && find . -mindepth 1 -maxdepth 1 -type d -name '2*' | sed 's#^\./##' | sort | tr '\n' ' '); }
-no_scratch_left() { [ -z "$(docker ps -aq --filter label=nexus-ops.restore-verify=1)" ]; }
+no_scratch_left() { [ -z "$(docker ps -aq --filter label=nexus-ops.restore-verify=1 --filter name=nexus-ops-restore-verify)" ]; }
 
 if BACKUP_STAMP=20260101T033000Z backup; then
   dir="$BACKUP_DIR/20260101T033000Z"
@@ -120,11 +122,39 @@ else
   fail "the test stack backup failed: $(cat "$work/out")"
 fi
 
+# The throwaway database of another backup setup on this host (its own lock), which
+# this verify must leave alone.
+docker create --name "$other_verify" --label nexus-ops.restore-verify=1 \
+  --label nexus-ops.restore-verify.lock=/elsewhere/.lock alpine:3.22 true >/dev/null
 if verify latest && grep -q 'row counts of 5 tables match' "$work/out" \
   && [ "$(jq -r '.status, .backup' "$BACKUP_DIR/verify-status.json" | tr '\n' ' ')" = "ok 20260101T033000Z " ] && no_scratch_left; then
   pass "restore-verify restores the newest backup, matches the row counts and removes its container"
 else
   fail "restore-verify failed: $(cat "$work/out")"
+fi
+if [ -n "$(docker ps -aq --filter "name=^$other_verify\$")" ]; then
+  pass "restore-verify leaves the throwaway database of another backup setup alone"
+else
+  fail "restore-verify removed another setup's throwaway database"
+fi
+docker rm -f -v "$other_verify" >/dev/null 2>&1 || true
+
+# systemd stops a verify with SIGTERM to all its processes.
+setsid "$vps/restore.sh" verify 20260101T033000Z >"$work/out" 2>&1 &
+run=$!
+for _ in $(seq 1 300); do
+  [ -z "$(docker ps -q --filter label=nexus-ops.restore-verify=1 --filter name=nexus-ops-restore-verify)" ] || break
+  sleep 0.1
+done
+sleep 1
+kill -TERM -- "-$run" 2>/dev/null || true
+term_status=0
+wait "$run" || term_status=$?
+if [ "$term_status" -eq 143 ] && no_scratch_left \
+  && [ "$(jq -r '.status, .exit_code' "$BACKUP_DIR/verify-status.json" | tr '\n' ' ')" = "failed 143 " ]; then
+  pass "a verify stopped with SIGTERM removes its container and reports the failure"
+else
+  fail "a verify stopped with SIGTERM (exit $term_status): $(cat "$BACKUP_DIR/verify-status.json") $(docker ps -a --filter label=nexus-ops.restore-verify=1)"
 fi
 
 # A backup whose manifest disagrees with its dump, with checksums that still match.

@@ -29,6 +29,7 @@ set +a
 
 # shellcheck source-path=SCRIPTDIR source=backup-lib.sh
 . "$here/backup-lib.sh"
+require_commands docker jq flock
 
 backup_dir="${BACKUP_DIR:-}"
 remote="${BACKUP_REMOTE:-}"
@@ -78,21 +79,24 @@ case "$action" in
   *) usage ;;
 esac
 backup="${backup%/}"
-if [ "$backup" = "latest" ]; then
-  backup="$(list_backups | tail -n 1)"
-  backup="${backup%/}"
-  [ -n "$backup" ] || { echo "There are no finished backups." >&2; exit 1; }
-fi
-case "$backup" in */* | .*) echo "Not a backup name: $backup" >&2; exit 1 ;; esac
 
 # Waits for a backup that is running, then keeps backup.sh from starting (and rotating
-# this backup away) until this is done.
+# this backup away) until this is done. Taken before latest is looked up, so a backup
+# that finishes meanwhile is the one verified, and its rotation cannot remove the
+# backup chosen here.
 install -d -m 700 "$work_root"
 exec 9>"$work_root/.lock"
 if ! flock -w "${BACKUP_LOCK_WAIT_SECONDS:-1800}" 9; then
   echo "Another backup, verify or restore still holds $work_root/.lock." >&2
   exit 75
 fi
+
+if [ "$backup" = "latest" ]; then
+  backup="$(list_backups | tail -n 1)"
+  backup="${backup%/}"
+  [ -n "$backup" ] || { echo "There are no finished backups." >&2; exit 1; }
+fi
+case "$backup" in */* | .*) echo "Not a backup name: $backup" >&2; exit 1 ;; esac
 
 started_at="$(now_iso)"
 step="starting"
@@ -116,6 +120,11 @@ cleanup() {
   fi
 }
 trap cleanup EXIT
+# bash runs the EXIT trap on a fatal signal too, but with $? still 0, so a verify that
+# systemd stops would not be reported as failed.
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 die() {
   error="$*"
@@ -171,12 +180,17 @@ if [ "$action" = "verify" ]; then
   [ -n "$postgres_image" ] || [ "$has_manifest" -eq 0 ] || postgres_image="$(jq -r '.postgres.image // empty' "$manifest")"
   [ -n "$postgres_image" ] || postgres_image="$(compose config --images "$db_service")"
   [ -n "$postgres_image" ] || die "Could not tell which Postgres image to verify with; set BACKUP_VERIFY_IMAGE."
-  # The lock is held, so a throwaway database still here was left by a run that was killed.
-  docker ps -aq --filter label=nexus-ops.restore-verify=1 | while read -r id; do docker rm -f -v "$id" >/dev/null; done
-  # No network: nothing can reach it, and it reaches nothing.
+  # The lock is held, so a throwaway database of this lock's still here was left by a
+  # run that was killed. Another backup setup on this host (its own BACKUP_DIR, so its
+  # own lock) may be verifying right now: its containers carry another lock label.
+  lock_label="nexus-ops.restore-verify.lock=$work_root/.lock"
+  docker ps -aq --filter label=nexus-ops.restore-verify=1 --filter "label=$lock_label" \
+    | while read -r id; do docker rm -f -v "$id" >/dev/null; done
+  # No network: nothing can reach it, and it reaches nothing. One CPU, so index builds
+  # in parallel workers cannot crowd out the live stack.
   scratch_container="nexus-ops-restore-verify-$$"
-  docker run -d --name "$scratch_container" --network none --memory "${BACKUP_VERIFY_MEMORY:-1g}" \
-    --label nexus-ops.restore-verify=1 \
+  docker run -d --name "$scratch_container" --network none --memory "${BACKUP_VERIFY_MEMORY:-1g}" --cpus 1 \
+    --label nexus-ops.restore-verify=1 --label "$lock_label" \
     -e POSTGRES_USER=plane -e POSTGRES_PASSWORD=verify -e POSTGRES_DB=plane \
     "$postgres_image" >/dev/null
   wait_for_postgres docker exec "$scratch_container"

@@ -34,7 +34,11 @@ if [ "$1" = "compose" ]; then
     exec)
       case "$*" in
         *'exec psql'*) "$STUB_HELPERS/fake-psql" ;;
-        *pg_dump*) [ -z "${STUB_DUMP_FAIL:-}" ] || exit 3; printf 'PGDMP stub dump' ;;
+        *pg_dump*)
+          [ -z "${STUB_DUMP_FAIL:-}" ] || exit 3
+          [ -z "${STUB_DUMP_SLEEP:-}" ] || sleep "$STUB_DUMP_SLEEP"
+          printf 'PGDMP stub dump'
+          ;;
         *AGENT_WORKSPACES_ROOT*) valid_archive ;;
       esac
       ;;
@@ -190,15 +194,31 @@ else
 fi
 rm -f "$work/calls"
 
+# systemd stops a run with SIGTERM to all its processes (TimeoutStartSec, shutdown).
+rm -f "$BACKUP_DIR/status.json"
+STUB_DUMP_SLEEP=20 BACKUP_STAMP=20300101T000005Z setsid "$vps/backup.sh" >"$work/out" 2>&1 &
+run=$!
+for _ in $(seq 1 100); do grep -q pg_dump "$work/calls" 2>/dev/null && break; sleep 0.1; done
+kill -TERM -- "-$run"
+term_status=0
+wait "$run" || term_status=$?
+if [ "$term_status" -eq 143 ] && [ "$(field .status)" = failed ] && [ "$(field .failed_step)" = "dumping Postgres" ] \
+  && [ "$(field .exit_code)" = 143 ] && [ "$(names)" = "$before" ] && [ -z "$(find "$BACKUP_DIR" -name '.incomplete-*')" ]; then
+  pass "a run stopped with SIGTERM is reported as failed, and keeps nothing"
+else
+  fail "a run stopped with SIGTERM was not reported (exit $term_status): $(cat "$BACKUP_DIR/status.json" 2>&1)"
+fi
+rm -f "$work/calls"
+
 # --- The lock -----------------------------------------------------------------------
-status_before="$(sha256sum "$BACKUP_DIR/status.json")"
+status_before="$(sha256sum "$BACKUP_DIR/status.json" 2>/dev/null || true)"
 # The sleep itself holds the lock, so killing it frees the lock.
 bash -c 'exec 8>"$1" && flock 8 && exec sleep 30' sh "$BACKUP_DIR/.lock" &
 holder=$!
 for _ in $(seq 1 50); do flock -n "$BACKUP_DIR/.lock" true || break; sleep 0.1; done
 lock_status=0
 BACKUP_STAMP=20300101T000004Z backup || lock_status=$?
-if [ "$lock_status" -eq 75 ] && [ "$(names)" = "$before" ] && [ "$(sha256sum "$BACKUP_DIR/status.json")" = "$status_before" ] \
+if [ "$lock_status" -eq 75 ] && [ "$(names)" = "$before" ] && [ "$(sha256sum "$BACKUP_DIR/status.json" 2>/dev/null || true)" = "$status_before" ] \
   && grep -q 'Another backup' "$work/out"; then
   pass "a second run exits 75 while the lock is held, and leaves the status alone"
 else
@@ -218,6 +238,28 @@ if backup; then
   pass "a run starts once the lock is free"
 else
   fail "a run failed after the lock was freed: $(cat "$work/out")"
+fi
+
+# A verify that waits for a running backup checks the backup that run makes, which
+# may also have rotated away the one that was newest when the verify started.
+reset
+fake_backup 20260101T033000Z
+bash -c 'exec 8>"$1" && flock 8 && exec sleep 30' sh "$BACKUP_DIR/.lock" &
+holder=$!
+for _ in $(seq 1 50); do flock -n "$BACKUP_DIR/.lock" true || break; sleep 0.1; done
+BACKUP_LOCK_WAIT_SECONDS=20 "$vps/restore.sh" verify >"$work/out" 2>&1 &
+waiting=$!
+for _ in $(seq 1 100); do [ "$(readlink "/proc/$waiting/fd/9" 2>/dev/null)" = "$BACKUP_DIR/.lock" ] && break; sleep 0.1; done
+fake_backup 20260102T033000Z
+rm -rf "$BACKUP_DIR/20260101T033000Z"
+kill "$holder"
+wait "$holder" 2>/dev/null || true
+holder=""
+wait "$waiting" || true
+if [ "$(jq -r .backup "$BACKUP_DIR/verify-status.json")" = 20260102T033000Z ]; then
+  pass "restore.sh looks up latest only once it holds the lock"
+else
+  fail "restore.sh chose its backup before taking the lock: $(cat "$work/out")"
 fi
 
 # --- Rotation -----------------------------------------------------------------------
@@ -274,6 +316,16 @@ else
   fail "an existing backup was damaged"
 fi
 
+# A clock that is behind (say, at boot before NTP) names the new backup older than
+# the ones there.
+if BACKUP_KEEP_DAILY=1 BACKUP_KEEP_WEEKLY=0 BACKUP_KEEP_MONTHLY=0 BACKUP_STAMP=20250101T033000Z backup \
+  && [ -f "$BACKUP_DIR/20250101T033000Z/SHA256SUMS" ] && [ -f "$BACKUP_DIR/latest/SHA256SUMS" ] \
+  && [ "$(field .backup)" = "$BACKUP_DIR/20250101T033000Z" ]; then
+  pass "rotation never removes the backup the run has just written"
+else
+  fail "rotation removed the new backup: $(names) $(tail -n 3 "$work/out")"
+fi
+
 # --- Options ------------------------------------------------------------------------
 reset
 cat >"$work/hook" <<'HOOK'
@@ -286,6 +338,20 @@ if BACKUP_POST_HOOK="$work/hook" backup && [ "$(cat "$work/hook-arg")" = "$BACKU
   pass "BACKUP_POST_HOOK runs with the finished backup's directory"
 else
   fail "the post hook was not run with the backup: $(cat "$work/out")"
+fi
+cat >"$work/bg-hook" <<'HOOK'
+#!/usr/bin/env bash
+sleep 30 >/dev/null 2>&1 </dev/null &
+echo $! >"$STUB_DIR/bg-hook-pid"
+HOOK
+chmod +x "$work/bg-hook"
+hook_ok=0
+BACKUP_POST_HOOK="$work/bg-hook" BACKUP_STAMP=20290101T000000Z backup && BACKUP_STAMP=20290101T000001Z backup && hook_ok=1
+kill "$(cat "$work/bg-hook-pid")" 2>/dev/null || true
+if [ "$hook_ok" -eq 1 ]; then
+  pass "a post hook that leaves a process in the background does not hold the lock"
+else
+  fail "a background process of the post hook kept the next run from starting: $(cat "$work/out")"
 fi
 if HOOK_FAIL=1 BACKUP_POST_HOOK="$work/hook" BACKUP_STAMP=20300101T000000Z backup; then
   fail "a failing post hook did not fail the run"
@@ -355,8 +421,10 @@ if grep -qx 'ExecStart=@INSTALL_DIR@/backup.sh' "$units/nexus-ops-backup.service
   && grep -qx 'OnCalendar=\*-\*-\* 03:30:00 UTC' "$units/nexus-ops-backup.timer" \
   && grep -qx 'Persistent=true' "$units/nexus-ops-backup.timer" && grep -q '^RandomizedDelaySec=' "$units/nexus-ops-backup.timer" \
   && grep -qx 'IOSchedulingClass=idle' "$units/nexus-ops-backup.service" && grep -qx 'Nice=10' "$units/nexus-ops-backup.service" \
-  && grep -q 'nexus-ops-backup-verify.timer' "$vps/bootstrap.sh"; then
-  pass "the units run the scripts nightly at 03:30 UTC and weekly, at low priority, and bootstrap.sh installs them"
+  && grep -q 'nexus-ops-backup-verify.timer' "$vps/bootstrap.sh" \
+  && grep -qx 'Persistent=false' "$units/nexus-ops-backup-verify.timer" \
+  && grep -q '^After=.* nexus-ops-backup-verify.service' "$units/nexus-ops-backup.service"; then
+  pass "the units run the scripts nightly at 03:30 UTC and weekly (not caught up at boot, and never alongside the backup), at low priority, and bootstrap.sh installs them"
 else
   fail "the systemd units are not as expected"
 fi

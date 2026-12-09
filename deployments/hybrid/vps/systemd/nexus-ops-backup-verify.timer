@@ -4,7 +4,9 @@ Description=Weekly Nexus Operations backup restore test
 [Timer]
 OnCalendar=Sun *-*-* 05:00:00 UTC
 RandomizedDelaySec=30min
-Persistent=true
+# Not caught up at boot: a restore test right after a reboot would compete with the
+# stack starting up for memory, and a missed test just waits a week.
+Persistent=false
 
 [Install]
 WantedBy=timers.target

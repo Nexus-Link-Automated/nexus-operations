@@ -4,7 +4,9 @@
 [Unit]
 Description=Nexus Operations nightly backup
 Wants=network-online.target
-After=network-online.target docker.service
+# Waits for a restore test that is running (both catch up at boot), instead of
+# finding the lock held and skipping the night.
+After=network-online.target docker.service nexus-ops-backup-verify.service
 Requires=docker.service
 
 [Service]
