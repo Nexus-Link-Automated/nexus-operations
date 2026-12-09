@@ -178,6 +178,7 @@ finish() {
   fi
   if [ "$status" -ne 0 ]; then
     local message="${error:-Failed while $step (exit $status).}"
+    message="${message%.}."
     if [ -n "$final" ] || [ -n "$uploaded" ]; then
       message="$message The backup was stored (${final:-}${final:+ }${uploaded:+uploaded to $uploaded}), but the run is not counted as good."
     else
