@@ -15,6 +15,7 @@ import {
   InboxOutline,
   MultipleStickyOutline,
   ProjectsOutline,
+  TimeTrackingOutline,
   ViewsOutline,
   YourWorkOutline,
 } from "@makeplane/propel/icons";
@@ -28,6 +29,8 @@ export const getSidebarNavigationItemIcon = (key: string, className: string = ""
       return <ChatOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "agents":
       return <AiStarFourOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "time_tracking":
+      return <TimeTrackingOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "inbox":
       return <InboxOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "projects":

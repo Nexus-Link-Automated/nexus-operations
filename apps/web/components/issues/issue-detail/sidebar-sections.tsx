@@ -35,6 +35,9 @@ import { IssueLabel } from "./label";
 import { IssueModuleSelect } from "./module-select";
 import type { TIssueOperations } from "./root";
 import { IssueDetailSidebarGroup } from "./sidebar-group";
+// time tracking and linked pages (plane.nexus)
+import { WorkItemPagesPanel } from "@/components/page-collections/work-item-pages-panel";
+import { WorkItemTimePanel } from "@/components/time-tracking/work-item-time-panel";
 
 type Props = {
   workspaceSlug: string;
@@ -192,6 +195,10 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           ))}
         </div>
       )}
+
+      <WorkItemTimePanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
+
+      <WorkItemPagesPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
     </div>
   );
 });
