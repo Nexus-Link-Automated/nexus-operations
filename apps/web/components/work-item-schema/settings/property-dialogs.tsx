@@ -286,7 +286,7 @@ export const WorkItemPropertyFormDialog = observer(function WorkItemPropertyForm
         />
       )}
       {api.multiCapable && (
-        <label className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <span className="text-body-sm-medium text-primary">{t("work_item_schema.settings.property_form.multi")}</span>
           <Switch
             size="md"
@@ -297,9 +297,9 @@ export const WorkItemPropertyFormDialog = observer(function WorkItemPropertyForm
             }}
             aria-label={t("work_item_schema.settings.property_form.multi")}
           />
-        </label>
+        </div>
       )}
-      <label className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4">
         <span className="flex flex-col gap-0.5">
           <span className="text-body-sm-medium text-primary">
             {t("work_item_schema.settings.property_form.required")}
@@ -314,9 +314,9 @@ export const WorkItemPropertyFormDialog = observer(function WorkItemPropertyForm
           onCheckedChange={setIsRequired}
           aria-label={t("work_item_schema.settings.property_form.required")}
         />
-      </label>
+      </div>
       {property && (
-        <label className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <span className="text-body-sm-medium text-primary">
             {t("work_item_schema.settings.property_form.active")}
           </span>
@@ -326,7 +326,7 @@ export const WorkItemPropertyFormDialog = observer(function WorkItemPropertyForm
             onCheckedChange={setIsActive}
             aria-label={t("work_item_schema.settings.property_form.active")}
           />
-        </label>
+        </div>
       )}
 
       {kind === "option" && (

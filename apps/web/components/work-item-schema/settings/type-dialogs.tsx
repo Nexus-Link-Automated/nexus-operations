@@ -103,7 +103,7 @@ export const WorkItemTypeFormDialog = observer(function WorkItemTypeFormDialog(p
         onChange={(event) => setDescription(event.target.value)}
       />
       {type && (
-        <label className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4">
           <span className="flex flex-col gap-0.5">
             <span className="text-body-sm-medium text-primary">{t("work_item_schema.settings.type_form.active")}</span>
             <span className="text-body-xs-regular text-tertiary">
@@ -116,7 +116,7 @@ export const WorkItemTypeFormDialog = observer(function WorkItemTypeFormDialog(p
             onCheckedChange={setIsActive}
             aria-label={t("work_item_schema.settings.type_form.active")}
           />
-        </label>
+        </div>
       )}
     </SchemaFormDialog>
   );

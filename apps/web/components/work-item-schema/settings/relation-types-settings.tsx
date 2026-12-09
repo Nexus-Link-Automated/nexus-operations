@@ -275,7 +275,7 @@ export const RelationTypeFormDialog = observer(function RelationTypeFormDialog(p
         onChange={(event) => setInward(event.target.value)}
       />
       {definition && (
-        <label className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <span className="text-body-sm-medium text-primary">
             {t("work_item_schema.settings.relation_form.active")}
           </span>
@@ -285,7 +285,7 @@ export const RelationTypeFormDialog = observer(function RelationTypeFormDialog(p
             onCheckedChange={setIsActive}
             aria-label={t("work_item_schema.settings.relation_form.active")}
           />
-        </label>
+        </div>
       )}
     </SchemaFormDialog>
   );
