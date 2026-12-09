@@ -398,12 +398,19 @@ class _RelationBase(_IssueScoped, NexusProjectAPIView):
         return Q(issue_id=issue.id, related_issue_id__in=visible) | Q(related_issue_id=issue.id, issue_id__in=visible)
 
     def describe(self, pairs) -> list[dict]:
-        """WorkItemWithRelationType rows for (other work item id, label from the viewed side) pairs."""
-        others = {i.id: i for i in Issue.objects.filter(pk__in={o for o, _ in pairs}).select_related("project", "type")}
+        """WorkItemWithRelationType rows for (other work item id, label from the viewed side) pairs.
+
+        A pair may carry a third item, the relation definition id, which the row repeats as
+        `relation_definition_id` so a caller can remove exactly that relation."""
+        others = {i.id: i for i in Issue.objects.filter(pk__in={p[0] for p in pairs}).select_related("project", "type")}
         items = []
-        for other_id, label in pairs:
+        for other_id, label, *definition in pairs:
             if other_id in others:
-                items.extend(related_work_items([others[other_id]], lambda _, label=label: label))
+                rows = related_work_items([others[other_id]], lambda _, label=label: label)
+                for row in rows:
+                    if definition:
+                        row["relation_definition_id"] = definition[0]
+                items.extend(rows)
         return items
 
     def created(self, request, issue, project_id, relation_type, targets, activity=True, new=None) -> Response:
@@ -566,7 +573,11 @@ class WorkItemRelationEndpoint(_RelationBase):
             for label in _labels(definition):
                 body.setdefault(label, [])
         pairs = [
-            (row.related_issue_id if row.issue_id == issue.id else row.issue_id, row.relation_type)
+            (
+                row.related_issue_id if row.issue_id == issue.id else row.issue_id,
+                row.relation_type,
+                BUILTIN_RELATION_DEFINITIONS[row.relation_type]["id"],
+            )
             for row in IssueRelation.objects.filter(
                 visible, relation_type__in=CUSTOM_STORED, workspace_id=issue.workspace_id
             )
@@ -577,7 +588,13 @@ class WorkItemRelationEndpoint(_RelationBase):
         for row in custom:
             outward, inward = _labels(row.definition)
             forward = row.issue_id == issue.id
-            pairs.append((row.related_issue_id if forward else row.issue_id, outward if forward else inward))
+            pairs.append(
+                (
+                    row.related_issue_id if forward else row.issue_id,
+                    outward if forward else inward,
+                    str(row.definition_id),
+                )
+            )
         for item in self.describe(pairs):
             body.setdefault(item["relation_type"], []).append(item)
         return Response(body)
