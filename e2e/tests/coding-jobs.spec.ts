@@ -38,7 +38,7 @@ test("work item: the Coding job menu opens the start dialog", async ({ page, api
   const item = await api.createWorkItem(uniqueName("Crash on save"), {}, project.id);
 
   await page.goto(`/${seed.workspace.slug}/browse/${project.identifier}-${item.sequence_id}/`);
-  await page.getByRole("button", { name: "Coding job" }).click();
+  await page.getByRole("button", { name: "Coding job", exact: true }).click();
   await page.getByRole("menuitem", { name: "Fix bug" }).click();
 
   const dialog = page.getByRole("dialog", { name: "Fix bug" });

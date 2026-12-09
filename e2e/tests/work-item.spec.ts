@@ -55,8 +55,8 @@ test("a work item is created, edited, commented on and deleted", async ({ page, 
   await expect(page.getByText("Comment created successfully")).toBeVisible();
   await expect(page.locator(".ProseMirror", { hasText: comment }).first()).toBeVisible();
 
-  // Delete.
-  await page.getByRole("button", { name: "Options" }).click();
+  // Delete, from the header's Options menu (each comment in the activity has its own, later in the page).
+  await page.getByRole("button", { name: "Options" }).first().click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   const confirm = page.getByRole("alertdialog", { name: "Delete Work item" });
   await confirm.getByRole("button", { name: "Delete", exact: true }).click();

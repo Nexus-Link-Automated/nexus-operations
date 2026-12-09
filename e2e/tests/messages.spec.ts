@@ -23,9 +23,10 @@ test("a channel is created, a message is sent, and another member receives it li
   await dialog.getByRole("button", { name: "Create channel" }).click();
   await expect(dialog).toBeHidden();
 
-  await expect(page).toHaveURL(new RegExp(`/${seed.workspace.slug}/messages/[0-9a-f-]{36}`));
+  const channelPath = new RegExp(`/${seed.workspace.slug}/messages/([0-9a-f-]{36})/?$`);
+  await expect(page).toHaveURL(channelPath);
   const channelUrl = new URL(page.url()).pathname;
-  const channelId = channelUrl.split("/").pop()!;
+  const channelId = channelPath.exec(channelUrl)![1]!;
   await expect(page.getByRole("heading", { level: 1, name: channelName })).toBeVisible();
   await expect(sidebar.getByRole("link", { name: channelName })).toBeVisible();
 
