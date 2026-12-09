@@ -48,6 +48,9 @@ pnpm exec playwright show-report                # last HTML report
 bash bin/stack-down.sh
 ```
 
+The package has no `test` script on purpose: CI's unit test job runs `turbo run test` in every
+package and has no stack. Use `pnpm exec playwright test` (or `pnpm test:e2e`).
+
 Rebuild the web bundle after frontend changes; the proxy serves `apps/web/build/client` straight
 from disk, so a rebuild needs no restart. Port 8080 is taken? `E2E_PORT=8090 bash
 e2e/bin/stack-up.sh` and `E2E_PORT=8090 pnpm exec playwright test`.

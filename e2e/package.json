@@ -6,7 +6,6 @@
   "license": "AGPL-3.0",
   "type": "module",
   "scripts": {
-    "test": "playwright test",
     "test:e2e": "playwright test",
     "report": "playwright show-report",
     "stack:up": "bash bin/stack-up.sh",
