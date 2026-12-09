@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Tempo",
+    "retry": "Tentar novamente",
+    "unknown_member": "Ex-membro",
+    "tabs": {
+      "mine": "Meu tempo",
+      "report": "Relatório do projeto"
+    },
+    "panel": {
+      "title": "Tempo",
+      "log_time": "Registrar tempo",
+      "total": "{logged} registrado",
+      "total_of_estimate": "{logged} registrado de {estimate} estimado",
+      "over_estimate": "({over} a mais)",
+      "entries": "Registros de tempo",
+      "empty": "Nenhum tempo registrado ainda.",
+      "load_failed": "Não foi possível carregar os registros de tempo.",
+      "logged": "Tempo registrado",
+      "updated": "Registro de tempo atualizado",
+      "deleted": "Registro de tempo excluído",
+      "save_failed": "Não foi possível salvar o registro de tempo",
+      "delete_failed": "Não foi possível excluir o registro de tempo",
+      "edit_aria": "Editar o registro de {duration}",
+      "delete_aria": "Excluir o registro de {duration}"
+    },
+    "form": {
+      "create_title": "Registrar tempo",
+      "edit_title": "Editar registro de tempo",
+      "duration": "Tempo gasto",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Por exemplo 1h 30m, 90m, 1.5h ou 1:30",
+      "duration_invalid": "Insira um tempo como 1h 30m, 90m ou 1.5h.",
+      "day": "Data",
+      "day_required": "Escolha o dia em que o trabalho foi feito.",
+      "day_future": "A data não pode estar no futuro.",
+      "note": "Observação",
+      "note_placeholder": "No que você trabalhou?",
+      "log": "Registrar tempo",
+      "save": "Salvar"
+    },
+    "delete_dialog": {
+      "title": "Excluir este registro de tempo?",
+      "description": "O registro de {duration} é removido do item de trabalho e de todos os relatórios.",
+      "confirm": "Excluir",
+      "confirming": "Excluindo"
+    },
+    "range": {
+      "label": "Período",
+      "this_week": "Esta semana",
+      "last_week": "Semana passada",
+      "last_7_days": "Últimos 7 dias",
+      "this_month": "Este mês",
+      "last_month": "Mês passado",
+      "custom": "Personalizado",
+      "from": "De",
+      "to": "Até",
+      "incomplete": "Escolha as duas datas.",
+      "reversed": "A data de início é posterior à data de término.",
+      "too_long": "Escolha um período de até um ano."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Você não registrou tempo neste período.",
+      "load_failed": "Não foi possível carregar seu tempo.",
+      "truncated": "Mostrando os {shown} registros mais recentes de {total}. Os totais contam todos."
+    },
+    "report": {
+      "project": "Projeto",
+      "no_projects": "Entre em um projeto para ver o relatório de tempo dele.",
+      "total": "{logged} registrado em {count, plural, one {# registro} other {# registros}}",
+      "empty": "Nenhum tempo foi registrado neste projeto neste período.",
+      "load_failed": "Não foi possível carregar o relatório de tempo.",
+      "by_member": "Por membro",
+      "by_work_item": "Por item de trabalho",
+      "member": "Membro",
+      "members": "Quem",
+      "work_item": "Item de trabalho",
+      "entries": "Registros",
+      "time": "Tempo",
+      "share": "Proporção",
+      "export": "Exportar CSV",
+      "export_failed": "Não foi possível exportar o relatório de tempo",
+      "export_truncated": "O CSV contém os {shown} registros mais recentes de {total}. Escolha um período mais curto para o restante."
+    },
+    "errors": {
+      "forbidden": "Você não tem permissão para fazer isso neste projeto.",
+      "generic": "Algo deu errado. Tente novamente."
+    }
+  }
+}

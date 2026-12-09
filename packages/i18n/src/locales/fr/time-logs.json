@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Temps",
+    "retry": "Réessayer",
+    "unknown_member": "Ancien membre",
+    "tabs": {
+      "mine": "Mon temps",
+      "report": "Rapport du projet"
+    },
+    "panel": {
+      "title": "Temps",
+      "log_time": "Saisir du temps",
+      "total": "{logged} saisi",
+      "total_of_estimate": "{logged} saisi sur {estimate} estimé",
+      "over_estimate": "({over} de dépassement)",
+      "entries": "Saisies de temps",
+      "empty": "Aucun temps saisi pour l’instant.",
+      "load_failed": "Impossible de charger les saisies de temps.",
+      "logged": "Temps saisi",
+      "updated": "Saisie de temps mise à jour",
+      "deleted": "Saisie de temps supprimée",
+      "save_failed": "Impossible d’enregistrer la saisie de temps",
+      "delete_failed": "Impossible de supprimer la saisie de temps",
+      "edit_aria": "Modifier la saisie de {duration}",
+      "delete_aria": "Supprimer la saisie de {duration}"
+    },
+    "form": {
+      "create_title": "Saisir du temps",
+      "edit_title": "Modifier la saisie de temps",
+      "duration": "Temps passé",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Par exemple 1h 30m, 90m, 1.5h ou 1:30",
+      "duration_invalid": "Saisissez une durée comme 1h 30m, 90m ou 1.5h.",
+      "day": "Date",
+      "day_required": "Choisissez le jour où le travail a été effectué.",
+      "day_future": "La date ne peut pas être dans le futur.",
+      "note": "Note",
+      "note_placeholder": "Sur quoi avez-vous travaillé ?",
+      "log": "Saisir du temps",
+      "save": "Enregistrer"
+    },
+    "delete_dialog": {
+      "title": "Supprimer cette saisie de temps ?",
+      "description": "La saisie de {duration} est retirée de l’élément de travail et de tous les rapports.",
+      "confirm": "Supprimer",
+      "confirming": "Suppression"
+    },
+    "range": {
+      "label": "Période",
+      "this_week": "Cette semaine",
+      "last_week": "La semaine dernière",
+      "last_7_days": "7 derniers jours",
+      "this_month": "Ce mois-ci",
+      "last_month": "Le mois dernier",
+      "custom": "Personnalisée",
+      "from": "Du",
+      "to": "Au",
+      "incomplete": "Choisissez les deux dates.",
+      "reversed": "La date de début est postérieure à la date de fin.",
+      "too_long": "Choisissez une période d’un an maximum."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Vous n’avez saisi aucun temps sur cette période.",
+      "load_failed": "Impossible de charger votre temps.",
+      "truncated": "Affichage des {shown} saisies les plus récentes sur {total}. Les totaux les comptent toutes."
+    },
+    "report": {
+      "project": "Projet",
+      "no_projects": "Rejoignez un projet pour voir son rapport de temps.",
+      "total": "{logged} saisi en {count, plural, one {# saisie} other {# saisies}}",
+      "empty": "Aucun temps n’a été saisi dans ce projet sur cette période.",
+      "load_failed": "Impossible de charger le rapport de temps.",
+      "by_member": "Par membre",
+      "by_work_item": "Par élément de travail",
+      "member": "Membre",
+      "members": "Qui",
+      "work_item": "Élément de travail",
+      "entries": "Saisies",
+      "time": "Temps",
+      "share": "Part",
+      "export": "Exporter en CSV",
+      "export_failed": "Impossible d’exporter le rapport de temps",
+      "export_truncated": "Le CSV contient les {shown} saisies les plus récentes sur {total}. Choisissez une période plus courte pour le reste."
+    },
+    "errors": {
+      "forbidden": "Vous n’avez pas la permission de faire cela dans ce projet.",
+      "generic": "Une erreur s’est produite. Veuillez réessayer."
+    }
+  }
+}

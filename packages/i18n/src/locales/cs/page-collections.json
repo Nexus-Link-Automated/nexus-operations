@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Kolekce",
+      "all": "Všechny kolekce",
+      "empty": "Žádné stránky z této karty nejsou zařazeny v této kolekci."
+    },
+    "privacy": {
+      "public": "Veřejná",
+      "private": "Soukromá"
+    },
+    "access": {
+      "view": "Může zobrazit",
+      "comment": "Může komentovat",
+      "edit": "Může upravovat"
+    },
+    "picker": {
+      "none": "Bez kolekce",
+      "aria": "Kolekce: {name}. Změnit",
+      "remove": "Odebrat z kolekce",
+      "moved": "Stránka přesunuta do {name}",
+      "removed": "Stránka odebrána ze své kolekce",
+      "failed": "Kolekci stránky se nepodařilo změnit"
+    },
+    "manage": {
+      "open": "Kolekce",
+      "title": "Kolekce",
+      "create_title": "Nová kolekce",
+      "name": "Název",
+      "name_placeholder": "Specifikace, příručky, zápisy ze schůzek…",
+      "name_required": "Zadejte název kolekce.",
+      "privacy": "Soukromí",
+      "privacy_hint": "Soukromí se nastavuje jednou, při vytvoření kolekce. Soukromou kolekci vidí jen její členové. Stránky projektů v ní zařazené si ponechávají přístup svého projektu.",
+      "create": "Vytvořit",
+      "created": "Kolekce {name} vytvořena",
+      "create_failed": "Kolekci se nepodařilo vytvořit",
+      "renamed": "Kolekce přejmenována na {name}",
+      "rename_failed": "Kolekci se nepodařilo přejmenovat",
+      "deleted": "Kolekce {name} smazána",
+      "delete_failed": "Kolekci se nepodařilo smazat",
+      "empty": "Zatím žádné kolekce. Vytvořte si jednu a seskupte stránky.",
+      "list": "Kolekce",
+      "page_count": "{count, plural, one {# stránka v tomto projektu} few {# stránky v tomto projektu} many {# stránky v tomto projektu} other {# stránek v tomto projektu}}",
+      "members_aria": "Členové {name}",
+      "rename_aria": "Přejmenovat {name}",
+      "delete_aria": "Smazat {name}",
+      "back": "Zpět"
+    },
+    "delete": {
+      "description": "Smazat kolekci {name}? Její stránky zůstanou zachovány, jen z ní budou vyjmuty.",
+      "archive_pages": "Archivovat také její stránky",
+      "private_note": "Stránky pracovního prostoru v soukromé kolekci se archivují vždy, aby se nestaly viditelnými pro všechny.",
+      "confirm": "Smazat kolekci"
+    },
+    "members": {
+      "title": "Členové {name}",
+      "public_hint": "Veřejnou kolekci může upravovat kdokoli v pracovním prostoru, pokud zde člen nemá nižší úroveň.",
+      "private_hint": "Tuto soukromou kolekci vidí jen tito členové.",
+      "load_failed": "Členy se nepodařilo načíst.",
+      "owner": "(vlastník)",
+      "unknown": "Bývalý člen",
+      "access_aria": "Úroveň přístupu pro {name}",
+      "remove_aria": "Odebrat {name}",
+      "add_title": "Přidat člena",
+      "member": "Člen",
+      "pick": "Vyberte člena",
+      "access": "Přístup",
+      "add": "Přidat",
+      "add_failed": "Člena se nepodařilo přidat",
+      "update_failed": "Úroveň přístupu se nepodařilo změnit",
+      "remove_failed": "Člena se nepodařilo odebrat"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Zařazení stránky projektu vyžaduje roli člena v jejím projektu.",
+      "ALREADY_MEMBER": "Tato osoba už je členem této kolekce.",
+      "PAGE_IN_OTHER_COLLECTION": "Tato stránka už je v jiné kolekci.",
+      "forbidden": "Nemáte oprávnění tuto kolekci měnit.",
+      "generic": "Něco se pokazilo. Zkuste to prosím znovu."
+    }
+  },
+  "work_item_pages": {
+    "title": "Stránky",
+    "add": "Propojit stránku",
+    "empty": "Žádné propojené stránky.",
+    "load_failed": "Propojené stránky se nepodařilo načíst.",
+    "search_placeholder": "Hledat ve stránkách tohoto projektu",
+    "results": "Stránky",
+    "no_results": "Žádné stránky k propojení.",
+    "linked": "Propojeno: {name}",
+    "unlinked": "Odpojeno: {name}",
+    "link_failed": "Stránku se nepodařilo propojit",
+    "unlink_failed": "Stránku se nepodařilo odpojit",
+    "unlink_aria": "Odpojit {name}",
+    "workspace_page": "Stránka pracovního prostoru"
+  }
+}
