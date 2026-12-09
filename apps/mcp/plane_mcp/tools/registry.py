@@ -17,6 +17,7 @@ from __future__ import annotations
 from types import ModuleType
 
 from plane_mcp.tools import (
+    automation,
     bot_member,
     coding_job,
     coding_machine,
@@ -86,6 +87,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    automation,
 )
 
 
