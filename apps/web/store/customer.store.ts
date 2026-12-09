@@ -84,6 +84,8 @@ export interface ICustomerStore {
 
   /** Loads one page of the list. An answer to an older request than the newest is dropped. */
   fetchCustomers: (workspaceSlug: string, query: TCustomerListQuery) => Promise<TCustomerListPage | undefined>;
+  /** Customers whose name, email, website or industry match, by name (the pickers); nothing is stored. */
+  searchCustomers: (workspaceSlug: string, search: string) => Promise<TCustomer[]>;
   fetchCustomer: (workspaceSlug: string, customerId: string) => Promise<TCustomer>;
   createCustomer: (workspaceSlug: string, data: TCustomerPayload) => Promise<TCustomer>;
   updateCustomer: (workspaceSlug: string, customerId: string, data: TCustomerPayload) => Promise<TCustomer>;
@@ -237,6 +239,11 @@ export class CustomerStore implements ICustomerStore {
       this.listMap[workspaceSlug] = listPage;
     });
     return listPage;
+  };
+
+  searchCustomers = async (workspaceSlug: string, search: string) => {
+    const page = await this.service.list(workspaceSlug, { search, order_by: "name", per_page: 20 });
+    return page.results;
   };
 
   fetchCustomer = async (workspaceSlug: string, customerId: string) => {

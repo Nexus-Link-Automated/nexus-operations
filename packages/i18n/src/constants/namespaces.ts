@@ -11,6 +11,7 @@ export const NAMESPACES = [
   "automation",
   "coding",
   "common",
+  "customers",
   "cycle",
   "editor",
   "empty-state",

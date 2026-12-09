@@ -109,6 +109,15 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Customers (Nexus CRM)
+        layout("./(all)/[workspaceSlug]/(projects)/customers/layout.tsx", [
+          route(":workspaceSlug/customers", "./(all)/[workspaceSlug]/(projects)/customers/page.tsx"),
+          route(
+            ":workspaceSlug/customers/:customerId",
+            "./(all)/[workspaceSlug]/(projects)/customers/[customerId]/page.tsx"
+          ),
+        ]),
+
         // Agents (in-app agent chat)
         layout("./(all)/[workspaceSlug]/(projects)/agents/layout.tsx", [
           route(":workspaceSlug/agents", "./(all)/[workspaceSlug]/(projects)/agents/page.tsx"),
@@ -307,6 +316,10 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(
             ":workspaceSlug/settings/bot-members",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/bot-members/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/customer-properties",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-properties/page.tsx"
           ),
         ]),
 
