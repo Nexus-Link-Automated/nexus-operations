@@ -31,6 +31,9 @@ test("a wrong password is refused", async ({ page, seed }) => {
   await page.locator("#password").fill("not-the-password");
   await page.getByRole("button", { name: "Go to workspace" }).click();
 
+  // The API redirects back with AUTHENTICATION_FAILED_SIGN_IN (5065) and the page shows it.
+  await expect(page).toHaveURL(/[?&]error_code=5065\b/);
+  await expect(page.getByText("Authentication failed. Please try again.")).toBeVisible();
   await expect(page.locator("#password")).toBeVisible();
-  await expect(page).not.toHaveURL(new RegExp(`/${seed.workspace.slug}/`));
+  await expect(page.getByRole("link", { name: "Messages" })).toHaveCount(0);
 });

@@ -29,7 +29,13 @@ test("project settings: the Coding jobs page renders and saves", async ({ page, 
 
   await page.reload();
   await expect(page.getByLabel("Repository URL")).toHaveValue(repoUrl);
+  await expect(page.getByRole("switch", { name: "Coding jobs" })).toBeChecked();
   await expect(page.getByText("Coding jobs are off for this project.")).toBeHidden();
+
+  const saved = await api.get<{ enabled: boolean; repo_url: string }>(
+    api.workspacePath(`projects/${project.id}/coding-settings/`)
+  );
+  expect(saved).toMatchObject({ enabled: true, repo_url: repoUrl });
 });
 
 test("work item: the Coding job menu opens the start dialog", async ({ page, api, seed }) => {

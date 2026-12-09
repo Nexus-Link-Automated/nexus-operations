@@ -30,8 +30,17 @@ test("a channel is created, a message is sent, and another member receives it li
   await expect(page.getByRole("heading", { level: 1, name: channelName })).toBeVisible();
   await expect(sidebar.getByRole("link", { name: channelName })).toBeVisible();
 
-  // The member opens the public channel and joins it before the message is sent.
+  // The member opens the public channel and joins it before the message is sent. Every chat event
+  // the gateway pushes to the member's page is recorded, to tell a live update from a refetch.
   const memberPage = await pageAs("member");
+  const memberEvents: ChatEvent[] = [];
+  memberPage.on("websocket", (socket) => {
+    if (!new URL(socket.url()).pathname.startsWith("/chat/")) return;
+    socket.on("framereceived", ({ payload }) => {
+      const frame = parseFrame(payload);
+      if (frame?.type === "event" && frame.event) memberEvents.push(frame.event);
+    });
+  });
   await memberPage.goto(channelUrl);
   await expect(memberPage.getByText(`You're viewing #${channelName}`)).toBeVisible();
   await memberPage.getByRole("button", { name: "Join", exact: true }).click();
@@ -48,7 +57,25 @@ test("a channel is created, a message is sent, and another member receives it li
     adminLog.getByRole("article", { name: new RegExp(`^${seed.users.admin.display_name} at `) })
   ).toContainText(text);
 
-  // No reload: it arrives through the chat gateway's WebSocket.
+  // No reload: it arrives through the chat gateway's WebSocket. The socket's own reconnects also
+  // refetch, so check the gateway really pushed the event and not only that the text showed up.
   const memberLog = memberPage.getByRole("log", { name: "Messages" });
   await expect(memberLog.getByText(text)).toBeVisible();
+  expect(
+    memberEvents.some((event) => event.type === "message.created" && event.channel_id === channelId),
+    "the member's page got message.created from the chat gateway"
+  ).toBe(true);
 });
+
+interface ChatEvent {
+  type?: string;
+  channel_id?: string;
+}
+
+function parseFrame(payload: string | Buffer): { type?: string; event?: ChatEvent } | undefined {
+  try {
+    return JSON.parse(String(payload)) as { type?: string; event?: ChatEvent };
+  } catch {
+    return undefined;
+  }
+}
