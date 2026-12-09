@@ -226,7 +226,14 @@ export class CustomerStore implements ICustomerStore {
   fetchCustomers = async (workspaceSlug: string, query: TCustomerListQuery) => {
     const requestId = (this.listRequests[workspaceSlug] ?? 0) + 1;
     this.listRequests[workspaceSlug] = requestId;
-    const page = await this.service.list(workspaceSlug, query);
+    let page: Awaited<ReturnType<TCustomerStoreService["list"]>>;
+    try {
+      page = await this.service.list(workspaceSlug, query);
+    } catch (error) {
+      // An older request's failure is not the screen's: the newer request decides what it shows.
+      if (this.listRequests[workspaceSlug] !== requestId) return undefined;
+      throw error;
+    }
     if (this.listRequests[workspaceSlug] !== requestId) return undefined;
     const listPage: TCustomerListPage = {
       ids: page.results.map((customer) => customer.id),

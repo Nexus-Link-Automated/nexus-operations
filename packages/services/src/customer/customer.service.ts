@@ -134,11 +134,11 @@ export class CustomerService extends APIService {
   }
 
   /**
-   * Adds a customer. The API upserts: a customer with the same name (any case) is updated instead, so the answer may be
-   * an existing customer.
+   * Adds a customer. Never an upsert (the API's default for plane-sdk): a customer with the same name, in any case, is
+   * refused with `CUSTOMER_NAME_EXISTS` instead of being overwritten.
    */
   async create(workspaceSlug: string, data: TCustomerPayload): Promise<TCustomer> {
-    return this.call(this.post(`${this.base(workspaceSlug)}/customers/`, data));
+    return this.call(this.post(`${this.base(workspaceSlug)}/customers/`, data, { params: { upsert: "false" } }));
   }
 
   async update(workspaceSlug: string, customerId: string, data: TCustomerPayload): Promise<TCustomer> {

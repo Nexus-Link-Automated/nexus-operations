@@ -58,6 +58,30 @@ describe("CustomerStore", () => {
     expect(store.getListPage("acme")?.ids).toEqual(["new"]);
   });
 
+  it("ignores a failure of a list request that a newer one replaced, and throws the newest one's", async () => {
+    let fail!: (error: unknown) => void;
+    const slow = new Promise<never>((_, reject) => {
+      fail = reject;
+    });
+    const refusal = new CustomerServiceError(500, {});
+    const service = fakeCustomerService({
+      list: vi
+        .fn()
+        .mockReturnValueOnce(slow)
+        .mockResolvedValueOnce(listPage([makeCustomer("new")]))
+        .mockRejectedValueOnce(refusal),
+    });
+    const store = new CustomerStore({ service });
+
+    const first = store.fetchCustomers("acme", { search: "o" });
+    await store.fetchCustomers("acme", { search: "ne" });
+    fail(new CustomerServiceError(0, undefined));
+
+    expect(await first).toBeUndefined();
+    expect(store.getListPage("acme")?.ids).toEqual(["new"]);
+    await expect(store.fetchCustomers("acme", { search: "x" })).rejects.toBe(refusal);
+  });
+
   it("creates, updates and removes customers, keeping the list and work item panels current", async () => {
     const service = fakeCustomerService({
       list: vi.fn().mockResolvedValue(listPage([makeCustomer("c1")])),

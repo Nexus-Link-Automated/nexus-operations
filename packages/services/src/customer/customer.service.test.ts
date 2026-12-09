@@ -89,7 +89,12 @@ describe("CustomerService", () => {
     await customers.retrieve("acme", "c1");
     expect(get).toHaveBeenLastCalledWith("/api/workspaces/acme/customers/c1/");
     await customers.create("acme", { name: "Globex" });
-    expect(post).toHaveBeenLastCalledWith("/api/workspaces/acme/customers/", { name: "Globex" });
+    // Never the API's upsert: a same-named customer is refused, not overwritten.
+    expect(post).toHaveBeenLastCalledWith(
+      "/api/workspaces/acme/customers/",
+      { name: "Globex" },
+      { params: { upsert: "false" } }
+    );
     await customers.update("acme", "c1", { stage: "lead" });
     expect(patch).toHaveBeenLastCalledWith("/api/workspaces/acme/customers/c1/", { stage: "lead" });
     expect(await customers.remove("acme", "c1")).toBeUndefined();
