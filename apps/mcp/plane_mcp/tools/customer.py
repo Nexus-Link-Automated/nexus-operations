@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
 from fastmcp import FastMCP
@@ -127,6 +128,18 @@ class CustomerEndpoints(BaseResource):
         self._delete(f"{workspace_slug}/customer-properties/{property_id}/options/{option_id}")
 
 
+# A comma starts a new filter only before "<property uuid>:"; any other comma belongs to the value ("Hello, world").
+_NEXT_FILTER = re.compile(r",\s*(?=[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}:)")
+
+
+def property_filters(value: Any) -> list[str] | None:
+    """`property_filter` as a list of `<property_id>:<value>` items, without splitting a value at its own commas."""
+    items = coerce_list(value, split=False)
+    if items is None:
+        return None
+    return [part.strip() for item in items for part in _NEXT_FILTER.split(str(item)) if part.strip()]
+
+
 def customer_endpoints(client: Any) -> CustomerEndpoints:
     return CustomerEndpoints(client.config)
 
@@ -181,7 +194,7 @@ def register(mcp: FastMCP) -> None:
                     per_page,
                     query=query,
                     work_item_id=workitem_id,
-                    property_filter=coerce_list(property_filter),
+                    property_filter=property_filters(property_filter),
                 ),
             )
 

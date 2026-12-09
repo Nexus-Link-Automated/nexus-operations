@@ -28,6 +28,12 @@ def test_list_takes_one_property_filter_as_a_string(registered, spy):
     assert spy.recorder.only().kwargs["params"] == {"property_filter": ["prop-1:Gold"]}
 
 
+def test_list_keeps_the_commas_inside_a_filter_value(registered, spy):
+    a, b = "0b5ba1b0-6a4e-4a39-9b51-7f2b6a1e0c11", "1c6cb2c1-7b5f-4b4a-8c62-8a3c7b2f1d22"
+    registered["customer"].fn(action="list", property_filter=f"{a}:Hello, world, {b}:true")
+    assert spy.recorder.only().kwargs["params"] == {"property_filter": [f"{a}:Hello, world", f"{b}:true"]}
+
+
 def test_list_without_filters_sends_no_params(registered, spy):
     registered["customer"].fn(action="list")
     assert spy.recorder.only().kwargs["params"] is None
