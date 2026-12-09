@@ -33,6 +33,7 @@ export const NAMESPACES = [
   "wiki",
   "work-item",
   "work-item-type",
+  "work-item-schema",
   "workflow",
   "workspace",
   "workspace-settings",

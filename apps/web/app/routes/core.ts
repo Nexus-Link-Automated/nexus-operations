@@ -364,6 +364,19 @@ export const coreRoutes: RouteConfigEntry[] = [
               ":workspaceSlug/settings/projects/:projectId/estimates",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/estimates/page.tsx"
             ),
+            // Project work item types, templates and relation types
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-types/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-templates",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-templates/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/relation-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/relation-types/page.tsx"
+            ),
             // Project Coding jobs
             route(
               ":workspaceSlug/settings/projects/:projectId/coding-jobs",
