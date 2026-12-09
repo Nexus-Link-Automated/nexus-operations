@@ -19,7 +19,8 @@ from plane_mcp.toolkit.spec import action_names
 # Raised from 70_000 for coding_machine (machine registration): a new tool is ~1.1k chars even kept terse.
 # Raised from 70_500 for coding jobs Steps 5-8: the bot_member tool (~1.4k) and coding_job repository/answer,
 # coding_machine owner/audit (~1.3k).
-LISTING_BUDGET_CHARS = 73_500
+# Raised from 73_500 for the message tool (Nexus Messages, 20 actions, ~2.7k): the one tool bot members chat through.
+LISTING_BUDGET_CHARS = 76_000
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape
@@ -72,6 +73,7 @@ CATALOGUE = [
     "coding_job",
     "coding_machine",
     "bot_member",
+    "message",
 ]
 
 

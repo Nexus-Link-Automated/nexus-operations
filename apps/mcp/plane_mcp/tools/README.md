@@ -91,8 +91,9 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 
 | Tool | Actions |
 |---|---|
-| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `settings_get` · `settings_update` |
-| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` |
+| `bot_member` | `list` · `get` · `create` · `update` · `new_token` · `remove` |
+| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `answer` · `settings_get` · `settings_update` · `repository` |
+| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` · `audit` |
 | `collection` | `list` · `retrieve` · `create` · `update` · `delete` · `list_pages` · `search_pages` · `add_pages` · `remove_page` · `list_members` · `add_member` · `update_member` · `remove_member` |
 | `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
 | `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `get_values` · `set_values` |
@@ -103,6 +104,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `intake` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `label` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `member` | `me` · `list_workspace` · `list_project` · `list_roles` · `retrieve_role` |
+| `message` | `me` · `list_channels` · `get_channel` · `create_channel` · `update_channel` · `archive_channel` · `unarchive_channel` · `join` · `leave` · `list_members` · `add_members` · `remove_member` · `open_dm` · `list` · `get` · `send` · `edit` · `delete` · `mark_read` · `search` |
 | `milestone` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
 | `module` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `archive` · `unarchive` |
 | `page` | `list` · `retrieve` · `create` · `update` · `archive` · `delete` · `set_collection` · `list_workitem_pages` · `attach_to_workitem` · `detach_from_workitem` |
