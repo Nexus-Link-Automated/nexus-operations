@@ -129,5 +129,5 @@ class TestRetention:
         CodingAuditEvent.objects.create(workspace=workspace, action="job.started", target_type="job")
         CodingAuditEvent.objects.filter(workspace=workspace).update(created_at=timezone.now() - timedelta(days=366))
         CodingAuditEvent.objects.create(workspace=workspace, action="job.started", target_type="job")
-        assert retention.purge() == {"events": 1, "audit": 1}
+        assert retention.purge() == {"events": 1, "audit": 1, "deliveries": 0, "handled": 0}
         assert list(CodingJobEvent.objects.values_list("job_id", flat=True)) == [recent.id]
