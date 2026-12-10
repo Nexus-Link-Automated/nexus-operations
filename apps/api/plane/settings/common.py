@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.inbound",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -495,6 +496,8 @@ CELERY_IMPORTS = (
     "plane.chat.export",
     # coding jobs whose machine went quiet or ran out of time
     "plane.coding.tasks",
+    # inbound intake: IMAP polling and AI triage suggestions
+    "plane.inbound.tasks",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
@@ -518,6 +521,11 @@ GITHUB_APP_PRIVATE_KEY_PATH = os.environ.get("GITHUB_APP_PRIVATE_KEY_PATH", "")
 GITHUB_APP_ALLOWED_OWNERS = os.environ.get("GITHUB_APP_ALLOWED_OWNERS", "")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
+# Inbound intake (plane.inbound): the largest email a channel may accept, IMAP hosts on a private network that
+# channels may reach (comma-separated host names; none by default), and an extra CA bundle for IMAP servers.
+INBOUND_MAX_MESSAGE_BYTES = int(os.environ.get("INBOUND_MAX_MESSAGE_BYTES", 25 * 1024 * 1024))
+INBOUND_IMAP_ALLOWED_HOSTS = [h for h in os.environ.get("INBOUND_IMAP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+INBOUND_IMAP_CA_FILE = os.environ.get("INBOUND_IMAP_CA_FILE", "")
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")
