@@ -32,6 +32,7 @@ import { IntakeWorkItemVersionService } from "@/services/inbox";
 // stores
 import type { IInboxIssueStore } from "@/store/inbox/inbox-issue.store";
 // local imports
+import { IntakeSuggestions } from "./intake-suggestions";
 import { InboxIssueContentProperties } from "./issue-properties";
 // services init
 const intakeWorkItemVersionService = new IntakeWorkItemVersionService();
@@ -52,7 +53,7 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
   // store hooks
   const { data: currentUser } = useUser();
   const { getUserDetails } = useMember();
-  const { loader } = useProjectInbox();
+  const { loader, fetchInboxIssueById } = useProjectInbox();
   const { removeIssue, archiveIssue } = useIssueDetail();
   // reload confirmation
   const { setShowAlert } = useReloadConfirmations(isSubmitting === "submitting");
@@ -198,6 +199,16 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
             />
           )}
         </div>
+      </div>
+
+      <div className="py-2">
+        <IntakeSuggestions
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          workItemId={issue.id}
+          canDecide={isEditable}
+          onApplied={() => void fetchInboxIssueById(workspaceSlug, projectId, issue.id ?? "")}
+        />
       </div>
 
       <div className="py-4">
