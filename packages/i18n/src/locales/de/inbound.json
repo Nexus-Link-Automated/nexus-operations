@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "Eingangskanäle",
+    "description": "Wandelt E-Mails und Webformular-Einsendungen in Eingangselemente um. Absender werden Kunden zugeordnet, Antworten werden zu Kommentaren, und es wird nie etwas zurückgesendet.",
+    "ai_unavailable": "AI-Triage-Vorschläge erscheinen, sobald für diese Instanz ein AI-Anbieter eingerichtet ist.",
+    "intake_off": "Aktivieren Sie oben den Eingang, um Kanäle hinzuzufügen.",
+    "empty": "Noch keine Kanäle.",
+    "load_failed": "Die Eingangskanäle konnten nicht geladen werden.",
+    "add": {
+      "imap": "IMAP-Postfach hinzufügen",
+      "webhook": "E-Mail-Webhook hinzufügen",
+      "form": "Webformular hinzufügen"
+    },
+    "kinds": {
+      "imap": "IMAP-Postfach",
+      "webhook": "E-Mail-Webhook",
+      "form": "Webformular"
+    },
+    "kinds_hint": {
+      "imap": "Liest alle paar Minuten ungelesene E-Mails über TLS aus einem Postfach. Verarbeitete Nachrichten werden als gelesen markiert oder verschoben.",
+      "webhook": "Ihr E-Mail-Anbieter sendet jede eingehende E-Mail an eine geheime Adresse. Generisches JSON, Postmark und Mailgun werden unterstützt.",
+      "form": "Eine öffentliche Seite, die jeder ausfüllen kann, mit Spam-Schutz. Jede Einsendung wird zu einem Eingangselement."
+    },
+    "status": {
+      "ok": "Funktioniert",
+      "error": "Fehler",
+      "new": "Noch nicht verwendet",
+      "disabled": "Aus"
+    },
+    "auto_apply_badge": "Wendet AI-Vorschläge an",
+    "last_error": "Letzter Fehler: {error} ({count, plural, one{# Fehlschlag in Folge} other{# Fehlschläge in Folge}})",
+    "webhook_url": "Webhook-Adresse (Token am Ende anhängen oder im Header X-Inbound-Token senden)",
+    "form_url": "Öffentliche Formularadresse",
+    "copy": "Kopieren",
+    "copied": "In die Zwischenablage kopiert",
+    "actions": {
+      "edit": "Bearbeiten",
+      "enable": "Einschalten",
+      "disable": "Ausschalten",
+      "test": "Verbindung testen",
+      "poll": "Jetzt prüfen",
+      "rotate_webhook": "Neuer Token",
+      "rotate_form": "Neue Adresse",
+      "messages": "Letzte E-Mails",
+      "hide_messages": "Letzte E-Mails ausblenden",
+      "remove": "Entfernen"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "IMAP-Postfach hinzufügen",
+        "webhook": "E-Mail-Webhook hinzufügen",
+        "form": "Webformular hinzufügen"
+      },
+      "edit_title": "Kanal bearbeiten",
+      "save": "Speichern",
+      "saving": "Wird gespeichert..."
+    },
+    "fields": {
+      "name": "Name",
+      "imap_host": "IMAP-Server",
+      "imap_port": "Port",
+      "imap_security": "Sicherheit",
+      "imap_username": "Benutzername",
+      "imap_password": "Passwort",
+      "imap_folder": "Ordner",
+      "imap_processed_folder": "Verarbeitete E-Mails verschieben nach",
+      "processed_folder_hint": "Leer lassen, um sie als gelesen zu markieren",
+      "poll_interval_seconds": "Prüfen alle (Sekunden)",
+      "secret_kept": "Gespeichert. Tippen Sie, um es zu ersetzen.",
+      "webhook_format": "Payload-Format",
+      "mailgun_signing_key": "Mailgun-Signaturschlüssel",
+      "form_title": "Formulartitel",
+      "form_description": "Formularbeschreibung",
+      "form_success_message": "Nachricht nach dem Senden",
+      "is_enabled": "An",
+      "match_customers": "Absender mit Kunden verknüpfen",
+      "match_customers_hint": "Über die E-Mail des Kunden, sonst über seine E-Mail- oder Website-Domain. Eine Kundenanfrage wird eröffnet.",
+      "ai_triage": "AI-Triage-Vorschläge",
+      "ai_triage_hint": "Schlägt Labels, eine Priorität und mögliche Duplikate vor, wenn ein AI-Anbieter eingerichtet ist.",
+      "auto_apply_suggestions": "Vorschläge automatisch anwenden",
+      "auto_apply_hint": "Nur Labels und Priorität. Mögliche Duplikate warten immer auf eine Person."
+    },
+    "security": {
+      "ssl": "TLS (Port 993)",
+      "starttls": "STARTTLS (Port 143)"
+    },
+    "formats": {
+      "generic": "Generisches JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Felder",
+      "field_label": "Beschriftung",
+      "field_type": "Typ",
+      "maps_to": "Geht an",
+      "options": "Optionen",
+      "options_placeholder": "Durch Kommas getrennt",
+      "required": "Erforderlich",
+      "move_up": "Hoch",
+      "move_down": "Runter",
+      "remove_field": "Entfernen",
+      "add_field": "Feld hinzufügen",
+      "types": {
+        "text": "Kurzer Text",
+        "textarea": "Langer Text",
+        "email": "E-Mail",
+        "select": "Auswahl",
+        "checkbox": "Kontrollkästchen"
+      },
+      "mapping": {
+        "none": "In der Beschreibung aufgeführt",
+        "title": "Titel",
+        "description": "Beschreibung",
+        "email": "Absender-E-Mail",
+        "property": "Benutzerdefinierte Eigenschaft"
+      }
+    },
+    "token_dialog": {
+      "title": "Webhook-Token für {name}",
+      "description": "Geben Sie diese Adresse jetzt an Ihren E-Mail-Anbieter weiter. Der Token wird nur einmal angezeigt und nicht gespeichert; erstellen Sie einen neuen, falls er verloren geht.",
+      "url": "Webhook-Adresse mit Token",
+      "token": "Token",
+      "done": "Fertig"
+    },
+    "remove_dialog": {
+      "title": "{name} entfernen?",
+      "description": "Über diesen Kanal kommen keine E-Mails und Einsendungen mehr an. Das gespeicherte Passwort bzw. die Schlüssel werden gelöscht. Bereits erstellte Eingangselemente bleiben erhalten.",
+      "confirm": "Entfernen",
+      "confirming": "Wird entfernt..."
+    },
+    "messages": {
+      "empty": "Bisher ist nichts angekommen."
+    },
+    "results": {
+      "created": "Neues Eingangselement",
+      "commented": "Als Kommentar hinzugefügt",
+      "auto_reply": "Automatische Antwort, ignoriert",
+      "rate_limited": "Absender über dem Limit",
+      "too_large": "Zu groß",
+      "no_sender": "Kein Absender",
+      "failed": "Fehlgeschlagen"
+    },
+    "customer_match": {
+      "email": "Kunde per E-Mail zugeordnet",
+      "domain": "Kunde per Domain zugeordnet",
+      "ambiguous": "Mehrere Kunden teilen sich diese Domain",
+      "none": "Kein Kunde"
+    },
+    "toasts": {
+      "added": "Kanal hinzugefügt",
+      "saved": "Kanal gespeichert",
+      "save_failed": "Der Kanal konnte nicht gespeichert werden",
+      "removed": "Kanal entfernt",
+      "rotated": "Neue Adresse erstellt; die alte funktioniert nicht mehr",
+      "failed": "Das hat nicht funktioniert",
+      "test_ok": "Verbunden. {count, plural, one{# ungelesene Nachricht} other{# ungelesene Nachrichten}} warten.",
+      "test_failed": "Verbindung fehlgeschlagen",
+      "poll_queued": "Das Postfach wird gleich geprüft"
+    },
+    "errors": {
+      "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+      "required": "Erforderlich"
+    }
+  },
+  "intake_suggestions": {
+    "title": "AI-Vorschläge",
+    "none": "Keine offenen Vorschläge.",
+    "label": "Label {name} hinzufügen",
+    "priority": "Priorität auf {priority} setzen",
+    "duplicate": "Mögliches Duplikat von {key} {name}",
+    "priorities": {
+      "urgent": "Dringend",
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig",
+      "none": "Keine"
+    },
+    "apply": "Anwenden",
+    "dismiss": "Verwerfen",
+    "applied": "Vorschlag angewendet",
+    "failed": "Der Vorschlag konnte nicht aktualisiert werden",
+    "ask_again": "Erneut fragen",
+    "asked": "AI erneut gefragt. Aktualisieren Sie gleich.",
+    "refresh": "Aktualisieren",
+    "decided": "{applied} angewendet, {dismissed} verworfen"
+  },
+  "public_intake_form": {
+    "loading": "Formular wird geladen...",
+    "not_found": "Dieses Formular existiert nicht oder ist geschlossen.",
+    "required": "Erforderlich",
+    "send": "Senden",
+    "sending": "Wird gesendet...",
+    "sent_title": "Gesendet",
+    "send_another": "Weitere senden",
+    "failed": "Das Formular konnte nicht gesendet werden. Versuchen Sie es erneut.",
+    "honeypot_label": "Dieses Feld leer lassen"
+  }
+}

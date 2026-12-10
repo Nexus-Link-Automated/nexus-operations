@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "Kanały zgłoszeń",
+    "description": "Zamieniaj e-maile i wysłane formularze internetowe w zgłoszenia. Nadawcy są dopasowywani do klientów, odpowiedzi stają się komentarzami i nic nigdy nie jest odsyłane.",
+    "ai_unavailable": "Sugestie AI dotyczące segregacji pojawią się po skonfigurowaniu dostawcy AI dla tej instancji.",
+    "intake_off": "Włącz Zgłoszenia powyżej, aby dodać kanały.",
+    "empty": "Brak kanałów.",
+    "load_failed": "Nie udało się wczytać kanałów zgłoszeń.",
+    "add": {
+      "imap": "Dodaj skrzynkę IMAP",
+      "webhook": "Dodaj webhook e-mail",
+      "form": "Dodaj formularz internetowy"
+    },
+    "kinds": {
+      "imap": "Skrzynka IMAP",
+      "webhook": "Webhook e-mail",
+      "form": "Formularz internetowy"
+    },
+    "kinds_hint": {
+      "imap": "Co kilka minut odczytuje nieprzeczytane wiadomości ze skrzynki przez TLS. Obsłużone wiadomości są oznaczane jako przeczytane lub przenoszone.",
+      "webhook": "Twój dostawca poczty przesyła każdą przychodzącą wiadomość na tajny adres. Obsługiwane są ogólny JSON, Postmark i Mailgun.",
+      "form": "Publiczna strona, którą każdy może wypełnić, z ochroną przed spamem. Każde wysłanie staje się zgłoszeniem."
+    },
+    "status": {
+      "ok": "Działa",
+      "error": "Błąd",
+      "new": "Jeszcze nieużywany",
+      "disabled": "Wyłączony"
+    },
+    "auto_apply_badge": "Stosuje sugestie AI",
+    "last_error": "Ostatni błąd: {error} ({count, plural, one{# niepowodzenie z rzędu} few{# niepowodzenia z rzędu} many{# niepowodzeń z rzędu} other{# niepowodzenia z rzędu}})",
+    "webhook_url": "Adres webhooka (dodaj token na końcu lub wyślij go w nagłówku X-Inbound-Token)",
+    "form_url": "Publiczny adres formularza",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano do schowka",
+    "actions": {
+      "edit": "Edytuj",
+      "enable": "Włącz",
+      "disable": "Wyłącz",
+      "test": "Testuj połączenie",
+      "poll": "Sprawdź teraz",
+      "rotate_webhook": "Nowy token",
+      "rotate_form": "Nowy adres",
+      "messages": "Ostatnie wiadomości",
+      "hide_messages": "Ukryj ostatnie wiadomości",
+      "remove": "Usuń"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Dodaj skrzynkę IMAP",
+        "webhook": "Dodaj webhook e-mail",
+        "form": "Dodaj formularz internetowy"
+      },
+      "edit_title": "Edytuj kanał",
+      "save": "Zapisz",
+      "saving": "Zapisywanie..."
+    },
+    "fields": {
+      "name": "Nazwa",
+      "imap_host": "Serwer IMAP",
+      "imap_port": "Port",
+      "imap_security": "Zabezpieczenia",
+      "imap_username": "Nazwa użytkownika",
+      "imap_password": "Hasło",
+      "imap_folder": "Folder",
+      "imap_processed_folder": "Przenoś obsłużone wiadomości do",
+      "processed_folder_hint": "Pozostaw puste, aby oznaczać jako przeczytane",
+      "poll_interval_seconds": "Sprawdzaj co (sekundy)",
+      "secret_kept": "Zapisano. Wpisz nową wartość, aby zastąpić.",
+      "webhook_format": "Format danych",
+      "mailgun_signing_key": "Klucz podpisu Mailgun",
+      "form_title": "Tytuł formularza",
+      "form_description": "Opis formularza",
+      "form_success_message": "Wiadomość po wysłaniu",
+      "is_enabled": "Włączony",
+      "match_customers": "Łącz nadawców z klientami",
+      "match_customers_hint": "Według e-maila klienta, a w przeciwnym razie według domeny e-mail lub strony internetowej. Otwierane jest żądanie klienta.",
+      "ai_triage": "Sugestie AI dotyczące segregacji",
+      "ai_triage_hint": "Sugeruje etykiety, priorytet i możliwe duplikaty, gdy skonfigurowano dostawcę AI.",
+      "auto_apply_suggestions": "Stosuj sugestie automatycznie",
+      "auto_apply_hint": "Tylko etykiety i priorytet. Możliwe duplikaty zawsze czekają na człowieka."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "Ogólny JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Pola",
+      "field_label": "Etykieta",
+      "field_type": "Typ",
+      "maps_to": "Trafia do",
+      "options": "Opcje",
+      "options_placeholder": "Oddzielone przecinkami",
+      "required": "Wymagane",
+      "move_up": "W górę",
+      "move_down": "W dół",
+      "remove_field": "Usuń",
+      "add_field": "Dodaj pole",
+      "types": {
+        "text": "Krótki tekst",
+        "textarea": "Długi tekst",
+        "email": "E-mail",
+        "select": "Wybór",
+        "checkbox": "Pole wyboru"
+      },
+      "mapping": {
+        "none": "Podane w opisie",
+        "title": "Tytuł",
+        "description": "Opis",
+        "email": "E-mail nadawcy",
+        "property": "Własna właściwość"
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhooka dla {name}",
+      "description": "Przekaż teraz ten adres swojemu dostawcy poczty. Token jest pokazywany tylko raz i nie jest przechowywany; jeśli go zgubisz, utwórz nowy.",
+      "url": "Adres webhooka z tokenem",
+      "token": "Token",
+      "done": "Gotowe"
+    },
+    "remove_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Wiadomości i formularze przestaną napływać przez ten kanał. Zapisane hasło lub klucze zostaną usunięte. Już utworzone zgłoszenia pozostaną.",
+      "confirm": "Usuń",
+      "confirming": "Usuwanie..."
+    },
+    "messages": {
+      "empty": "Nic jeszcze nie dotarło."
+    },
+    "results": {
+      "created": "Nowe zgłoszenie",
+      "commented": "Dodano jako komentarz",
+      "auto_reply": "Odpowiedź automatyczna, pominięta",
+      "rate_limited": "Nadawca przekroczył limit",
+      "too_large": "Za duże",
+      "no_sender": "Brak nadawcy",
+      "failed": "Niepowodzenie"
+    },
+    "customer_match": {
+      "email": "Klient dopasowany po e-mailu",
+      "domain": "Klient dopasowany po domenie",
+      "ambiguous": "Kilku klientów ma tę domenę",
+      "none": "Brak klienta"
+    },
+    "toasts": {
+      "added": "Dodano kanał",
+      "saved": "Zapisano kanał",
+      "save_failed": "Nie udało się zapisać kanału",
+      "removed": "Usunięto kanał",
+      "rotated": "Utworzono nowy adres; stary już nie działa",
+      "failed": "Nie udało się",
+      "test_ok": "Połączono. {count, plural, one{Czeka # nieprzeczytana wiadomość} few{Czekają # nieprzeczytane wiadomości} many{Czeka # nieprzeczytanych wiadomości} other{Czeka # nieprzeczytanej wiadomości}}.",
+      "test_failed": "Nie udało się połączyć",
+      "poll_queued": "Skrzynka zostanie za chwilę sprawdzona"
+    },
+    "errors": {
+      "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+      "required": "Wymagane"
+    }
+  },
+  "intake_suggestions": {
+    "title": "Sugestie AI",
+    "none": "Brak otwartych sugestii.",
+    "label": "Dodaj etykietę {name}",
+    "priority": "Ustaw priorytet na {priority}",
+    "duplicate": "Możliwy duplikat {key} {name}",
+    "priorities": {
+      "urgent": "Pilny",
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski",
+      "none": "Brak"
+    },
+    "apply": "Zastosuj",
+    "dismiss": "Odrzuć",
+    "applied": "Zastosowano sugestię",
+    "failed": "Nie udało się zaktualizować sugestii",
+    "ask_again": "Zapytaj ponownie",
+    "asked": "Ponownie zapytano AI. Odśwież za chwilę.",
+    "refresh": "Odśwież",
+    "decided": "Zastosowano: {applied}, odrzucono: {dismissed}"
+  },
+  "public_intake_form": {
+    "loading": "Wczytywanie formularza...",
+    "not_found": "Ten formularz nie istnieje lub jest zamknięty.",
+    "required": "Wymagane",
+    "send": "Wyślij",
+    "sending": "Wysyłanie...",
+    "sent_title": "Wysłano",
+    "send_another": "Wyślij kolejny",
+    "failed": "Nie udało się wysłać formularza. Spróbuj ponownie.",
+    "honeypot_label": "Pozostaw to pole puste"
+  }
+}

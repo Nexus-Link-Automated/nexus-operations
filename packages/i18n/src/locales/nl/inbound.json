@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "Intake-kanalen",
+    "description": "Zet e-mails en inzendingen van webformulieren om in intake-items. Afzenders worden aan klanten gekoppeld, antwoorden worden reacties en er wordt nooit iets teruggestuurd.",
+    "ai_unavailable": "AI-triagesuggesties verschijnen zodra er een AI-provider voor deze instantie is ingesteld.",
+    "intake_off": "Zet Intake hierboven aan om kanalen toe te voegen.",
+    "empty": "Nog geen kanalen.",
+    "load_failed": "Kan de intake-kanalen niet laden.",
+    "add": {
+      "imap": "IMAP-mailbox toevoegen",
+      "webhook": "E-mailwebhook toevoegen",
+      "form": "Webformulier toevoegen"
+    },
+    "kinds": {
+      "imap": "IMAP-mailbox",
+      "webhook": "E-mailwebhook",
+      "form": "Webformulier"
+    },
+    "kinds_hint": {
+      "imap": "Leest om de paar minuten ongelezen mail uit een mailbox via TLS. Verwerkte berichten worden als gelezen gemarkeerd of verplaatst.",
+      "webhook": "Je e-mailprovider stuurt elke binnenkomende e-mail naar een geheim adres. Generieke JSON, Postmark en Mailgun worden ondersteund.",
+      "form": "Een openbare pagina die iedereen kan invullen, met spambeveiliging. Elke inzending wordt een intake-item."
+    },
+    "status": {
+      "ok": "Werkt",
+      "error": "Fout",
+      "new": "Nog niet gebruikt",
+      "disabled": "Uit"
+    },
+    "auto_apply_badge": "Past AI-suggesties toe",
+    "last_error": "Laatste fout: {error} ({count, plural, one{# mislukking op rij} other{# mislukkingen op rij}})",
+    "webhook_url": "Webhookadres (voeg je token aan het einde toe of stuur het mee in de header X-Inbound-Token)",
+    "form_url": "Openbaar formulieradres",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd naar klembord",
+    "actions": {
+      "edit": "Bewerken",
+      "enable": "Aanzetten",
+      "disable": "Uitzetten",
+      "test": "Verbinding testen",
+      "poll": "Nu controleren",
+      "rotate_webhook": "Nieuw token",
+      "rotate_form": "Nieuw adres",
+      "messages": "Recente mail",
+      "hide_messages": "Recente mail verbergen",
+      "remove": "Verwijderen"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Een IMAP-mailbox toevoegen",
+        "webhook": "Een e-mailwebhook toevoegen",
+        "form": "Een webformulier toevoegen"
+      },
+      "edit_title": "Kanaal bewerken",
+      "save": "Opslaan",
+      "saving": "Opslaan..."
+    },
+    "fields": {
+      "name": "Naam",
+      "imap_host": "IMAP-server",
+      "imap_port": "Poort",
+      "imap_security": "Beveiliging",
+      "imap_username": "Gebruikersnaam",
+      "imap_password": "Wachtwoord",
+      "imap_folder": "Map",
+      "imap_processed_folder": "Verwerkte mail verplaatsen naar",
+      "processed_folder_hint": "Laat leeg om als gelezen te markeren",
+      "poll_interval_seconds": "Controleren elke (seconden)",
+      "secret_kept": "Opgeslagen. Typ om te vervangen.",
+      "webhook_format": "Payload-formaat",
+      "mailgun_signing_key": "Mailgun-ondertekeningssleutel",
+      "form_title": "Formuliertitel",
+      "form_description": "Formulierbeschrijving",
+      "form_success_message": "Bericht na verzenden",
+      "is_enabled": "Aan",
+      "match_customers": "Afzenders aan klanten koppelen",
+      "match_customers_hint": "Op het e-mailadres van de klant, anders op het e-mail- of websitedomein. Er wordt een klantverzoek geopend.",
+      "ai_triage": "AI-triagesuggesties",
+      "ai_triage_hint": "Stelt labels, een prioriteit en mogelijke duplicaten voor wanneer er een AI-provider is ingesteld.",
+      "auto_apply_suggestions": "Suggesties automatisch toepassen",
+      "auto_apply_hint": "Alleen labels en prioriteit. Mogelijke duplicaten wachten altijd op een persoon."
+    },
+    "security": {
+      "ssl": "TLS (poort 993)",
+      "starttls": "STARTTLS (poort 143)"
+    },
+    "formats": {
+      "generic": "Generieke JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Velden",
+      "field_label": "Label",
+      "field_type": "Type",
+      "maps_to": "Gaat naar",
+      "options": "Opties",
+      "options_placeholder": "Gescheiden door komma's",
+      "required": "Verplicht",
+      "move_up": "Omhoog",
+      "move_down": "Omlaag",
+      "remove_field": "Verwijderen",
+      "add_field": "Veld toevoegen",
+      "types": {
+        "text": "Korte tekst",
+        "textarea": "Lange tekst",
+        "email": "E-mail",
+        "select": "Keuze",
+        "checkbox": "Selectievakje"
+      },
+      "mapping": {
+        "none": "Vermeld in de beschrijving",
+        "title": "Titel",
+        "description": "Beschrijving",
+        "email": "E-mail van afzender",
+        "property": "Aangepaste eigenschap"
+      }
+    },
+    "token_dialog": {
+      "title": "Webhooktoken voor {name}",
+      "description": "Geef dit adres nu aan je e-mailprovider. Het token wordt maar één keer getoond en niet opgeslagen; maak een nieuw token als je het kwijtraakt.",
+      "url": "Webhookadres met token",
+      "token": "Token",
+      "done": "Klaar"
+    },
+    "remove_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "Er komen geen mails en inzendingen meer binnen via dit kanaal. Het opgeslagen wachtwoord of de sleutels worden verwijderd. Al aangemaakte intake-items blijven bestaan.",
+      "confirm": "Verwijderen",
+      "confirming": "Verwijderen..."
+    },
+    "messages": {
+      "empty": "Er is nog niets binnengekomen."
+    },
+    "results": {
+      "created": "Nieuw intake-item",
+      "commented": "Toegevoegd als reactie",
+      "auto_reply": "Automatisch antwoord, genegeerd",
+      "rate_limited": "Afzender boven de limiet",
+      "too_large": "Te groot",
+      "no_sender": "Geen afzender",
+      "failed": "Mislukt"
+    },
+    "customer_match": {
+      "email": "Klant gekoppeld op e-mail",
+      "domain": "Klant gekoppeld op domein",
+      "ambiguous": "Meerdere klanten delen dit domein",
+      "none": "Geen klant"
+    },
+    "toasts": {
+      "added": "Kanaal toegevoegd",
+      "saved": "Kanaal opgeslagen",
+      "save_failed": "Kan het kanaal niet opslaan",
+      "removed": "Kanaal verwijderd",
+      "rotated": "Nieuw adres gemaakt; het oude werkt niet meer",
+      "failed": "Dat is niet gelukt",
+      "test_ok": "Verbonden. {count, plural, one{# ongelezen bericht wacht} other{# ongelezen berichten wachten}}.",
+      "test_failed": "Kan geen verbinding maken",
+      "poll_queued": "De mailbox wordt zo meteen gecontroleerd"
+    },
+    "errors": {
+      "generic": "Er is iets misgegaan. Probeer het opnieuw.",
+      "required": "Verplicht"
+    }
+  },
+  "intake_suggestions": {
+    "title": "AI-suggesties",
+    "none": "Geen openstaande suggesties.",
+    "label": "Label {name} toevoegen",
+    "priority": "Prioriteit instellen op {priority}",
+    "duplicate": "Mogelijk duplicaat van {key} {name}",
+    "priorities": {
+      "urgent": "Urgent",
+      "high": "Hoog",
+      "medium": "Gemiddeld",
+      "low": "Laag",
+      "none": "Geen"
+    },
+    "apply": "Toepassen",
+    "dismiss": "Negeren",
+    "applied": "Suggestie toegepast",
+    "failed": "Kan de suggestie niet bijwerken",
+    "ask_again": "Opnieuw vragen",
+    "asked": "AI opnieuw gevraagd. Vernieuw zo meteen.",
+    "refresh": "Vernieuwen",
+    "decided": "{applied} toegepast, {dismissed} genegeerd"
+  },
+  "public_intake_form": {
+    "loading": "Formulier laden...",
+    "not_found": "Dit formulier bestaat niet of is gesloten.",
+    "required": "Verplicht",
+    "send": "Verzenden",
+    "sending": "Verzenden...",
+    "sent_title": "Verzonden",
+    "send_another": "Nog een verzenden",
+    "failed": "Kan het formulier niet verzenden. Probeer het opnieuw.",
+    "honeypot_label": "Laat dit leeg"
+  }
+}

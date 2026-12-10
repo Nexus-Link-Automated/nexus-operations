@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "收集渠道",
+    "description": "将邮件和网页表单提交转换为收集项。发件人会与客户匹配,回复会成为评论,且不会向对方回发任何内容。",
+    "ai_unavailable": "为此实例配置 AI 提供商后,将显示 AI 分诊建议。",
+    "intake_off": "请先在上方开启收集,再添加渠道。",
+    "empty": "暂无渠道。",
+    "load_failed": "无法加载收集渠道。",
+    "add": {
+      "imap": "添加 IMAP 邮箱",
+      "webhook": "添加邮件 Webhook",
+      "form": "添加网页表单"
+    },
+    "kinds": {
+      "imap": "IMAP 邮箱",
+      "webhook": "邮件 Webhook",
+      "form": "网页表单"
+    },
+    "kinds_hint": {
+      "imap": "每隔几分钟通过 TLS 读取邮箱中的未读邮件。已处理的邮件会被标记为已读或移动。",
+      "webhook": "您的邮件服务商会将每封收到的邮件发送到一个秘密地址。支持通用 JSON、Postmark 和 Mailgun。",
+      "form": "任何人都可以填写的公开页面,带有垃圾信息防护。每次提交都会成为一个收集项。"
+    },
+    "status": {
+      "ok": "正常",
+      "error": "错误",
+      "new": "尚未使用",
+      "disabled": "已关闭"
+    },
+    "auto_apply_badge": "自动应用 AI 建议",
+    "last_error": "最近错误:{error}({count, plural, one{连续失败 # 次} other{连续失败 # 次}})",
+    "webhook_url": "Webhook 地址(在末尾加上您的令牌,或通过 X-Inbound-Token 请求头发送)",
+    "form_url": "公开表单地址",
+    "copy": "复制",
+    "copied": "已复制到剪贴板",
+    "actions": {
+      "edit": "编辑",
+      "enable": "开启",
+      "disable": "关闭",
+      "test": "测试连接",
+      "poll": "立即检查",
+      "rotate_webhook": "新令牌",
+      "rotate_form": "新地址",
+      "messages": "最近邮件",
+      "hide_messages": "隐藏最近邮件",
+      "remove": "移除"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "添加 IMAP 邮箱",
+        "webhook": "添加邮件 Webhook",
+        "form": "添加网页表单"
+      },
+      "edit_title": "编辑渠道",
+      "save": "保存",
+      "saving": "正在保存..."
+    },
+    "fields": {
+      "name": "名称",
+      "imap_host": "IMAP 服务器",
+      "imap_port": "端口",
+      "imap_security": "安全",
+      "imap_username": "用户名",
+      "imap_password": "密码",
+      "imap_folder": "文件夹",
+      "imap_processed_folder": "将已处理邮件移至",
+      "processed_folder_hint": "留空则标记为已读",
+      "poll_interval_seconds": "检查间隔(秒)",
+      "secret_kept": "已保存。输入新值以替换。",
+      "webhook_format": "负载格式",
+      "mailgun_signing_key": "Mailgun 签名密钥",
+      "form_title": "表单标题",
+      "form_description": "表单描述",
+      "form_success_message": "提交后的消息",
+      "is_enabled": "开启",
+      "match_customers": "将发件人关联到客户",
+      "match_customers_hint": "按客户的邮箱匹配,否则按其邮箱或网站域名匹配。将创建一个客户请求。",
+      "ai_triage": "AI 分诊建议",
+      "ai_triage_hint": "配置 AI 提供商后,建议标签、优先级和可能的重复项。",
+      "auto_apply_suggestions": "自动应用建议",
+      "auto_apply_hint": "仅限标签和优先级。可能的重复项始终等待人工处理。"
+    },
+    "security": {
+      "ssl": "TLS(端口 993)",
+      "starttls": "STARTTLS(端口 143)"
+    },
+    "formats": {
+      "generic": "通用 JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "字段",
+      "field_label": "标签",
+      "field_type": "类型",
+      "maps_to": "映射到",
+      "options": "选项",
+      "options_placeholder": "以逗号分隔",
+      "required": "必填",
+      "move_up": "上移",
+      "move_down": "下移",
+      "remove_field": "移除",
+      "add_field": "添加字段",
+      "types": {
+        "text": "短文本",
+        "textarea": "长文本",
+        "email": "邮箱",
+        "select": "选择",
+        "checkbox": "复选框"
+      },
+      "mapping": {
+        "none": "列在描述中",
+        "title": "标题",
+        "description": "描述",
+        "email": "发件人邮箱",
+        "property": "自定义属性"
+      }
+    },
+    "token_dialog": {
+      "title": "{name} 的 Webhook 令牌",
+      "description": "请立即将此地址提供给您的邮件服务商。令牌只显示一次且不会被存储;如果丢失,请重新生成。",
+      "url": "带令牌的 Webhook 地址",
+      "token": "令牌",
+      "done": "完成"
+    },
+    "remove_dialog": {
+      "title": "移除 {name}?",
+      "description": "邮件和提交将不再通过此渠道进入。已存储的密码或密钥将被删除。已创建的收集项会保留。",
+      "confirm": "移除",
+      "confirming": "正在移除..."
+    },
+    "messages": {
+      "empty": "尚未收到任何内容。"
+    },
+    "results": {
+      "created": "新收集项",
+      "commented": "已添加为评论",
+      "auto_reply": "自动回复,已忽略",
+      "rate_limited": "发件人超出限制",
+      "too_large": "过大",
+      "no_sender": "无发件人",
+      "failed": "失败"
+    },
+    "customer_match": {
+      "email": "已按邮箱匹配客户",
+      "domain": "已按域名匹配客户",
+      "ambiguous": "多个客户共用此域名",
+      "none": "无客户"
+    },
+    "toasts": {
+      "added": "渠道已添加",
+      "saved": "渠道已保存",
+      "save_failed": "无法保存渠道",
+      "removed": "渠道已移除",
+      "rotated": "已生成新地址;旧地址不再可用",
+      "failed": "操作未成功",
+      "test_ok": "已连接。{count, plural, one{# 封未读邮件} other{# 封未读邮件}}等待处理。",
+      "test_failed": "无法连接",
+      "poll_queued": "稍后将检查邮箱"
+    },
+    "errors": {
+      "generic": "出了点问题,请重试。",
+      "required": "必填"
+    }
+  },
+  "intake_suggestions": {
+    "title": "AI 建议",
+    "none": "没有待处理的建议。",
+    "label": "添加标签 {name}",
+    "priority": "将优先级设为 {priority}",
+    "duplicate": "可能与 {key} {name} 重复",
+    "priorities": {
+      "urgent": "紧急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "无"
+    },
+    "apply": "应用",
+    "dismiss": "忽略",
+    "applied": "建议已应用",
+    "failed": "无法更新建议",
+    "ask_again": "重新询问",
+    "asked": "已再次询问 AI。请稍后刷新。",
+    "refresh": "刷新",
+    "decided": "已应用 {applied} 条,已忽略 {dismissed} 条"
+  },
+  "public_intake_form": {
+    "loading": "正在加载表单...",
+    "not_found": "此表单不存在或已关闭。",
+    "required": "必填",
+    "send": "发送",
+    "sending": "正在发送...",
+    "sent_title": "已发送",
+    "send_another": "再发送一份",
+    "failed": "无法发送表单,请重试。",
+    "honeypot_label": "请将此项留空"
+  }
+}

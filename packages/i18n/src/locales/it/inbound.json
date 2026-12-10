@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "Canali di accoglienza",
+    "description": "Trasforma le email e gli invii dei moduli web in elementi di accoglienza. I mittenti vengono associati ai clienti, le risposte diventano commenti e non viene mai rispedito nulla.",
+    "ai_unavailable": "I suggerimenti di smistamento AI compaiono quando è configurato un provider AI per questa istanza.",
+    "intake_off": "Attiva l'Accoglienza qui sopra per aggiungere canali.",
+    "empty": "Ancora nessun canale.",
+    "load_failed": "Impossibile caricare i canali di accoglienza.",
+    "add": {
+      "imap": "Aggiungi casella IMAP",
+      "webhook": "Aggiungi webhook email",
+      "form": "Aggiungi modulo web"
+    },
+    "kinds": {
+      "imap": "Casella IMAP",
+      "webhook": "Webhook email",
+      "form": "Modulo web"
+    },
+    "kinds_hint": {
+      "imap": "Legge la posta non letta da una casella tramite TLS ogni pochi minuti. I messaggi gestiti vengono segnati come letti o spostati.",
+      "webhook": "Il tuo provider email invia ogni email in arrivo a un indirizzo segreto. Sono supportati JSON generico, Postmark e Mailgun.",
+      "form": "Una pagina pubblica che chiunque può compilare, con protezione antispam. Ogni invio diventa un elemento di accoglienza."
+    },
+    "status": {
+      "ok": "Funzionante",
+      "error": "Errore",
+      "new": "Non ancora usato",
+      "disabled": "Disattivato"
+    },
+    "auto_apply_badge": "Applica i suggerimenti AI",
+    "last_error": "Ultimo errore: {error} ({count, plural, one{# errore di fila} other{# errori di fila}})",
+    "webhook_url": "Indirizzo del webhook (aggiungi il tuo token alla fine o invialo nell'header X-Inbound-Token)",
+    "form_url": "Indirizzo pubblico del modulo",
+    "copy": "Copia",
+    "copied": "Copiato negli appunti",
+    "actions": {
+      "edit": "Modifica",
+      "enable": "Attiva",
+      "disable": "Disattiva",
+      "test": "Verifica connessione",
+      "poll": "Controlla ora",
+      "rotate_webhook": "Nuovo token",
+      "rotate_form": "Nuovo indirizzo",
+      "messages": "Posta recente",
+      "hide_messages": "Nascondi posta recente",
+      "remove": "Rimuovi"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Aggiungi una casella IMAP",
+        "webhook": "Aggiungi un webhook email",
+        "form": "Aggiungi un modulo web"
+      },
+      "edit_title": "Modifica canale",
+      "save": "Salva",
+      "saving": "Salvataggio..."
+    },
+    "fields": {
+      "name": "Nome",
+      "imap_host": "Server IMAP",
+      "imap_port": "Porta",
+      "imap_security": "Sicurezza",
+      "imap_username": "Nome utente",
+      "imap_password": "Password",
+      "imap_folder": "Cartella",
+      "imap_processed_folder": "Sposta la posta gestita in",
+      "processed_folder_hint": "Lascia vuoto per segnarla come letta",
+      "poll_interval_seconds": "Controlla ogni (secondi)",
+      "secret_kept": "Salvato. Digita per sostituirlo.",
+      "webhook_format": "Formato del payload",
+      "mailgun_signing_key": "Chiave di firma Mailgun",
+      "form_title": "Titolo del modulo",
+      "form_description": "Descrizione del modulo",
+      "form_success_message": "Messaggio dopo l'invio",
+      "is_enabled": "Attivo",
+      "match_customers": "Collega i mittenti ai clienti",
+      "match_customers_hint": "Tramite l'email del cliente, altrimenti tramite il suo dominio email o del sito web. Viene aperta una richiesta cliente.",
+      "ai_triage": "Suggerimenti di smistamento AI",
+      "ai_triage_hint": "Suggerisce etichette, una priorità e possibili duplicati quando è configurato un provider AI.",
+      "auto_apply_suggestions": "Applica i suggerimenti automaticamente",
+      "auto_apply_hint": "Solo etichette e priorità. I possibili duplicati attendono sempre una persona."
+    },
+    "security": {
+      "ssl": "TLS (porta 993)",
+      "starttls": "STARTTLS (porta 143)"
+    },
+    "formats": {
+      "generic": "JSON generico",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Campi",
+      "field_label": "Etichetta",
+      "field_type": "Tipo",
+      "maps_to": "Va in",
+      "options": "Opzioni",
+      "options_placeholder": "Separate da virgole",
+      "required": "Obbligatorio",
+      "move_up": "Su",
+      "move_down": "Giù",
+      "remove_field": "Rimuovi",
+      "add_field": "Aggiungi campo",
+      "types": {
+        "text": "Testo breve",
+        "textarea": "Testo lungo",
+        "email": "Email",
+        "select": "Scelta",
+        "checkbox": "Casella di controllo"
+      },
+      "mapping": {
+        "none": "Elencato nella descrizione",
+        "title": "Titolo",
+        "description": "Descrizione",
+        "email": "Email del mittente",
+        "property": "Proprietà personalizzata"
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhook per {name}",
+      "description": "Fornisci subito questo indirizzo al tuo provider email. Il token viene mostrato una sola volta e non viene memorizzato; creane uno nuovo se lo perdi.",
+      "url": "Indirizzo del webhook con token",
+      "token": "Token",
+      "done": "Fatto"
+    },
+    "remove_dialog": {
+      "title": "Rimuovere {name}?",
+      "description": "Email e invii smetteranno di arrivare tramite questo canale. La password o le chiavi memorizzate vengono eliminate. Gli elementi di accoglienza già creati restano.",
+      "confirm": "Rimuovi",
+      "confirming": "Rimozione..."
+    },
+    "messages": {
+      "empty": "Non è ancora arrivato nulla."
+    },
+    "results": {
+      "created": "Nuovo elemento di accoglienza",
+      "commented": "Aggiunto come commento",
+      "auto_reply": "Risposta automatica, ignorata",
+      "rate_limited": "Mittente oltre il limite",
+      "too_large": "Troppo grande",
+      "no_sender": "Nessun mittente",
+      "failed": "Non riuscito"
+    },
+    "customer_match": {
+      "email": "Cliente associato tramite email",
+      "domain": "Cliente associato tramite dominio",
+      "ambiguous": "Più clienti condividono questo dominio",
+      "none": "Nessun cliente"
+    },
+    "toasts": {
+      "added": "Canale aggiunto",
+      "saved": "Canale salvato",
+      "save_failed": "Impossibile salvare il canale",
+      "removed": "Canale rimosso",
+      "rotated": "Nuovo indirizzo creato; quello vecchio non funziona più",
+      "failed": "Non ha funzionato",
+      "test_ok": "Connesso. {count, plural, one{# messaggio non letto} other{# messaggi non letti}} in attesa.",
+      "test_failed": "Impossibile connettersi",
+      "poll_queued": "La casella verrà controllata a breve"
+    },
+    "errors": {
+      "generic": "Qualcosa è andato storto. Riprova.",
+      "required": "Obbligatorio"
+    }
+  },
+  "intake_suggestions": {
+    "title": "Suggerimenti AI",
+    "none": "Nessun suggerimento aperto.",
+    "label": "Aggiungi etichetta {name}",
+    "priority": "Imposta priorità su {priority}",
+    "duplicate": "Possibile duplicato di {key} {name}",
+    "priorities": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa",
+      "none": "Nessuna"
+    },
+    "apply": "Applica",
+    "dismiss": "Ignora",
+    "applied": "Suggerimento applicato",
+    "failed": "Impossibile aggiornare il suggerimento",
+    "ask_again": "Chiedi di nuovo",
+    "asked": "Richiesta inviata di nuovo all'AI. Aggiorna tra un momento.",
+    "refresh": "Aggiorna",
+    "decided": "{applied} applicati, {dismissed} ignorati"
+  },
+  "public_intake_form": {
+    "loading": "Caricamento del modulo...",
+    "not_found": "Questo modulo non esiste o è chiuso.",
+    "required": "Obbligatorio",
+    "send": "Invia",
+    "sending": "Invio...",
+    "sent_title": "Inviato",
+    "send_another": "Invia un altro",
+    "failed": "Impossibile inviare il modulo. Riprova.",
+    "honeypot_label": "Lascia vuoto questo campo"
+  }
+}

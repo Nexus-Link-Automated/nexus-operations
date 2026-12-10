@@ -1,0 +1,199 @@
+{
+  "intake_channels": {
+    "title": "Kênh thu thập",
+    "description": "Chuyển email và nội dung gửi từ biểu mẫu web thành mục thu thập. Người gửi được khớp với khách hàng, thư trả lời trở thành bình luận và không có gì được gửi lại.",
+    "ai_unavailable": "Gợi ý phân loại bằng AI sẽ xuất hiện khi một nhà cung cấp AI được thiết lập cho phiên bản này.",
+    "intake_off": "Bật Thu thập ở trên để thêm kênh.",
+    "empty": "Chưa có kênh nào.",
+    "load_failed": "Không thể tải các kênh thu thập.",
+    "add": {
+      "imap": "Thêm hộp thư IMAP",
+      "webhook": "Thêm webhook email",
+      "form": "Thêm biểu mẫu web"
+    },
+    "kinds": {
+      "imap": "Hộp thư IMAP",
+      "webhook": "Webhook email",
+      "form": "Biểu mẫu web"
+    },
+    "kinds_hint": {
+      "imap": "Đọc thư chưa đọc từ hộp thư qua TLS sau mỗi vài phút. Thư đã xử lý sẽ được đánh dấu đã đọc hoặc di chuyển.",
+      "webhook": "Nhà cung cấp email của bạn gửi từng email đến tới một địa chỉ bí mật. Hỗ trợ JSON chung, Postmark và Mailgun.",
+      "form": "Một trang công khai ai cũng có thể điền, có chống thư rác. Mỗi lần gửi sẽ trở thành một mục thu thập."
+    },
+    "status": {
+      "ok": "Đang hoạt động",
+      "error": "Lỗi",
+      "new": "Chưa dùng",
+      "disabled": "Tắt"
+    },
+    "auto_apply_badge": "Áp dụng gợi ý AI",
+    "last_error": "Lỗi gần nhất: {error} ({count, plural, one{# lần thất bại liên tiếp} other{# lần thất bại liên tiếp}})",
+    "webhook_url": "Địa chỉ webhook (thêm token của bạn vào cuối hoặc gửi trong header X-Inbound-Token)",
+    "form_url": "Địa chỉ biểu mẫu công khai",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép vào bộ nhớ tạm",
+    "actions": {
+      "edit": "Chỉnh sửa",
+      "enable": "Bật",
+      "disable": "Tắt",
+      "test": "Kiểm tra kết nối",
+      "poll": "Kiểm tra ngay",
+      "rotate_webhook": "Token mới",
+      "rotate_form": "Địa chỉ mới",
+      "messages": "Thư gần đây",
+      "hide_messages": "Ẩn thư gần đây",
+      "remove": "Xóa"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Thêm hộp thư IMAP",
+        "webhook": "Thêm webhook email",
+        "form": "Thêm biểu mẫu web"
+      },
+      "edit_title": "Chỉnh sửa kênh",
+      "save": "Lưu",
+      "saving": "Đang lưu..."
+    },
+    "fields": {
+      "name": "Tên",
+      "imap_host": "Máy chủ IMAP",
+      "imap_port": "Cổng",
+      "imap_security": "Bảo mật",
+      "imap_username": "Tên người dùng",
+      "imap_password": "Mật khẩu",
+      "imap_folder": "Thư mục",
+      "imap_processed_folder": "Di chuyển thư đã xử lý đến",
+      "processed_folder_hint": "Để trống để đánh dấu đã đọc",
+      "poll_interval_seconds": "Kiểm tra mỗi (giây)",
+      "secret_kept": "Đã lưu. Nhập để thay thế.",
+      "webhook_format": "Định dạng payload",
+      "mailgun_signing_key": "Khóa ký Mailgun",
+      "form_title": "Tiêu đề biểu mẫu",
+      "form_description": "Mô tả biểu mẫu",
+      "form_success_message": "Thông báo sau khi gửi",
+      "is_enabled": "Bật",
+      "match_customers": "Liên kết người gửi với khách hàng",
+      "match_customers_hint": "Theo email của khách hàng, nếu không thì theo tên miền email hoặc trang web. Một yêu cầu khách hàng sẽ được mở.",
+      "ai_triage": "Gợi ý phân loại bằng AI",
+      "ai_triage_hint": "Gợi ý nhãn, mức ưu tiên và các mục có thể trùng lặp khi đã thiết lập nhà cung cấp AI.",
+      "auto_apply_suggestions": "Tự động áp dụng gợi ý",
+      "auto_apply_hint": "Chỉ nhãn và mức ưu tiên. Các mục có thể trùng lặp luôn chờ người xử lý."
+    },
+    "security": {
+      "ssl": "TLS (cổng 993)",
+      "starttls": "STARTTLS (cổng 143)"
+    },
+    "formats": {
+      "generic": "JSON chung",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Trường",
+      "field_label": "Nhãn",
+      "field_type": "Loại",
+      "maps_to": "Đưa vào",
+      "options": "Tùy chọn",
+      "options_placeholder": "Phân tách bằng dấu phẩy",
+      "required": "Bắt buộc",
+      "move_up": "Lên",
+      "move_down": "Xuống",
+      "remove_field": "Xóa",
+      "add_field": "Thêm trường",
+      "types": {
+        "text": "Văn bản ngắn",
+        "textarea": "Văn bản dài",
+        "email": "Email",
+        "select": "Lựa chọn",
+        "checkbox": "Hộp kiểm"
+      },
+      "mapping": {
+        "none": "Liệt kê trong mô tả",
+        "title": "Tiêu đề",
+        "description": "Mô tả",
+        "email": "Email người gửi",
+        "property": "Thuộc tính tùy chỉnh"
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhook cho {name}",
+      "description": "Hãy cung cấp địa chỉ này cho nhà cung cấp email của bạn ngay bây giờ. Token chỉ hiển thị một lần và không được lưu; hãy tạo token mới nếu bị mất.",
+      "url": "Địa chỉ webhook kèm token",
+      "token": "Token",
+      "done": "Xong"
+    },
+    "remove_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Thư và nội dung gửi sẽ không còn đến qua kênh này. Mật khẩu hoặc khóa đã lưu sẽ bị xóa. Các mục thu thập đã tạo vẫn được giữ lại.",
+      "confirm": "Xóa",
+      "confirming": "Đang xóa..."
+    },
+    "messages": {
+      "empty": "Chưa có gì đến."
+    },
+    "results": {
+      "created": "Mục thu thập mới",
+      "commented": "Đã thêm dưới dạng bình luận",
+      "auto_reply": "Trả lời tự động, đã bỏ qua",
+      "rate_limited": "Người gửi vượt giới hạn",
+      "too_large": "Quá lớn",
+      "no_sender": "Không có người gửi",
+      "failed": "Thất bại"
+    },
+    "customer_match": {
+      "email": "Khớp khách hàng theo email",
+      "domain": "Khớp khách hàng theo tên miền",
+      "ambiguous": "Nhiều khách hàng dùng chung tên miền này",
+      "none": "Không có khách hàng"
+    },
+    "toasts": {
+      "added": "Đã thêm kênh",
+      "saved": "Đã lưu kênh",
+      "save_failed": "Không thể lưu kênh",
+      "removed": "Đã xóa kênh",
+      "rotated": "Đã tạo địa chỉ mới; địa chỉ cũ không còn hoạt động",
+      "failed": "Không thành công",
+      "test_ok": "Đã kết nối. {count, plural, one{# thư chưa đọc} other{# thư chưa đọc}} đang chờ.",
+      "test_failed": "Không thể kết nối",
+      "poll_queued": "Hộp thư sẽ được kiểm tra trong giây lát"
+    },
+    "errors": {
+      "generic": "Đã xảy ra lỗi. Hãy thử lại.",
+      "required": "Bắt buộc"
+    }
+  },
+  "intake_suggestions": {
+    "title": "Gợi ý AI",
+    "none": "Không có gợi ý nào đang mở.",
+    "label": "Thêm nhãn {name}",
+    "priority": "Đặt mức ưu tiên thành {priority}",
+    "duplicate": "Có thể trùng lặp với {key} {name}",
+    "priorities": {
+      "urgent": "Khẩn cấp",
+      "high": "Cao",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "none": "Không"
+    },
+    "apply": "Áp dụng",
+    "dismiss": "Bỏ qua",
+    "applied": "Đã áp dụng gợi ý",
+    "failed": "Không thể cập nhật gợi ý",
+    "ask_again": "Hỏi lại",
+    "asked": "Đã hỏi lại AI. Hãy làm mới sau giây lát.",
+    "refresh": "Làm mới",
+    "decided": "Đã áp dụng {applied}, đã bỏ qua {dismissed}"
+  },
+  "public_intake_form": {
+    "loading": "Đang tải biểu mẫu...",
+    "not_found": "Biểu mẫu này không tồn tại hoặc đã đóng.",
+    "required": "Bắt buộc",
+    "send": "Gửi",
+    "sending": "Đang gửi...",
+    "sent_title": "Đã gửi",
+    "send_another": "Gửi thêm",
+    "failed": "Không thể gửi biểu mẫu. Hãy thử lại.",
+    "honeypot_label": "Để trống ô này"
+  }
+}

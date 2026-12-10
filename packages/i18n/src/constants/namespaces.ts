@@ -15,6 +15,7 @@ export const NAMESPACES = [
   "editor",
   "empty-state",
   "home",
+  "inbound",
   "inbox",
   "integration",
   "messages",
