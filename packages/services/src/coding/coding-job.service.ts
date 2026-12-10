@@ -11,6 +11,7 @@ import type {
   TCodingErrorCode,
   TCodingJob,
   TCodingJobEventsPage,
+  TCodingGitHubStatus,
   TCodingRepositoryAccess,
   TProjectCodingSettings,
   TProjectCodingSettingsUpdate,
@@ -171,6 +172,15 @@ export class CodingJobService extends APIService {
    */
   async getRepository(workspaceSlug: string, projectId: string): Promise<TCodingRepositoryAccess> {
     return this.get(`${this.projectPath(workspaceSlug, projectId)}/coding-settings/repository/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw toCodingError(error);
+      });
+  }
+
+  /** The GitHub link-back's webhook status and App permissions. Project admins only; others get 403. */
+  async getGitHubStatus(workspaceSlug: string, projectId: string): Promise<TCodingGitHubStatus> {
+    return this.get(`${this.projectPath(workspaceSlug, projectId)}/coding-settings/github/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw toCodingError(error);

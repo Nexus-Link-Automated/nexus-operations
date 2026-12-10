@@ -361,7 +361,11 @@
       "comment_added": "Добавен коментар",
       "customer_request_created": "Създадена клиентска заявка",
       "schedule": "По график",
-      "manual": "Ръчно изпълнение"
+      "manual": "Ръчно изпълнение",
+      "github_pr_merged": "GitHub: pull request е слят",
+      "github_checks_failed": "GitHub: неуспешни проверки",
+      "github_review_changes_requested": "GitHub: прегледът изисква промени",
+      "github_issue_opened": "GitHub: отворен issue"
     },
     "actions": {
       "set_state": "Задай състояние",

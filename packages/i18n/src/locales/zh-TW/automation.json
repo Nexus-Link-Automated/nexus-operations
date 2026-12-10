@@ -361,7 +361,11 @@
       "comment_added": "已新增評論",
       "customer_request_created": "客戶請求已建立",
       "schedule": "依排程",
-      "manual": "手動執行"
+      "manual": "手動執行",
+      "github_pr_merged": "GitHub：拉取請求已合併",
+      "github_checks_failed": "GitHub：檢查失敗",
+      "github_review_changes_requested": "GitHub：審查要求變更",
+      "github_issue_opened": "GitHub：issue 已建立"
     },
     "actions": {
       "set_state": "設定狀態",

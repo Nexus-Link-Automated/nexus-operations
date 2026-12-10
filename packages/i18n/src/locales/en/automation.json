@@ -361,7 +361,11 @@
       "comment_added": "Comment added",
       "customer_request_created": "Customer request created",
       "schedule": "On a schedule",
-      "manual": "Run by hand"
+      "manual": "Run by hand",
+      "github_pr_merged": "GitHub: pull request merged",
+      "github_checks_failed": "GitHub: checks failed",
+      "github_review_changes_requested": "GitHub: review requested changes",
+      "github_issue_opened": "GitHub: issue opened"
     },
     "actions": {
       "set_state": "Set state",

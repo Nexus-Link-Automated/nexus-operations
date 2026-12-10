@@ -361,7 +361,11 @@
       "comment_added": "Bình luận được thêm",
       "customer_request_created": "Yêu cầu khách hàng được tạo",
       "schedule": "Theo lịch",
-      "manual": "Chạy thủ công"
+      "manual": "Chạy thủ công",
+      "github_pr_merged": "GitHub: pull request đã được merge",
+      "github_checks_failed": "GitHub: kiểm tra thất bại",
+      "github_review_changes_requested": "GitHub: đánh giá yêu cầu thay đổi",
+      "github_issue_opened": "GitHub: issue được mở"
     },
     "actions": {
       "set_state": "Đặt trạng thái",

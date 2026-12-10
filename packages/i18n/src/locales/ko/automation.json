@@ -361,7 +361,11 @@
       "comment_added": "댓글 추가됨",
       "customer_request_created": "고객 요청 생성됨",
       "schedule": "일정에 따라",
-      "manual": "수동 실행"
+      "manual": "수동 실행",
+      "github_pr_merged": "GitHub: 풀 리퀘스트 병합됨",
+      "github_checks_failed": "GitHub: 검사 실패",
+      "github_review_changes_requested": "GitHub: 리뷰에서 변경 요청됨",
+      "github_issue_opened": "GitHub: 이슈 열림"
     },
     "actions": {
       "set_state": "상태 설정",

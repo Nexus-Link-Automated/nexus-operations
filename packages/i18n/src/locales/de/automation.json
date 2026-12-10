@@ -361,7 +361,11 @@
       "comment_added": "Kommentar hinzugefügt",
       "customer_request_created": "Kundenanfrage erstellt",
       "schedule": "Nach Zeitplan",
-      "manual": "Manuell ausgeführt"
+      "manual": "Manuell ausgeführt",
+      "github_pr_merged": "GitHub: Pull Request gemergt",
+      "github_checks_failed": "GitHub: Checks fehlgeschlagen",
+      "github_review_changes_requested": "GitHub: Review fordert Änderungen an",
+      "github_issue_opened": "GitHub: Issue eröffnet"
     },
     "actions": {
       "set_state": "Status setzen",

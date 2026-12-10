@@ -361,7 +361,11 @@
       "comment_added": "Comentariu adăugat",
       "customer_request_created": "Solicitare de client creată",
       "schedule": "Conform unui program",
-      "manual": "Rulare manuală"
+      "manual": "Rulare manuală",
+      "github_pr_merged": "GitHub: pull request îmbinat",
+      "github_checks_failed": "GitHub: verificări eșuate",
+      "github_review_changes_requested": "GitHub: revizuirea cere modificări",
+      "github_issue_opened": "GitHub: issue deschis"
     },
     "actions": {
       "set_state": "Setează starea",

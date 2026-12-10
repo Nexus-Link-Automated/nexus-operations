@@ -361,7 +361,11 @@
       "comment_added": "Коментар додано",
       "customer_request_created": "Запит клієнта створено",
       "schedule": "За розкладом",
-      "manual": "Запуск вручну"
+      "manual": "Запуск вручну",
+      "github_pr_merged": "GitHub: pull request злито",
+      "github_checks_failed": "GitHub: перевірки не пройдено",
+      "github_review_changes_requested": "GitHub: у рев'ю запитано зміни",
+      "github_issue_opened": "GitHub: відкрито issue"
     },
     "actions": {
       "set_state": "Встановити стан",

@@ -157,6 +157,50 @@
       "ready_public": "Aan. Het CRM kan pull requests openen in deze openbare repository.",
       "off": "Uit. Het CRM kan nog geen pull requests openen in deze repository.",
       "install": "GitHub App installeren"
+    },
+    "follow_up": {
+      "ci_failure": "Vervolgtaak: CI-fout oplossen",
+      "review": "Vervolgtaak: review verwerken"
+    },
+    "link_back": {
+      "title": "Terugkoppeling van GitHub",
+      "description": "Wat het CRM doet wanneer GitHub meldingen geeft over pull requests die codeertaken hebben geopend. De bot Coding agent voert elke wijziging uit.",
+      "done_state": "Kolom Gereed",
+      "done_state_hint": "Waar een gemergede pull request zijn werkitem naartoe verplaatst.",
+      "done_default": "Eerste voltooide status",
+      "done_first": "Nu: {state} (de eerste voltooide status)",
+      "done_none": "Nu: dit project heeft geen voltooide status, dus gemergede werkitems blijven waar ze zijn.",
+      "retry_on_ci_failure": "Mislukte checks oplossen",
+      "retry_on_ci_failure_description": "Als CI faalt op de pull request van een taak, start een vervolgtaak die het oplost in dezelfde pull request, op de machines van de persoon die de oorspronkelijke taak startte.",
+      "ci_retry_limit": "CI-herhalingen per pull request",
+      "follow_up_on_review": "Reviews opvolgen",
+      "follow_up_on_review_description": "Als iemand met schrijfrechten wijzigingen vraagt op de pull request van een taak, start een vervolgtaak met de review.",
+      "follow_up_limit": "Vervolgtaken per pull request",
+      "follow_up_limit_hint": "CI- en review-vervolgtaken samen. Daarna neemt een persoon het over.",
+      "issue_sync": "GitHub-issues synchroniseren",
+      "issue_sync_description": "Issues die in de repository worden geopend, komen binnen in Intake, en het voltooien van het werkitem sluit de issue. Intake moet ingeschakeld zijn.",
+      "issue_sync_error": "Issuesynchronisatie: {error}"
+    },
+    "github_status": {
+      "title": "GitHub-webhook",
+      "loading": "Webhookstatus laden...",
+      "load_failed": "Kan de webhookstatus niet laden.",
+      "refresh": "Vernieuwen",
+      "not_configured": "Niet ingesteld: de instantiebeheerder moet het CRM het webhookgeheim van de GitHub App geven.",
+      "url": "Webhook-URL:",
+      "events": "Gebeurtenissen: {events}",
+      "last_delivery": "Laatste levering vanuit de repository",
+      "last_project_delivery": "Laatste levering die op dit project werkte",
+      "none": "Nog geen.",
+      "delivery": "{event} op {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "in wachtrij",
+        "processed": "verwerkt",
+        "ignored": "genegeerd",
+        "failed": "mislukt"
+      },
+      "permission_missing": "De GitHub App mist de machtiging {permission} voor deze repository. Voeg die toe in de instellingen van de App en accepteer hem bij de installatie.",
+      "permission_unknown": "Kan de machtiging {permission} van de GitHub App niet controleren: {reason}"
     }
   },
   "coding_machines": {

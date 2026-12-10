@@ -157,6 +157,50 @@
       "ready_public": "已开启。CRM 可以在此公开仓库中创建拉取请求。",
       "off": "已关闭。CRM 暂时无法在此仓库中创建拉取请求。",
       "install": "安装 GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "后续任务：修复 CI 失败",
+      "review": "后续任务：处理审查意见"
+    },
+    "link_back": {
+      "title": "GitHub 回传",
+      "description": "当 GitHub 报告编码任务创建的拉取请求的动态时，CRM 会执行的操作。所有更改均由 Coding agent 机器人完成。",
+      "done_state": "完成列",
+      "done_state_hint": "拉取请求合并后，其工作项要移至的位置。",
+      "done_default": "第一个已完成状态",
+      "done_first": "当前：{state}（第一个已完成状态）",
+      "done_none": "当前：此项目没有已完成状态，已合并的工作项将保持不变。",
+      "retry_on_ci_failure": "修复失败的检查",
+      "retry_on_ci_failure_description": "当任务的拉取请求 CI 失败时，在发起原任务的人的机器上启动一个后续任务，在同一拉取请求中修复问题。",
+      "ci_retry_limit": "每个拉取请求的 CI 重试次数",
+      "follow_up_on_review": "跟进审查",
+      "follow_up_on_review_description": "当有写入权限的人在任务的拉取请求上请求更改时，带上该审查启动一个后续任务。",
+      "follow_up_limit": "每个拉取请求的后续任务数",
+      "follow_up_limit_hint": "CI 和审查的后续任务合计。超过后由人工接手。",
+      "issue_sync": "同步 GitHub issue",
+      "issue_sync_description": "仓库中新建的 issue 会进入接收，完成工作项时会关闭对应 issue。需要开启接收。",
+      "issue_sync_error": "Issue 同步：{error}"
+    },
+    "github_status": {
+      "title": "GitHub Webhook",
+      "loading": "正在加载 Webhook 状态...",
+      "load_failed": "无法加载 Webhook 状态。",
+      "refresh": "刷新",
+      "not_configured": "未设置：实例管理员需要向 CRM 提供 GitHub App 的 Webhook 密钥。",
+      "url": "Webhook URL：",
+      "events": "事件：{events}",
+      "last_delivery": "来自仓库的最近一次投递",
+      "last_project_delivery": "作用于此项目的最近一次投递",
+      "none": "暂无。",
+      "delivery": "{event}，{time}：{status}。{result}",
+      "delivery_status": {
+        "queued": "排队中",
+        "processed": "已处理",
+        "ignored": "已忽略",
+        "failed": "失败"
+      },
+      "permission_missing": "GitHub App 在此仓库上缺少 {permission} 权限。请在 App 的设置中添加该权限，并在安装中接受。",
+      "permission_unknown": "无法检查 GitHub App 的 {permission} 权限：{reason}"
     }
   },
   "coding_machines": {

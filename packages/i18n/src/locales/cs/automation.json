@@ -361,7 +361,11 @@
       "comment_added": "Komentář přidán",
       "customer_request_created": "Požadavek zákazníka vytvořen",
       "schedule": "Podle plánu",
-      "manual": "Spuštěno ručně"
+      "manual": "Spuštěno ručně",
+      "github_pr_merged": "GitHub: pull request sloučen",
+      "github_checks_failed": "GitHub: kontroly selhaly",
+      "github_review_changes_requested": "GitHub: revize požaduje změny",
+      "github_issue_opened": "GitHub: issue otevřeno"
     },
     "actions": {
       "set_state": "Nastavit stav",

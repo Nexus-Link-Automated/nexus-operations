@@ -52,7 +52,15 @@ const settings = (overrides: Partial<TProjectCodingSettings> = {}): TProjectCodi
   ready_state: null,
   failed_state: null,
   in_review_state: null,
-  columns: { ready: null, failed: null, in_review: null },
+  done_state: null,
+  retry_on_ci_failure: false,
+  ci_retry_limit: 1,
+  follow_up_on_review: false,
+  follow_up_limit: 3,
+  issue_sync: false,
+  issue_sync_error: "",
+  issue_sync_error_at: null,
+  columns: { ready: null, failed: null, in_review: null, done: null },
   updated_at: null,
   ...overrides,
 });
@@ -66,6 +74,7 @@ function fakeService(overrides: Partial<TCodingJobStoreService> = {}) {
     answer: vi.fn(),
     getSettings: vi.fn().mockResolvedValue(settings()),
     getRepository: vi.fn().mockResolvedValue({ pull_requests: true }),
+    getGitHubStatus: vi.fn().mockResolvedValue({ webhook_configured: true }),
     updateSettings: vi.fn(),
     listEvents: vi.fn().mockResolvedValue({ results: [], has_more: false }),
     ...overrides,
@@ -487,5 +496,25 @@ describe("CodingJobStore", () => {
     expect(service.getRepository).toHaveBeenCalledTimes(1);
     expect(store.getRepository("p1")).toEqual({ pull_requests: true });
     expect(store.getRepository("p2")).toBeUndefined();
+  });
+
+  it("loads the GitHub webhook status once per project at a time, and passes a refusal on", async () => {
+    const service = fakeService();
+    const store = new CodingJobStore({ service });
+
+    const [first, second] = await Promise.all([
+      store.fetchGitHubStatus("acme", "p1"),
+      store.fetchGitHubStatus("acme", "p1"),
+    ]);
+    expect(first).toBe(second);
+    expect(service.getGitHubStatus).toHaveBeenCalledTimes(1);
+    expect(store.getGitHubStatus("p1")).toEqual({ webhook_configured: true });
+
+    vi.mocked(service.getGitHubStatus).mockRejectedValueOnce(refusal(403, "FORBIDDEN"));
+    await expect(store.fetchGitHubStatus("acme", "p2")).rejects.toBeInstanceOf(CodingJobServiceError);
+    expect(store.getGitHubStatus("p2")).toBeUndefined();
+    // A later request is not stuck behind the failed one.
+    await store.fetchGitHubStatus("acme", "p2");
+    expect(store.getGitHubStatus("p2")).toEqual({ webhook_configured: true });
   });
 });

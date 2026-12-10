@@ -361,7 +361,11 @@
       "comment_added": "Комментарий добавлен",
       "customer_request_created": "Запрос клиента создан",
       "schedule": "По расписанию",
-      "manual": "Запуск вручную"
+      "manual": "Запуск вручную",
+      "github_pr_merged": "GitHub: pull request слит",
+      "github_checks_failed": "GitHub: проверки не пройдены",
+      "github_review_changes_requested": "GitHub: в ревью запрошены изменения",
+      "github_issue_opened": "GitHub: открыт issue"
     },
     "actions": {
       "set_state": "Задать состояние",
