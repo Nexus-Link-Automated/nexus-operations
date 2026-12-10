@@ -564,6 +564,14 @@ async def scenario(c: Client) -> None:
     )
     await s(
         "automation",
+        {"action": "types"},
+        check=lambda d: same(
+            ("run_agent_task" in [a["key"] for a in d["actions"]], len(d["recipes"])), (True, 3), "agent recipes"
+        ),
+        label="agent task and recipes",
+    )
+    await s(
+        "automation",
         {
             "action": "create",
             "project_id": P,

@@ -125,6 +125,44 @@ def test_runs_list_and_detail(registered, spy):
     assert second.method == "automations.run_detail" and second.kwargs["run_id"] == "x"
 
 
+def test_waiting_runs_can_be_listed(registered, spy):
+    """A run whose agent task has not answered yet is `waiting`."""
+    call(registered, action="runs", project_id="p", rule_id="r", status="waiting")
+    assert spy.recorder.only().kwargs["params"] == {"status": "waiting"}
+
+
+def test_recipes_and_agents_come_with_the_types(registered, spy):
+    served = {"triggers": [], "actions": [], "agents": [{"id": "a"}], "recipes": [{"key": "stale_item_sweep"}]}
+    spy.returns["automations.types"] = served
+    assert call(registered, action="types") == served
+
+
+def test_a_scheduled_agent_rule_from_a_recipe(registered, spy):
+    agent_task = [
+        {
+            "type": "run_agent_task",
+            "config": {
+                "agent_id": "a",
+                "prompt": "Summarise {{project.name}}",
+                "permission_level": "read_only",
+                "output": "channel",
+                "channel_id": "c",
+            },
+        }
+    ]
+    call(
+        registered,
+        action="create",
+        project_id="p",
+        name="Weekly project status",
+        trigger_type="schedule",
+        trigger_config='{"cron": "0 9 * * 1", "timezone": "Europe/Berlin"}',
+        actions=json.dumps(agent_task),
+    )
+    data = spy.recorder.only().kwargs["data"]
+    assert data["actions"] == agent_task and data["trigger_config"]["cron"] == "0 9 * * 1"
+
+
 def test_unknown_status_is_refused(registered, spy):
     result = call(registered, action="runs", rule_id="r", status="done")
     assert result.startswith("Error: status must be one of") and not spy.recorder.calls
