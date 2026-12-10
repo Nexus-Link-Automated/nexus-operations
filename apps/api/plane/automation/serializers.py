@@ -4,6 +4,8 @@
 
 from rest_framework import serializers
 
+from plane.automation.conditions import CUSTOMER_FIELDS
+from plane.automation.events import has_customer_data, without_customer_data
 from plane.automation.models import AutomationRule, AutomationRun, RunStatus
 from plane.automation.services import MAX_ACTIONS, public_actions
 
@@ -109,6 +111,8 @@ class RunSerializer(serializers.ModelSerializer):
     rule_name = serializers.SerializerMethodField()
     work_item = serializers.UUIDField(source="issue_id", read_only=True)
     event = serializers.SerializerMethodField()
+    condition_results = serializers.SerializerMethodField()
+    action_results = serializers.SerializerMethodField()
     is_finished = serializers.BooleanField(read_only=True)
 
     class Meta:
@@ -141,7 +145,35 @@ class RunSerializer(serializers.ModelSerializer):
         return (run.definition or {}).get("name")
 
     def get_event(self, run):
-        return dict(run.event or {})
+        if self._shows_customer_data():
+            return dict(run.event or {})
+        return without_customer_data(run.event)
+
+    def get_condition_results(self, run):
+        results = run.condition_results or []
+        if self._shows_customer_data():
+            return results
+        return [
+            {**item, "actual": None} if isinstance(item, dict) and item.get("field") in CUSTOMER_FIELDS else item
+            for item in results
+        ]
+
+    def get_action_results(self, run):
+        """A run set off by a customer request may have named something after it (a work item's title, rendered from
+        `{{customer_request.name}}`): those names are for workspace admins."""
+        results = run.action_results or []
+        if self._shows_customer_data() or not has_customer_data(run.event):
+            return results
+        return [
+            {**item, "detail": {key: value for key, value in item["detail"].items() if key != "name"}}
+            if isinstance(item, dict) and isinstance(item.get("detail"), dict)
+            else item
+            for item in results
+        ]
+
+    def _shows_customer_data(self) -> bool:
+        # Set by the run views for workspace admins; anyone else (and any caller that does not say) sees ids only.
+        return bool(self.context.get("show_customer_data"))
 
 
 class RunDetailSerializer(RunSerializer):
