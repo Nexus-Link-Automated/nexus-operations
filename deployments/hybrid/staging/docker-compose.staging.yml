@@ -1,0 +1,189 @@
+# Staging: the whole hybrid deployment on one small machine, web included, behind one
+# Caddy that terminates TLS itself. It is an overlay on the production compose file,
+# so staging runs the same services, images, networks and healthchecks:
+#
+#   docker compose -p nexus-staging --env-file staging/.env \
+#     -f vps/docker-compose.yml -f staging/docker-compose.staging.yml <command>
+#
+# staging-deploy.sh and staging-restore.sh pass these arguments for you.
+#
+# Relative paths resolve from vps/, the first compose file, hence ../staging/ below.
+#
+# What differs from production, and why:
+#   - The gateway is the public edge (ports 80 and 443) and also serves the web bundle,
+#     which production runs on Railway. STAGING_ALLOWED_CIDRS limits who reaches it.
+#   - All email goes to Mailpit, which delivers nothing and shows what was sent at
+#     https://$APP_DOMAIN/__mailpit/ behind a password. SMTP settings come from here,
+#     never from the environment, and the restore points the stored ones at Mailpit too.
+#   - Webhooks may only go to public addresses (WEBHOOK_ALLOWED_* is forced empty), and
+#     the restore disables every webhook and points it at an .invalid host. See the
+#     README's egress note: a firewall is the only real guarantee.
+#   - The GitHub App and AI provider keys come from STAGING_* settings that are empty
+#     by default, so a production .env copied here by mistake cannot switch them on.
+#   - Every service has a memory limit, sized for a 4 GB machine (README.md).
+
+name: nexus-staging
+
+# Merged into the app services below. Compose cannot reuse the production file's
+# anchors, so the overrides are repeated per service.
+x-staging-app-env: &staging-app-env
+  # Mail: Mailpit only. Plane reads these when no SMTP setting is stored in the
+  # database; staging-restore.sh rewrites the stored ones to the same values.
+  EMAIL_HOST: mailpit
+  EMAIL_PORT: "1025"
+  EMAIL_HOST_USER: ""
+  EMAIL_HOST_PASSWORD: ""
+  EMAIL_USE_TLS: "0"
+  EMAIL_USE_SSL: "0"
+  EMAIL_FROM: Nexus Staging <noreply@staging.invalid>
+  # No private or internal webhook targets, whatever .env says.
+  WEBHOOK_ALLOWED_IPS: ""
+  WEBHOOK_ALLOWED_HOSTS: ""
+  # Coding agents' GitHub App: staging's own, if any. Empty disables pull requests.
+  GITHUB_APP_ID: ${STAGING_GITHUB_APP_ID:-}
+  GITHUB_APP_SLUG: ${STAGING_GITHUB_APP_SLUG:-}
+  GITHUB_APP_PRIVATE_KEY: ${STAGING_GITHUB_APP_PRIVATE_KEY:-}
+  GITHUB_APP_PRIVATE_KEY_PATH: ""
+  GITHUB_APP_ALLOWED_OWNERS: ${STAGING_GITHUB_APP_ALLOWED_OWNERS:-}
+  # Instance AI features (Plane's LLM settings), staging's own key if any.
+  LLM_PROVIDER: ${STAGING_LLM_PROVIDER:-}
+  LLM_MODEL: ${STAGING_LLM_MODEL:-}
+  LLM_API_KEY: ${STAGING_LLM_API_KEY:-}
+  OPENAI_API_KEY: ""
+  ANTHROPIC_API_KEY: ""
+  # Sign-in with Google/GitHub/GitLab/Gitea needs staging's own OAuth apps.
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  GITHUB_CLIENT_ID: ""
+  GITHUB_CLIENT_SECRET: ""
+  GITLAB_CLIENT_ID: ""
+  GITLAB_CLIENT_SECRET: ""
+  GITEA_CLIENT_ID: ""
+  GITEA_CLIENT_SECRET: ""
+  # The workers' digest of unread mentions waits this long; shorter makes it testable.
+  CHAT_MENTION_EMAIL_DELAY_MINUTES: ${CHAT_MENTION_EMAIL_DELAY_MINUTES:-5}
+  # One gunicorn worker fits the memory limit; raise both together.
+  GUNICORN_WORKERS: ${GUNICORN_WORKERS:-1}
+
+services:
+  gateway:
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN}
+      BUCKET_NAME: ${AWS_S3_BUCKET_NAME:-uploads}
+      FILE_SIZE_LIMIT: ${FILE_SIZE_LIMIT:-5242880}
+      # "internal" (Caddy's own CA, for a host on a private network or tailnet) or the
+      # email address Let's Encrypt should write to about this host's certificate.
+      STAGING_TLS: ${STAGING_TLS:?set STAGING_TLS to internal or an ACME email address}
+      # Space-separated CIDRs allowed to reach staging at all, e.g. your tailnet
+      # (100.64.0.0/10) and office address. Everyone else gets 403.
+      STAGING_ALLOWED_CIDRS: ${STAGING_ALLOWED_CIDRS:?set STAGING_ALLOWED_CIDRS}
+      MAILPIT_UI_USER: ${MAILPIT_UI_USER:-staging}
+      # bcrypt hash, from generate-env.sh (caddy hash-password). Single-quote it in .env.
+      MAILPIT_UI_PASSWORD_HASH: ${MAILPIT_UI_PASSWORD_HASH:?run staging/generate-env.sh}
+    ports: !override
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes: !override
+      - ../staging/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates and the internal CA, so a restart does not ask Let's Encrypt again.
+      - caddy_data:/data
+    healthcheck:
+      # The internal site, which is not published; see the Caddyfile.
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8081/__gateway/health]
+    mem_limit: 256m
+    depends_on:
+      - web
+      - mailpit
+
+  # The web bundle, which production serves from Railway.
+  web:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/plane-frontend:${APP_RELEASE:?set APP_RELEASE}
+    restart: always
+    mem_limit: 128m
+    networks: [app]
+
+  # Catches all mail. Only on the data network, which has no route out, so it could not
+  # relay mail even if someone configured it to.
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    restart: always
+    environment:
+      MP_WEBROOT: /__mailpit/
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+      MP_MAX_MESSAGES: "2000"
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit_data:/data
+    mem_limit: 128m
+    networks: [data]
+
+  api:
+    environment:
+      <<: *staging-app-env
+    mem_limit: 1g
+
+  worker:
+    environment:
+      <<: *staging-app-env
+    mem_limit: 768m
+
+  beat-worker:
+    environment:
+      <<: *staging-app-env
+    mem_limit: 384m
+
+  migrator:
+    environment:
+      <<: *staging-app-env
+    mem_limit: 768m
+
+  live:
+    mem_limit: 384m
+
+  space:
+    mem_limit: 256m
+
+  admin:
+    mem_limit: 128m
+
+  mcp:
+    environment:
+      # The gateway's internal site: port 80 only redirects to https here.
+      PLANE_INTERNAL_BASE_URL: http://gateway:8081
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  agent-bridge:
+    mem_limit: 256m
+
+  chat-gateway:
+    mem_limit: 192m
+
+  agent-runner:
+    # Staging has no agent keys of its own until someone adds one in God mode.
+    cpus: ${AGENT_RUNNER_CPUS:-1}
+    mem_limit: ${AGENT_RUNNER_MEMORY:-1g}
+    memswap_limit: ${AGENT_RUNNER_MEMORY:-1g}
+    tmpfs: !override
+      - /tmp:size=${AGENT_RUNNER_TMP_SIZE:-256m},mode=1733,exec
+
+  plane-db:
+    # Fewer connections than production's 1000, which costs memory per backend.
+    command: postgres -c max_connections=200 -c shared_buffers=128MB
+    mem_limit: 768m
+
+  plane-redis:
+    mem_limit: 256m
+
+  plane-mq:
+    mem_limit: 512m
+
+  plane-minio:
+    mem_limit: 512m
+
+volumes:
+  caddy_data:
+  mailpit_data:
