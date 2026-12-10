@@ -350,7 +350,8 @@
       "fix_errors": "İşaretli alanları düzeltin.",
       "yes": "Evet",
       "no": "Hayır",
-      "owner_note": "Değişiklikleri kaydetmek sizi bu kuralın sahibi yapar; kodlama işleri sizin makinelerinizde çalışır."
+      "owner_note": "Değişiklikleri kaydetmek sizi bu kuralın sahibi yapar; kodlama işleri sizin makinelerinizde çalışır.",
+      "owner_note_agent": "Değişiklikleri kaydettiğinizde bu kuralın sahibi olursunuz: ajanı sizin yetkilerinizle çalışır ve okuyabildiğiniz yerlere gönderir."
     },
     "triggers": {
       "work_item_created": "İş öğesi oluşturuldu",
@@ -373,7 +374,8 @@
       "notify": "Mesaj gönder",
       "start_coding_job": "Kodlama işi başlat",
       "call_webhook": "Webhook çağır",
-      "create_work_item": "İş öğesi oluştur"
+      "create_work_item": "İş öğesi oluştur",
+      "run_agent_task": "Bir ajan çalıştır"
     },
     "fields": {
       "field": "Alan",
@@ -408,7 +410,12 @@
       "project_id": "Proje",
       "name": "Başlık",
       "description": "Açıklama",
-      "assignee_ids": "Atananlar"
+      "assignee_ids": "Atananlar",
+      "agent_id": "Ajan",
+      "prompt": "İstem",
+      "permission_level": "Ajanın yapabilecekleri",
+      "output": "Yanıtı gönder",
+      "max_minutes": "Süre sınırı (dakika)"
     },
     "values": {
       "add": "Ekle",
@@ -432,7 +439,12 @@
       "write_test": "Test yaz",
       "write_and_run_test": "Test yaz ve çalıştır",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Salt okunur",
+      "ask_writes": "Okuma ve değişiklik önerme",
+      "channel": "Bir kanalda",
+      "owner_dm": "Kural sahibine DM olarak",
+      "work_item_comment": "İş öğesine yorum olarak"
     },
     "operators": {
       "eq": "eşittir",
@@ -480,6 +492,7 @@
     "run_status": {
       "queued": "Kuyrukta",
       "running": "Çalışıyor",
+      "waiting": "Ajan bekleniyor",
       "not_matched": "Koşullar sağlanmadı",
       "succeeded": "Başarılı",
       "failed": "Başarısız",
@@ -516,7 +529,11 @@
       "actions": "Eylemler",
       "no_actions": "Hiçbir eylem çalışmadı.",
       "refresh": "Yenile",
-      "load_more": "Daha eski çalıştırmaları yükle"
+      "load_more": "Daha eski çalıştırmaları yükle",
+      "agent": "Ajan {name}",
+      "attempts": "{count, plural, one {# deneme} other {# deneme}}",
+      "refused": "{count, plural, one {# değişiklik reddedildi} other {# değişiklik reddedildi}}",
+      "open_answer": "Yanıtı aç"
     },
     "toasts": {
       "created": "Kural oluşturuldu",
@@ -537,9 +554,39 @@
       "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
       "work_item_key": "APP-12 gibi bir iş öğesi anahtarı girin.",
       "work_item_not_found": "Bu anahtara sahip bir iş öğesi yok.",
-      "RULE_RUN_NOT_ALLOWED": "Kodlama işi başlatan veya webhook çağıran bir kuralı yalnızca yöneticiler veya kuralın sahibi çalıştırabilir. Yine de test edebilirsiniz."
+      "RULE_RUN_NOT_ALLOWED": "Kodlama işi veya ajan başlatan ya da webhook çağıran bir kuralı yalnızca yöneticiler veya kural sahibi çalıştırabilir. Yine de test edebilirsiniz."
     },
     "runs_as": "{name} olarak çalışır",
-    "test_button": "Test et"
+    "test_button": "Test et",
+    "recipes": {
+      "heading": "Bir tariften başla",
+      "label": "Tarif",
+      "placeholder": "Bir tarif seçin…",
+      "fill_in": "Ajanı ve kanalı seçin, istemi kontrol edin, sonra kaydedin.",
+      "names": {
+        "morning_intake_triage": "Sabah gelen kutusu ayıklama",
+        "weekly_project_status": "Haftalık proje durumu",
+        "stale_item_sweep": "Bekleyen öğe taraması"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Etkin ajan yok. Bir örnek yöneticisi God mode'da ajan ekleyebilir.",
+      "prompt_hint": "Ajanın ne yapması gerektiği. Değişkenler kural çalışırken doldurulur.",
+      "variables": "Değişken ekle",
+      "level_hint": {
+        "read_only": "Ajan yalnızca okuyabilir. Oturumu kimse izlemiyor, bu yüzden hiçbir şeyi değiştiremez.",
+        "ask_writes": "Ajan okuyabilir ve yapacağı değişiklikleri dener: kimse onaylayamaz, bu yüzden hiçbiri yapılmaz ve her biri yanıtının altında öneri olarak listelenir."
+      },
+      "no_work_item": "Bu tetikleyicinin yorum yapılacak bir iş öğesi yok.",
+      "channel_hint": "Yalnızca bulunduğunuz kanallar: yanıt oraya gönderilir.",
+      "owner_hint": "Ajan kural sahibinin yetkileriyle çalışır. Çalıştırma yanıtını bekler.",
+      "status": {
+        "queued": "Başlıyor",
+        "running": "Çalışıyor",
+        "succeeded": "Yanıtladı",
+        "failed": "Başarısız",
+        "timed_out": "Süre doldu"
+      }
+    }
   }
 }

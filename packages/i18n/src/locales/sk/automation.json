@@ -350,7 +350,8 @@
       "fix_errors": "Opravte zvýraznené polia.",
       "yes": "Áno",
       "no": "Nie",
-      "owner_note": "Uložením zmien sa stanete vlastníkom tohto pravidla; jeho úlohy kódovania pobežia na vašich strojoch."
+      "owner_note": "Uložením zmien sa stanete vlastníkom tohto pravidla; jeho úlohy kódovania pobežia na vašich strojoch.",
+      "owner_note_agent": "Uložením zmien sa stanete vlastníkom tohto pravidla: jeho agent pracuje s vašimi právami a zverejňuje tam, kde môžete čítať."
     },
     "triggers": {
       "work_item_created": "Pracovná položka vytvorená",
@@ -373,7 +374,8 @@
       "notify": "Poslať správu",
       "start_coding_job": "Spustiť programátorskú úlohu",
       "call_webhook": "Zavolať webhook",
-      "create_work_item": "Vytvoriť pracovnú položku"
+      "create_work_item": "Vytvoriť pracovnú položku",
+      "run_agent_task": "Spustiť agenta"
     },
     "fields": {
       "field": "Pole",
@@ -408,7 +410,12 @@
       "project_id": "Projekt",
       "name": "Názov",
       "description": "Popis",
-      "assignee_ids": "Priradené osoby"
+      "assignee_ids": "Priradené osoby",
+      "agent_id": "Agent",
+      "prompt": "Prompt",
+      "permission_level": "Čo agent smie",
+      "output": "Zverejniť odpoveď",
+      "max_minutes": "Časový limit (minúty)"
     },
     "values": {
       "add": "Pridať",
@@ -432,7 +439,12 @@
       "write_test": "Napísať test",
       "write_and_run_test": "Napísať a spustiť test",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Iba čítanie",
+      "ask_writes": "Čítanie a návrhy zmien",
+      "channel": "V kanáli",
+      "owner_dm": "V priamej správe vlastníkovi pravidla",
+      "work_item_comment": "Ako komentár k pracovnej položke"
     },
     "operators": {
       "eq": "je",
@@ -480,6 +492,7 @@
     "run_status": {
       "queued": "V poradí",
       "running": "Prebieha",
+      "waiting": "Čaká na agenta",
       "not_matched": "Podmienky nesplnené",
       "succeeded": "Úspešné",
       "failed": "Zlyhalo",
@@ -516,7 +529,11 @@
       "actions": "Akcie",
       "no_actions": "Nevykonala sa žiadna akcia.",
       "refresh": "Obnoviť",
-      "load_more": "Načítať staršie behy"
+      "load_more": "Načítať staršie behy",
+      "agent": "Agent {name}",
+      "attempts": "{count, plural, one {# pokus} few {# pokusy} many {# pokusu} other {# pokusov}}",
+      "refused": "{count, plural, one {# odmietnutá zmena} few {# odmietnuté zmeny} many {# odmietnutej zmeny} other {# odmietnutých zmien}}",
+      "open_answer": "Otvoriť odpoveď"
     },
     "toasts": {
       "created": "Pravidlo vytvorené",
@@ -537,9 +554,39 @@
       "generic": "Niečo sa pokazilo. Skúste to prosím znova.",
       "work_item_key": "Zadajte kľúč pracovnej položky, napr. APP-12.",
       "work_item_not_found": "Neexistuje žiadna pracovná položka s týmto kľúčom.",
-      "RULE_RUN_NOT_ALLOWED": "Pravidlo, ktoré spúšťa úlohu kódovania alebo volá webhook, môžu spustiť len správcovia alebo vlastník pravidla. Otestovať ho môžete aj tak."
+      "RULE_RUN_NOT_ALLOWED": "Pravidlo, ktoré spúšťa úlohu kódovania alebo agenta či volá webhook, môžu spustiť iba správcovia alebo vlastník pravidla. Otestovať ho môžete aj tak."
     },
     "runs_as": "Spúšťa sa ako {name}",
-    "test_button": "Test"
+    "test_button": "Test",
+    "recipes": {
+      "heading": "Začať z receptu",
+      "label": "Recept",
+      "placeholder": "Vyberte recept…",
+      "fill_in": "Vyberte agenta a kanál, skontrolujte prompt a uložte.",
+      "names": {
+        "morning_intake_triage": "Ranné triedenie príjmu",
+        "weekly_project_status": "Týždenný stav projektu",
+        "stale_item_sweep": "Kontrola zaseknutých položiek"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Nie je povolený žiadny agent. Správca inštancie môže agentov pridať v God mode.",
+      "prompt_hint": "Čo má agent urobiť. Premenné sa doplnia pri spustení pravidla.",
+      "variables": "Vložiť premennú",
+      "level_hint": {
+        "read_only": "Agent môže iba čítať. Reláciu nikto nesleduje, takže nemôže nič zmeniť.",
+        "ask_writes": "Agent môže čítať a skúša zmeny, ktoré by urobil: nikto ich nemôže schváliť, takže sa žiadna neurobí, a každá je uvedená pod odpoveďou ako návrh."
+      },
+      "no_work_item": "Tento spúšťač nemá pracovnú položku na komentovanie.",
+      "channel_hint": "Iba kanály, v ktorých ste: odpoveď sa zverejní tam.",
+      "owner_hint": "Agent pracuje s právami vlastníka pravidla. Beh čaká na jeho odpoveď.",
+      "status": {
+        "queued": "Spúšťa sa",
+        "running": "Pracuje",
+        "succeeded": "Odpovedal",
+        "failed": "Zlyhalo",
+        "timed_out": "Vypršal čas"
+      }
+    }
   }
 }

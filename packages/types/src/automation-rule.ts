@@ -30,6 +30,7 @@ export type TAutomationActionType =
   | "start_coding_job"
   | "call_webhook"
   | "create_work_item"
+  | "run_agent_task"
   | (string & {});
 
 export type TAutomationRuleScope = "project" | "workspace";
@@ -47,7 +48,15 @@ export type TAutomationCondition = TAutomationComparison | TAutomationConditionG
 
 export type TAutomationAction = { type: TAutomationActionType; config: Record<string, unknown> };
 
-export type TAutomationRunStatus = "queued" | "running" | "not_matched" | "succeeded" | "failed" | "skipped";
+/** `waiting`: the actions are done, but an agent task they started has not answered yet. */
+export type TAutomationRunStatus =
+  | "queued"
+  | "running"
+  | "waiting"
+  | "not_matched"
+  | "succeeded"
+  | "failed"
+  | "skipped";
 
 export type TAutomationRule = {
   id: string;
@@ -199,6 +208,8 @@ export type TAutomationActionTypeInfo = {
   scopes: TAutomationRuleScope[];
   config_schema: TAutomationSchema;
   needs_work_item: boolean;
+  /** Needs a work item only when its config has these values (`{"output": "work_item_comment"}`). */
+  needs_work_item_when?: Record<string, unknown> | null;
   provides_work_item: boolean;
   sensitive: boolean;
   /** Acts with the rule owner's rights (a coding job runs on the owner's machines). Not served by every API version. */
@@ -206,6 +217,39 @@ export type TAutomationActionTypeInfo = {
 };
 
 export type TAutomationFieldType = "id" | "enum" | "priority" | "text" | "ids" | "date" | "bool";
+
+/** An agent from the registry that a run_agent_task action can run. */
+export type TAutomationAgent = { id: string; name: string; slug: string; adapter: string };
+
+/** A ready-made rule to start from: the builder fills the rule, the user fills `to_fill` (as the API names places). */
+export type TAutomationRecipe = {
+  key: string;
+  name: string;
+  description: string;
+  scopes: TAutomationRuleScope[];
+  rule: Pick<TAutomationRuleWrite, "name" | "trigger_type" | "trigger_config" | "conditions" | "actions">;
+  to_fill: string[];
+};
+
+/** What the run log shows of a run_agent_task (its action result's `detail`): never the agent's answer. */
+export type TAutomationAgentTaskDetail = {
+  agent_task_id: string;
+  agent_id: string | null;
+  agent: string;
+  output: "channel" | "owner_dm" | "work_item_comment";
+  status: "queued" | "running" | "succeeded" | "failed" | "timed_out";
+  pending: boolean;
+  session_id: string | null;
+  attempts: number;
+  started_at: string | null;
+  finished_at: string | null;
+  error_code: string;
+  error: string;
+  refused_tool_calls: number;
+  channel_id?: string;
+  /** Where the answer went: `url` is a path in the web app. */
+  output_ref?: { url?: string; message_id?: string; comment_id?: string; channel_id?: string; work_item_id?: string };
+};
 
 export type TAutomationTypes = {
   triggers: TAutomationTriggerTypeInfo[];
@@ -219,6 +263,10 @@ export type TAutomationTypes = {
   template_variables: { key: string; description: string }[];
   max_actions: number;
   max_depth: number;
+  /** The registry's enabled agents, for run_agent_task. Not served by every API version. */
+  agents?: TAutomationAgent[];
+  /** Ready-made rules ("Start from a recipe"). Not served by every API version. */
+  recipes?: TAutomationRecipe[];
 };
 
 /** Refusal codes the automation endpoints send. */

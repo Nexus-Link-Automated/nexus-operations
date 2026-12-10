@@ -350,7 +350,8 @@
       "fix_errors": "Popraw wyróżnione pola.",
       "yes": "Tak",
       "no": "Nie",
-      "owner_note": "Zapisanie zmian czyni cię właścicielem tej reguły; jej zadania programistyczne będą działać na twoich maszynach."
+      "owner_note": "Zapisanie zmian czyni cię właścicielem tej reguły; jej zadania programistyczne będą działać na twoich maszynach.",
+      "owner_note_agent": "Zapisując zmiany, stajesz się właścicielem tej reguły: jej agent działa z Twoimi uprawnieniami i publikuje tam, gdzie możesz czytać."
     },
     "triggers": {
       "work_item_created": "Utworzono element pracy",
@@ -373,7 +374,8 @@
       "notify": "Wyślij wiadomość",
       "start_coding_job": "Uruchom zadanie programistyczne",
       "call_webhook": "Wywołaj webhook",
-      "create_work_item": "Utwórz element pracy"
+      "create_work_item": "Utwórz element pracy",
+      "run_agent_task": "Uruchom agenta"
     },
     "fields": {
       "field": "Pole",
@@ -408,7 +410,12 @@
       "project_id": "Projekt",
       "name": "Tytuł",
       "description": "Opis",
-      "assignee_ids": "Przypisani"
+      "assignee_ids": "Przypisani",
+      "agent_id": "Agent",
+      "prompt": "Prompt",
+      "permission_level": "Co może agent",
+      "output": "Opublikuj odpowiedź",
+      "max_minutes": "Limit czasu (minuty)"
     },
     "values": {
       "add": "Dodaj",
@@ -432,7 +439,12 @@
       "write_test": "Napisz test",
       "write_and_run_test": "Napisz i uruchom test",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Tylko odczyt",
+      "ask_writes": "Odczyt i propozycje zmian",
+      "channel": "Na kanale",
+      "owner_dm": "W wiadomości prywatnej do właściciela reguły",
+      "work_item_comment": "Jako komentarz do elementu pracy"
     },
     "operators": {
       "eq": "jest",
@@ -480,6 +492,7 @@
     "run_status": {
       "queued": "W kolejce",
       "running": "W toku",
+      "waiting": "Czeka na agenta",
       "not_matched": "Warunki niespełnione",
       "succeeded": "Powodzenie",
       "failed": "Niepowodzenie",
@@ -516,7 +529,11 @@
       "actions": "Akcje",
       "no_actions": "Nie wykonano żadnych akcji.",
       "refresh": "Odśwież",
-      "load_more": "Wczytaj starsze uruchomienia"
+      "load_more": "Wczytaj starsze uruchomienia",
+      "agent": "Agent {name}",
+      "attempts": "{count, plural, one {# próba} few {# próby} many {# prób} other {# próby}}",
+      "refused": "{count, plural, one {# zmiana odrzucona} few {# zmiany odrzucone} many {# zmian odrzuconych} other {# zmiany odrzucone}}",
+      "open_answer": "Otwórz odpowiedź"
     },
     "toasts": {
       "created": "Utworzono regułę",
@@ -537,9 +554,39 @@
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
       "work_item_key": "Wpisz klucz elementu pracy, np. APP-12.",
       "work_item_not_found": "Brak elementu pracy o tym kluczu.",
-      "RULE_RUN_NOT_ALLOWED": "Regułę, która uruchamia zadanie programistyczne lub wywołuje webhook, mogą uruchomić tylko administratorzy lub właściciel reguły. Nadal możesz ją przetestować."
+      "RULE_RUN_NOT_ALLOWED": "Tylko administratorzy lub właściciel reguły mogą uruchomić regułę, która uruchamia zadanie kodowania lub agenta albo wywołuje webhook. Nadal możesz ją przetestować."
     },
     "runs_as": "Działa jako {name}",
-    "test_button": "Testuj"
+    "test_button": "Testuj",
+    "recipes": {
+      "heading": "Zacznij od przepisu",
+      "label": "Przepis",
+      "placeholder": "Wybierz przepis…",
+      "fill_in": "Wybierz agenta i kanał, sprawdź prompt, a potem zapisz.",
+      "names": {
+        "morning_intake_triage": "Poranny przegląd zgłoszeń",
+        "weekly_project_status": "Tygodniowy status projektu",
+        "stale_item_sweep": "Przegląd zaległych elementów"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Żaden agent nie jest włączony. Administrator instancji może dodać agentów w God mode.",
+      "prompt_hint": "Co ma zrobić agent. Zmienne są uzupełniane, gdy reguła się uruchamia.",
+      "variables": "Wstaw zmienną",
+      "level_hint": {
+        "read_only": "Agent może tylko czytać. Nikt nie śledzi sesji, więc nie może niczego zmienić.",
+        "ask_writes": "Agent może czytać i próbuje zmian, które by wprowadził: nikt nie może ich zatwierdzić, więc żadna nie zostaje wprowadzona, a każda jest wymieniona pod odpowiedzią jako propozycja."
+      },
+      "no_work_item": "Ten wyzwalacz nie ma elementu pracy do skomentowania.",
+      "channel_hint": "Tylko kanały, w których jesteś: odpowiedź zostanie tam opublikowana.",
+      "owner_hint": "Agent działa z uprawnieniami właściciela reguły. Uruchomienie czeka na jego odpowiedź.",
+      "status": {
+        "queued": "Uruchamianie",
+        "running": "Pracuje",
+        "succeeded": "Odpowiedział",
+        "failed": "Niepowodzenie",
+        "timed_out": "Przekroczono czas"
+      }
+    }
   }
 }
