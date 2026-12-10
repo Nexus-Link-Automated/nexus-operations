@@ -131,6 +131,13 @@ def check_agent_budget(owner, workspace) -> str | None:
 
     The hook for usage caps: nothing is capped yet, so it always allows. Checked before a task is recorded and again
     before each attempt is handed to the bridge.
+
+    Once usage caps (`plane.usage`) are merged, the one-line change is (with `from plane.usage.services import
+    cap_refusal` and `from plane.usage.models import UsageKind`):
+
+        refusal = cap_refusal(workspace, owner, UsageKind.AGENT_TURN)
+
+    and then `return str(refusal) if refusal else None`.
     """
     return None
 
