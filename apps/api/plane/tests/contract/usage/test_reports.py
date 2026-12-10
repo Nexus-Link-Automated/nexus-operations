@@ -83,6 +83,18 @@ class TestMachineReports:
         assert record.cost_usd == Decimal("6.500000")
         assert record.finished_at is not None
 
+    def test_the_biggest_report_at_the_biggest_price_still_applies_the_result(self, running, make_price):
+        # 10^12 tokens at $999,999.999999 per million is ~$10^12, beyond the cost column: clamped, not a 500 that
+        # would lose the job's result.
+        job, key = running
+        top = "999999.999999"
+        make_price("gpt-test", input_per_million=top, output_per_million=top)
+        biggest = {"model": "gpt-test", "input_tokens": 10**12, "output_tokens": 10**12}
+        res = send_result(key, job.id, COULD_NOT, biggest)
+        assert res.status_code == 200, res.data
+        assert res.data["outcome"] == "could_not_fix"
+        assert UsageRecord.objects.get(coding_job=job).cost_usd == services.MAX_COST
+
     def test_an_older_machine_that_sends_no_usage_still_works(self, running):
         job, key = running
         CodingJob.objects.filter(pk=job.pk).update(started_at=timezone.now() - timedelta(seconds=42))

@@ -22,6 +22,10 @@ from plane.usage.models import CapScope, UsageCap, UsageKind, UsagePrice, UsageR
 
 MILLION = Decimal(1_000_000)
 COST_PLACES = Decimal("0.000001")
+# The largest `UsageRecord.cost_usd` holds (16 digits, 6 of them decimals). The biggest report the serializer allows,
+# at the biggest price, is far above it: such a cost is clamped rather than failing the save (and with it the job's
+# result or the agent's reply).
+MAX_COST = Decimal("9999999999.999999")
 AGENT_NAMES = {"codex": "Codex", "claude": "Claude"}
 REPORT_FIELDS = ("input_tokens", "output_tokens", "cached_read_tokens", "cached_write_tokens")
 
@@ -85,7 +89,7 @@ def estimate_cost(price: UsagePrice | None, input_tokens, output_tokens, cached_
         + Decimal(cached) * cached_price
         + Decimal(output_tokens) * price.output_per_million
     ) / MILLION
-    return cost.quantize(COST_PLACES, rounding=ROUND_HALF_UP)
+    return min(cost, MAX_COST).quantize(COST_PLACES, rounding=ROUND_HALF_UP)
 
 
 def price_record(record: UsageRecord, price: UsagePrice | None = None) -> None:
