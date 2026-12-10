@@ -162,6 +162,7 @@ class ActionType(_Type):
             "needs_work_item": cls.needs_work_item,
             "provides_work_item": cls.provides_work_item,
             "sensitive": cls.sensitive,
+            "acts_as_owner": cls.acts_as_owner,
         }
 
 

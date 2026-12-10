@@ -391,6 +391,8 @@ class TestTypes:
         } <= set(actions)
         assert triggers["schedule"]["config_schema"]["required"] == ["cron"]
         assert actions["call_webhook"]["sensitive"] is True
+        assert actions["start_coding_job"]["acts_as_owner"] is True
+        assert actions["call_webhook"]["acts_as_owner"] is False
         assert actions["add_comment"]["needs_work_item"] is True
         assert res.data["conditions"]["operators"]["priority"]
         assert any(v["key"] == "work_item.name" for v in res.data["template_variables"])
