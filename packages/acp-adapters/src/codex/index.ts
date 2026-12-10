@@ -154,8 +154,6 @@ interface TurnState {
   lastError: string | undefined;
   /** Codex reported this turn's end, as opposed to the adapter giving up on it. */
   completedByCodex: boolean;
-  /** The thread's token total in the last usage notification of this turn, to skip a repeat. */
-  lastUsageTotal: number | undefined;
   /** A person is deciding on an approval; Codex says nothing until they answer. */
   awaitingApproval: boolean;
   /** When the last approval was answered: Codex's silence before that does not count as a stall. */
@@ -205,6 +203,12 @@ class CodexSession implements AdapterSession {
   #threadHasTurns = false;
   #catalog: ModelCatalog | undefined;
   #turn: TurnState | undefined;
+  /**
+   * The thread and its token total in the last usage notification, to skip a repeat. Kept across turns: Codex
+   * re-sends its last count (e.g. on a rate-limit update while compacting before a turn's first model call), and
+   * that count belongs to the turn before.
+   */
+  #lastUsageTotal = "";
   /** Turns the adapter gave up on: Codex still reports their end, maybe during the next turn. */
   readonly #abandonedTurns = new Set<string>();
   /** Approved MCP calls waiting for their `mcpToolCall` item, by `server:tool`. */
@@ -332,7 +336,6 @@ class CodexSession implements AdapterSession {
       fileChangePaths: new Map(),
       lastError: undefined,
       completedByCodex: false,
-      lastUsageTotal: undefined,
       awaitingApproval: false,
       approvalAnsweredAt: 0,
       approvalSignal: AbortSignal.any([context.signal, ended.signal]),
@@ -517,11 +520,13 @@ class CodexSession implements AdapterSession {
         const size = numberValue(usage.modelContextWindow);
         const last = objectValue(usage.last);
         const used = numberValue(last.totalTokens);
-        // One notification per model call, `last` being that call. The same thread total twice in a turn is
-        // a repeat, not another call.
+        // One notification per model call, `last` being that call. The same thread total again (in this turn
+        // or since the last one) is a repeat, not another call: Codex sends its count again on rate-limit
+        // updates and after pending tools, with `last` still the earlier call.
         const total = numberValue(objectValue(usage.total).totalTokens);
-        if (total === undefined || total !== state.lastUsageTotal) {
-          state.lastUsageTotal = total;
+        const totalKey = total === undefined ? "" : `${this.#threadId}:${total}`;
+        if (!totalKey || totalKey !== this.#lastUsageTotal) {
+          this.#lastUsageTotal = totalKey;
           state.context.usage.add(
             {
               // Codex counts cached input inside `inputTokens`, and reasoning inside `outputTokens`.

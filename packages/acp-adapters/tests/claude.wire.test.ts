@@ -118,6 +118,49 @@ describe("plane-acp-claude over ndjson (mocked query())", () => {
     });
   });
 
+  it("counts each turn once, its subagents included, from the SDK's running totals", async () => {
+    const fake = fakeQuery();
+    const stored = [
+      { type: "user", uuid: "u1", session_id: "s", parent_tool_use_id: null, message: { role: "user", content: "hi" } },
+    ];
+    const adapter = () =>
+      createClaudeAdapter({ query: fake.query as never, getSessionMessages: (async () => stored) as never });
+    client = inProcessClient(adapter(), env);
+    await client.agent.request("initialize", { protocolVersion: 1 });
+    const { sessionId } = await client.agent.request("session/new", { cwd: tempDir(), mcpServers: [] });
+    const usageOf = async (text: string) =>
+      (await client!.agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text }] }))._meta?.[
+        "plane/usage"
+      ];
+    const mainLoop = {
+      model: "claude-opus-5-5",
+      inputTokens: 100,
+      outputTokens: 20,
+      cachedReadTokens: 0,
+      cachedWriteTokens: 0,
+    };
+    // The session's first query: its `modelUsage` is this turn.
+    expect(await usageOf("hello")).toEqual(mainLoop);
+    // A Haiku subagent's tokens are only in `modelUsage`, which also carries the earlier turn: just the growth counts.
+    expect(await usageOf("subagent")).toEqual({
+      model: "claude-opus-5-5",
+      inputTokens: 100 + 40 + 200 + 60,
+      outputTokens: 20 + 50,
+      cachedReadTokens: 200,
+      cachedWriteTokens: 60,
+    });
+    expect(await usageOf("hello")).toEqual(mainLoop);
+    await client.close();
+
+    // Another process resumes the session: with no earlier total to start from, only the main loop's count
+    // for its first turn (never the session's history), and the growth again from then on.
+    client = inProcessClient(adapter(), env);
+    await client.agent.request("initialize", { protocolVersion: 1 });
+    await client.agent.request("session/load", { sessionId, cwd: tempDir(), mcpServers: [] });
+    expect(await usageOf("subagent")).toEqual(mainLoop);
+    expect(await usageOf("subagent")).toMatchObject({ inputTokens: 400, outputTokens: 70 });
+  });
+
   it("drops subprocess env scrubbing only when the broker's token is the only credential", async () => {
     const fake = fakeQuery();
     client = inProcessClient(createClaudeAdapter({ query: fake.query as never }), {

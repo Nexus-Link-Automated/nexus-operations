@@ -272,6 +272,30 @@ describe("plane-acp-codex over stdio (fake app-server)", () => {
     expect(codexEfforts({ supportedReasoningEfforts: [] })).toEqual({});
   });
 
+  it("counts each model call of a turn once, even when Codex re-sends the last turn's count", async () => {
+    const fake = fakeCodexEnv();
+    client = spawnClient("codex", fake.env);
+    await client.agent.request("initialize", { protocolVersion: 1 });
+    const { sessionId } = await client.agent.request("session/new", { cwd: tempDir(), mcpServers: [] });
+    const usageOf = async (text: string) =>
+      (await client!.agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text }] }))._meta?.[
+        "plane/usage"
+      ];
+
+    expect(await usageOf("hello")).toMatchObject({ inputTokens: 100, outputTokens: 20 });
+    // The thread's total grows; `last` is the turn's one call.
+    expect(await usageOf("hello")).toMatchObject({ inputTokens: 100, outputTokens: 20 });
+    // Before its own call the turn compacts: Codex first re-sends the previous turn's count (not this turn's),
+    // then counts the compaction call and re-sends that one too.
+    expect(await usageOf("compact")).toEqual({
+      model: "gpt-test",
+      inputTokens: 150,
+      outputTokens: 30,
+      cachedReadTokens: 30,
+      cachedWriteTokens: 0,
+    });
+  });
+
   it("gates Plane MCP calls through elicitation and streams thoughts, plans and usage", async () => {
     const fake = fakeCodexEnv();
     client = spawnClient("codex", fake.env);

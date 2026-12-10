@@ -39,8 +39,10 @@ ChatGPT and Google sign-ins (see [Sign-in helper](#sign-in-helper-plane-agent-lo
 - **Usage**: the `session/prompt` response carries what the turn used in `_meta["plane/usage"]`:
   `{model, inputTokens, outputTokens, cachedReadTokens, cachedWriteTokens}` (`readTurnUsage` reads it, and also
   the draft ACP `usage` some agents send). `inputTokens` counts all input, cached included; `outputTokens`
-  includes reasoning. Claude takes it from the SDK's `result` usage, Codex from `thread/tokenUsage/updated`
-  (`last`, per model call), Gemini from Gemini CLI's own `usage`, DeepSeek from the streamed `usage`. A turn
+  includes reasoning. Claude takes it from the growth of the SDK's `result` `modelUsage` since the turn before
+  (subagents and compaction included; the main loop's `usage` when there is no earlier total), Codex from
+  `thread/tokenUsage/updated` (`last`, once per change of the thread's total), Gemini from Gemini CLI's own
+  `usage`, DeepSeek from the streamed `usage`. A turn that fails with an error reports nothing. A turn
   whose provider reported nothing has no such key. The coding machine sends it with a job's result and the
   bridge with a reply (or, on the agents page, to `/api/internal/agent-usage/`), for the CRM's usage records
   and monthly caps (`plane.usage`). `usage_update` is unchanged: it is the context window, not the turn.

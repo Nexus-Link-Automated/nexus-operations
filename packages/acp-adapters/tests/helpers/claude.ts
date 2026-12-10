@@ -92,7 +92,21 @@ function toolResult(toolUseId: string, text: string, isError: boolean): SDKMessa
   } as unknown as SDKMessage;
 }
 
-function result(stopReason = "end_turn"): SDKMessage {
+/** One model's `modelUsage` entry, as the SDK reports it (input leaves out the cache). */
+interface ModelTotals {
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadInputTokens: number;
+  cacheCreationInputTokens: number;
+}
+
+function result(stopReason = "end_turn", totals: Record<string, ModelTotals> = {}): SDKMessage {
+  const modelUsage = Object.fromEntries(
+    Object.entries(totals).map(([model, counts]) => [
+      model,
+      { ...counts, webSearchRequests: 0, costUSD: 0.01, contextWindow: 1_000_000, maxOutputTokens: 64_000 },
+    ])
+  );
   return {
     type: "result",
     subtype: "success",
@@ -101,7 +115,7 @@ function result(stopReason = "end_turn"): SDKMessage {
     stop_reason: stopReason,
     total_cost_usd: 0.0123,
     usage: { input_tokens: 100, output_tokens: 20, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 },
-    modelUsage: { "claude-opus-5-5": { contextWindow: 1_000_000 } },
+    modelUsage: { "claude-opus-5-5": { contextWindow: 1_000_000 }, ...modelUsage },
     duration_ms: 1,
     duration_api_ms: 1,
     num_turns: 1,
@@ -131,7 +145,9 @@ function cannedTool(text: string): { name: string; input: Record<string, unknown
  * PreToolUse hook the way Claude Code does before running a tool. Driven by the prompt text:
  * "hello", "run" (Bash), "read" (Read), "todo" (TodoWrite → plan), "wait" (until aborted),
  * "long" (stop_reason max_tokens), "badkey" / "apierror" (the API rejects the key / fails), "tool:<Name>:<json input>"
- * (that tool call).
+ * (that tool call), "subagent" (a Task subagent on another model, beside the main loop's call).
+ * Each `result` carries the main loop's `usage` for its query and `modelUsage` as the SDK does: the session's running
+ * totals, earlier queries of the session included (a resumed session continues from its transcript's totals).
  */
 export function fakeQuery(): {
   query: (params: { prompt: string | AsyncIterable<unknown>; options?: Options }) => Query;
@@ -142,6 +158,27 @@ export function fakeQuery(): {
   const calls: FakeQueryCall[] = [];
   const hookOutputs: { permissionDecision?: string; permissionDecisionReason?: string }[] = [];
   let messageSeq = 0;
+  // The session's `modelUsage`, carried over from query to query as the transcript does.
+  const totals: Record<string, ModelTotals> = {};
+  const count = (model: string, counts: ModelTotals) => {
+    const current = (totals[model] ??= {
+      inputTokens: 0,
+      outputTokens: 0,
+      cacheReadInputTokens: 0,
+      cacheCreationInputTokens: 0,
+    });
+    for (const key of Object.keys(counts) as (keyof ModelTotals)[]) current[key] += counts[key];
+  };
+  /** The query's `result`: the main loop's one call (the `usage` below) added to the session's totals. */
+  const turnResult = (stopReason = "end_turn"): SDKMessage => {
+    count("claude-opus-5-5", {
+      inputTokens: 100,
+      outputTokens: 20,
+      cacheReadInputTokens: 0,
+      cacheCreationInputTokens: 0,
+    });
+    return result(stopReason, structuredClone(totals));
+  };
   const query = ({ prompt, options = {} }: { prompt: string | AsyncIterable<unknown>; options?: Options }): Query => {
     const text = typeof prompt === "string" ? prompt : "";
     calls.push({ prompt: text, options });
@@ -172,7 +209,7 @@ export function fakeQuery(): {
           { type: "thinking", thinking: "Hmm.", signature: "s" },
           { type: "text", text: "Hi there" },
         ]);
-        yield result(text === "long" ? "max_tokens" : "end_turn");
+        yield turnResult(text === "long" ? "max_tokens" : "end_turn");
         return;
       }
       if (text === "badkey" || text === "apierror") {
@@ -182,7 +219,7 @@ export function fakeQuery(): {
             ? ["Invalid API key · Please run /login", "authentication_failed"]
             : ["API Error: 500 Internal server error", "server_error"];
         yield { ...assistant(id, [{ type: "text", text: reason }]), error } as SDKMessage;
-        yield { ...result(), is_error: true, result: reason } as SDKMessage;
+        yield { ...turnResult(), is_error: true, result: reason } as SDKMessage;
         return;
       }
       const tool = cannedTool(text);
@@ -223,7 +260,19 @@ export function fakeQuery(): {
           delta: { type: "text_delta", text: allowed ? "ran it" : "skipped" },
         });
         yield assistant(reply, [{ type: "text", text: allowed ? "ran it" : "skipped" }]);
-        yield result();
+        yield turnResult();
+        return;
+      }
+      if (text === "subagent") {
+        // A Task subagent ran on Haiku: only `modelUsage` has it; `usage` is the main loop's.
+        count("claude-haiku-5-5", {
+          inputTokens: 40,
+          outputTokens: 50,
+          cacheReadInputTokens: 200,
+          cacheCreationInputTokens: 60,
+        });
+        yield assistant(id, [{ type: "text", text: "delegated" }]);
+        yield turnResult();
         return;
       }
       if (text === "wait") {
@@ -233,7 +282,7 @@ export function fakeQuery(): {
       }
       yield streamEvent({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "ok" } });
       yield assistant(id, [{ type: "text", text: "ok" }]);
-      yield result();
+      yield turnResult();
     }
 
     const generator = run();
