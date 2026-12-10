@@ -292,7 +292,8 @@
       "description": "規則會檢查其條件，並以自動化機器人的身分執行其動作。",
       "work_item_required": "工作項目（如 APP-12 的鍵）",
       "work_item_optional": "工作項目（選填）",
-      "confirm": "執行"
+      "confirm": "執行",
+      "test": "測試（試執行）"
     },
     "delete_dialog": {
       "title": "刪除 {name}？",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD、today、today+3 或 today-1",
       "add_condition": "新增條件",
       "no_conditions": "無條件：每次觸發時規則都會執行。",
-      "nested_conditions": "此規則包含巢狀條件群組，已保持原樣。編輯這些列將會取代它們。",
+      "nested_conditions": "{count, plural, other {巢狀條件群組：# 個（只能透過 API 或 MCP 編輯）。儲存時會原樣保留。}}",
       "add_action": "新增動作",
       "actions_required": "請至少新增一個動作。",
       "move_up": "上移",
@@ -338,7 +339,16 @@
       "test_heading": "測試",
       "test_work_item": "用於測試的工作項目（如 APP-12 的鍵）",
       "test": "測試規則",
-      "save": "儲存"
+      "save": "儲存",
+      "required": "請填寫此欄位。",
+      "too_short": "至少 {min} 個字元。",
+      "too_long": "最多 {max} 個字元。",
+      "too_many": "最多 {max} 項。",
+      "bad_format": "格式不正確。",
+      "out_of_range": "請輸入 {min} 到 {max} 之間的整數。",
+      "fix_errors": "請修正標示的欄位。",
+      "yes": "是",
+      "no": "否"
     },
     "triggers": {
       "work_item_created": "工作項目已建立",
@@ -502,7 +512,9 @@
       "depth": "鏈結第 {depth} 步",
       "conditions": "條件",
       "actions": "動作",
-      "no_actions": "沒有執行任何動作。"
+      "no_actions": "沒有執行任何動作。",
+      "refresh": "重新整理",
+      "load_more": "載入較早的執行"
     },
     "toasts": {
       "created": "規則已建立",

@@ -292,7 +292,8 @@
       "description": "Pravidlo zkontroluje své podmínky a spustí své akce jako bot Automation.",
       "work_item_required": "Pracovní položka (klíč jako APP-12)",
       "work_item_optional": "Pracovní položka (volitelné)",
-      "confirm": "Spustit"
+      "confirm": "Spustit",
+      "test": "Test (zkušební běh)"
     },
     "delete_dialog": {
       "title": "Smazat {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 nebo today-1",
       "add_condition": "Přidat podmínku",
       "no_conditions": "Žádné podmínky: pravidlo se spustí pokaždé, když je vyvoláno.",
-      "nested_conditions": "Toto pravidlo má vnořené skupiny podmínek, které zůstávají beze změny. Úprava řádků je nahradí.",
+      "nested_conditions": "{count, plural, other {Vnořené skupiny podmínek: # (upravit je lze jen přes API nebo MCP). Při uložení zůstanou beze změny.}}",
       "add_action": "Přidat akci",
       "actions_required": "Přidejte alespoň jednu akci.",
       "move_up": "Nahoru",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Pracovní položka pro test (klíč jako APP-12)",
       "test": "Otestovat pravidlo",
-      "save": "Uložit"
+      "save": "Uložit",
+      "required": "Vyplňte toto pole.",
+      "too_short": "Alespoň {min} znaků.",
+      "too_long": "Nejvýše {max} znaků.",
+      "too_many": "Nejvýše {max}.",
+      "bad_format": "Nesprávný formát.",
+      "out_of_range": "Zadejte celé číslo od {min} do {max}.",
+      "fix_errors": "Opravte zvýrazněná pole.",
+      "yes": "Ano",
+      "no": "Ne"
     },
     "triggers": {
       "work_item_created": "Pracovní položka vytvořena",
@@ -502,7 +512,9 @@
       "depth": "krok řetězce {depth}",
       "conditions": "Podmínky",
       "actions": "Akce",
-      "no_actions": "Nebyly spuštěny žádné akce."
+      "no_actions": "Nebyly spuštěny žádné akce.",
+      "refresh": "Obnovit",
+      "load_more": "Načíst starší běhy"
     },
     "toasts": {
       "created": "Pravidlo vytvořeno",

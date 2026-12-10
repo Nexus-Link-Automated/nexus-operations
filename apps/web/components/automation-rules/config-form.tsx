@@ -54,6 +54,8 @@ const PICKERS: Record<string, keyof TPickerOptions> = {
 };
 
 const MULTILINE = new Set(["text", "description"]);
+/** The schema pattern of a `YYYY-MM-DD` date, shown as a date input. */
+const DATE_PATTERN = "^\\d{4}-\\d{2}-\\d{2}$";
 
 type Props = {
   /** For ids and labels: `trigger` or `action-2`. */
@@ -177,16 +179,18 @@ export function AutomationConfigForm({ idPrefix, schema, value, onChange, option
     }
     if (property.type === "boolean" || property.const !== undefined) {
       return (
-        <CheckboxField
-          key={key}
-          size="md"
-          label={label}
-          checked={current === true}
-          disabled={disabled}
-          onCheckedChange={(checked) =>
-            set(key, property.const !== undefined ? (checked ? property.const : undefined) : checked)
-          }
-        />
+        <div key={key} className="flex flex-col gap-1">
+          <CheckboxField
+            size="md"
+            label={label}
+            checked={current === true}
+            disabled={disabled}
+            onCheckedChange={(checked) =>
+              set(key, property.const !== undefined ? (checked ? property.const : undefined) : checked)
+            }
+          />
+          {error && <p className="text-body-xs-regular text-danger-primary">{error}</p>}
+        </div>
       );
     }
     if (property.type === "integer") {
@@ -232,7 +236,7 @@ export function AutomationConfigForm({ idPrefix, schema, value, onChange, option
         key={key}
         id={id}
         name={key}
-        type={key === "secret" ? "password" : "text"}
+        type={key === "secret" ? "password" : property.pattern === DATE_PATTERN ? "date" : "text"}
         size="lg"
         orientation="vertical"
         label={label}

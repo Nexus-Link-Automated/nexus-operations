@@ -292,7 +292,8 @@
       "description": "Pravidlo skontroluje svoje podmienky a vykoná svoje akcie ako bot Automatizácie.",
       "work_item_required": "Pracovná položka (kľúč, napr. APP-12)",
       "work_item_optional": "Pracovná položka (voliteľné)",
-      "confirm": "Spustiť"
+      "confirm": "Spustiť",
+      "test": "Test (skúšobný beh)"
     },
     "delete_dialog": {
       "title": "Zmazať {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 alebo today-1",
       "add_condition": "Pridať podmienku",
       "no_conditions": "Žiadne podmienky: pravidlo sa vykoná pri každom spustení.",
-      "nested_conditions": "Toto pravidlo má vnorené skupiny podmienok, ponechané bez zmeny. Úprava riadkov ich nahradí.",
+      "nested_conditions": "{count, plural, other {Vnorené skupiny podmienok: # (upraviť ich možno len cez API alebo MCP). Pri uložení zostanú bez zmeny.}}",
       "add_action": "Pridať akciu",
       "actions_required": "Pridajte aspoň jednu akciu.",
       "move_up": "Hore",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Pracovná položka na testovanie (kľúč, napr. APP-12)",
       "test": "Otestovať pravidlo",
-      "save": "Uložiť"
+      "save": "Uložiť",
+      "required": "Vyplňte toto pole.",
+      "too_short": "Aspoň {min} znakov.",
+      "too_long": "Najviac {max} znakov.",
+      "too_many": "Najviac {max}.",
+      "bad_format": "Nesprávny formát.",
+      "out_of_range": "Zadajte celé číslo od {min} do {max}.",
+      "fix_errors": "Opravte zvýraznené polia.",
+      "yes": "Áno",
+      "no": "Nie"
     },
     "triggers": {
       "work_item_created": "Pracovná položka vytvorená",
@@ -502,7 +512,9 @@
       "depth": "krok reťazca {depth}",
       "conditions": "Podmienky",
       "actions": "Akcie",
-      "no_actions": "Nevykonala sa žiadna akcia."
+      "no_actions": "Nevykonala sa žiadna akcia.",
+      "refresh": "Obnoviť",
+      "load_more": "Načítať staršie behy"
     },
     "toasts": {
       "created": "Pravidlo vytvorené",

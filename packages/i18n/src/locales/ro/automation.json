@@ -292,7 +292,8 @@
       "description": "Regula își verifică condițiile și își rulează acțiunile ca botul de Automatizare.",
       "work_item_required": "Activitate (cheie precum APP-12)",
       "work_item_optional": "Activitate (opțional)",
-      "confirm": "Rulează"
+      "confirm": "Rulează",
+      "test": "Testează (rulare de probă)"
     },
     "delete_dialog": {
       "title": "Ștergi {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 sau today-1",
       "add_condition": "Adaugă condiție",
       "no_conditions": "Fără condiții: regula rulează de fiecare dată când este declanșată.",
-      "nested_conditions": "Această regulă are grupuri de condiții imbricate, păstrate așa cum sunt. Editarea rândurilor le înlocuiește.",
+      "nested_conditions": "{count, plural, other {Grupuri de condiții imbricate: # (editabile doar prin API sau MCP). Se păstrează neschimbate la salvare.}}",
       "add_action": "Adaugă acțiune",
       "actions_required": "Adaugă cel puțin o acțiune.",
       "move_up": "Sus",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Activitate pentru testare (cheie precum APP-12)",
       "test": "Testează regula",
-      "save": "Salvează"
+      "save": "Salvează",
+      "required": "Completați acest câmp.",
+      "too_short": "Cel puțin {min} caractere.",
+      "too_long": "Cel mult {max} caractere.",
+      "too_many": "Cel mult {max}.",
+      "bad_format": "Formatul nu este corect.",
+      "out_of_range": "Introduceți un număr întreg de la {min} la {max}.",
+      "fix_errors": "Corectați câmpurile evidențiate.",
+      "yes": "Da",
+      "no": "Nu"
     },
     "triggers": {
       "work_item_created": "Activitate creată",
@@ -502,7 +512,9 @@
       "depth": "pasul {depth} din lanț",
       "conditions": "Condiții",
       "actions": "Acțiuni",
-      "no_actions": "Nu a rulat nicio acțiune."
+      "no_actions": "Nu a rulat nicio acțiune.",
+      "refresh": "Reîmprospătează",
+      "load_more": "Încarcă rulări mai vechi"
     },
     "toasts": {
       "created": "Regulă creată",

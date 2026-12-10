@@ -9,7 +9,7 @@ import { Badge } from "@makeplane/propel/components/badge";
 import { useTranslation } from "@plane/i18n";
 import type { TAutomationConditionResult, TAutomationDryRun } from "@plane/types";
 // local imports
-import { labelOr } from "./helpers";
+import { clip, labelOr } from "./helpers";
 
 /** One comparison and whether it held, as a run or a dry run logged it. */
 export function ConditionResultList({ results }: { results: TAutomationConditionResult[] }) {
@@ -28,9 +28,10 @@ export function ConditionResultList({ results }: { results: TAutomationCondition
           />
           <span>
             {labelOr(t, `automation_rules.condition_fields.${result.field.replaceAll(".", "_")}`, result.field)}{" "}
-            {labelOr(t, `automation_rules.operators.${result.op}`, result.op)} {JSON.stringify(result.value ?? "")}
+            {labelOr(t, `automation_rules.operators.${result.op}`, result.op)}{" "}
+            {clip(JSON.stringify(result.value ?? ""))}
             {" · "}
-            {t("automation_rules.results.actual", { value: JSON.stringify(result.actual ?? null) })}
+            {t("automation_rules.results.actual", { value: clip(JSON.stringify(result.actual ?? null)) })}
           </span>
         </li>
       ))}
@@ -53,9 +54,9 @@ export function AutomationDryRunResult({ result }: { result: TAutomationDryRun }
         {result.actions.map((action) => (
           <li key={action.index} className="text-body-xs-regular">
             {action.valid ? (
-              <span className="text-secondary">{action.plan}</span>
+              <span className="text-secondary">{clip(action.plan)}</span>
             ) : (
-              <span className="text-danger-primary">{action.error}</span>
+              <span className="text-danger-primary">{clip(action.error)}</span>
             )}
           </li>
         ))}

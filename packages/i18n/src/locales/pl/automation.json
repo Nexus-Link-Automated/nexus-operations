@@ -292,7 +292,8 @@
       "description": "Reguła sprawdza swoje warunki i wykonuje swoje akcje jako bot Automation.",
       "work_item_required": "Element pracy (klucz, np. APP-12)",
       "work_item_optional": "Element pracy (opcjonalnie)",
-      "confirm": "Uruchom"
+      "confirm": "Uruchom",
+      "test": "Test (próbne uruchomienie)"
     },
     "delete_dialog": {
       "title": "Usunąć {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 lub today-1",
       "add_condition": "Dodaj warunek",
       "no_conditions": "Brak warunków: reguła jest wykonywana za każdym razem, gdy zostanie wyzwolona.",
-      "nested_conditions": "Ta reguła ma zagnieżdżone grupy warunków, które pozostają bez zmian. Edycja wierszy je zastąpi.",
+      "nested_conditions": "{count, plural, other {Zagnieżdżone grupy warunków: # (edytowalne tylko przez API lub MCP). Przy zapisie pozostają bez zmian.}}",
       "add_action": "Dodaj akcję",
       "actions_required": "Dodaj co najmniej jedną akcję.",
       "move_up": "W górę",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Element pracy do testu (klucz, np. APP-12)",
       "test": "Testuj regułę",
-      "save": "Zapisz"
+      "save": "Zapisz",
+      "required": "Wypełnij to pole.",
+      "too_short": "Co najmniej {min} znaków.",
+      "too_long": "Najwyżej {max} znaków.",
+      "too_many": "Najwyżej {max}.",
+      "bad_format": "Nieprawidłowy format.",
+      "out_of_range": "Podaj liczbę całkowitą od {min} do {max}.",
+      "fix_errors": "Popraw wyróżnione pola.",
+      "yes": "Tak",
+      "no": "Nie"
     },
     "triggers": {
       "work_item_created": "Utworzono element pracy",
@@ -502,7 +512,9 @@
       "depth": "krok łańcucha {depth}",
       "conditions": "Warunki",
       "actions": "Akcje",
-      "no_actions": "Nie wykonano żadnych akcji."
+      "no_actions": "Nie wykonano żadnych akcji.",
+      "refresh": "Odśwież",
+      "load_more": "Wczytaj starsze uruchomienia"
     },
     "toasts": {
       "created": "Utworzono regułę",

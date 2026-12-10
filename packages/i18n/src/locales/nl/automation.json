@@ -292,7 +292,8 @@
       "description": "De regel controleert zijn voorwaarden en voert zijn acties uit als de Automation-bot.",
       "work_item_required": "Werkitem (sleutel zoals APP-12)",
       "work_item_optional": "Werkitem (optioneel)",
-      "confirm": "Uitvoeren"
+      "confirm": "Uitvoeren",
+      "test": "Testen (proefrun)"
     },
     "delete_dialog": {
       "title": "{name} verwijderen?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 of today-1",
       "add_condition": "Voorwaarde toevoegen",
       "no_conditions": "Geen voorwaarden: de regel wordt elke keer uitgevoerd wanneer hij wordt geactiveerd.",
-      "nested_conditions": "Deze regel heeft geneste voorwaardegroepen, die ongewijzigd blijven. Het bewerken van de rijen vervangt ze.",
+      "nested_conditions": "{count, plural, other {Geneste voorwaardegroepen: # (alleen te bewerken via de API of MCP). Ze blijven ongewijzigd bij opslaan.}}",
       "add_action": "Actie toevoegen",
       "actions_required": "Voeg ten minste één actie toe.",
       "move_up": "Omhoog",
@@ -338,7 +339,16 @@
       "test_heading": "Testen",
       "test_work_item": "Werkitem om mee te testen (sleutel zoals APP-12)",
       "test": "Regel testen",
-      "save": "Opslaan"
+      "save": "Opslaan",
+      "required": "Vul dit in.",
+      "too_short": "Minstens {min} tekens.",
+      "too_long": "Hoogstens {max} tekens.",
+      "too_many": "Hoogstens {max}.",
+      "bad_format": "Niet in het juiste formaat.",
+      "out_of_range": "Geef een geheel getal van {min} tot {max}.",
+      "fix_errors": "Herstel de gemarkeerde velden.",
+      "yes": "Ja",
+      "no": "Nee"
     },
     "triggers": {
       "work_item_created": "Werkitem aangemaakt",
@@ -502,7 +512,9 @@
       "depth": "ketenstap {depth}",
       "conditions": "Voorwaarden",
       "actions": "Acties",
-      "no_actions": "Er zijn geen acties uitgevoerd."
+      "no_actions": "Er zijn geen acties uitgevoerd.",
+      "refresh": "Vernieuwen",
+      "load_more": "Oudere runs laden"
     },
     "toasts": {
       "created": "Regel aangemaakt",

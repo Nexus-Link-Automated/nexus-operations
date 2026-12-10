@@ -292,7 +292,8 @@
       "description": "Die Regel prüft ihre Bedingungen und führt ihre Aktionen als Automation-Bot aus.",
       "work_item_required": "Arbeitselement (Schlüssel wie APP-12)",
       "work_item_optional": "Arbeitselement (optional)",
-      "confirm": "Ausführen"
+      "confirm": "Ausführen",
+      "test": "Testen (Probelauf)"
     },
     "delete_dialog": {
       "title": "{name} löschen?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 oder today-1",
       "add_condition": "Bedingung hinzufügen",
       "no_conditions": "Keine Bedingungen: Die Regel läuft jedes Mal, wenn sie ausgelöst wird.",
-      "nested_conditions": "Diese Regel hat verschachtelte Bedingungsgruppen, die unverändert bleiben. Wenn Sie die Zeilen bearbeiten, werden sie ersetzt.",
+      "nested_conditions": "{count, plural, other {Verschachtelte Bedingungsgruppen: # (nur über API oder MCP bearbeitbar). Sie bleiben beim Speichern unverändert.}}",
       "add_action": "Aktion hinzufügen",
       "actions_required": "Fügen Sie mindestens eine Aktion hinzu.",
       "move_up": "Nach oben",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Arbeitselement zum Testen (Schlüssel wie APP-12)",
       "test": "Regel testen",
-      "save": "Speichern"
+      "save": "Speichern",
+      "required": "Bitte ausfüllen.",
+      "too_short": "Mindestens {min} Zeichen.",
+      "too_long": "Höchstens {max} Zeichen.",
+      "too_many": "Höchstens {max}.",
+      "bad_format": "Nicht im richtigen Format.",
+      "out_of_range": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+      "fix_errors": "Korrigieren Sie die markierten Felder.",
+      "yes": "Ja",
+      "no": "Nein"
     },
     "triggers": {
       "work_item_created": "Arbeitselement erstellt",
@@ -502,7 +512,9 @@
       "depth": "Kettenschritt {depth}",
       "conditions": "Bedingungen",
       "actions": "Aktionen",
-      "no_actions": "Es wurden keine Aktionen ausgeführt."
+      "no_actions": "Es wurden keine Aktionen ausgeführt.",
+      "refresh": "Aktualisieren",
+      "load_more": "Ältere Läufe laden"
     },
     "toasts": {
       "created": "Regel erstellt",

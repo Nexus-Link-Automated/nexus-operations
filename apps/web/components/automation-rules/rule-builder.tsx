@@ -37,11 +37,14 @@ import type { TRuleForm } from "./helpers";
 import {
   automationErrorMessage,
   automationFieldErrors,
+  changedFields,
   defaultConfig,
   emptyRuleForm,
   formToWrite,
   labelOr,
+  MAX_RUNS_PER_HOUR,
   ruleToForm,
+  validateRuleForm,
 } from "./helpers";
 
 type Props = {
@@ -129,20 +132,17 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
 
   const save = async () => {
     setError(undefined);
-    setErrors({});
-    if (!form.name.trim()) {
-      setErrors({ name: t("automation_rules.builder.name_required") });
-      return;
-    }
-    if (form.actions.length === 0) {
-      setErrors({ actions: t("automation_rules.builder.actions_required") });
+    // What the builder can check itself is shown before anything is sent; the API checks the rest.
+    const found = validateRuleForm(t, form, types);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      setError(t("automation_rules.builder.fix_errors"));
       return;
     }
     setIsSaving(true);
     try {
-      const data = formToWrite(form, rule);
-      if (rule) await updateRule(scope, rule.id, data);
-      else await createRule(scope, data);
+      if (rule) await updateRule(scope, rule.id, changedFields(form, rule));
+      else await createRule(scope, formToWrite(form));
       setToast({
         type: "success",
         title: t(rule ? "automation_rules.toasts.updated" : "automation_rules.toasts.created"),
@@ -274,8 +274,10 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
                   onChange={(value) => set("conditions", value)}
                   conditions={types.conditions}
                   errors={under(errors, "conditions")}
+                  options={options}
                   disabled={busy}
                 />
+                {errors.conditions && <p className="text-body-xs-regular text-danger-primary">{errors.conditions}</p>}
               </section>
 
               <section className="flex flex-col gap-3" aria-labelledby="automation-actions-heading">
@@ -383,10 +385,13 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
                   size="lg"
                   orientation="vertical"
                   label={t("automation_rules.builder.max_runs_per_hour")}
-                  value={String(form.max_runs_per_hour)}
+                  min={MAX_RUNS_PER_HOUR.min}
+                  max={MAX_RUNS_PER_HOUR.max}
+                  // Empty while the user retypes it (0 is refused on save).
+                  value={form.max_runs_per_hour ? String(form.max_runs_per_hour) : ""}
                   disabled={busy}
                   {...(errors.max_runs_per_hour ? { error: errors.max_runs_per_hour } : {})}
-                  onChange={(event) => set("max_runs_per_hour", Number(event.target.value) || 1)}
+                  onChange={(event) => set("max_runs_per_hour", Number(event.target.value) || 0)}
                 />
               </section>
 
@@ -422,6 +427,7 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
               {error && (
                 <p role="alert" className="text-body-xs-regular text-danger-primary">
                   {error}
+                  {errors[""] ? ` ${errors[""]}` : ""}
                 </p>
               )}
             </form>

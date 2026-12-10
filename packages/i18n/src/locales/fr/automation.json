@@ -292,7 +292,8 @@
       "description": "La règle vérifie ses conditions et exécute ses actions en tant que bot Automation.",
       "work_item_required": "Élément de travail (clé comme APP-12)",
       "work_item_optional": "Élément de travail (facultatif)",
-      "confirm": "Exécuter"
+      "confirm": "Exécuter",
+      "test": "Tester (simulation)"
     },
     "delete_dialog": {
       "title": "Supprimer {name} ?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 ou today-1",
       "add_condition": "Ajouter une condition",
       "no_conditions": "Aucune condition : la règle s'exécute à chaque déclenchement.",
-      "nested_conditions": "Cette règle contient des groupes de conditions imbriqués, conservés tels quels. Modifier les lignes les remplace.",
+      "nested_conditions": "{count, plural, other {Groupes de conditions imbriqués : # (modifiables uniquement via l’API ou MCP). Ils sont conservés tels quels à l’enregistrement.}}",
       "add_action": "Ajouter une action",
       "actions_required": "Ajoutez au moins une action.",
       "move_up": "Monter",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Élément de travail pour le test (clé comme APP-12)",
       "test": "Tester la règle",
-      "save": "Enregistrer"
+      "save": "Enregistrer",
+      "required": "Renseignez ce champ.",
+      "too_short": "Au moins {min} caractères.",
+      "too_long": "Au plus {max} caractères.",
+      "too_many": "Au plus {max}.",
+      "bad_format": "Format incorrect.",
+      "out_of_range": "Indiquez un nombre entier de {min} à {max}.",
+      "fix_errors": "Corrigez les champs signalés.",
+      "yes": "Oui",
+      "no": "Non"
     },
     "triggers": {
       "work_item_created": "Élément de travail créé",
@@ -502,7 +512,9 @@
       "depth": "étape de chaîne {depth}",
       "conditions": "Conditions",
       "actions": "Actions",
-      "no_actions": "Aucune action exécutée."
+      "no_actions": "Aucune action exécutée.",
+      "refresh": "Actualiser",
+      "load_more": "Charger les exécutions plus anciennes"
     },
     "toasts": {
       "created": "Règle créée",

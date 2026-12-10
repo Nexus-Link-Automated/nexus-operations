@@ -28,7 +28,7 @@ import { renderFormattedDate, renderFormattedTime } from "@plane/utils";
 import { useAutomationRule } from "@/hooks/store/use-automation-rule";
 // local imports
 import { ConditionResultList } from "./dry-run-result";
-import { automationErrorMessage, labelOr, RUN_STATUS_VARIANT } from "./helpers";
+import { automationErrorMessage, clip, labelOr, RUN_STATUS_VARIANT } from "./helpers";
 
 type Props = {
   scope: TAutomationScope;
@@ -52,7 +52,7 @@ export function AutomationRunDetail({ run }: { run: TAutomationRun }) {
         </span>
         {changes.map((change, index) => (
           <span key={index} className="text-body-xs-regular text-tertiary">
-            {change.field}: {change.old ?? "–"} → {change.new ?? "–"}
+            {change.field}: {clip(change.old ?? "–")} → {clip(change.new ?? "–")}
           </span>
         ))}
       </div>
@@ -77,13 +77,13 @@ export function AutomationRunDetail({ run }: { run: TAutomationRun }) {
                   }
                   label={t(`automation_rules.action_status.${result.status}`)}
                 />
-                {result.error && <span className="text-danger-primary">{result.error}</span>}
+                {result.error && <span className="text-danger-primary">{clip(result.error)}</span>}
               </span>
             </li>
           ))}
         </ol>
       </div>
-      {run.error && <p className="text-body-xs-regular text-danger-primary">{run.error}</p>}
+      {run.error && <p className="text-body-xs-regular text-danger-primary">{clip(run.error)}</p>}
     </div>
   );
 }
@@ -91,13 +91,22 @@ export function AutomationRunDetail({ run }: { run: TAutomationRun }) {
 /** The rule's runs, newest first; choosing one shows it in full. */
 export const AutomationRunHistory = observer(function AutomationRunHistory({ scope, rule, onClose }: Props) {
   const { t } = useTranslation();
-  const { getRuns, fetchRuns, fetchRun } = useAutomationRule();
+  const { getRuns, fetchRuns, fetchMoreRuns, hasMoreRuns, fetchRun } = useAutomationRule();
   const [error, setError] = useState<string | undefined>();
   const [selected, setSelected] = useState<string | null>(null);
+  const [loading, setLoading] = useState<"refresh" | "more" | null>(null);
   const runs = getRuns(rule.id);
 
+  const load = (kind: "refresh" | "more") => {
+    setError(undefined);
+    setLoading(kind);
+    (kind === "refresh" ? fetchRuns(scope, rule.id) : fetchMoreRuns(scope, rule.id))
+      .catch((caught) => setError(automationErrorMessage(t, caught)))
+      .finally(() => setLoading(null));
+  };
+
   useEffect(() => {
-    fetchRuns(scope, rule.id).catch((caught) => setError(automationErrorMessage(t, caught)));
+    load("refresh");
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- load once per rule
   }, [rule.id]);
 
@@ -131,6 +140,19 @@ export const AutomationRunHistory = observer(function AutomationRunHistory({ sco
                 </p>
               )}
               {!runs && !error && <p className="text-body-xs-regular text-tertiary">{t("automation_rules.loading")}</p>}
+              {runs && (
+                <div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("automation_rules.history.refresh")}
+                    loading={loading === "refresh"}
+                    disabled={loading !== null}
+                    onClick={() => load("refresh")}
+                  />
+                </div>
+              )}
               {runs?.length === 0 && (
                 <p className="text-body-xs-regular text-tertiary">{t("automation_rules.history.empty")}</p>
               )}
@@ -153,6 +175,19 @@ export const AutomationRunHistory = observer(function AutomationRunHistory({ sco
                   </li>
                 ))}
               </ul>
+              {runs && hasMoreRuns(rule.id) && (
+                <div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("automation_rules.history.load_more")}
+                    loading={loading === "more"}
+                    disabled={loading !== null}
+                    onClick={() => load("more")}
+                  />
+                </div>
+              )}
               {selectedRun && <AutomationRunDetail run={selectedRun} />}
             </div>
           </DialogBody>

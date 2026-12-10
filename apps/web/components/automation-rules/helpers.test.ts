@@ -6,43 +6,138 @@
 
 import { describe, expect, it } from "vitest";
 import { AutomationServiceError } from "@plane/services";
+import type { TAutomationConditionGroup } from "@plane/types";
 import {
+  AutomationInputError,
   automationErrorMessage,
+  changedFields,
   conditionsFromForm,
   conditionsToForm,
   defaultConfig,
+  emptyRuleForm,
   formToWrite,
   oneOfKeys,
   parseConditionValue,
   parseWorkItemKey,
   ruleToForm,
+  validateConfig,
+  validateRuleForm,
 } from "./helpers";
-import { makeRule } from "./test-utils";
+import { makeRule, makeTypes } from "./test-utils";
 
 const t = (key: string) => key;
 
 describe("automation helpers", () => {
   it("turns a top-level group into rows and back", () => {
     const form = conditionsToForm({ any: [{ field: "priority", op: "eq", value: "high" }] });
-    expect(form).toEqual({ match: "any", rows: [{ field: "priority", op: "eq", value: "high" }], nested: false });
+    expect(form).toEqual({ match: "any", rows: [{ field: "priority", op: "eq", value: "high" }], groups: [] });
     expect(conditionsFromForm(form)).toEqual({ any: [{ field: "priority", op: "eq", value: "high" }] });
-    expect(conditionsFromForm({ match: "all", rows: [], nested: false })).toEqual({});
-    expect(conditionsToForm({})).toEqual({ match: "all", rows: [], nested: false });
+    expect(conditionsFromForm({ match: "all", rows: [], groups: [] })).toEqual({});
+    expect(conditionsToForm({})).toEqual({ match: "all", rows: [], groups: [] });
   });
 
-  it("keeps nested groups the rows cannot show unless the rows change", () => {
-    const nested = {
-      all: [
-        { field: "priority", op: "eq", value: "high" },
-        { any: [{ field: "label_ids", op: "contains", value: "l1" }] },
-      ],
-    };
+  it("keeps nested groups the rows cannot show, whatever happens to the rows", () => {
+    const group = { any: [{ field: "label_ids", op: "contains", value: "l1" }] };
+    const nested = { all: [group, { field: "priority", op: "eq", value: "high" }] };
     const rule = makeRule("r1", { conditions: nested });
     const form = ruleToForm(rule);
-    expect(form.conditions.nested).toBe(true);
+    expect(form.conditions.groups).toEqual([group]);
+    // Untouched: sent exactly as it was, order included.
     expect(formToWrite(form, rule).conditions).toEqual(nested);
-    const edited = { ...form, conditions: { ...form.conditions, rows: [], nested: false } };
-    expect(formToWrite(edited, rule).conditions).toEqual({});
+    // A row changed: the group still goes back, after the rows.
+    const changed = {
+      ...form,
+      conditions: { ...form.conditions, rows: [{ field: "priority", op: "eq", value: "urgent" }] },
+    };
+    expect(formToWrite(changed, rule).conditions).toEqual({
+      all: [{ field: "priority", op: "eq", value: "urgent" }, group],
+    });
+    // Every row removed and AND switched to OR: the group stays, joined by OR.
+    const emptied = { ...form, conditions: { ...form.conditions, match: "any" as const, rows: [] } };
+    expect(formToWrite(emptied, rule).conditions).toEqual({ any: [group] });
+  });
+
+  it("reads a lone comparison at the top as one row instead of dropping it", () => {
+    const lone = { field: "priority", op: "eq", value: "high" } as unknown as TAutomationConditionGroup;
+    const rule = makeRule("r1", { conditions: lone });
+    const form = ruleToForm(rule);
+    expect(form.conditions.rows).toEqual([lone]);
+    const renamed = { ...form, name: "Renamed" };
+    expect(formToWrite(renamed, rule).conditions).toEqual(lone);
+    const edited = {
+      ...form,
+      conditions: { ...form.conditions, rows: [{ field: "priority", op: "eq", value: "low" }] },
+    };
+    expect(formToWrite(edited, rule).conditions).toEqual({ all: [{ field: "priority", op: "eq", value: "low" }] });
+  });
+
+  it("finds what the schemas and conditions require before anything is sent", () => {
+    const types = makeTypes();
+    const form = {
+      ...emptyRuleForm(),
+      trigger_type: "schedule",
+      trigger_config: {},
+      conditions: {
+        match: "all" as const,
+        rows: [
+          { field: "target_date", op: "before", value: "next week" },
+          { field: "priority", op: "is_empty" },
+          { field: "label_ids", op: "contains_any", value: [] },
+        ],
+        groups: [],
+      },
+      actions: [
+        { type: "set_priority", config: {} },
+        { type: "set_state", config: {} },
+        { type: "add_comment", config: { text: "x".repeat(5001) } },
+        { type: "set_due_date", config: { days_from_now: 9999 } },
+      ],
+      max_runs_per_hour: 0,
+    };
+    expect(validateRuleForm(t, form, types)).toEqual({
+      name: "automation_rules.builder.name_required",
+      "trigger_config.cron": "automation_rules.builder.required",
+      "conditions.all[0].value": "automation_rules.builder.bad_format",
+      "conditions.all[2].value": "automation_rules.builder.required",
+      "actions[0].config.priority": "automation_rules.builder.required",
+      "actions[1].config.state_id": "automation_rules.builder.required",
+      "actions[2].config.text": "automation_rules.builder.too_long",
+      "actions[3].config.days_from_now": "automation_rules.builder.out_of_range",
+      max_runs_per_hour: "automation_rules.builder.out_of_range",
+    });
+    const fixed = {
+      ...form,
+      name: "Nightly",
+      trigger_config: { cron: "0 9 * * 1" },
+      conditions: { ...form.conditions, rows: [{ field: "target_date", op: "before", value: "today+3" }] },
+      actions: [
+        { type: "set_priority", config: { priority: "high" } },
+        { type: "set_due_date", config: { date: "2026-12-24" } },
+      ],
+      max_runs_per_hour: 60,
+    };
+    expect(validateRuleForm(t, fixed, types)).toEqual({});
+    expect(
+      validateConfig(t, types.actions.find((a) => a.key === "set_due_date")?.config_schema, { date: "24.12.2026" })
+    ).toEqual({ date: "automation_rules.builder.bad_format" });
+  });
+
+  it("sends only what an edit changed, and a new trigger with its config", () => {
+    const rule = makeRule("r1", {
+      trigger_type: "state_changed",
+      trigger_config: { to_state_group: "completed" },
+      actions: [{ type: "call_webhook", config: { url: "https://example.com/hook", has_secret: true } }],
+    });
+    const form = ruleToForm(rule);
+    expect(changedFields(form, rule)).toEqual({});
+    expect(changedFields({ ...form, name: "Renamed", max_runs_per_hour: 5 }, rule)).toEqual({
+      name: "Renamed",
+      max_runs_per_hour: 5,
+    });
+    expect(changedFields({ ...form, trigger_type: "schedule", trigger_config: { cron: "0 9 * * 1" } }, rule)).toEqual({
+      trigger_type: "schedule",
+      trigger_config: { cron: "0 9 * * 1" },
+    });
   });
 
   it("parses condition values by operator", () => {
@@ -94,5 +189,9 @@ describe("automation helpers", () => {
     );
     expect(automationErrorMessage(t, new AutomationServiceError(403, {}))).toBe("automation_rules.errors.forbidden");
     expect(automationErrorMessage(t, new Error("x"))).toBe("automation_rules.errors.generic");
+    // What the user typed to pick a work item: its own (translated) message.
+    expect(automationErrorMessage(t, new AutomationInputError("No work item with that key."))).toBe(
+      "No work item with that key."
+    );
   });
 });

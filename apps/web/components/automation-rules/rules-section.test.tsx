@@ -45,7 +45,14 @@ vi.mock("@/hooks/store/use-project", () => ({
 vi.mock("@/hooks/store/use-project-state", () => ({
   useProjectState: () => ({ getProjectStates: () => [], fetchProjectStates: vi.fn().mockResolvedValue([]) }),
 }));
-vi.mock("@/hooks/store/user", () => ({ useUserPermissions: () => permissionsFor(mocks.role as TRole) }));
+vi.mock("@/hooks/store/user", () => ({
+  useUserPermissions: () =>
+    mocks.role === "ws-admin-member"
+      ? permissionsFor("member", "admin")
+      : mocks.role === "ws-admin-outside"
+        ? permissionsFor("none", "admin")
+        : permissionsFor(mocks.role as TRole),
+}));
 
 // oxlint-disable-next-line import/first -- the module under test must load after the mocks
 import { AutomationRulesSection } from "./rules-section";
@@ -72,15 +79,13 @@ describe("AutomationRulesSection", () => {
 
   it("lists rules with their trigger, last run and switch", async () => {
     setup({
-      list: vi
-        .fn()
-        .mockResolvedValue([
-          makeRule("r1", {
-            name: "Escalate",
-            last_run: { id: "x", status: "failed", created_at: "2026-12-01T10:00:00Z" },
-          }),
-          makeRule("r2", { name: "Quiet", enabled: false, rate_limited_count: 3 }),
-        ]),
+      list: vi.fn().mockResolvedValue([
+        makeRule("r1", {
+          name: "Escalate",
+          last_run: { id: "x", status: "failed", created_at: "2026-12-01T10:00:00Z" },
+        }),
+        makeRule("r2", { name: "Quiet", enabled: false, rate_limited_count: 3 }),
+      ]),
     });
     const rows = await screen.findAllByTestId("automation-rule");
     expect(rows).toHaveLength(2);
@@ -105,6 +110,83 @@ describe("AutomationRulesSection", () => {
       screen.getByRole("switch").hasAttribute("disabled") ||
         screen.getByRole("switch").getAttribute("aria-disabled") === "true"
     ).toBe(true);
+  });
+
+  it("lets a member dry-run a saved rule from the run dialog without running it", async () => {
+    mocks.role = "member";
+    mocks.fetchIssueWithIdentifier.mockResolvedValue({ id: "w-7" });
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([makeRule("r1")]),
+      test: vi.fn().mockResolvedValue({
+        trigger_matched: null,
+        conditions_matched: true,
+        condition_results: [],
+        actions: [
+          { index: 0, type: "set_priority", valid: true, plan: "Set the priority of APP-7 to high.", error: "" },
+        ],
+        would_run: true,
+      }),
+    });
+    await screen.findByTestId("automation-rule");
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.run_button" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: "APP-7" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.run_dialog.test" }));
+    const result = await within(dialog).findByTestId("dry-run-result");
+    expect(within(result).getByText("Set the priority of APP-7 to high.")).toBeTruthy();
+    expect(service.test).toHaveBeenCalledWith({ workspaceSlug: "acme", projectId: "p1" }, "r1", "w-7");
+    expect(service.run).not.toHaveBeenCalled();
+  });
+
+  it("names a work item key that does not exist when running", async () => {
+    mocks.fetchIssueWithIdentifier.mockRejectedValue(new Error("404"));
+    const { service } = setup({ list: vi.fn().mockResolvedValue([makeRule("r1")]) });
+    await screen.findByTestId("automation-rule");
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.run_button" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: "APP-999" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.run_dialog.confirm" }));
+    await waitFor(() =>
+      expect(mocks.setToast).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "automation_rules.errors.work_item_not_found" })
+      )
+    );
+    expect(service.run).not.toHaveBeenCalled();
+  });
+
+  it("gives a workspace admin who is a project member the admin controls", async () => {
+    mocks.role = "ws-admin-member";
+    setup({ list: vi.fn().mockResolvedValue([makeRule("r1")]) });
+    await screen.findByTestId("automation-rule");
+    expect(screen.getByRole("button", { name: "automation_rules.edit_button" })).toBeTruthy();
+  });
+
+  it("shows nothing to a workspace admin outside the project", () => {
+    mocks.role = "ws-admin-outside";
+    const { service, container } = setup();
+    expect(container.textContent).toBe("");
+    expect(service.list).not.toHaveBeenCalled();
+  });
+
+  it("loads older runs on request and refreshes the newest", async () => {
+    const listRunsPage = vi
+      .fn()
+      .mockResolvedValueOnce({ results: [makeRun("run1", { status: "queued" })], nextCursor: "1:1:0" })
+      .mockResolvedValueOnce({ results: [makeRun("run0", { status: "failed" })], nextCursor: null })
+      .mockResolvedValueOnce({ results: [makeRun("run1", { status: "succeeded" })], nextCursor: "1:1:0" });
+    setup({ list: vi.fn().mockResolvedValue([makeRule("r1")]), listRunsPage });
+    await screen.findByTestId("automation-rule");
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.history_button" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByText("automation_rules.run_status.queued")).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.history.load_more" }));
+    expect(await within(dialog).findByText("automation_rules.run_status.failed")).toBeTruthy();
+    await waitFor(() =>
+      expect(within(dialog).queryByRole("button", { name: "automation_rules.history.load_more" })).toBeNull()
+    );
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.history.refresh" }));
+    expect(await within(dialog).findByText("automation_rules.run_status.succeeded")).toBeTruthy();
+    expect(within(dialog).queryByText("automation_rules.run_status.queued")).toBeNull();
   });
 
   it("shows nothing to a guest and makes no request", () => {
@@ -136,7 +218,7 @@ describe("AutomationRulesSection", () => {
     const { service } = setup({
       list: vi.fn().mockResolvedValue([makeRule("r1")]),
       run: vi.fn().mockResolvedValue(makeRun("run1", { status: "queued" })),
-      listRuns: vi.fn().mockResolvedValue([makeRun("run1", { status: "queued" })]),
+      listRunsPage: vi.fn().mockResolvedValue({ results: [makeRun("run1", { status: "queued" })], nextCursor: null }),
     });
     await screen.findByTestId("automation-rule");
     fireEvent.click(screen.getByRole("button", { name: "automation_rules.run_button" }));
@@ -166,7 +248,7 @@ describe("AutomationRulesSection", () => {
   it("shows a run's details in the history", async () => {
     setup({
       list: vi.fn().mockResolvedValue([makeRule("r1")]),
-      listRuns: vi.fn().mockResolvedValue([makeRun("run1", { status: "failed" })]),
+      listRunsPage: vi.fn().mockResolvedValue({ results: [makeRun("run1", { status: "failed" })], nextCursor: null }),
       getRun: vi.fn().mockResolvedValue(
         makeRun("run1", {
           status: "failed",

@@ -14,6 +14,7 @@ import type {
   TAutomationRuleWrite,
   TAutomationRunStatus,
   TAutomationSchema,
+  TAutomationTypes,
 } from "@plane/types";
 
 type TTranslate = (key: string, params?: Record<string, unknown>) => string;
@@ -24,10 +25,19 @@ export const labelOr = (t: TTranslate, key: string, fallback: string): string =>
   return value && value !== key ? value : fallback;
 };
 
+/** A problem with what the user typed to pick a work item; its message is already translated. */
+export class AutomationInputError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AutomationInputError";
+  }
+}
+
 const REFUSAL_CODES = new Set(["AGENT_SESSION_NOT_ALLOWED", "RULE_RATE_LIMITED", "RULE_NOT_RUNNABLE"]);
 
 /** What to tell the user about a failed automation request. */
 export const automationErrorMessage = (t: TTranslate, error: unknown): string => {
+  if (error instanceof AutomationInputError) return error.message;
   if (error instanceof AutomationServiceError) {
     if (error.code && REFUSAL_CODES.has(error.code)) return t(`automation_rules.errors.${error.code}`);
     if (error.code === "INVALID_RULE") return t("automation_rules.errors.INVALID_RULE");
@@ -40,6 +50,12 @@ export const automationErrorMessage = (t: TTranslate, error: unknown): string =>
 /** An invalid rule's problems by place (`actions[0].config.state_id`), or {}. */
 export const automationFieldErrors = (error: unknown): Record<string, string> =>
   error instanceof AutomationServiceError ? error.fieldErrors : {};
+
+/**
+ * Text from a run log cut to `max` characters. Logged values (a work item's description, a comment) can be long;
+ * they are shown as plain text, never as HTML.
+ */
+export const clip = (text: string, max = 300): string => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
 export type TBadgeVariant = "neutral" | "success" | "warning" | "danger";
 
@@ -59,8 +75,11 @@ export type TMatch = "all" | "any";
 export type TConditionsForm = {
   match: TMatch;
   rows: TAutomationComparison[];
-  /** Nested groups the row editor cannot show; kept as they are unless the rows are edited. */
-  nested: boolean;
+  /**
+   * Nested groups (`{"any": [...]}` inside the top-level group) that the row editor cannot show. Only the API and
+   * MCP write them; the builder keeps them as they are, after the rows, whatever else changes.
+   */
+  groups: TAutomationCondition[];
 };
 
 const isGroup = (
@@ -68,17 +87,28 @@ const isGroup = (
 ): node is { all: TAutomationCondition[] } | { any: TAutomationCondition[] } =>
   !!node && typeof node === "object" && ("all" in node || "any" in node);
 
-/** A top-level group as rows; `nested` when it holds groups of its own. */
+const isComparison = (node: unknown): node is TAutomationComparison =>
+  !!node && typeof node === "object" && "field" in node;
+
+/** The top-level group as rows (comparisons) and groups (kept as they are). A lone comparison is one row. */
 export const conditionsToForm = (conditions: TAutomationConditionGroup | null | undefined): TConditionsForm => {
-  if (!conditions || !isGroup(conditions)) return { match: "all", rows: [], nested: false };
+  if (isComparison(conditions)) return { match: "all", rows: [conditions], groups: [] };
+  if (!conditions || !isGroup(conditions)) return { match: "all", rows: [], groups: [] };
   const match: TMatch = "any" in conditions ? "any" : "all";
   const items = ("any" in conditions ? conditions.any : conditions.all) ?? [];
-  const nested = items.some(isGroup);
-  return { match, rows: items.filter((item): item is TAutomationComparison => !isGroup(item)), nested };
+  return {
+    match,
+    rows: items.filter((item): item is TAutomationComparison => !isGroup(item)),
+    groups: items.filter(isGroup),
+  };
 };
 
-export const conditionsFromForm = (form: TConditionsForm): TAutomationConditionGroup =>
-  form.rows.length === 0 ? {} : form.match === "any" ? { any: form.rows } : { all: form.rows };
+/** The rows, then the kept groups, joined by AND or OR; `{}` when there are none. */
+export const conditionsFromForm = (form: TConditionsForm): TAutomationConditionGroup => {
+  const items: TAutomationCondition[] = [...form.rows, ...(form.groups ?? [])];
+  if (items.length === 0) return {};
+  return form.match === "any" ? { any: items } : { all: items };
+};
 
 /** Operators that take no value. */
 export const NO_VALUE_OPS = new Set(["is_empty", "is_not_empty"]);
@@ -152,7 +182,7 @@ export const emptyRuleForm = (): TRuleForm => ({
   enabled: true,
   trigger_type: "",
   trigger_config: {},
-  conditions: { match: "all", rows: [], nested: false },
+  conditions: { match: "all", rows: [], groups: [] },
   actions: [],
   run_on_automation_events: false,
   max_runs_per_hour: 60,
@@ -171,23 +201,152 @@ export const ruleToForm = (rule: TAutomationRule): TRuleForm => ({
   max_runs_per_hour: rule.max_runs_per_hour,
 });
 
-/** What to send. `original` keeps nested condition groups the rows could not show, unless the rows changed. */
+/**
+ * What to send. Nested condition groups always go back (after the rows); when the conditions were not touched at all,
+ * `original`'s are sent exactly as they were, in their order.
+ */
 export const formToWrite = (form: TRuleForm, original?: TAutomationRule): TAutomationRuleWrite => {
   const untouched =
-    original &&
-    form.conditions.nested &&
-    JSON.stringify(conditionsToForm(original.conditions)) === JSON.stringify(form.conditions);
+    !!original && JSON.stringify(conditionsToForm(original.conditions)) === JSON.stringify(form.conditions);
   return {
     name: form.name.trim(),
     description: form.description,
     enabled: form.enabled,
     trigger_type: form.trigger_type,
     trigger_config: cleanConfig(form.trigger_config),
-    conditions: untouched ? original.conditions : conditionsFromForm(form.conditions),
+    conditions: original && untouched ? original.conditions : conditionsFromForm(form.conditions),
     actions: form.actions.map((action) => ({ type: action.type, config: cleanConfig(action.config) })),
     run_on_automation_events: form.run_on_automation_events,
     max_runs_per_hour: form.max_runs_per_hour,
   };
+};
+
+// --------------------------------------------------------------------------- checks before sending
+
+const isBlank = (value: unknown) =>
+  value === undefined || value === null || (typeof value === "string" && value.trim() === "");
+
+const DATE_VALUE = /^(\d{4}-\d{2}-\d{2}|today([+-]\d{1,4})?)$/i;
+
+const matches = (pattern: string, value: string) => {
+  try {
+    return new RegExp(pattern).test(value);
+  } catch {
+    return true; // a pattern JavaScript cannot read is left to the API
+  }
+};
+
+/**
+ * What is wrong with a trigger's or action's config against its JSON schema, by key (as the API names them): missing
+ * required values, no alternative of a `oneOf` chosen, and strings, numbers and lists out of bounds. The API checks
+ * the rest (that ids belong to the project, cron syntax, ...).
+ */
+export const validateConfig = (
+  t: TTranslate,
+  schema: TAutomationSchema | undefined,
+  config: Record<string, unknown>
+): Record<string, string> => {
+  const errors: Record<string, string> = {};
+  const required = t("automation_rules.builder.required");
+  const alternatives = oneOfKeys(schema);
+  if (alternatives.length > 0 && alternatives.every((key) => isBlank(config[key]))) {
+    errors[alternatives.find((key) => key in config) ?? alternatives[0]] = required;
+  }
+  for (const key of schema?.required ?? []) {
+    if (isBlank(config[key])) errors[key] = required;
+  }
+  for (const [key, value] of Object.entries(config)) {
+    const property = schema?.properties?.[key];
+    if (!property || isBlank(value) || errors[key]) continue;
+    if (typeof value === "string") {
+      if (property.minLength !== undefined && value.length < property.minLength)
+        errors[key] = t("automation_rules.builder.too_short", { min: property.minLength });
+      else if (property.maxLength !== undefined && value.length > property.maxLength)
+        errors[key] = t("automation_rules.builder.too_long", { max: property.maxLength });
+      else if (property.pattern && !matches(property.pattern, value))
+        errors[key] = t("automation_rules.builder.bad_format");
+    } else if (property.type === "integer") {
+      const number = value as number;
+      if (
+        !Number.isInteger(number) ||
+        (property.minimum !== undefined && number < property.minimum) ||
+        (property.maximum !== undefined && number > property.maximum)
+      )
+        errors[key] = t("automation_rules.builder.out_of_range", {
+          min: property.minimum ?? 0,
+          max: property.maximum ?? Number.MAX_SAFE_INTEGER,
+        });
+    } else if (Array.isArray(value) && property.maxItems !== undefined && value.length > property.maxItems) {
+      errors[key] = t("automation_rules.builder.too_many", { max: property.maxItems });
+    }
+  }
+  return errors;
+};
+
+const prefixed = (prefix: string, errors: Record<string, string>) =>
+  Object.fromEntries(Object.entries(errors).map(([key, message]) => [`${prefix}.${key}`, message]));
+
+export const MAX_RUNS_PER_HOUR = { min: 1, max: 1000 };
+
+/**
+ * The problems the builder can find before saving, keyed as the API keys them (`name`, `trigger_config.cron`,
+ * `conditions.all[0].value`, `actions[1].config.text`, ...), so each shows next to its field. Empty when the form
+ * may be sent.
+ */
+export const validateRuleForm = (
+  t: TTranslate,
+  form: TRuleForm,
+  types: Pick<TAutomationTypes, "triggers" | "actions" | "conditions">
+): Record<string, string> => {
+  const errors: Record<string, string> = {};
+  const required = t("automation_rules.builder.required");
+  if (!form.name.trim()) errors.name = t("automation_rules.builder.name_required");
+  else if (form.name.trim().length > 255) errors.name = t("automation_rules.builder.too_long", { max: 255 });
+
+  const trigger = types.triggers.find((item) => item.key === form.trigger_type);
+  if (!trigger) errors.trigger_type = required;
+  else Object.assign(errors, prefixed("trigger_config", validateConfig(t, trigger.config_schema, form.trigger_config)));
+
+  form.conditions.rows.forEach((row, index) => {
+    const where = `conditions.${form.conditions.match}[${index}].value`;
+    if (NO_VALUE_OPS.has(row.op)) return;
+    const type = types.conditions.fields.find((field) => field.key === row.field)?.type;
+    const values = Array.isArray(row.value) ? row.value : [row.value];
+    if (values.length === 0 || values.some(isBlank)) errors[where] = required;
+    else if (type === "date" && values.some((value) => !DATE_VALUE.test(String(value).trim())))
+      errors[where] = t("automation_rules.builder.bad_format");
+  });
+
+  if (form.actions.length === 0) errors.actions = t("automation_rules.builder.actions_required");
+  form.actions.forEach((action, index) => {
+    const info = types.actions.find((item) => item.key === action.type);
+    if (info)
+      Object.assign(errors, prefixed(`actions[${index}].config`, validateConfig(t, info.config_schema, action.config)));
+  });
+
+  const runs = form.max_runs_per_hour;
+  if (!Number.isInteger(runs) || runs < MAX_RUNS_PER_HOUR.min || runs > MAX_RUNS_PER_HOUR.max)
+    errors.max_runs_per_hour = t("automation_rules.builder.out_of_range", MAX_RUNS_PER_HOUR);
+  return errors;
+};
+
+// --------------------------------------------------------------------------- work items
+
+/**
+ * The fields of an edited rule that differ from the rule as it was loaded, so a rename or a new limit does not send
+ * (and have the API check again) a trigger, conditions and actions nobody touched: an action can stop passing its
+ * check for reasons outside the edit, such as a private channel the editor is not in.
+ */
+export const changedFields = (form: TRuleForm, original: TAutomationRule): Partial<TAutomationRuleWrite> => {
+  const next = formToWrite(form, original);
+  const before = formToWrite(ruleToForm(original), original);
+  const changed: Partial<TAutomationRuleWrite> = {};
+  for (const key of Object.keys(next) as (keyof TAutomationRuleWrite)[]) {
+    if (JSON.stringify(next[key]) !== JSON.stringify(before[key])) Object.assign(changed, { [key]: next[key] });
+  }
+  // The API starts a new trigger type from an empty config unless one is sent with it.
+  if ("trigger_type" in changed) changed.trigger_config = next.trigger_config;
+  return changed;
 };
 
 /** Whether `text` is a work item id rather than a key such as APP-12. */

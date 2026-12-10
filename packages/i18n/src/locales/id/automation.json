@@ -292,7 +292,8 @@
       "description": "Aturan memeriksa kondisinya dan menjalankan aksinya sebagai bot Automation.",
       "work_item_required": "Item kerja (kunci seperti APP-12)",
       "work_item_optional": "Item kerja (opsional)",
-      "confirm": "Jalankan"
+      "confirm": "Jalankan",
+      "test": "Uji (simulasi)"
     },
     "delete_dialog": {
       "title": "Hapus {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 atau today-1",
       "add_condition": "Tambah kondisi",
       "no_conditions": "Tanpa kondisi: aturan berjalan setiap kali dipicu.",
-      "nested_conditions": "Aturan ini memiliki grup kondisi bertingkat yang dipertahankan apa adanya. Mengedit baris akan menggantinya.",
+      "nested_conditions": "{count, plural, other {Grup kondisi bertingkat: # (hanya dapat diubah melalui API atau MCP). Grup ini dipertahankan apa adanya saat disimpan.}}",
       "add_action": "Tambah aksi",
       "actions_required": "Tambahkan setidaknya satu aksi.",
       "move_up": "Naik",
@@ -338,7 +339,16 @@
       "test_heading": "Uji",
       "test_work_item": "Item kerja untuk pengujian (kunci seperti APP-12)",
       "test": "Uji aturan",
-      "save": "Simpan"
+      "save": "Simpan",
+      "required": "Isi kolom ini.",
+      "too_short": "Minimal {min} karakter.",
+      "too_long": "Maksimal {max} karakter.",
+      "too_many": "Maksimal {max}.",
+      "bad_format": "Formatnya tidak sesuai.",
+      "out_of_range": "Masukkan bilangan bulat dari {min} sampai {max}.",
+      "fix_errors": "Perbaiki kolom yang ditandai.",
+      "yes": "Ya",
+      "no": "Tidak"
     },
     "triggers": {
       "work_item_created": "Item kerja dibuat",
@@ -502,7 +512,9 @@
       "depth": "langkah rantai {depth}",
       "conditions": "Kondisi",
       "actions": "Aksi",
-      "no_actions": "Tidak ada aksi yang dijalankan."
+      "no_actions": "Tidak ada aksi yang dijalankan.",
+      "refresh": "Muat ulang",
+      "load_more": "Muat eksekusi lebih lama"
     },
     "toasts": {
       "created": "Aturan dibuat",

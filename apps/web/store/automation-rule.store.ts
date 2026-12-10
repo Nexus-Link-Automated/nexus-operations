@@ -19,7 +19,7 @@ import type {
 /** The REST calls the store makes. `AutomationRuleService` in the app; a fake in tests. */
 export type TAutomationStoreService = Pick<
   AutomationRuleService,
-  "getTypes" | "list" | "create" | "update" | "remove" | "test" | "testDraft" | "run" | "listRuns" | "getRun"
+  "getTypes" | "list" | "create" | "update" | "remove" | "test" | "testDraft" | "run" | "listRunsPage" | "getRun"
 >;
 
 /** The key a scope's rules are kept under: the project id, or `workspace:<slug>` for the workspace's rules. */
@@ -30,11 +30,15 @@ export interface IAutomationRuleStore {
   typesMap: Record<string, TAutomationTypes>;
   /** `scopeKey` → the rules, oldest first, once loaded. */
   rulesMap: Record<string, TAutomationRule[]>;
-  /** Rule id → its runs, newest first, once loaded. */
+  /** Rule id → its runs, newest first, once loaded (the pages loaded so far). */
   runsMap: Record<string, TAutomationRun[]>;
+  /** Rule id → the cursor of the next (older) page of runs, or null when every run is loaded. */
+  runsCursor: Record<string, string | null>;
   getTypes: (workspaceSlug: string) => TAutomationTypes | undefined;
   getRules: (scope: TAutomationScope) => TAutomationRule[] | undefined;
   getRuns: (ruleId: string | null | undefined) => TAutomationRun[] | undefined;
+  /** Whether the rule has older runs than those loaded. */
+  hasMoreRuns: (ruleId: string) => boolean;
   /** Loads the types once per workspace; later calls reuse them. */
   fetchTypes: (workspaceSlug: string) => Promise<TAutomationTypes>;
   /** Members and admins; a guest's 403 is thrown. */
@@ -59,7 +63,10 @@ export interface IAutomationRuleStore {
   ) => Promise<TAutomationDryRun>;
   /** Runs the rule now; the queued run goes to the top of its history. */
   runRule: (scope: TAutomationScope, ruleId: string, workItemId: string | null) => Promise<TAutomationRun>;
+  /** The newest page of runs (again), replacing what was loaded. */
   fetchRuns: (scope: TAutomationScope, ruleId: string, status?: TAutomationRunStatus) => Promise<TAutomationRun[]>;
+  /** The next older page of runs, added after those loaded. */
+  fetchMoreRuns: (scope: TAutomationScope, ruleId: string) => Promise<TAutomationRun[]>;
   /** One run with the rule as it was when it ran; replaces the listed copy. */
   fetchRun: (scope: TAutomationScope, ruleId: string, runId: string) => Promise<TAutomationRun>;
 }
@@ -72,17 +79,21 @@ export class AutomationRuleStore implements IAutomationRuleStore {
   typesMap: Record<string, TAutomationTypes> = {};
   rulesMap: Record<string, TAutomationRule[]> = {};
   runsMap: Record<string, TAutomationRun[]> = {};
+  runsCursor: Record<string, string | null> = {};
 
   private service: TAutomationStoreService;
   private typesInFlight: Record<string, Promise<TAutomationTypes>> = {};
   // Bumped by every change, so a list that was requested before it cannot overwrite it.
   private rulesVersion: Record<string, number> = {};
+  // The status filter the loaded runs were listed with, for their next page.
+  private runsStatus: Record<string, TAutomationRunStatus | undefined> = {};
 
   constructor(options: { service?: TAutomationStoreService } = {}) {
     makeObservable<AutomationRuleStore, "upsertRule">(this, {
       typesMap: observable,
       rulesMap: observable,
       runsMap: observable,
+      runsCursor: observable,
       fetchRules: action,
       createRule: action,
       updateRule: action,
@@ -90,6 +101,7 @@ export class AutomationRuleStore implements IAutomationRuleStore {
       deleteRule: action,
       runRule: action,
       fetchRuns: action,
+      fetchMoreRuns: action,
       fetchRun: action,
       upsertRule: action,
     });
@@ -101,6 +113,8 @@ export class AutomationRuleStore implements IAutomationRuleStore {
   getRules = (scope: TAutomationScope) => this.rulesMap[scopeKey(scope)];
 
   getRuns = (ruleId: string | null | undefined) => (ruleId ? this.runsMap[ruleId] : undefined);
+
+  hasMoreRuns = (ruleId: string) => !!this.runsCursor[ruleId];
 
   fetchTypes = (workspaceSlug: string) => {
     const loaded = this.typesMap[workspaceSlug];
@@ -179,6 +193,7 @@ export class AutomationRuleStore implements IAutomationRuleStore {
     runInAction(() => {
       this.rulesMap[key] = (this.rulesMap[key] ?? []).filter((r) => r.id !== ruleId);
       delete this.runsMap[ruleId];
+      delete this.runsCursor[ruleId];
     });
   };
 
@@ -200,11 +215,28 @@ export class AutomationRuleStore implements IAutomationRuleStore {
   };
 
   fetchRuns = async (scope: TAutomationScope, ruleId: string, status?: TAutomationRunStatus) => {
-    const runs = await this.service.listRuns(scope, ruleId, status);
+    const page = await this.service.listRunsPage(scope, ruleId, status ? { status } : {});
     runInAction(() => {
-      this.runsMap[ruleId] = runs;
+      this.runsMap[ruleId] = page.results;
+      this.runsCursor[ruleId] = page.nextCursor;
+      this.runsStatus[ruleId] = status;
     });
-    return runs;
+    return page.results;
+  };
+
+  fetchMoreRuns = async (scope: TAutomationScope, ruleId: string) => {
+    const cursor = this.runsCursor[ruleId];
+    if (!cursor) return [];
+    const status = this.runsStatus[ruleId];
+    const page = await this.service.listRunsPage(scope, ruleId, status ? { status, cursor } : { cursor });
+    runInAction(() => {
+      const loaded = this.runsMap[ruleId] ?? [];
+      // Runs made since the first page shift the pages, so a run can come twice.
+      const seen = new Set(loaded.map((run) => run.id));
+      this.runsMap[ruleId] = [...loaded, ...page.results.filter((run) => !seen.has(run.id))];
+      this.runsCursor[ruleId] = page.nextCursor;
+    });
+    return page.results;
   };
 
   fetchRun = async (scope: TAutomationScope, ruleId: string, runId: string) => {

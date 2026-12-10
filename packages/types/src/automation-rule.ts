@@ -171,6 +171,8 @@ export type TAutomationSchema = {
   enum?: string[];
   const?: unknown;
   items?: TAutomationSchema;
+  maxItems?: number;
+  uniqueItems?: boolean;
   minimum?: number;
   maximum?: number;
   maxLength?: number;

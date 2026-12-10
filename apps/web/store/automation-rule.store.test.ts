@@ -21,7 +21,7 @@ const fake = (overrides: Partial<TAutomationStoreService> = {}) =>
     test: vi.fn(),
     testDraft: vi.fn(),
     run: vi.fn(),
-    listRuns: vi.fn().mockResolvedValue([]),
+    listRunsPage: vi.fn().mockResolvedValue({ results: [], nextCursor: null }),
     getRun: vi.fn(),
     ...overrides,
   }) as unknown as TAutomationStoreService & Record<string, ReturnType<typeof vi.fn>>;
@@ -97,7 +97,7 @@ describe("AutomationRuleStore", () => {
   it("removes a deleted rule and its runs", async () => {
     const service = fake({
       list: vi.fn().mockResolvedValue([makeRule("r1"), makeRule("r2")]),
-      listRuns: vi.fn().mockResolvedValue([makeRun("x")]),
+      listRunsPage: vi.fn().mockResolvedValue({ results: [makeRun("x")], nextCursor: null }),
     });
     const store = new AutomationRuleStore({ service });
     await store.fetchRules(PROJECT);
@@ -109,13 +109,13 @@ describe("AutomationRuleStore", () => {
 
   it("puts a manual run at the top of the history and fills in a run's detail", async () => {
     const service = fake({
-      listRuns: vi.fn().mockResolvedValue([makeRun("old")]),
+      listRunsPage: vi.fn().mockResolvedValue({ results: [makeRun("old")], nextCursor: null }),
       run: vi.fn().mockResolvedValue(makeRun("new", { status: "queued" })),
       getRun: vi.fn().mockResolvedValue(makeRun("new", { status: "failed", error: "boom" })),
     });
     const store = new AutomationRuleStore({ service });
     await store.fetchRuns(PROJECT, "r1", "failed");
-    expect(service.listRuns).toHaveBeenCalledWith(PROJECT, "r1", "failed");
+    expect(service.listRunsPage).toHaveBeenCalledWith(PROJECT, "r1", { status: "failed" });
     await store.runRule(PROJECT, "r1", "w1");
     expect(store.getRuns("r1")?.map((r) => [r.id, r.status])).toEqual([
       ["new", "queued"],
@@ -123,6 +123,23 @@ describe("AutomationRuleStore", () => {
     ]);
     await store.fetchRun(PROJECT, "r1", "new");
     expect(store.getRuns("r1")?.[0]).toMatchObject({ id: "new", status: "failed", error: "boom" });
+  });
+
+  it("loads older runs page by page, with the same filter, without repeating a run", async () => {
+    const listRunsPage = vi
+      .fn()
+      .mockResolvedValueOnce({ results: [makeRun("a"), makeRun("b")], nextCursor: "2:1:0" })
+      .mockResolvedValueOnce({ results: [makeRun("b"), makeRun("c")], nextCursor: null });
+    const store = new AutomationRuleStore({ service: fake({ listRunsPage }) });
+    await store.fetchRuns(PROJECT, "r1", "failed");
+    expect(store.hasMoreRuns("r1")).toBe(true);
+    await store.fetchMoreRuns(PROJECT, "r1");
+    expect(listRunsPage).toHaveBeenLastCalledWith(PROJECT, "r1", { status: "failed", cursor: "2:1:0" });
+    expect(store.getRuns("r1")?.map((r) => r.id)).toEqual(["a", "b", "c"]);
+    expect(store.hasMoreRuns("r1")).toBe(false);
+    // Nothing more to load: no request.
+    expect(await store.fetchMoreRuns(PROJECT, "r1")).toEqual([]);
+    expect(listRunsPage).toHaveBeenCalledTimes(2);
   });
 
   it("passes dry runs through without keeping anything", async () => {

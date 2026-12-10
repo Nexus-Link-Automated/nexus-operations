@@ -5,10 +5,12 @@
  */
 
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AutomationServiceError } from "@plane/services";
 import { AutomationRuleStore } from "@/store/automation-rule.store";
 import { EMPTY_OPTIONS } from "./config-form";
+import { AutomationInputError } from "./helpers";
 import { fakeAutomationService, makeRule, makeTypes } from "./test-utils";
 
 const mocks = vi.hoisted(() => ({ store: undefined as unknown, setToast: vi.fn() }));
@@ -71,7 +73,7 @@ describe("AutomationRuleBuilder", () => {
     expect(service.create).not.toHaveBeenCalled();
   });
 
-  it("edits a rule and sends the whole definition", async () => {
+  it("edits a rule and sends what changed", async () => {
     const rule = makeRule("r1", {
       name: "Escalate",
       conditions: { all: [{ field: "priority", op: "eq", value: "low" }] },
@@ -94,10 +96,9 @@ describe("AutomationRuleBuilder", () => {
     await waitFor(() => expect(service.update).toHaveBeenCalled());
     const [scope, ruleId, data] = service.update.mock.calls[0];
     expect([scope, ruleId]).toEqual([SCOPE, "r1"]);
-    expect(data).toMatchObject({
+    // The trigger and the conditions were not touched: they are not sent (nor checked again).
+    expect(data).toEqual({
       name: "Escalate bugs",
-      trigger_type: "work_item_created",
-      conditions: { all: [{ field: "priority", op: "eq", value: "low" }] },
       actions: [
         { type: "add_comment", config: { text: "Seen {{work_item.key}}" } },
         { type: "set_labels", config: { mode: "add", label_ids: ["l1", "l2"] } },
@@ -123,6 +124,68 @@ describe("AutomationRuleBuilder", () => {
     save();
     expect(await screen.findByText("Not labels of this project: l1.")).toBeTruthy();
     expect(screen.getByRole("alert").textContent).toBe("automation_rules.errors.INVALID_RULE");
+  });
+
+  it("keeps nested condition groups when a row is edited and saved", async () => {
+    const group = { any: [{ field: "label_ids", op: "contains", value: "l1" }] };
+    const rule = makeRule("r1", {
+      conditions: { all: [{ field: "priority", op: "eq", value: "low" }, group] },
+    });
+    const { service } = setup({ rule }, { update: vi.fn().mockResolvedValue(rule) });
+    expect(screen.getByTestId("nested-conditions").textContent).toContain('"count":1');
+    // Change the row's value (priority: a picker), then add and remove a row: the group must survive all of it.
+    // The mocked `t` returns keys, so labels fall back to the API's (or the raw value).
+    const user = userEvent.setup();
+    const [row] = screen.getAllByTestId("condition-row");
+    await user.click(within(row).getByRole("combobox", { name: "automation_rules.builder.value" }));
+    await user.click(await screen.findByRole("option", { name: "high" }));
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.builder.add_condition" }));
+    const added = screen.getAllByTestId("condition-row")[1];
+    fireEvent.click(within(added).getByRole("button", { name: "automation_rules.builder.remove" }));
+    save();
+    await waitFor(() => expect(service.update).toHaveBeenCalled());
+    expect(service.update.mock.calls[0][2].conditions).toEqual({
+      all: [{ field: "priority", op: "eq", value: "high" }, group],
+    });
+  });
+
+  it("checks the form before sending and shows each problem by its field", async () => {
+    const { service } = setup();
+    fireEvent.change(nameInput(), { target: { value: "Comment" } });
+    // An add-comment action with no text, and a limit out of range.
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("combobox", { name: "automation_rules.builder.add_action" }));
+    await user.click(await screen.findByRole("option", { name: "Add comment" }));
+    fireEvent.change(screen.getByLabelText("automation_rules.builder.max_runs_per_hour"), { target: { value: "" } });
+    save();
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe("automation_rules.builder.fix_errors");
+    const [action] = screen.getAllByTestId("action-row");
+    expect(within(action).getByText("automation_rules.builder.required")).toBeTruthy();
+    expect(screen.getByText(/automation_rules.builder.out_of_range/)).toBeTruthy();
+    expect(service.create).not.toHaveBeenCalled();
+    // Fixed: it goes out.
+    fireEvent.change(within(action).getByLabelText("text"), { target: { value: "Seen" } });
+    fireEvent.change(screen.getByLabelText("automation_rules.builder.max_runs_per_hour"), { target: { value: "30" } });
+    service.create.mockResolvedValue(makeRule("new"));
+    save();
+    await waitFor(() => expect(service.create).toHaveBeenCalled());
+    expect(service.create.mock.calls[0][1]).toMatchObject({
+      name: "Comment",
+      max_runs_per_hour: 30,
+      actions: [{ type: "add_comment", config: { text: "Seen" } }],
+    });
+  });
+
+  it("shows a work item key that does not resolve as such, not as a generic failure", async () => {
+    const { service } = setup({
+      rule: makeRule("r1"),
+      resolveWorkItem: vi.fn().mockRejectedValue(new AutomationInputError("No work item with that key.")),
+    });
+    fireEvent.change(screen.getByLabelText("automation_rules.builder.test_work_item"), { target: { value: "APP-9" } });
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.builder.test" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("No work item with that key.");
+    expect(service.testDraft).not.toHaveBeenCalled();
   });
 
   it("adds and removes condition rows", () => {

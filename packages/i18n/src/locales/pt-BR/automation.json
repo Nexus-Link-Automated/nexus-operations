@@ -292,7 +292,8 @@
       "description": "A regra verifica suas condições e executa suas ações como o bot de Automação.",
       "work_item_required": "Item de trabalho (chave como APP-12)",
       "work_item_optional": "Item de trabalho (opcional)",
-      "confirm": "Executar"
+      "confirm": "Executar",
+      "test": "Testar (simulação)"
     },
     "delete_dialog": {
       "title": "Excluir {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 ou today-1",
       "add_condition": "Adicionar condição",
       "no_conditions": "Sem condições: a regra é executada toda vez que é disparada.",
-      "nested_conditions": "Esta regra tem grupos de condições aninhados, mantidos como estão. Editar as linhas os substitui.",
+      "nested_conditions": "{count, plural, other {Grupos de condições aninhados: # (editáveis apenas pela API ou MCP). Eles são mantidos como estão ao salvar.}}",
       "add_action": "Adicionar ação",
       "actions_required": "Adicione pelo menos uma ação.",
       "move_up": "Para cima",
@@ -338,7 +339,16 @@
       "test_heading": "Teste",
       "test_work_item": "Item de trabalho para testar (chave como APP-12)",
       "test": "Testar regra",
-      "save": "Salvar"
+      "save": "Salvar",
+      "required": "Preencha este campo.",
+      "too_short": "Pelo menos {min} caracteres.",
+      "too_long": "No máximo {max} caracteres.",
+      "too_many": "No máximo {max}.",
+      "bad_format": "O formato não está correto.",
+      "out_of_range": "Informe um número inteiro de {min} a {max}.",
+      "fix_errors": "Corrija os campos destacados.",
+      "yes": "Sim",
+      "no": "Não"
     },
     "triggers": {
       "work_item_created": "Item de trabalho criado",
@@ -502,7 +512,9 @@
       "depth": "etapa da cadeia {depth}",
       "conditions": "Condições",
       "actions": "Ações",
-      "no_actions": "Nenhuma ação foi executada."
+      "no_actions": "Nenhuma ação foi executada.",
+      "refresh": "Atualizar",
+      "load_more": "Carregar execuções anteriores"
     },
     "toasts": {
       "created": "Regra criada",

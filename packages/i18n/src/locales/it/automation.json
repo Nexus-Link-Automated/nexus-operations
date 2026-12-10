@@ -292,7 +292,8 @@
       "description": "La regola verifica le sue condizioni ed esegue le sue azioni come bot Automation.",
       "work_item_required": "Elemento di lavoro (chiave come APP-12)",
       "work_item_optional": "Elemento di lavoro (facoltativo)",
-      "confirm": "Esegui"
+      "confirm": "Esegui",
+      "test": "Prova (simulazione)"
     },
     "delete_dialog": {
       "title": "Eliminare {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 o today-1",
       "add_condition": "Aggiungi condizione",
       "no_conditions": "Nessuna condizione: la regola viene eseguita ogni volta che si attiva.",
-      "nested_conditions": "Questa regola ha gruppi di condizioni annidati, mantenuti così come sono. Modificare le righe li sostituisce.",
+      "nested_conditions": "{count, plural, other {Gruppi di condizioni annidati: # (modificabili solo tramite API o MCP). Vengono mantenuti invariati al salvataggio.}}",
       "add_action": "Aggiungi azione",
       "actions_required": "Aggiungi almeno un'azione.",
       "move_up": "Su",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Elemento di lavoro per il test (chiave come APP-12)",
       "test": "Testa regola",
-      "save": "Salva"
+      "save": "Salva",
+      "required": "Compila questo campo.",
+      "too_short": "Almeno {min} caratteri.",
+      "too_long": "Al massimo {max} caratteri.",
+      "too_many": "Al massimo {max}.",
+      "bad_format": "Formato non corretto.",
+      "out_of_range": "Inserisci un numero intero da {min} a {max}.",
+      "fix_errors": "Correggi i campi evidenziati.",
+      "yes": "Sì",
+      "no": "No"
     },
     "triggers": {
       "work_item_created": "Elemento di lavoro creato",
@@ -502,7 +512,9 @@
       "depth": "passo della catena {depth}",
       "conditions": "Condizioni",
       "actions": "Azioni",
-      "no_actions": "Nessuna azione eseguita."
+      "no_actions": "Nessuna azione eseguita.",
+      "refresh": "Aggiorna",
+      "load_more": "Carica esecuzioni precedenti"
     },
     "toasts": {
       "created": "Regola creata",

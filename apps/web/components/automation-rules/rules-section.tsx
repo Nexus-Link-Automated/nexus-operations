@@ -25,7 +25,7 @@ import { Switch } from "@makeplane/propel/components/switch";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { TAutomationScope } from "@plane/services";
-import type { TAutomationRule, TAutomationTypes } from "@plane/types";
+import type { TAutomationDryRun, TAutomationRule, TAutomationTypes } from "@plane/types";
 // hooks
 import { useAutomationRule } from "@/hooks/store/use-automation-rule";
 import { useChat } from "@/hooks/store/use-chat";
@@ -36,7 +36,15 @@ import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
 // local imports
 import type { TPickerOptions } from "./config-form";
-import { automationErrorMessage, isUuid, labelOr, parseWorkItemKey, RUN_STATUS_VARIANT } from "./helpers";
+import { AutomationDryRunResult } from "./dry-run-result";
+import {
+  AutomationInputError,
+  automationErrorMessage,
+  isUuid,
+  labelOr,
+  parseWorkItemKey,
+  RUN_STATUS_VARIANT,
+} from "./helpers";
 import { AutomationRuleBuilder } from "./rule-builder";
 import { AutomationRunHistory } from "./run-history";
 import { useAutomationAccess } from "./use-automation-access";
@@ -71,12 +79,13 @@ const needsWorkItem = (rule: TAutomationRule, types: TAutomationTypes | undefine
 export const AutomationRulesSection = observer(function AutomationRulesSection({ workspaceSlug, projectId }: Props) {
   const { t } = useTranslation();
   const scope: TAutomationScope = useMemo(() => ({ workspaceSlug, projectId }), [workspaceSlug, projectId]);
-  const { getRules, fetchRules, getTypes, fetchTypes, setEnabled, deleteRule, runRule } = useAutomationRule();
+  const { getRules, fetchRules, getTypes, fetchTypes, setEnabled, deleteRule, runRule, testRule } = useAutomationRule();
   const { canView, canManage } = useAutomationAccess(workspaceSlug, projectId);
   const [loadError, setLoadError] = useState<string | undefined>();
   const [open, setOpen] = useState<TOpen>(null);
   const [runItem, setRunItem] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dryRun, setDryRun] = useState<TAutomationDryRun | null>(null);
   // pickers
   const { getProjectStates, fetchProjectStates } = useProjectState();
   const { getProjectLabels, fetchProjectLabels } = useLabel();
@@ -129,9 +138,9 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
     async (text: string) => {
       if (isUuid(text)) return text.trim();
       const key = parseWorkItemKey(text);
-      if (!key) throw new Error(t("automation_rules.errors.work_item_key"));
+      if (!key) throw new AutomationInputError(t("automation_rules.errors.work_item_key"));
       const issue = await fetchIssueWithIdentifier(workspaceSlug, key[0], key[1]).catch(() => null);
-      if (!issue?.id) throw new Error(t("automation_rules.errors.work_item_not_found"));
+      if (!issue?.id) throw new AutomationInputError(t("automation_rules.errors.work_item_not_found"));
       return issue.id;
     },
     [fetchIssueWithIdentifier, workspaceSlug, t]
@@ -175,12 +184,37 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
       setOpen({ kind: "history", rule });
       setRunItem("");
     } catch (caught) {
-      const message =
-        caught instanceof Error && !("status" in caught) ? caught.message : automationErrorMessage(t, caught);
-      setToast({ type: "error", title: t("automation_rules.toasts.run_failed"), message });
+      setToast({
+        type: "error",
+        title: t("automation_rules.toasts.run_failed"),
+        message: automationErrorMessage(t, caught),
+      });
     } finally {
       setBusy(false);
     }
+  };
+
+  /** Dry run of the saved rule on the work item typed in (or none): members and admins. Changes nothing. */
+  const confirmTest = async (rule: TAutomationRule) => {
+    setBusy(true);
+    setDryRun(null);
+    try {
+      const workItemId = runItem.trim() ? await resolveWorkItem(runItem) : null;
+      setDryRun(await testRule(scope, rule.id, workItemId));
+    } catch (caught) {
+      setToast({
+        type: "error",
+        title: t("automation_rules.toasts.test_failed"),
+        message: automationErrorMessage(t, caught),
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const openDialog = (next: TOpen) => {
+    setDryRun(null);
+    setOpen(next);
   };
 
   if (!canView) return null;
@@ -256,14 +290,14 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                 size="sm"
                 stretch="auto"
                 label={t("automation_rules.history_button")}
-                onClick={() => setOpen({ kind: "history", rule })}
+                onClick={() => openDialog({ kind: "history", rule })}
               />
               <Button
                 variant="secondary"
                 size="sm"
                 stretch="auto"
                 label={t("automation_rules.run_button")}
-                onClick={() => setOpen({ kind: "run", rule })}
+                onClick={() => openDialog({ kind: "run", rule })}
               />
               {canManage && (
                 <>
@@ -356,6 +390,11 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                     disabled={busy}
                     onChange={(event) => setRunItem(event.target.value)}
                   />
+                  {dryRun && (
+                    <div className="mt-3">
+                      <AutomationDryRunResult result={dryRun} />
+                    </div>
+                  )}
                 </DialogBody>
               )}
             </DialogMain>
@@ -368,6 +407,16 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                 disabled={busy}
                 onClick={() => setOpen(null)}
               />
+              {open.kind === "run" && (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  stretch="auto"
+                  label={t("automation_rules.run_dialog.test")}
+                  disabled={busy}
+                  onClick={() => void confirmTest(open.rule)}
+                />
+              )}
               <Button
                 variant={open.kind === "run" ? "primary" : "danger"}
                 size="md"

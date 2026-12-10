@@ -292,7 +292,8 @@
       "description": "Kural koşullarını kontrol eder ve eylemlerini Otomasyon botu olarak çalıştırır.",
       "work_item_required": "İş öğesi (APP-12 gibi bir anahtar)",
       "work_item_optional": "İş öğesi (isteğe bağlı)",
-      "confirm": "Çalıştır"
+      "confirm": "Çalıştır",
+      "test": "Test et (deneme çalıştırması)"
     },
     "delete_dialog": {
       "title": "{name} silinsin mi?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 veya today-1",
       "add_condition": "Koşul ekle",
       "no_conditions": "Koşul yok: kural her tetiklendiğinde çalışır.",
-      "nested_conditions": "Bu kuralda iç içe koşul grupları var ve olduğu gibi korunuyor. Satırları düzenlemek bunların yerini alır.",
+      "nested_conditions": "{count, plural, other {İç içe koşul grupları: # (yalnızca API veya MCP ile düzenlenebilir). Kaydederken olduğu gibi korunur.}}",
       "add_action": "Eylem ekle",
       "actions_required": "En az bir eylem ekleyin.",
       "move_up": "Yukarı",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Test için iş öğesi (APP-12 gibi bir anahtar)",
       "test": "Kuralı test et",
-      "save": "Kaydet"
+      "save": "Kaydet",
+      "required": "Bu alanı doldurun.",
+      "too_short": "En az {min} karakter.",
+      "too_long": "En fazla {max} karakter.",
+      "too_many": "En fazla {max}.",
+      "bad_format": "Biçim doğru değil.",
+      "out_of_range": "{min} ile {max} arasında bir tam sayı girin.",
+      "fix_errors": "İşaretli alanları düzeltin.",
+      "yes": "Evet",
+      "no": "Hayır"
     },
     "triggers": {
       "work_item_created": "İş öğesi oluşturuldu",
@@ -502,7 +512,9 @@
       "depth": "zincir adımı {depth}",
       "conditions": "Koşullar",
       "actions": "Eylemler",
-      "no_actions": "Hiçbir eylem çalışmadı."
+      "no_actions": "Hiçbir eylem çalışmadı.",
+      "refresh": "Yenile",
+      "load_more": "Daha eski çalıştırmaları yükle"
     },
     "toasts": {
       "created": "Kural oluşturuldu",

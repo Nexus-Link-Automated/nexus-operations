@@ -55,6 +55,9 @@ export function toAutomationError(error: unknown): AutomationServiceError {
 
 type TPaginated<T> = { results: T[]; next_cursor?: string; next_page_results?: boolean };
 
+/** A page of runs and the cursor of the next (older) page, or null on the last page. */
+export type TAutomationRunPage = { results: TAutomationRun[]; nextCursor: string | null };
+
 /** Where a rule lives: a project's rules, or the workspace's when `projectId` is null. */
 export type TAutomationScope = { workspaceSlug: string; projectId: string | null };
 
@@ -131,10 +134,29 @@ export class AutomationRuleService extends APIService {
 
   /** The rule's runs, newest first (the newest 50), optionally only those with `status`. */
   async listRuns(scope: TAutomationScope, ruleId: string, status?: TAutomationRunStatus): Promise<TAutomationRun[]> {
+    return (await this.listRunsPage(scope, ruleId, { status })).results;
+  }
+
+  /**
+   * One page of the rule's runs, newest first. `nextCursor` is set while older runs remain: pass it back as
+   * `cursor` for the next page.
+   */
+  async listRunsPage(
+    scope: TAutomationScope,
+    ruleId: string,
+    { status, cursor, perPage }: { status?: TAutomationRunStatus; cursor?: string | null; perPage?: number } = {}
+  ): Promise<TAutomationRunPage> {
+    const params: Record<string, string | number> = {};
+    if (status) params.status = status;
+    if (cursor) params.cursor = cursor;
+    if (perPage) params.per_page = perPage;
     const page = await this.call<TPaginated<TAutomationRun>>(
-      this.get(`${this.rulesPath(scope)}${ruleId}/runs/`, status ? { params: { status } } : undefined)
+      this.get(`${this.rulesPath(scope)}${ruleId}/runs/`, Object.keys(params).length ? { params } : undefined)
     );
-    return page?.results ?? [];
+    return {
+      results: page?.results ?? [],
+      nextCursor: page?.next_page_results && page.next_cursor ? page.next_cursor : null,
+    };
   }
 
   /** One run with the rule as it was when it ran. */

@@ -292,7 +292,8 @@
       "description": "ルールは条件を確認し、Automation ボットとしてアクションを実行します。",
       "work_item_required": "作業項目（APP-12 などのキー）",
       "work_item_optional": "作業項目（任意）",
-      "confirm": "実行"
+      "confirm": "実行",
+      "test": "テスト（ドライラン）"
     },
     "delete_dialog": {
       "title": "{name} を削除しますか？",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD、today、today+3 または today-1",
       "add_condition": "条件を追加",
       "no_conditions": "条件なし：ルールは起動されるたびに実行されます。",
-      "nested_conditions": "このルールには入れ子の条件グループがあり、そのまま保持されています。行を編集すると置き換えられます。",
+      "nested_conditions": "{count, plural, other {ネストされた条件グループ: # 件（API または MCP でのみ編集できます）。保存してもそのまま保持されます。}}",
       "add_action": "アクションを追加",
       "actions_required": "アクションを 1 つ以上追加してください。",
       "move_up": "上へ",
@@ -338,7 +339,16 @@
       "test_heading": "テスト",
       "test_work_item": "テストに使う作業項目（APP-12 などのキー）",
       "test": "ルールをテスト",
-      "save": "保存"
+      "save": "保存",
+      "required": "入力してください。",
+      "too_short": "{min} 文字以上で入力してください。",
+      "too_long": "{max} 文字以内で入力してください。",
+      "too_many": "最大 {max} 件です。",
+      "bad_format": "形式が正しくありません。",
+      "out_of_range": "{min} から {max} までの整数を入力してください。",
+      "fix_errors": "強調表示された項目を修正してください。",
+      "yes": "はい",
+      "no": "いいえ"
     },
     "triggers": {
       "work_item_created": "作業項目が作成されたとき",
@@ -502,7 +512,9 @@
       "depth": "チェーンのステップ {depth}",
       "conditions": "条件",
       "actions": "アクション",
-      "no_actions": "実行されたアクションはありません。"
+      "no_actions": "実行されたアクションはありません。",
+      "refresh": "再読み込み",
+      "load_more": "以前の実行を読み込む"
     },
     "toasts": {
       "created": "ルールを作成しました",

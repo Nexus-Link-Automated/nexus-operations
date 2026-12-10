@@ -292,7 +292,8 @@
       "description": "Quy tắc kiểm tra các điều kiện và chạy các hành động với tư cách bot Tự động hóa.",
       "work_item_required": "Mục công việc (khóa như APP-12)",
       "work_item_optional": "Mục công việc (tùy chọn)",
-      "confirm": "Chạy"
+      "confirm": "Chạy",
+      "test": "Kiểm tra (chạy thử)"
     },
     "delete_dialog": {
       "title": "Xóa {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 hoặc today-1",
       "add_condition": "Thêm điều kiện",
       "no_conditions": "Không có điều kiện: quy tắc chạy mỗi khi được kích hoạt.",
-      "nested_conditions": "Quy tắc này có các nhóm điều kiện lồng nhau, được giữ nguyên. Chỉnh sửa các dòng sẽ thay thế chúng.",
+      "nested_conditions": "{count, plural, other {Nhóm điều kiện lồng nhau: # (chỉ chỉnh sửa được qua API hoặc MCP). Chúng được giữ nguyên khi lưu.}}",
       "add_action": "Thêm hành động",
       "actions_required": "Thêm ít nhất một hành động.",
       "move_up": "Lên",
@@ -338,7 +339,16 @@
       "test_heading": "Kiểm thử",
       "test_work_item": "Mục công việc để kiểm thử (khóa như APP-12)",
       "test": "Kiểm thử quy tắc",
-      "save": "Lưu"
+      "save": "Lưu",
+      "required": "Vui lòng điền trường này.",
+      "too_short": "Ít nhất {min} ký tự.",
+      "too_long": "Tối đa {max} ký tự.",
+      "too_many": "Tối đa {max}.",
+      "bad_format": "Không đúng định dạng.",
+      "out_of_range": "Nhập số nguyên từ {min} đến {max}.",
+      "fix_errors": "Hãy sửa các trường được đánh dấu.",
+      "yes": "Có",
+      "no": "Không"
     },
     "triggers": {
       "work_item_created": "Mục công việc được tạo",
@@ -502,7 +512,9 @@
       "depth": "bước chuỗi {depth}",
       "conditions": "Điều kiện",
       "actions": "Hành động",
-      "no_actions": "Không có hành động nào được chạy."
+      "no_actions": "Không có hành động nào được chạy.",
+      "refresh": "Làm mới",
+      "load_more": "Tải các lần chạy cũ hơn"
     },
     "toasts": {
       "created": "Đã tạo quy tắc",

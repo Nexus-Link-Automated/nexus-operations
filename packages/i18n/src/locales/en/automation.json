@@ -292,7 +292,8 @@
       "description": "The rule checks its conditions and runs its actions as the Automation bot.",
       "work_item_required": "Work item (key such as APP-12)",
       "work_item_optional": "Work item (optional)",
-      "confirm": "Run"
+      "confirm": "Run",
+      "test": "Test (dry run)"
     },
     "delete_dialog": {
       "title": "Delete {name}?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 or today-1",
       "add_condition": "Add condition",
       "no_conditions": "No conditions: the rule runs every time it is set off.",
-      "nested_conditions": "This rule has nested condition groups, kept as they are. Editing the rows replaces them.",
+      "nested_conditions": "{count, plural, one {This rule also has # nested condition group, which only the API or MCP can edit. It is kept as it is when you save.} other {This rule also has # nested condition groups, which only the API or MCP can edit. They are kept as they are when you save.}}",
       "add_action": "Add action",
       "actions_required": "Add at least one action.",
       "move_up": "Up",
@@ -338,7 +339,16 @@
       "test_heading": "Test",
       "test_work_item": "Work item to test with (key such as APP-12)",
       "test": "Test rule",
-      "save": "Save"
+      "save": "Save",
+      "required": "Fill this in.",
+      "too_short": "At least {min} characters.",
+      "too_long": "At most {max} characters.",
+      "too_many": "At most {max}.",
+      "bad_format": "Not in the right format.",
+      "out_of_range": "Give a whole number from {min} to {max}.",
+      "fix_errors": "Fix the highlighted fields.",
+      "yes": "Yes",
+      "no": "No"
     },
     "triggers": {
       "work_item_created": "Work item created",
@@ -502,7 +512,9 @@
       "depth": "chain step {depth}",
       "conditions": "Conditions",
       "actions": "Actions",
-      "no_actions": "No actions ran."
+      "no_actions": "No actions ran.",
+      "refresh": "Refresh",
+      "load_more": "Load older runs"
     },
     "toasts": {
       "created": "Rule created",

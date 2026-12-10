@@ -292,7 +292,8 @@
       "description": "规则将检查其条件，并以自动化机器人的身份执行其操作。",
       "work_item_required": "工作项（如 APP-12 的键）",
       "work_item_optional": "工作项（可选）",
-      "confirm": "运行"
+      "confirm": "运行",
+      "test": "测试（试运行）"
     },
     "delete_dialog": {
       "title": "删除 {name}？",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD、today、today+3 或 today-1",
       "add_condition": "添加条件",
       "no_conditions": "无条件：每次触发时规则都会运行。",
-      "nested_conditions": "此规则包含嵌套的条件组，已保持原样。编辑这些行将替换它们。",
+      "nested_conditions": "{count, plural, other {嵌套条件组：# 个（只能通过 API 或 MCP 编辑）。保存时会原样保留。}}",
       "add_action": "添加操作",
       "actions_required": "请至少添加一个操作。",
       "move_up": "上移",
@@ -338,7 +339,16 @@
       "test_heading": "测试",
       "test_work_item": "用于测试的工作项（如 APP-12 的键）",
       "test": "测试规则",
-      "save": "保存"
+      "save": "保存",
+      "required": "请填写此项。",
+      "too_short": "至少 {min} 个字符。",
+      "too_long": "最多 {max} 个字符。",
+      "too_many": "最多 {max} 项。",
+      "bad_format": "格式不正确。",
+      "out_of_range": "请输入 {min} 到 {max} 之间的整数。",
+      "fix_errors": "请修正标出的字段。",
+      "yes": "是",
+      "no": "否"
     },
     "triggers": {
       "work_item_created": "工作项已创建",
@@ -502,7 +512,9 @@
       "depth": "链式第 {depth} 步",
       "conditions": "条件",
       "actions": "操作",
-      "no_actions": "没有执行任何操作。"
+      "no_actions": "没有执行任何操作。",
+      "refresh": "刷新",
+      "load_more": "加载更早的运行"
     },
     "toasts": {
       "created": "规则已创建",

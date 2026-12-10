@@ -292,7 +292,8 @@
       "description": "규칙이 조건을 확인하고 Automation 봇으로 작업을 실행합니다.",
       "work_item_required": "작업 항목 (APP-12 같은 키)",
       "work_item_optional": "작업 항목 (선택 사항)",
-      "confirm": "실행"
+      "confirm": "실행",
+      "test": "테스트(시험 실행)"
     },
     "delete_dialog": {
       "title": "{name}을(를) 삭제하시겠습니까?",
@@ -321,7 +322,7 @@
       "value_date_hint": "YYYY-MM-DD, today, today+3 또는 today-1",
       "add_condition": "조건 추가",
       "no_conditions": "조건 없음: 규칙이 트리거될 때마다 실행됩니다.",
-      "nested_conditions": "이 규칙에는 중첩된 조건 그룹이 있으며 그대로 유지됩니다. 행을 편집하면 대체됩니다.",
+      "nested_conditions": "{count, plural, other {중첩된 조건 그룹: #개 (API 또는 MCP로만 편집할 수 있음). 저장해도 그대로 유지됩니다.}}",
       "add_action": "작업 추가",
       "actions_required": "작업을 하나 이상 추가하세요.",
       "move_up": "위로",
@@ -338,7 +339,16 @@
       "test_heading": "테스트",
       "test_work_item": "테스트할 작업 항목 (APP-12 같은 키)",
       "test": "규칙 테스트",
-      "save": "저장"
+      "save": "저장",
+      "required": "이 항목을 입력하세요.",
+      "too_short": "최소 {min}자 이상이어야 합니다.",
+      "too_long": "최대 {max}자까지 입력할 수 있습니다.",
+      "too_many": "최대 {max}개까지 가능합니다.",
+      "bad_format": "형식이 올바르지 않습니다.",
+      "out_of_range": "{min}부터 {max} 사이의 정수를 입력하세요.",
+      "fix_errors": "강조 표시된 항목을 수정하세요.",
+      "yes": "예",
+      "no": "아니요"
     },
     "triggers": {
       "work_item_created": "작업 항목 생성됨",
@@ -502,7 +512,9 @@
       "depth": "체인 단계 {depth}",
       "conditions": "조건",
       "actions": "작업",
-      "no_actions": "실행된 작업이 없습니다."
+      "no_actions": "실행된 작업이 없습니다.",
+      "refresh": "새로 고침",
+      "load_more": "이전 실행 불러오기"
     },
     "toasts": {
       "created": "규칙이 생성되었습니다",
