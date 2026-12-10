@@ -49,6 +49,7 @@ from plane.nexus.serializers.release import (
     MilestoneSerializer,
     MilestoneWorkItemSerializer,
     InitiativeWorkItemSerializer,
+    prefetch_assignees_and_labels,
     ReleaseChangelogSerializer,
     ReleaseLabelSerializer,
     ReleaseSerializer,
@@ -173,7 +174,8 @@ class _Base(NexusAPIView):
         ids, err = _id_list(request, key)
         if err:
             return None, self.error(err)
-        issues = list(self.visible_issues().filter(pk__in=ids))
+        # The link responses carry each item's project identifier and state: one query, not two per item.
+        issues = list(self.visible_issues().filter(pk__in=ids).select_related("project", "state"))
         missing = _unknown(ids, [issue.pk for issue in issues])
         if missing:
             return None, self.error(f"Work items not found in this workspace: {', '.join(missing)}.")
@@ -706,7 +708,7 @@ class InitiativeWorkItemAPIEndpoint(_InitiativeBase):
             issues = self.pql_filtered(issues)
         except PQLError as exc:
             return self.pql_error(exc)
-        issues = issues.select_related("project", "state").order_by("-created_at")
+        issues = prefetch_assignees_and_labels(issues.select_related("project", "state")).order_by("-created_at")
         return self.paginated(request, issues, InitiativeWorkItemSerializer)
 
     def post(self, request, slug, initiative_id):
@@ -720,6 +722,9 @@ class InitiativeWorkItemAPIEndpoint(_InitiativeBase):
                 {"initiative": initiative, "issue": issue},
                 {"workspace_id": initiative.workspace_id},
             )
+        issues = prefetch_assignees_and_labels(
+            self.visible_issues().filter(pk__in=[issue.pk for issue in issues]).select_related("project", "state")
+        )
         return Response(InitiativeWorkItemSerializer(issues, many=True).data, status=status.HTTP_201_CREATED)
 
     def delete(self, request, slug, initiative_id):

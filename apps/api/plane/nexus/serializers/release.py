@@ -12,11 +12,12 @@ milestones and initiatives (the view counts it into context["progress"]), and ea
 work item's project identifier and state name, group and color.
 """
 
+from django.db.models import Prefetch
 from django.utils.html import strip_tags
 from rest_framework import serializers
 
 from plane.api.serializers import IssueSerializer
-from plane.db.models import Issue, User
+from plane.db.models import Issue, IssueAssignee, IssueLabel, User
 from plane.nexus.models import (
     Initiative,
     Milestone,
@@ -385,3 +386,24 @@ class InitiativeWorkItemSerializer(IssueSerializer):
 
     class Meta(IssueSerializer.Meta):
         pass
+
+    def to_representation(self, instance):
+        # IssueSerializer reads each item's assignees and labels with two queries of its own. When the view has
+        # prefetched them (`prefetch_assignees_and_labels`), use those instead: a page costs the same at any size.
+        cache = getattr(instance, "_prefetched_objects_cache", {})
+        if self.expand or "issue_assignee" not in cache or "label_issue" not in cache:
+            return super().to_representation(instance)
+        data = super(IssueSerializer, self).to_representation(instance)
+        if "assignees" in self.fields:
+            data["assignees"] = [str(link.assignee_id) for link in instance.issue_assignee.all()]
+        if "labels" in self.fields:
+            data["labels"] = [str(link.label_id) for link in instance.label_issue.all()]
+        return data
+
+
+def prefetch_assignees_and_labels(issues):
+    """The live assignee and label links InitiativeWorkItemSerializer reads, in two queries for the whole page."""
+    return issues.prefetch_related(
+        Prefetch("issue_assignee", queryset=IssueAssignee.objects.only("id", "issue_id", "assignee_id")),
+        Prefetch("label_issue", queryset=IssueLabel.objects.only("id", "issue_id", "label_id")),
+    )

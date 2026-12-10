@@ -374,6 +374,120 @@ class TestUnlinkVisibility:
         assert not InitiativeProject.objects.filter(initiative=initiative).exists()
 
 
+@pytest.mark.contract
+class TestLinkVisibility:
+    """Linking is scoped like unlinking: a member outside a project can neither link its work items to a release or
+    an initiative, nor link the (private) project to an initiative, nor learn whether the ids exist."""
+
+    def test_release_work_items(self, client, ws_url, workspace, items, stranger):
+        release = Release.objects.create(workspace=workspace, name="v1")
+        url = ws_url(f"releases/{release.id}/work-items/")
+        res = stranger.post(url, {"work_item_ids": [str(items[0].id)]}, format="json")
+        assert res.status_code == 400 and str(items[0].id) in res.data["error"]
+        assert not ReleaseWorkItem.all_objects.filter(release=release).exists()
+        assert client.post(url, {"work_item_ids": [str(items[0].id)]}, format="json").status_code == 201
+
+    def test_initiative_work_items(self, client, ws_url, workspace, items, stranger):
+        initiative = Initiative.objects.create(workspace=workspace, name="Grow")
+        url = ws_url(f"initiatives/{initiative.id}/work-items/")
+        res = stranger.post(url, {"work_item_ids": [str(items[0].id)]}, format="json")
+        assert res.status_code == 400 and str(items[0].id) in res.data["error"]
+        assert not InitiativeWorkItem.all_objects.filter(initiative=initiative).exists()
+
+    def test_a_private_project_on_an_initiative(self, member_client, ws_url, workspace, create_user):
+        secret = make_project(workspace, create_user)
+        secret.network = 0
+        secret.save(update_fields=["network"])
+        initiative = Initiative.objects.create(workspace=workspace, name="Grow")
+        res = member_client.post(
+            ws_url(f"initiatives/{initiative.id}/projects/"), {"project_ids": [str(secret.id)]}, format="json"
+        )
+        assert res.status_code == 400 and str(secret.id) in res.data["error"]
+        assert not InitiativeProject.all_objects.filter(initiative=initiative).exists()
+
+    def test_a_restricted_guest_cannot_link_at_all(self, make_user, ws_url, workspace, project, items):
+        _, guest = make_user(GUEST, workspace=workspace, project=project)
+        release = Release.objects.create(workspace=workspace, name="v1")
+        res = guest.post(
+            ws_url(f"releases/{release.id}/work-items/"), {"work_item_ids": [str(items[0].id)]}, format="json"
+        )
+        assert res.status_code == 403
+
+    @pytest.mark.parametrize("kind", ["releases", "initiatives"])
+    def test_the_link_response_does_not_query_per_work_item(self, kind, client, ws_url, workspace, project, states):
+        import re
+
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        def state_and_project_reads(n):
+            if kind == "releases":
+                parent = Release.objects.create(workspace=workspace, name=f"v{n}")
+            else:
+                parent = Initiative.objects.create(workspace=workspace, name=f"i{n}")
+            batch = [make_issue(project, f"Item {n}-{i}", state=states["started"]) for i in range(n)]
+            with CaptureQueriesContext(connection) as ctx:
+                res = client.post(
+                    ws_url(f"{kind}/{parent.id}/work-items/"),
+                    {"work_item_ids": [str(issue.id) for issue in batch]},
+                    format="json",
+                )
+            assert res.status_code == 201 and {row["state_group"] for row in res.data} == {"started"}
+            # A state or project read of its own (not joined into the work items query).
+            return sum(1 for q in ctx.captured_queries if re.search(r'FROM "(states|projects)"', q["sql"]))
+
+        assert state_and_project_reads(1) == state_and_project_reads(5)
+
+
+@pytest.mark.contract
+class TestInitiativeWorkItemQueries:
+    def test_a_page_costs_the_same_at_any_size(self, client, ws_url, workspace, project, create_user, sdk):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        from plane.db.models import IssueAssignee
+
+        from .test_work_item_support import make_label
+
+        label = make_label(project)
+
+        def page_queries(n):
+            initiative = Initiative.objects.create(workspace=workspace, name=f"Grow {n}")
+            batch = [make_issue(project, f"Item {n}-{i}", assignees=[create_user], labels=[label]) for i in range(n)]
+            link_initiative(initiative, batch)
+            with CaptureQueriesContext(connection) as ctx:
+                res = client.get(ws_url(f"initiatives/{initiative.id}/work-items/"))
+            assert res.status_code == 200 and len(res.data["results"]) == n
+            sdk("plane.models.work_items.PaginatedWorkItemResponse", res.data)
+            for row in res.data["results"]:
+                assert row["assignees"] == [str(create_user.id)] and row["labels"] == [str(label.id)]
+            return len(ctx.captured_queries), batch
+
+        one, _ = page_queries(1)
+        five, batch = page_queries(5)
+        # Not one == five: the first request of a test also warms a per-process cache.
+        assert five <= one, (one, five)
+
+        # A removed (soft-deleted) assignee is not listed, as with Plane's own serializer.
+        IssueAssignee.objects.filter(issue=batch[0]).delete()
+        initiative = Initiative.objects.get(name="Grow 5")
+        res = client.get(ws_url(f"initiatives/{initiative.id}/work-items/"))
+        row = next(row for row in res.data["results"] if str(row["id"]) == str(batch[0].id))
+        assert row["assignees"] == []
+
+    def test_the_link_response_carries_assignees_and_labels(self, client, ws_url, workspace, project, create_user):
+        from .test_work_item_support import make_label
+
+        label = make_label(project)
+        issue = make_issue(project, "Item", assignees=[create_user], labels=[label])
+        initiative = Initiative.objects.create(workspace=workspace, name="Grow")
+        res = client.post(
+            ws_url(f"initiatives/{initiative.id}/work-items/"), {"work_item_ids": [str(issue.id)]}, format="json"
+        )
+        assert res.status_code == 201
+        assert res.data[0]["assignees"] == [str(create_user.id)] and res.data[0]["labels"] == [str(label.id)]
+
+
 # ---------------------------------------------------------------- the web app's session routes
 
 
