@@ -28,9 +28,11 @@ from plane.automation.serializers import (
     WorkItemSerializer,
     last_runs,
 )
+from plane.automation.recipes import recipes_for
 from plane.automation.templates import VARIABLES
 from plane.app.permissions.base import ROLE
 from plane.db.models import ProjectMember
+from plane.license.models import AgentDefinition
 from plane.utils.permissions import WorkspaceUserPermission
 
 
@@ -182,16 +184,17 @@ class AutomationRuleRunMixin(_Throttled, AutomationEndpointMixin):
         """Run the rule now, on `work_item_id` or none: members and admins. The conditions still apply; the run goes
         through the queue like any other (`202` with the queued run).
 
-        A rule that starts a coding job (on its owner's machines) or calls a webhook (sends data out) can only be run by
-        hand by those who may change it, or by its owner: a member would otherwise point it at a work item of their
-        choosing with someone else's rights."""
+        A rule that acts with its owner's rights (a coding job on their machines, an agent task) or calls a webhook
+        (sends data out) can only be run by hand by those who may change it, or by its owner: a member would otherwise
+        point it at a work item of their choosing with someone else's rights."""
         rule = self.get_rule()
         restricted = services.uses_action_flag(rule.actions, "acts_as_owner") or services.uses_action_flag(
             rule.actions, "sensitive"
         )
         if restricted and rule.owner_id != request.user.id and not self.access.is_admin:
             raise Forbidden(
-                "Only admins or the rule's owner can run a rule that starts a coding job or calls a webhook.",
+                "Only admins or the rule's owner can run a rule that acts with its owner's rights (a coding job or an "
+                "agent task) or calls a webhook.",
                 code="RULE_RUN_NOT_ALLOWED",
             )
         serializer = WorkItemSerializer(data=request.data or {})
@@ -211,7 +214,7 @@ def _needs_item(rule) -> bool:
             continue
         if action_type.provides_work_item:
             return False
-        if action_type.needs_work_item:
+        if action_type.needs_work_item_for((action or {}).get("config")):
             return True
     return False
 
@@ -252,7 +255,7 @@ class AutomationTypesMixin(AutomationEndpointMixin):
     def get(self, request, slug):
         """The trigger and action types with their config schemas, the condition fields and operators, and the
         template variables: what the rule builder (and an agent) needs to write a rule."""
-        self.access  # noqa: B018  (guests are refused)
+        workspace = self.access.workspace  # guests are refused
         return Response(
             {
                 "triggers": [trigger.describe() for trigger in TRIGGERS.values()],
@@ -261,5 +264,14 @@ class AutomationTypesMixin(AutomationEndpointMixin):
                 "template_variables": [{"key": key, "description": text} for key, text in VARIABLES.items()],
                 "max_actions": services.MAX_ACTIONS,
                 "max_depth": engine.max_depth(),
+                # For run_agent_task: the registry's enabled agents (never their configuration).
+                "agents": [
+                    {"id": str(agent.id), "name": agent.name, "slug": agent.slug, "adapter": agent.adapter}
+                    for agent in AgentDefinition.objects.filter(is_enabled=True, deleted_at__isnull=True).order_by(
+                        "name"
+                    )
+                ],
+                # Ready-made rules to start from (`plane.automation.recipes`).
+                "recipes": recipes_for(workspace),
             }
         )

@@ -64,7 +64,7 @@ def check_definition(trigger_type, trigger_config, conditions, actions, scope: R
             raise Forbidden(
                 f"An agent session cannot add or change a '{action_type.key}' action.", code="AGENT_SESSION_NOT_ALLOWED"
             )
-        if action_type.needs_work_item and not has_item:
+        if action_type.needs_work_item_for(action.get("config")) and not has_item:
             errors[where] = (
                 f"'{action_type.key}' needs a work item: this trigger has none (add create_work_item before it)."
             )

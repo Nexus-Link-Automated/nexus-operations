@@ -413,7 +413,8 @@ def execute(run_id) -> AutomationRun | None:
     """Carry out a queued run. Raises RetryLater when an action failed in a way worth trying again."""
     with transaction.atomic():
         run = AutomationRun.objects.select_for_update().filter(pk=run_id).first()
-        if run is None or run.is_finished:
+        # A waiting run has done all its actions; only its agent tasks' outcomes change it now.
+        if run is None or run.is_finished or run.status == RunStatus.WAITING:
             return run
         # Another worker is on it (a duplicate delivery); a run left RUNNING longer than a run may take is resumed.
         if run.status == RunStatus.RUNNING and run.updated_at > timezone.now() - timedelta(seconds=RUN_STALE_SECONDS):
@@ -484,7 +485,7 @@ def execute(run_id) -> AutomationRun | None:
             if action_type is None:
                 raise ActionFailed(f"Unknown action '{kind}'.")
             config = action_type.validate(action.get("config") or {}, scope)
-            if action_type.needs_work_item and ctx.issue is None:
+            if action_type.needs_work_item_for(config) and ctx.issue is None:
                 raise ActionFailed("This action needs a work item, and the run has none.")
             with transaction.atomic(), impersonate(ctx.bot):
                 detail = action_type.run(ctx, config) or {}
@@ -523,9 +524,35 @@ def execute(run_id) -> AutomationRun | None:
 
     run.action_results = [results[key] for key in sorted(results)]
     run.save(update_fields=["action_results", "updated_at"])
+    pending = [
+        entry
+        for _, entry in sorted(results.items())
+        if entry.get("status") == "succeeded" and (entry.get("detail") or {}).get("pending")
+    ]
     if failed is not None:
-        return _finish(run, RunStatus.FAILED, f"Action {failed + 1} ({results[failed]['type']}) failed.")
-    return _finish(run, RunStatus.SUCCEEDED)
+        run = _finish(run, RunStatus.FAILED, f"Action {failed + 1} ({results[failed]['type']}) failed.")
+    elif pending:
+        run = _wait(run)
+    else:
+        run = _finish(run, RunStatus.SUCCEEDED)
+    # Work an action left going starts only now that the run is saved as done or waiting (`ActionType.after_run`).
+    for entry in pending:
+        action_type = ACTIONS.get(entry.get("type"))
+        if action_type is None:
+            continue
+        try:
+            action_type.after_run(run, entry)
+        except Exception as error:
+            log_exception(error)
+    return run
+
+
+def _wait(run: AutomationRun) -> AutomationRun:
+    run.status = RunStatus.WAITING
+    run.error = ""
+    run.save(update_fields=["status", "error", "updated_at"])
+    AutomationRule.objects.filter(pk=run.rule_id).update(last_run_at=timezone.now())
+    return run
 
 
 def _restore_issue(ctx: ActionContext, entry: dict) -> None:
@@ -599,7 +626,7 @@ def dry_run(rule: AutomationRule, issue=None, event: dict | None = None, actor=N
             if action_type is None:
                 raise ActionFailed(f"Unknown action '{kind}'.")
             config = action_type.validate(action.get("config") or {}, scope)
-            if action_type.needs_work_item and not has_item:
+            if action_type.needs_work_item_for(config) and not has_item:
                 raise ActionFailed("This action needs a work item: choose one to test with.")
             entry["plan"] = action_type.plan(ctx, config)
             entry["valid"] = True

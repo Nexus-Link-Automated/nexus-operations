@@ -83,6 +83,32 @@ def body_for_reader(message, visible_keys) -> str:
     return message.body_html
 
 
+def post_message(channel, rule, run_id, issue, text: str, signature: str = ""):
+    """An automatic message from `rule` in `channel`; `text` is safe HTML. With a work item, the text is shown only to
+    readers who can see it (`body_for_reader`). `signature` names who wrote it (an agent), after the rule's name."""
+    from plane.chat.events import EventType, message_event, publish_on_commit
+    from plane.chat.models import Message, MessageReference, MessageSystemEvent
+
+    by = f" · {html.escape(signature)}" if signature else ""
+    rule_line = f"<p><em>Automation: {html.escape(rule.name)}{by}</em></p>"
+    message = Message.objects.create(
+        channel=channel,
+        system_event=MessageSystemEvent.AUTOMATION,
+        body_html=GENERIC if issue is not None else text,
+        system_data={
+            "rule": str(rule.id),
+            "rule_name": rule.name,
+            "run": str(run_id) if run_id else None,
+            "issue": str(issue.id) if issue is not None else None,
+            "html": text + rule_line,
+        },
+    )
+    if issue is not None:
+        MessageReference.objects.create(workspace_id=message.workspace_id, message=message, issue_id=issue.id)
+    publish_on_commit(message_event(EventType.MESSAGE_CREATED, message))
+    return message
+
+
 @register_action
 class Notify(ActionType):
     key = "notify"
@@ -119,9 +145,6 @@ class Notify(ActionType):
         return config
 
     def run(self, ctx, config):
-        from plane.chat.events import EventType, message_event, publish_on_commit
-        from plane.chat.models import Message, MessageReference, MessageSystemEvent
-
         if "channel_id" in config:
             channel = _channel(config["channel_id"], ctx.workspace)
             if channel is None:
@@ -134,23 +157,7 @@ class Notify(ActionType):
             channel = bot_dm(ctx.workspace, ctx.bot, user)
             where = {"channel_id": str(channel.id), "user_id": str(user.id)}
         text = to_html(render(config["text"], ctx.variables()))
-        rule_line = f"<p><em>Automation: {html.escape(ctx.rule.name)}</em></p>"
-        issue = ctx.issue
-        message = Message.objects.create(
-            channel=channel,
-            system_event=MessageSystemEvent.AUTOMATION,
-            body_html=GENERIC if issue is not None else text,
-            system_data={
-                "rule": str(ctx.rule.id),
-                "rule_name": ctx.rule.name,
-                "run": str(ctx.run.id) if ctx.run else None,
-                "issue": str(issue.id) if issue is not None else None,
-                "html": text + rule_line,
-            },
-        )
-        if issue is not None:
-            MessageReference.objects.create(workspace_id=message.workspace_id, message=message, issue_id=issue.id)
-        publish_on_commit(message_event(EventType.MESSAGE_CREATED, message))
+        message = post_message(channel, ctx.rule, ctx.run.id if ctx.run else None, ctx.issue, text)
         return {**where, "message_id": str(message.id)}
 
     def plan(self, ctx, config):
