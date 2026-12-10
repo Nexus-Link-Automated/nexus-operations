@@ -268,12 +268,12 @@ def test_ask_uses_the_nearest_chunk_for_meaning_only_hits(ready, endpoint):
 
     def stub(task, prompt, *args):
         stub_calls.append(prompt)
-        return "It is the purple team [1].", None
+        return "It is the purple team [1]."
 
     with (
         mock.patch("plane.search.config.llm_configured", return_value=True),
         mock.patch("plane.app.views.external.base.get_llm_config", return_value=("k", "gpt-4o-mini", "openai")),
-        mock.patch("plane.app.views.external.base.get_llm_response", side_effect=stub),
+        mock.patch("plane.search.ask.complete", side_effect=stub),
     ):
         response = world.member.session.post(
             f"/api/workspaces/{world.workspace.slug}/workspace-search/ask/",
@@ -283,6 +283,25 @@ def test_ask_uses_the_nearest_chunk_for_meaning_only_hits(ready, endpoint):
     body = response.json()
     assert str(page_item.id) in {s["id"] for s in body["sources"]}
     assert "parade float budget" in stub_calls[0]
+
+    # Once the item is edited, its embedded piece is old text: the model gets the item as it is now instead.
+    Issue.objects.filter(pk=page_item.pk).update(
+        description_html="<p>the purple team owns the parade float</p>",
+        description_stripped="the purple team owns the parade float",
+    )
+    stub_calls.clear()
+    with (
+        mock.patch("plane.search.config.llm_configured", return_value=True),
+        mock.patch("plane.app.views.external.base.get_llm_config", return_value=("k", "gpt-4o-mini", "openai")),
+        mock.patch("plane.search.ask.complete", side_effect=stub),
+    ):
+        world.member.session.post(
+            f"/api/workspaces/{world.workspace.slug}/workspace-search/ask/",
+            {"question": "who owns the elephant budget?"},
+            format="json",
+        )
+    if stub_calls:
+        assert "parade float budget" not in stub_calls[0]
 
 
 def test_god_mode_prepares_the_table(world, endpoint):

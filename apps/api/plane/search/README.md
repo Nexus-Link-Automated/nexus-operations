@@ -45,13 +45,17 @@ Search parameters: `q` (2-200 characters), `type` (`work_item`, `page`, `message
 
 ## Who finds what
 
-See `scope.py`. In short: project membership (active, project not archived) for work items, comments and pages;
-guests only their own items and pages unless the project lets guests see everything; private pages only for their
-owner; deleted things never, archived things only with `include_archived`; drafts and intake items awaiting triage
+See `scope.py`. In short: project membership (active, project neither archived nor deleted) for work items, comments
+and project pages; guests only their own items and pages unless the project lets guests see everything; workspace
+pages (the API's wiki) for workspace members and admins, never guests, and a public one filed in a private collection
+only for that collection's owner and members; private pages only for their owner, and so are the pages nested under
+them; deleted things never, archived things only with `include_archived`; drafts and intake items awaiting triage
 never; messages by channel membership and public channels for members and admins (never for guests).
 
-The index rows hold text only. Every query joins the live tables, so a stale row can miss a word but never show
-something it should not.
+The index rows hold text only. Every query joins the live tables for access, and every result's title, snippet and
+"ask" passage is made from the live work item, comment or page, not from the row: a row is rewritten a few seconds
+after a save, and until then a result found only by words that were taken out is dropped (and its row queued again).
+A stale row can therefore miss a word, but never show something the reader may not see, or text that was removed.
 
 ## Settings
 
@@ -61,11 +65,15 @@ something it should not.
 | `SEARCH_INDEX_DEBOUNCE_SECONDS` | 5 | Saves of one entity within this window share one update |
 | `SEARCH_BACKFILL_BATCH_SIZE`, `SEARCH_BACKFILL_BATCHES_PER_TASK` | 200, 20 | Backfill pace |
 | `SEARCH_ASK_SOURCES` | 8 | Results given to the model |
+| `SEARCH_ASK_TIMEOUT` | 45 | Seconds "ask" waits for the AI provider (no retries) |
 | `SEARCH_RATE_LIMIT_SEARCH`, `SEARCH_RATE_LIMIT_ASK` | `60/minute,1000/hour`, `5/minute,60/day` | Per user |
 | `SEARCH_EMBEDDINGS_REQUESTS_PER_MINUTE` | 60 | Calls to the embeddings endpoint, all workers together |
 | `SEARCH_EMBEDDINGS_DOCS_PER_RUN` | 256 | Documents embedded per beat run |
 | `SEARCH_EMBEDDINGS_QUERY_TIMEOUT` | 5 | Seconds to embed a query before falling back to full text |
 | `SEARCH_VECTOR_MAX_DISTANCE` | 0.65 | Nearest neighbours further than this (cosine distance) are not results |
+
+Turning embeddings on sends the text of every work item, comment and page of every workspace (and the words people
+search for) to that endpoint; God mode says so next to the switch. Messages are never sent.
 
 God mode → Search holds the embeddings endpoint: base URL (OpenAI-compatible, `<base>/embeddings`), model, API key
 (encrypted at rest like `LLM_API_KEY`), vector size and daily token limit. "Ask" uses the instance's AI provider

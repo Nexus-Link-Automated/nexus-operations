@@ -258,3 +258,37 @@ def test_search_rate_limit(world, settings):
     assert response["Retry-After"]
     # Per user: someone else is not held back.
     assert search(world.admin.session, world.workspace.slug, "zebra").status_code == 200
+
+
+def test_snippets_show_the_live_text_never_words_taken_out(world, _isolated, django_capture_on_commit_callbacks):
+    """Between a save and its index update the row still holds the old text: a result shows only what is there now,
+    and is not found at all by words that were taken out."""
+    slug = world.workspace.slug
+    item = _item(world, "Credentials note", "the narwhal password is hunter2 for the narwhal staging box")
+    item.description_html = "<p>the narwhal staging box password was rotated</p>"
+    item.save()  # the index update is queued, not run (no broker here)
+    assert found(search(world.admin.session, slug, "hunter2")) == set()
+    with django_capture_on_commit_callbacks(execute=True):
+        response = search(world.admin.session, slug, "narwhal")
+    result = next(r for r in response.json()["results"] if r["id"] == str(item.id))
+    text = "".join(segment["text"] for segment in result["snippet"])
+    assert "hunter2" not in text and "rotated" in text
+    # The stale row is queued to be written again.
+    assert any(call.args[0] == (DocumentKind.WORK_ITEM, str(item.id)) for call in _isolated.call_args_list)
+
+
+def test_renamed_title_and_edited_comment_show_their_live_text(world):
+    slug = world.workspace.slug
+    item = _item(world, "Pelican rollout secretcodename", "pelican body")
+    Issue.objects.filter(pk=item.pk).update(name="Pelican rollout")
+    assert found(search(world.admin.session, slug, "secretcodename")) == set()
+    result = next(r for r in search(world.admin.session, slug, "pelican").json()["results"] if r["id"] == str(item.id))
+    assert "secretcodename" not in "".join(s["text"] for s in result["title_highlight"])
+    comment = world.comments["on_app_admin"]
+    IssueComment.objects.filter(pk=comment.pk).update(comment_stripped="zebra edited away")
+    assert found(search(world.admin.session, slug, "commentonadmin")) == set()
+    page = world.pages["app_public"]
+    Page.objects.filter(pk=page.pk).update(description_stripped="zebra rewritten")
+    assert found(search(world.member.session, slug, "apppublicpage")) == set()
+    result = next(r for r in search(world.member.session, slug, "zebra").json()["results"] if r["id"] == str(page.id))
+    assert "apppublicpage" not in "".join(s["text"] for s in result["snippet"])

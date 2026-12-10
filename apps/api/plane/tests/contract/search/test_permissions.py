@@ -11,7 +11,17 @@ found, so a new leak shows up as an extra result.
 import pytest
 from django.utils import timezone
 
-from plane.db.models import ProjectMember, ProjectPage
+from plane.chat.models import ChannelMember, Message
+from plane.db.models import Issue, Page, Project, ProjectMember, ProjectPage
+from plane.nexus.models.page import (
+    COLLECTION_PRIVATE,
+    COLLECTION_PUBLIC,
+    Collection,
+    CollectionMember,
+    PageCollection,
+)
+from plane.search.indexing import index_entity
+from plane.search.models import DocumentKind
 
 from .conftest import found, reindex, search
 
@@ -195,3 +205,146 @@ def test_reindexing_does_not_widen_access(world):
     reindex()
     response = search(world.guest.session, world.workspace.slug, "zebra", limit=50)
     assert found(response) == _expected(world, "guest")
+
+
+def test_drafts_and_deleted_projects_are_hidden_before_any_reindex(world):
+    """Turned into a draft, or its project deleted, in bulk (no signal, so the index still holds the rows)."""
+    slug = world.workspace.slug
+    Issue.all_objects.filter(pk=world.items["app_admin"].pk).update(is_draft=True)
+    assert found(search(world.admin.session, slug, "appadmin", include_archived="true")) == set()
+    Project.all_objects.filter(pk=world.projects["open"].pk).update(deleted_at=timezone.now())
+    assert found(search(world.admin.session, slug, "openadmin", include_archived="true")) == set()
+    assert found(search(world.admin.session, slug, "openpublicpage", include_archived="true")) == set()
+
+
+def _child_page(world, key, name, text, parent, owner=None, **extra):
+    page = Page.objects.create(
+        name=name,
+        description_html=f"<p>{text}</p>",
+        workspace=world.workspace,
+        owned_by=(owner or world.admin).user,
+        parent=parent,
+        **extra,
+    )
+    ProjectPage.objects.create(project=world.projects["app"], page=page, workspace=world.workspace)
+    index_entity(DocumentKind.PAGE, page.id)
+    world.pages[key] = page
+    return page
+
+
+def test_sub_pages_of_a_private_page_stay_with_their_parent(world):
+    """A public page nested (at any depth) under the admin's private page is the admin's to show."""
+    slug = world.workspace.slug
+    private = world.pages["app_private"]
+    child = _child_page(world, "child", "Child okapi", "okapi childpage", private)
+    grandchild = _child_page(world, "grandchild", "Grandchild okapi", "okapi grandchildpage", child)
+    # The member's own page under it is still theirs.
+    own = _child_page(world, "own", "Own okapi", "okapi ownchildpage", private, owner=world.member)
+    assert found(search(world.member.session, slug, "okapi")) == {("page", str(own.id))}
+    assert search(world.member.session, slug, "okapi", counts="true").json()["counts"]["page"] == 1
+    # The parent's owner sees the whole branch (the member's page in it is public).
+    assert found(search(world.admin.session, slug, "okapi")) == {
+        ("page", str(child.id)),
+        ("page", str(grandchild.id)),
+        ("page", str(own.id)),
+    }
+    # Under a public page, a public sub-page is found like any page.
+    public_child = _child_page(world, "pchild", "Public child okapi", "okapi publicchild", world.pages["app_public"])
+    assert ("page", str(public_child.id)) in found(search(world.member.session, slug, "publicchild"))
+
+
+def _wiki_page(world, key, text, owner=None, collection=None, **extra):
+    page = Page.objects.create(
+        name=f"Wiki {key}",
+        description_html=f"<p>{text}</p>",
+        workspace=world.workspace,
+        owned_by=(owner or world.admin).user,
+        is_global=True,
+        **extra,
+    )
+    if collection is not None:
+        PageCollection.objects.create(workspace=world.workspace, collection=collection, page=page)
+    index_entity(DocumentKind.PAGE, page.id)
+    world.pages[key] = page
+    return page
+
+
+def test_workspace_pages_follow_the_wiki_rules(world):
+    """Workspace pages (the API's wiki): members and admins, never guests; private ones for their owner; public ones
+    in a private collection for the collection's owner and members only."""
+    slug = world.workspace.slug
+    hidden = Collection.objects.create(
+        workspace=world.workspace, name="Board", owned_by=world.member.user, access=COLLECTION_PRIVATE
+    )
+    team = Collection.objects.create(
+        workspace=world.workspace, name="Team", owned_by=world.admin.user, access=COLLECTION_PRIVATE
+    )
+    CollectionMember.objects.create(workspace=world.workspace, collection=team, member=world.bot.user)
+    open_collection = Collection.objects.create(
+        workspace=world.workspace, name="Open", owned_by=world.admin.user, access=COLLECTION_PUBLIC
+    )
+    public = _wiki_page(world, "w_public", "quokka wikipublic")
+    private = _wiki_page(world, "w_private", "quokka wikiprivate", owner=world.member, access=Page.PRIVATE_ACCESS)
+    board = _wiki_page(world, "w_board", "quokka wikiboard", owner=world.member, collection=hidden)
+    in_team = _wiki_page(world, "w_team", "quokka wikiteam", collection=team)
+    in_open = _wiki_page(world, "w_open", "quokka wikiopen", collection=open_collection)
+    archived = _wiki_page(world, "w_archived", "quokka wikiarchived", archived_at=timezone.now().date())
+
+    def pages(*items):
+        return {("page", str(item.id)) for item in items}
+
+    assert found(search(world.admin.session, slug, "quokka")) == pages(public, in_team, in_open)
+    assert found(search(world.member.session, slug, "quokka")) == pages(public, private, board, in_open)
+    assert found(search(world.bot.token, slug, "quokka", api="pat")) == pages(public, in_team, in_open)
+    assert found(search(world.guest.session, slug, "quokka")) == set()
+    assert ("page", str(archived.id)) in found(
+        search(world.member.session, slug, "wikiarchived", include_archived="true")
+    )
+    assert search(world.member.session, slug, "quokka", counts="true").json()["counts"]["page"] == 4
+    # Found, but there is no web page to open: no link, and no project.
+    result = next(r for r in search(world.member.session, slug, "wikipublic").json()["results"])
+    assert result["project"] is None and result["url"] is None
+    # Leaving the collection hides the page again at once.
+    CollectionMember.objects.filter(collection=team, member=world.bot.user).delete()
+    assert found(search(world.bot.token, slug, "wikiteam", api="pat")) == set()
+
+
+def test_removed_messages_and_left_channels(world):
+    slug = world.workspace.slug
+    world.messages["private"].remove()
+    assert found(search(world.admin.session, slug, "privatemessage")) == set()
+    # A public channel the member left is still readable by workspace members, as in Messages.
+    ChannelMember.objects.filter(channel=world.channels["public"], user=world.member.user).delete()
+    assert found(search(world.member.session, slug, "publicmessage")) == {("message", str(world.messages["public"].id))}
+    private = world.channels["private"]
+    ChannelMember.objects.create(channel=private, user=world.member.user)
+    Message.objects.create(
+        workspace=world.workspace, channel=private, sender=world.admin.user, body_html="<p>leadsonly</p>"
+    )
+    assert len(found(search(world.member.session, slug, "leadsonly"))) == 1
+    # Leaving a private channel: its messages are gone from search at once.
+    ChannelMember.objects.filter(channel=private, user=world.member.user).delete()
+    assert found(search(world.member.session, slug, "leadsonly")) == set()
+
+
+def test_a_channel_linked_to_a_secret_project_does_not_name_it(world):
+    """Messages give a channel's readers only its project's ID; search must not add the name and identifier."""
+    slug = world.workspace.slug
+    channel = world.channels["public"]
+    channel.project = world.projects["secret"]
+    channel.save()
+    result = search(world.member.session, slug, "publicmessage").json()["results"][0]
+    assert result["type"] == "message" and result["project"] is None
+    assert "SEC" not in str(result) and "Secret" not in str(result)
+    # Its members see where it belongs.
+    result = search(world.admin.session, slug, "publicmessage").json()["results"][0]
+    assert result["project"]["identifier"] == "SEC"
+
+
+def test_an_identifier_finds_only_items_the_reader_may_see(world):
+    slug = world.workspace.slug
+    secret = world.items["secret"]
+    key = f"SEC-{secret.sequence_id}"
+    assert ("work_item", str(secret.id)) in found(search(world.admin.session, slug, key))
+    assert found(search(world.member.session, slug, key)) == set()
+    assert search(world.member.session, slug, key, counts="true").json()["counts"]["work_item"] == 0

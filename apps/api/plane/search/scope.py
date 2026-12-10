@@ -13,9 +13,14 @@ Work items and their comments follow Plane's work item list:
 - drafts and intake items still waiting for triage never (they are not work items yet).
 
 Pages follow Plane's page permission:
-- a page is reached through a project it is in (an active link), with the same membership and guest rules,
+- a project page is reached through a project it is in (an active link), with the same membership and guest rules,
   a guest seeing only their own pages unless the project lets guests see everything;
+- a workspace page (`is_global`, the API's wiki, `plane.nexus.views.page.wiki_pages`) by workspace members and
+  admins, never guests: their own, and public ones not filed in a collection hidden from the reader (a private
+  collection shows its pages to its owner and members only);
 - a private page only by its owner, workspace admins included;
+- a page under a private page the reader does not own never, however its own access is set (unless it is the
+  reader's own): a sub-page is part of its parent (Plane's web app only ever opens top-level pages);
 - deleted pages never; archived pages only when asked for.
 
 Messages are Nexus Messages' own rule (`plane.chat.permissions.visible_channels`): the channels and DMs the reader is
@@ -25,9 +30,11 @@ in, and public channels for workspace members and admins.
 from dataclasses import dataclass, field
 
 from django.db.models import Exists, OuterRef, Q
+from django.db.models.expressions import RawSQL
 
 from plane.app.permissions.base import ROLE
 from plane.db.models import Page, ProjectMember, ProjectPage, StateGroup
+from plane.nexus.models.page import COLLECTION_PUBLIC, Collection, CollectionMember, PageCollection
 from plane.search.models import DocumentKind
 
 
@@ -77,15 +84,53 @@ def _work_items(reader: Reader, include_archived: bool) -> Q:
     return live & visible
 
 
+def _under_hidden_page(reader: Reader):
+    """Pages below a private page the reader does not own, at any depth."""
+    return RawSQL(
+        f"""
+        WITH RECURSIVE hidden AS (
+            SELECT id FROM {Page._meta.db_table}
+            WHERE workspace_id = %s AND access = %s AND owned_by_id IS DISTINCT FROM %s
+            UNION
+            SELECT child.id FROM {Page._meta.db_table} child JOIN hidden ON child.parent_id = hidden.id
+        )
+        SELECT id FROM hidden
+        """,
+        (reader.workspace.id, Page.PRIVATE_ACCESS, reader.user.id),
+    )
+
+
+def _wiki_pages(reader: Reader) -> Q:
+    """Workspace pages, as the API's wiki shows them (`plane.nexus.views.page.wiki_pages`, `WikiPermission`)."""
+    if reader.role is None or reader.role < ROLE.MEMBER.value:
+        return Q(pk__in=[])
+    visible_collections = Collection.objects.filter(workspace_id=reader.workspace.id).filter(
+        Q(access=COLLECTION_PUBLIC)
+        | Q(owned_by_id=reader.user.id)
+        | Exists(CollectionMember.objects.filter(collection_id=OuterRef("pk"), member_id=reader.user.id))
+    )
+    in_hidden_collection = Exists(
+        PageCollection.objects.filter(page_id=OuterRef("page_id")).exclude(
+            collection_id__in=visible_collections.values("pk")
+        )
+    )
+    return Q(page__is_global=True) & (
+        Q(page__owned_by_id=reader.user.id) | (Q(page__access=Page.PUBLIC_ACCESS) & ~in_hidden_collection)
+    )
+
+
 def _pages(reader: Reader, include_archived: bool) -> Q:
     links = ProjectPage.objects.filter(page_id=OuterRef("page_id"), deleted_at__isnull=True)
     owner = Q(page__owned_by_id=reader.user.id)
-    visible = Exists(links.filter(project_id__in=reader.full_projects)) | (
+    in_projects = Exists(links.filter(project_id__in=reader.full_projects)) | (
         Exists(links.filter(project_id__in=reader.own_only_projects)) & owner
     )
+    visible = in_projects | _wiki_pages(reader)
     live = Q(page__isnull=False, page__deleted_at__isnull=True, page__workspace_id=reader.workspace.id) & (
         Q(page__access=Page.PUBLIC_ACCESS) | owner
     )
+    # The reader's own pages stay theirs wherever they were filed.
+    live &= owner | ~Q(page_id__in=_under_hidden_page(reader))
     if not include_archived:
         live &= Q(page__archived_at__isnull=True)
     return live & visible

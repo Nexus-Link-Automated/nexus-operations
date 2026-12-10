@@ -19,7 +19,7 @@ from django.conf import settings
 from django.contrib.postgres.search import SearchVector
 from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import BooleanField, ExpressionWrapper, Q
 
 from plane.db.models import Issue, IssueComment, Page
 from plane.search.config import text_config
@@ -53,7 +53,12 @@ def schedule(kind: str, entity_id) -> None:
         try:
             # The key outlives the countdown a little, so a slow broker never lets two runs through.
             if cache.add(_pending_key(kind, entity_id), 1, timeout=delay + 60):
-                index_search_entity.apply_async((kind, str(entity_id)), countdown=delay)
+                try:
+                    index_search_entity.apply_async((kind, str(entity_id)), countdown=delay)
+                except Exception:
+                    # Nothing was queued: let the next save try again rather than wait out the flag.
+                    clear_pending(kind, entity_id)
+                    raise
         except Exception:  # the index catching up later never fails the save that changed it
             logger.exception("search: could not queue indexing of %s %s", kind, entity_id)
 
@@ -192,9 +197,12 @@ def index_rows(kind: str, rows, *, force: bool = False) -> dict:
         if kind == DocumentKind.WORK_ITEM:
             # A deleted work item's comments go with it.
             SearchDocument.objects.filter(kind=DocumentKind.COMMENT, issue_id__in=gone).delete()
+    # Only what the comparison needs: the stored text and vector can be large, and are rewritten whole anyway.
     existing = {
         doc.entity_id: doc
         for doc in SearchDocument.objects.filter(kind=kind, entity_id__in=[row["entity_id"] for row in live])
+        .defer("title", "body", "search_vector")
+        .annotate(has_vector=ExpressionWrapper(Q(search_vector__isnull=False), output_field=BooleanField()))
     }
     to_create, to_update, changed = [], [], []
     for row in live:
@@ -220,7 +228,7 @@ def index_rows(kind: str, rows, *, force: bool = False) -> dict:
             changed.append(doc.id)
             continue
         moved = doc.project_id != row["project_id"] or doc.workspace_id != row["workspace_id"]
-        text_changed = doc.content_hash != digest or doc.search_vector is None
+        text_changed = doc.content_hash != digest or not doc.has_vector
         if not text_changed and not force and not moved:
             continue
         for name, value in fields.items():
