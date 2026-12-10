@@ -35,7 +35,14 @@ from django.utils import timezone
 from plane.inbound.bot import intake_bot
 from plane.inbound.exceptions import BadRequest, NotFound, TooMany
 from plane.inbound.intake_items import create_intake_item
-from plane.inbound.models import ChannelKind, InboundChannel, InboundMessage, MessageResult, MessageSource
+from plane.inbound.models import (
+    ChannelKind,
+    ChannelStatus,
+    InboundChannel,
+    InboundMessage,
+    MessageResult,
+    MessageSource,
+)
 from plane.inbound.parsing import storable
 from plane.inbound.processing import SOURCE_FORM, link_customer, queue_triage
 from plane.nexus.models import WorkItemProperty, WorkItemPropertyOption, WorkItemPropertyValue
@@ -48,6 +55,7 @@ MAX_SUBMISSION_BYTES = 64 * 1024
 HONEYPOT = "website"
 TOKEN_MAX_AGE_SECONDS = 24 * 3600
 FORM_HOURLY_LIMIT = 200
+DEFAULT_TITLE = "Contact us"
 _FIELD_ID = re.compile(r"^[a-z0-9_]{1,40}$")
 _PROPERTY_TYPES = {
     "text": ("TEXT",),
@@ -198,7 +206,8 @@ def start_token(channel: InboundChannel, now: float | None = None) -> str:
 
 def public_payload(channel: InboundChannel) -> dict:
     return {
-        "title": channel.form_title or channel.name,
+        # Never the channel's name: that is the admins' label for it, not something to show the public.
+        "title": channel.form_title or DEFAULT_TITLE,
         "description": channel.form_description,
         "success_message": channel.form_success_message,
         "fields": [
@@ -373,4 +382,8 @@ def submit(channel: InboundChannel, body, ip: str) -> dict:
             link_customer(row, intake_issue.issue, title, description)
         row.save()
         queue_triage(channel, intake_issue)
+    # The channel's health in the settings: a form that stores submissions is working.
+    InboundChannel.objects.filter(pk=channel.pk).update(
+        status=ChannelStatus.OK, last_success_at=timezone.now(), consecutive_failures=0, last_error=""
+    )
     return success

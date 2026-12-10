@@ -47,6 +47,8 @@ MAX_LABELS = 3
 MAX_DUPLICATES = 3
 MAX_TEXT = 4000
 MAX_REASON = 300
+# Intake statuses (`IntakeIssue.status`) still waiting for a decision: pending (-2) and snoozed (0).
+OPEN_INTAKE_STATUSES = (-2, 0)
 
 TASK = (
     "You triage requests that arrive in a software project's intake queue by email or a web form. "
@@ -332,7 +334,12 @@ def apply(suggestion: IntakeSuggestion, actor, *, auto: bool = False) -> IntakeS
             target = locked.duplicate_of
             if target is None or target.deleted_at is not None:
                 raise Conflict("The other work item no longer exists.", code="SUGGESTION_STALE")
-            intake_issue = locked.intake_issue
+            intake_issue = IntakeIssue.objects.select_for_update().get(pk=locked.intake_issue_id)
+            if intake_issue.status not in OPEN_INTAKE_STATUSES:
+                # Accepted, declined or already a duplicate: a person decided; the suggestion must not undo that.
+                raise Conflict(
+                    "Only a pending or snoozed intake item can be marked as a duplicate.", code="INTAKE_NOT_PENDING"
+                )
             current_instance = json.dumps(IntakeIssueSerializer(intake_issue).data, cls=DjangoJSONEncoder)
             data = {"status": 2, "duplicate_to": str(target.id)}
             serializer = IntakeIssueUpdateSerializer(intake_issue, data=data, partial=True)
