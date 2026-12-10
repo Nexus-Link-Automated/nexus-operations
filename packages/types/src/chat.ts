@@ -117,7 +117,8 @@ export type TChatAgentNotice =
   | "empty"
   | "rate_limited"
   | "still_working"
-  | "stopped";
+  | "stopped"
+  | "usage_cap_reached";
 
 /** A tool call an agent made while writing a reply: its title and how it went. */
 export type TChatAgentToolCall = {
