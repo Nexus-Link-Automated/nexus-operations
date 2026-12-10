@@ -10,7 +10,13 @@
 #  4. the check for sensitive-looking columns that no rule covers: a refresh fails on a
 #     new one and leaves nothing behind, and passes once the column is allowlisted;
 #  5. the uploads: a volume archive made by one MinIO restored into another with other
-#     root credentials (a throwaway compose project, as staging's is).
+#     root credentials (a throwaway compose project, as staging's is), then the profile
+#     photos and exports whose rows the anonymisation deletes are deleted from it.
+#
+# The feature tables that preview does not have yet (automations, inbound intake, GitHub
+# link-back) are created by the seed in their migrations' shape. Point
+# STAGING_TEST_SCHEMA_DB at a database migrated on such a branch to run against the real
+# tables (SKIP_UPLOADS=1 for just the database part).
 #
 # Start the test stack first:
 #   docker compose -p nexustest -f docker-compose-test.yml up -d test-db test-minio
@@ -111,7 +117,7 @@ AWS_S3_BUCKET_NAME=$bucket
 EOF
 restore_db() {
   ENV_FILE="$work/staging.env" COMPOSE_PROJECT="$project" COMPOSE_FILES="-f $repo/docker-compose-test.yml" STAGING_DB_SERVICE=test-db \
-    "${kit:-$staging}/staging-restore.sh" --db-only "$@" >"$work/restore.out" 2>&1
+    STAGING_API_SERVICE=api-tests "${kit:-$staging}/staging-restore.sh" --db-only "$@" >"$work/restore.out" 2>&1
 }
 
 # --- 3. Restore and anonymise --------------------------------------------------------
@@ -142,12 +148,23 @@ check "users: names are User <n>; the bot keeps its name" \
   "select string_agg(first_name || ' ' || last_name || '/' || display_name, ',' order by created_at) from users" \
   "User 1/user-1,User 2/user-2,User 3/user-3,Coding agent/Coding agent"
 check "users: no password can be used, no reset token, phone, IP or avatar" \
-  "select count(*) from users where password <> '!staging-anonymised' or token <> '' or mobile_number is not null or last_login_ip <> '' or avatar <> ''" "0"
+  "select count(*) from users where password <> '!staging-anonymised' or token <> '' or mobile_number is not null or last_login_ip <> '' or avatar <> ''
+     or avatar_asset_id is not null or cover_image_asset_id is not null" "0"
+check "file assets: uploaded profile photos and covers are gone, attachments stay" \
+  "select string_agg(entity_type, ',' order by entity_type) from file_assets" "ISSUE_ATTACHMENT"
+check "activity: assignees appear under their anonymised names" \
+  "select string_agg(coalesce(old_value, '') || '>' || coalesce(new_value, ''), ',' order by comment) from issue_activities where field = 'assignees'" \
+  ">user-3,user-2>"
+check "coding audit trail: people under their anonymised names, bots as they were" \
+  "select string_agg(actor_name, ',' order by action) from coding_audit_events" "Coding (bot),user-1"
+check "coding machines and the jobs that ran on them: no person's machine name" \
+  "select (select string_agg(name, ',') from coding_machines) || ' ' || (select string_agg(ran_on_name, ',') from coding_jobs)" "Machine 1 Machine 1"
 check "profiles: no billing address or company" \
   "select count(*) from profiles where billing_address is not null or company_name <> ''" "0"
 emptied="sessions django_session device_sessions devices accounts social_login_connections api_tokens api_activity_logs
   agent_provider_credentials github_repository_syncs github_repositories slack_project_syncs importers exporters workspace_integrations
-  webhook_logs workspace_member_invites project_member_invites email_notification_logs chat_pending_mention_emails notifications chat_message_exports"
+  webhook_logs workspace_member_invites project_member_invites email_notification_logs chat_pending_mention_emails notifications chat_message_exports
+  coding_github_deliveries"
 counts="$(for t in $emptied; do printf '%s ' "$(q "$dst_db" "select '$t=' || count(*) from $t")"; done)"
 if ! grep -qvE '=0$' <<<"$(tr ' ' '\n' <<<"$counts" | sed '/^$/d')"; then
   pass "sessions, tokens, OAuth accounts, integrations, invitations, queued emails and notifications are deleted"
@@ -177,17 +194,18 @@ check "work item properties: email values masked, others kept" \
   "select string_agg(p.name || '=' || v.value_text, ',' order by p.name) from nexus_work_item_property_values v join nexus_work_item_properties p on p.id = v.property_id" \
   "browser=Safari 18,reporter_email=contact-1@staging.invalid"
 check "intake: the sender's address is masked" "select source_email from intake_issues" "intake-1@staging.invalid"
-check "automations: webhook actions lose their secret and URL; other actions are kept" \
+check "automations: call_webhook actions lose their secret and URL; other actions are kept" \
   "select actions::text from automation_rules" \
-  '[{"type": "set_priority", "config": {"priority": "high"}}, {"type": "webhook", "config": {"url": "https://webhook.staging.invalid/"}}]'
+  '[{"type": "set_priority", "config": {"priority": "high"}}, {"type": "call_webhook", "config": {"url": "https://webhook.staging.invalid/", "include_work_item": true}}]'
 check "automation runs: the copy of the rule loses them too" \
   "select definition::text from automation_runs" \
-  '{"name": "Notify CRM", "actions": [{"type": "webhook", "config": {"url": "https://webhook.staging.invalid/"}}]}'
-check "inbound intake: channels off, without mailbox credentials" \
-  "select is_enabled::text || '|' || imap_host || '|' || imap_username || '|' || imap_password_encrypted || '|' || webhook_token_hash || '|' || mailgun_signing_key_encrypted from inbound_channels" \
-  "false|||||"
-check "inbound intake: senders masked, subjects kept" \
-  "select sender_email || ' ' || sender_name || ' ' || subject from inbound_messages" "sender-1@staging.invalid Sender 1 Cannot sign in"
+  '{"name": "Notify CRM", "actions": [{"type": "call_webhook", "config": {"url": "https://webhook.staging.invalid/", "include_work_item": true}}]}'
+check "inbound intake: channels off, without mailbox credentials or errors naming the mailbox" \
+  "select is_enabled::text || '|' || imap_host || '|' || imap_username || '|' || imap_password_encrypted || '|' || webhook_token_hash || '|' || mailgun_signing_key_encrypted || '|' || last_error from inbound_channels" \
+  "false||||||"
+check "inbound intake: senders and error details masked, subjects kept" \
+  "select sender_email || ' ' || sender_name || ' ' || subject || '|' || detail from inbound_messages" "sender-1@staging.invalid Sender 1 Cannot sign in|"
+check "GitHub link-back: handled-event keys are kept" "select key from coding_github_handled_events" "pr_merged:acme/site#7"
 
 # Content, row for row.
 content="workspaces projects states issues issue_comments pages chat_channels chat_messages nexus_customer_requests intakes"
@@ -267,6 +285,7 @@ elif grep -q 'rules name columns that do not exist: users.no_such_column' "$work
 else
   fail "a stale rule: $(tail -n 10 "$work/restore.out")"
 fi
+kit=""
 
 # --- Guards of --db-only ---------------------------------------------------------------
 if restore_db "$dst_db" "$backup_a"; then
@@ -289,6 +308,14 @@ if restore_db "${dst2_db}_x" "$backup_a"; then
 else
   grep -q "Staging's SECRET_KEY is production's" "$work/restore.out" && pass "staging refuses to run with production's SECRET_KEY" \
     || fail "production's SECRET_KEY: $(tail -n 5 "$work/restore.out")"
+fi
+rm -f "$backup_a/env"
+if restore_db "${dst2_db}_x" "$backup_a"; then
+  fail "a staging setup with production's SECRET_KEY was accepted when the backup's env file is not there"
+elif grep -q "Staging's SECRET_KEY decrypts production's settings" "$work/restore.out" && ! exists_db "${dst2_db}_x"; then
+  pass "without the backup's env file, staging still refuses production's SECRET_KEY: it decrypts production's settings"
+else
+  fail "production's SECRET_KEY without the env file: $(tail -n 5 "$work/restore.out")"
 fi
 sed -i 's/^SECRET_KEY=.*/SECRET_KEY=staging-secret-key/' "$work/staging.env"
 echo tampered >>"$backup_a/postgres.dump"
@@ -362,6 +389,38 @@ if (
   fi
 else
   fail "restore_uploads: $(cat "$work/uploads.out")"
+fi
+
+# The files of rows the anonymisation deletes (profile photos and covers, exports) are
+# read from the restored database, then deleted from the restored uploads, with
+# everything under chat-exports/.
+if (
+  export ENV_FILE="$work/staging.env" COMPOSE_PROJECT="$project" COMPOSE_FILES="-f $repo/docker-compose-test.yml" STAGING_DB_SERVICE=test-db
+  # shellcheck source-path=SCRIPTDIR source=../staging/staging-lib.sh
+  . "$staging/staging-lib.sh"
+  upload_keys_to_purge "$src_db"
+) >"$work/purge-keys" 2>"$work/purge.out" \
+  && [ "$(sort "$work/purge-keys" | tr '\n' ' ')" = "a1b2c3-realcorp-alice-photo.png d4e5f6-realcorp-alice-cover.jpg exports/SEKRET.csv exports/SEKRET.zip " ]; then
+  pass "the files to delete are the profile photo, the cover and the exports"
+else
+  fail "files to delete: $(cat "$work/purge-keys" "$work/purge.out")"
+fi
+mc_in plane-minio 'for k in a1b2c3-realcorp-alice-photo.png d4e5f6-realcorp-alice-cover.jpg exports/SEKRET.csv chat-exports/ws/old.zip; do
+  echo x | mc pipe "m/uploads/$k" >/dev/null; done'
+if (
+  export ENV_FILE="$work/staging.env" COMPOSE_PROJECT="$uploads_project" COMPOSE_FILES="-f $work/uploads-compose.yml"
+  # shellcheck source-path=SCRIPTDIR source=../staging/staging-lib.sh
+  . "$staging/staging-lib.sh"
+  purge_uploads "$("${uploads_compose[@]}" ps -q plane-minio)" uploads <"$work/purge-keys"
+) >"$work/purge.out" 2>&1; then
+  listing="$(mc_in plane-minio 'mc ls --recursive m/uploads' | awk '{ print $NF }' | sort | tr '\n' ' ')"
+  if [ "$listing" = "ws/one.txt ws/two.txt " ]; then
+    pass "profile photos, exports and chat-exports/ are deleted from the uploads; other files stay"
+  else
+    fail "the uploads after the purge: $listing"
+  fi
+else
+  fail "purge_uploads: $(cat "$work/purge.out")"
 fi
 
 exit "$status"

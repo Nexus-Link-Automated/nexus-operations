@@ -79,6 +79,9 @@ if [ -z "$domain" ] || [ -z "$release" ] || [ -z "$tls" ] || [ -z "$allow" ]; th
 [[ "$release" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]] || { echo "--release must be an image tag." >&2; exit 1; }
 case "$tls" in internal | *@*.*) ;; *) echo "--tls must be internal or an email address." >&2; exit 1 ;; esac
 [[ "$allow" =~ ^[0-9A-Fa-f.:/\ ]+$ ]] || { echo "--allow must be CIDRs separated by spaces." >&2; exit 1; }
+for cidr in $allow; do
+  case "$cidr" in */0) echo "--allow must not let everyone in ($cidr)." >&2; exit 1 ;; esac
+done
 if [ -e "$env_file" ]; then
   echo "$env_file already exists; leaving it untouched." >&2
   exit 1
@@ -142,6 +145,7 @@ STAGING_GITHUB_APP_ID=
 STAGING_GITHUB_APP_SLUG=
 STAGING_GITHUB_APP_PRIVATE_KEY=
 STAGING_GITHUB_APP_ALLOWED_OWNERS=
+STAGING_GITHUB_APP_WEBHOOK_SECRET=
 STAGING_LLM_PROVIDER=
 STAGING_LLM_MODEL=
 STAGING_LLM_API_KEY=

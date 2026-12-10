@@ -10,10 +10,12 @@
 # Steps, all on staging's own compose project:
 #   1. check the backup's checksums and that it fits this staging setup;
 #   2. stop staging's services;
-#   3. restore the database into a scratch database and anonymise it there, in one
-#      transaction (anonymise/rules.sql). If that fails, the scratch database is dropped
-#      and staging's current data is left as it was;
-#   4. swap the scratch database in, and replace the uploads;
+#   3. restore the database into a scratch database, check that staging's SECRET_KEY
+#      cannot decrypt production's settings, and anonymise it there, in one transaction
+#      (anonymise/rules.sql). If that fails, the scratch database is dropped and
+#      staging's current data is left as it was;
+#   4. swap the scratch database in, and replace the uploads, without the profile photos
+#      and exports whose rows the anonymisation deleted;
 #   5. empty Valkey and the task queues, run migrations, anonymise again (the rules are
 #      idempotent, and this also covers anything the migrations added);
 #   6. create staging's admin (STAGING_ADMIN_EMAIL / STAGING_ADMIN_PASSWORD), then start
@@ -89,12 +91,16 @@ if [ -z "$db_only" ] && [ -f "$src/$uploads_file" ]; then
 fi
 
 # Staging must never run with production's secrets. If the backup's env file was copied
-# too, make sure this staging setup did not start from it.
+# too, make sure this staging setup did not start from it. (Without it, step 3 still
+# checks that staging's SECRET_KEY cannot decrypt production's settings.)
 if [ -f "$src/env" ]; then
-  backup_secret="$(sed -n 's/^SECRET_KEY=//p' "$src/env" | tail -n 1)"
-  if [ -n "$backup_secret" ] && [ "$backup_secret" = "${SECRET_KEY:-}" ]; then
-    die "Staging's SECRET_KEY is production's. Generate staging's own .env (generate-env.sh) first."
-  fi
+  for name in SECRET_KEY LIVE_SERVER_SECRET_KEY AGENT_BRIDGE_SECRET AGENT_RUNNER_SECRET POSTGRES_PASSWORD \
+    VALKEY_PASSWORD RABBITMQ_PASSWORD AWS_SECRET_ACCESS_KEY; do
+    backup_secret="$(sed -n "s/^$name=//p" "$src/env" | tail -n 1)"
+    if [ -n "$backup_secret" ] && [ "$backup_secret" = "${!name:-}" ]; then
+      die "Staging's $name is production's. Generate staging's own .env (generate-env.sh) first."
+    fi
+  done
 fi
 
 take_lock
@@ -102,8 +108,10 @@ take_lock
 # The scratch database goes whenever this fails, so production's data never stays
 # behind un-anonymised.
 phase="checking"
+tmp_dir="$(mktemp -d)"
 cleanup() {
   local status=$?
+  rm -rf "$tmp_dir"
   [ "$status" -ne 0 ] || return 0
   case "$phase" in
     restoring)
@@ -131,6 +139,7 @@ if [ -n "$db_only" ]; then
   phase="restoring"
   echo "Restoring backup $backup_stamp into $db_only..."
   restore_dump "$src/postgres.dump" "$db_only"
+  check_secret_key "$db_only"
   echo "Anonymising..."
   anonymise "$db_only" || die "Anonymisation failed (see above); $db_only was dropped."
   phase="done"
@@ -163,6 +172,9 @@ fi
 echo "Restoring the database into $scratch_db..."
 psql_admin "drop database if exists \"$scratch_db\" with (force)" >/dev/null
 restore_dump "$src/postgres.dump" "$scratch_db"
+check_secret_key "$scratch_db"
+# Files of rows the anonymisation deletes (profile photos, exports), for step 4.
+upload_keys_to_purge "$scratch_db" >"$tmp_dir/purge"
 echo "Anonymising..."
 anonymise "$scratch_db" || die "Anonymisation failed (see above)."
 
@@ -174,6 +186,9 @@ psql_admin "alter database \"$scratch_db\" rename to \"$db\"" >/dev/null
 if [ "$has_uploads" -eq 1 ]; then
   echo "Replacing the uploads..."
   restore_uploads "$src/$uploads_file" "$uploads_method" "$bucket" "$(compose ps -q plane-minio)"
+  compose up -d --wait plane-minio
+  echo "Deleting $(grep -c . "$tmp_dir/purge" || true) profile photos and exports, and chat-exports/, from the uploads..."
+  purge_uploads "$(compose ps -q plane-minio)" "$bucket" <"$tmp_dir/purge"
 else
   echo "No uploads archive in $src; staging's uploads are left as they are."
 fi

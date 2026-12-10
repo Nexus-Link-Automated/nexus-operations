@@ -7,6 +7,8 @@
 #   STUB_MIGRATE_FAIL  the migrator fails
 #   STUB_ANON_FAIL     psql fails as the anonymisation does on an uncovered column
 #   STUB_PG_VERSION    server_version_num the database reports (default: 180006)
+#   STUB_KEY_DECRYPTS  staging's SECRET_KEY decrypts production's settings
+#   STUB_PURGE_FAIL    deleting files from the uploads fails
 set -uo pipefail
 
 log="${STUB_LOG:?set STUB_LOG}"
@@ -44,6 +46,10 @@ case "${1:-}" in
           echo "Operations to perform: Apply all migrations"
         elif [[ " ${args[*]} " == *" manage.py shell "* ]]; then
           echo "Staging admin ${STAGING_ADMIN_EMAIL:-?}: instance admin, admin of 1 workspaces and 1 projects."
+        elif [[ " ${args[*]} " == *" -e SECRET_KEY "* ]]; then
+          # The SECRET_KEY check: encrypted values on stdin.
+          printf 'secret key check: %s values\n' "$(grep -c . || true)" >>"$log"
+          echo "decrypted ${STUB_KEY_DECRYPTS:-0}"
         fi
         ;;
       ps) [[ " ${args[*]} " == *" -q "* ]] && echo "${args[-1]}-container" ;;
@@ -70,6 +76,8 @@ case "${1:-}" in
           case "$sql" in
             "show server_version_num") echo "${STUB_PG_VERSION:-180006}" ;;
             "select 1 from pg_database"*) [ -z "${STUB_DB_EXISTS:-}" ] || echo 1 ;;
+            "select value from instance_configurations"*) echo "gAAAA-production-encrypted" ;;
+            "select asset from file_assets"*) echo "a1b2c3-avatar.png" ;;
           esac
         elif [[ "$all" == *" manage.py shell "* ]]; then
           if [[ "$all" == *"APIToken.objects.create"* ]]; then
@@ -102,9 +110,18 @@ case "${1:-}" in
       shift "$shift_to"
       STUB_WORK="${work_dir:?no /work mount}" exec "$(dirname "$(readlink -f "$0")")/staging-curl" "$@"
     fi
+    if [[ " $* " == *" --entrypoint sh pgsty/silo:stub "* ]]; then
+      # mc in MinIO's image: the purge of the uploads, keys on stdin.
+      printf 'purge: %s\n' "$(cat | tr '\n' ' ')" >>"$log"
+      [ -z "${STUB_PURGE_FAIL:-}" ] || { echo "still there: a1b2c3-avatar.png" >&2; exit 1; }
+      exit 0
+    fi
     # docker run alpine ... (uploads), anything else: consume stdin.
     [ -t 0 ] || cat >/dev/null
     ;;
-  stop | start | inspect) [ "${1:-}" != inspect ] || echo "pgsty/silo:stub" ;;
+  inspect)
+    if [[ " $* " == *".Config.Env"* ]]; then printf 'MINIO_ROOT_USER=stub\nMINIO_ROOT_PASSWORD=stub\n'; else echo "pgsty/silo:stub"; fi
+    ;;
+  stop | start) ;;
 esac
 exit 0

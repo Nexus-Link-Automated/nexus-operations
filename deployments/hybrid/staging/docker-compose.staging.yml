@@ -45,6 +45,10 @@ x-staging-app-env: &staging-app-env
   GITHUB_APP_PRIVATE_KEY: ${STAGING_GITHUB_APP_PRIVATE_KEY:-}
   GITHUB_APP_PRIVATE_KEY_PATH: ""
   GITHUB_APP_ALLOWED_OWNERS: ${STAGING_GITHUB_APP_ALLOWED_OWNERS:-}
+  # GitHub's webhooks to the App (PR merged, checks, reviews), if staging has its own.
+  GITHUB_APP_WEBHOOK_SECRET: ${STAGING_GITHUB_APP_WEBHOOK_SECRET:-}
+  # Inbound intake may only poll public IMAP servers, whatever .env says.
+  INBOUND_IMAP_ALLOWED_HOSTS: ""
   # Instance AI features (Plane's LLM settings), staging's own key if any.
   LLM_PROVIDER: ${STAGING_LLM_PROVIDER:-}
   LLM_MODEL: ${STAGING_LLM_MODEL:-}

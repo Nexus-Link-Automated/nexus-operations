@@ -34,6 +34,7 @@ begin
 end
 $$;
 
+set client_min_messages = warning;
 begin;
 
 -- People: three humans and the coding bot, created in that order.
@@ -82,6 +83,26 @@ select pg_temp.seed('chat_channels', jsonb_build_object('id', 'c3000000-0000-400
 select pg_temp.seed('chat_messages', jsonb_build_object('id', 'c4000000-0000-4000-8000-000000000001', 'body_html', '<p>Deploy at 5?</p>',
   'body_stripped', 'Deploy at 5?', 'sender_id', 'a0000000-0000-4000-8000-000000000001',
   'channel_id', 'c3000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001'));
+
+-- Copies of names, and uploaded photos.
+select pg_temp.seed('issue_activities', jsonb_build_object('id', gen_random_uuid(), 'verb', 'updated', 'field', 'assignees',
+  'comment', 'added assignee ', 'new_value', 'carol.realcorp', 'new_identifier', 'a0000000-0000-4000-8000-000000000003',
+  'actor_id', 'a0000000-0000-4000-8000-000000000001', 'issue_id', 'c2000000-0000-4000-8000-000000000001',
+  'project_id', 'c0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001'));
+select pg_temp.seed('issue_activities', jsonb_build_object('id', gen_random_uuid(), 'verb', 'updated', 'field', 'assignees',
+  'comment', 'removed assignee ', 'old_value', 'bob.realcorp', 'old_identifier', 'a0000000-0000-4000-8000-000000000002',
+  'actor_id', 'a0000000-0000-4000-8000-000000000001', 'issue_id', 'c2000000-0000-4000-8000-000000000001',
+  'project_id', 'c0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001'));
+select pg_temp.seed('file_assets', jsonb_build_object('id', 'a1000000-0000-4000-8000-000000000001', 'entity_type', 'USER_AVATAR',
+  'asset', 'a1b2c3-realcorp-alice-photo.png', 'attributes', '{"name": "realcorp-alice-photo.png"}'::jsonb, 'is_uploaded', true));
+select pg_temp.seed('file_assets', jsonb_build_object('id', 'a1000000-0000-4000-8000-000000000002', 'entity_type', 'USER_COVER',
+  'asset', 'd4e5f6-realcorp-alice-cover.jpg', 'attributes', '{"name": "realcorp-alice-cover.jpg"}'::jsonb, 'is_uploaded', true));
+select pg_temp.seed('file_assets', jsonb_build_object('id', 'a1000000-0000-4000-8000-000000000003', 'entity_type', 'ISSUE_ATTACHMENT',
+  'asset', 'b0000000-0000-4000-8000-000000000001/screenshot.png', 'attributes', '{"name": "screenshot.png"}'::jsonb,
+  'is_uploaded', true, 'workspace_id', 'b0000000-0000-4000-8000-000000000001', 'project_id', 'c0000000-0000-4000-8000-000000000001',
+  'issue_id', 'c2000000-0000-4000-8000-000000000001'));
+update users set avatar_asset_id = 'a1000000-0000-4000-8000-000000000001', cover_image_asset_id = 'a1000000-0000-4000-8000-000000000002'
+ where id = 'a0000000-0000-4000-8000-000000000001';
 
 -- Customers and contacts.
 select pg_temp.seed('nexus_customers', jsonb_build_object('id', 'd0000000-0000-4000-8000-000000000001', 'name', 'Globex',
@@ -141,9 +162,18 @@ select pg_temp.seed('agent_definitions', jsonb_build_object('id', gen_random_uui
 select pg_temp.seed('agent_provider_credentials', jsonb_build_object('id', gen_random_uuid(), 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
   'user_id', 'a0000000-0000-4000-8000-000000000001', 'provider', 'anthropic', 'method', 'api_key', 'secret', 'gAAAA-SEKRET',
   'secret_hint', 'SEKR', 'account_label', 'alice@realcorp.example'));
-select pg_temp.seed('coding_machines', jsonb_build_object('id', gen_random_uuid(), 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
+select pg_temp.seed('coding_machines', jsonb_build_object('id', 'e8000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
   'owner_id', 'a0000000-0000-4000-8000-000000000001', 'name', 'Laptop', 'state', 'active', 'key_hash', 'SEKRETkeyhash',
   'join_code_hash', 'SEKRETjoin', 'join_code_expires_at', now() + interval '1 hour', 'hostname', 'alice-realcorp-mbp'));
+update coding_machines set name = 'Alice Realcorp laptop' where id = 'e8000000-0000-4000-8000-000000000001';
+select pg_temp.seed('coding_jobs', jsonb_build_object('id', gen_random_uuid(), 'action', 'implement', 'agent', 'claude', 'status', 'done',
+  'issue_id', 'c2000000-0000-4000-8000-000000000001', 'project_id', 'c0000000-0000-4000-8000-000000000001',
+  'workspace_id', 'b0000000-0000-4000-8000-000000000001', 'ran_on_id', 'e8000000-0000-4000-8000-000000000001',
+  'ran_on_name', 'Alice Realcorp laptop'));
+select pg_temp.seed('coding_audit_events', jsonb_build_object('id', gen_random_uuid(), 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
+  'actor_id', 'a0000000-0000-4000-8000-000000000001', 'actor_name', 'alice.realcorp', 'action', 'machine.paired', 'target_type', 'machine'));
+select pg_temp.seed('coding_audit_events', jsonb_build_object('id', gen_random_uuid(), 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
+  'actor_id', 'a0000000-0000-4000-8000-000000000004', 'actor_name', 'Coding (bot)', 'action', 'job.started', 'target_type', 'job'));
 
 -- Plane's integrations.
 select pg_temp.seed('integrations', jsonb_build_object('id', 'e2000000-0000-4000-8000-000000000001', 'title', 'GitHub', 'provider', 'github',
@@ -188,7 +218,8 @@ select pg_temp.seed('instance_configurations', jsonb_build_object('id', gen_rand
   from (values
     ('EMAIL_HOST', 'smtp.realcorp.example', 'SMTP', false),
     ('EMAIL_HOST_USER', 'mailer@realcorp.example', 'SMTP', false),
-    ('EMAIL_HOST_PASSWORD', 'gAAAA-SEKRET-smtp', 'SMTP', true),
+    -- Fernet under PBKDF2('production-secret-key'), as Plane encrypts.
+    ('EMAIL_HOST_PASSWORD', 'gAAAAABrGi16Ed27VC0drhB3UXs45v_CuGui2auluWUbK5AwUAbUdTkGyHGmO7QTWegUPdNcbLPgK7suetfO2V8kZlVFHvYDMHWAnDoau-L-CnnG_kjZJxo=', 'SMTP', true),
     ('EMAIL_PORT', '587', 'SMTP', false),
     ('EMAIL_USE_TLS', '1', 'SMTP', false),
     ('EMAIL_USE_SSL', '0', 'SMTP', false),
@@ -219,23 +250,41 @@ select pg_temp.seed('chat_message_exports', jsonb_build_object('id', gen_random_
   'workspace_slug', 'acme', 'workspace_name', 'Acme', 'requested_by_email', 'alice@realcorp.example',
   'status', 'ready', 'storage_key', 'exports/SEKRET.zip'));
 
--- Tables of features that are not in every deployment (automations, inbound intake),
--- in the shape their rules expect, so the guarded rules run too.
-create table if not exists automation_rules (id uuid primary key, name text not null, actions jsonb not null default '[]');
-create table if not exists automation_runs (id uuid primary key, definition jsonb not null default '{}');
-create table if not exists inbound_channels (id uuid primary key, name text not null, is_enabled boolean not null,
-  imap_host text not null, imap_username text not null, imap_password_encrypted text not null,
-  webhook_token_hash text not null, mailgun_signing_key_encrypted text not null);
-create table if not exists inbound_messages (id uuid primary key, created_at timestamptz not null default now(),
-  sender_email text not null, sender_name text not null, subject text not null);
-insert into automation_rules values ('f0000000-0000-4000-8000-000000000001', 'Notify CRM', '[
+-- Tables of features that are not in every deployment yet: automations (W03, with
+-- scheduled agents), inbound intake (W10) and GitHub link-back. The columns are those
+-- their migrations create (foreign keys left out); where the schema already has a
+-- table, its own definition is used. The rows use real ids, so they also fit then.
+create table if not exists automation_rules (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, name varchar not null, description text not null, enabled boolean not null, trigger_type varchar not null, trigger_config jsonb not null, conditions jsonb not null, actions jsonb not null, run_on_automation_events boolean not null, max_runs_per_hour integer not null, next_run_at timestamptz, last_run_at timestamptz, rate_limited_count integer not null, last_rate_limited_at timestamptz, created_by_id uuid, owner_id uuid, project_id uuid, updated_by_id uuid, workspace_id uuid not null);
+create table if not exists automation_runs (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, event_id varchar not null, trigger_type varchar not null, event jsonb not null, definition jsonb not null, depth smallint not null, status varchar not null, conditions_matched boolean, condition_results jsonb not null, action_results jsonb not null, error text not null, attempts smallint not null, started_at timestamptz, finished_at timestamptz, created_by_id uuid, issue_id uuid, project_id uuid, rule_id uuid not null, triggered_by_id uuid, updated_by_id uuid, workspace_id uuid not null);
+create table if not exists inbound_channels (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, kind varchar not null, name varchar not null, is_enabled boolean not null, ai_triage boolean not null, auto_apply_suggestions boolean not null, match_customers boolean not null, max_messages_per_poll integer not null, max_message_bytes integer not null, sender_hourly_limit integer not null, imap_host varchar not null, imap_port integer not null, imap_security varchar not null, imap_username varchar not null, imap_password_encrypted text not null, imap_folder varchar not null, imap_processed_folder varchar not null, poll_interval_seconds integer not null, webhook_format varchar not null, webhook_token_hash varchar not null, mailgun_signing_key_encrypted text not null, form_anchor varchar, form_title varchar not null, form_description text not null, form_fields jsonb not null, form_success_message text not null, form_min_fill_seconds integer not null, form_hourly_limit_per_ip integer not null, status varchar not null, last_error text not null, last_error_at timestamptz, last_success_at timestamptz, consecutive_failures integer not null, next_poll_at timestamptz, poll_lease_until timestamptz, created_by_id uuid, project_id uuid not null, updated_by_id uuid, workspace_id uuid not null);
+create table if not exists inbound_messages (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, source varchar not null, message_id varchar not null, sender_email varchar not null, sender_name varchar not null, subject varchar not null, result varchar not null, detail text not null, attempts integer not null, customer_match varchar not null, channel_id uuid, comment_id uuid, created_by_id uuid, customer_id uuid, customer_request_id uuid, intake_issue_id uuid, issue_id uuid, project_id uuid not null, updated_by_id uuid, workspace_id uuid not null);
+create table if not exists coding_github_deliveries (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, delivery_id varchar not null, event varchar not null, action varchar not null, repo varchar not null, status varchar not null, result varchar not null, payload jsonb not null, processed_at timestamptz, created_by_id uuid, project_id uuid, updated_by_id uuid);
+create table if not exists coding_github_handled_events (created_at timestamptz not null, updated_at timestamptz not null, deleted_at timestamptz, id uuid primary key, key varchar not null, delivery_id varchar not null, created_by_id uuid, updated_by_id uuid);
+
+-- A webhook action as W03 stores it (type call_webhook, with its signing secret), next
+-- to one that must stay as it is.
+select pg_temp.seed('automation_rules', jsonb_build_object('id', 'f0000000-0000-4000-8000-000000000001', 'name', 'Notify CRM',
+  'workspace_id', 'b0000000-0000-4000-8000-000000000001', 'project_id', 'c0000000-0000-4000-8000-000000000001',
+  'trigger_type', 'work_item_created', 'trigger_config', '{}'::jsonb, 'conditions', '{}'::jsonb, 'enabled', true, 'actions', '[
   {"type": "set_priority", "config": {"priority": "high"}},
-  {"type": "webhook", "config": {"url": "https://crm.realcorp.example/hook", "secret": "SEKRETautomation"}}]');
-insert into automation_runs values ('f1000000-0000-4000-8000-000000000001', '{"name": "Notify CRM", "actions": [
-  {"type": "webhook", "config": {"url": "https://crm.realcorp.example/hook", "secret": "SEKRETautomation"}}]}');
-insert into inbound_channels values ('f2000000-0000-4000-8000-000000000001', 'Support mailbox', true, 'imap.realcorp.example',
-  'support@realcorp.example', 'gAAAA-SEKRET-imap', 'SEKRETinboundhash', 'gAAAA-SEKRET-mailgun');
-insert into inbound_messages values ('f3000000-0000-4000-8000-000000000001', now(), 'customer@realcorp.example',
-  'Dana Realcorp', 'Cannot sign in');
+  {"type": "call_webhook", "config": {"url": "https://crm.realcorp.example/hook", "secret": "SEKRETautomation", "include_work_item": true}}]'::jsonb));
+select pg_temp.seed('automation_runs', jsonb_build_object('id', 'f1000000-0000-4000-8000-000000000001',
+  'rule_id', 'f0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
+  'event_id', 'e1', 'trigger_type', 'work_item_created', 'status', 'succeeded', 'event', '{}'::jsonb,
+  'condition_results', '[]'::jsonb, 'action_results', '[]'::jsonb, 'definition', '{"name": "Notify CRM", "actions": [
+  {"type": "call_webhook", "config": {"url": "https://crm.realcorp.example/hook", "secret": "SEKRETautomation", "include_work_item": true}}]}'::jsonb));
+select pg_temp.seed('inbound_channels', jsonb_build_object('id', 'f2000000-0000-4000-8000-000000000001', 'name', 'Support mailbox',
+  'kind', 'imap', 'is_enabled', true, 'imap_host', 'imap.realcorp.example', 'imap_username', 'support@realcorp.example',
+  'imap_password_encrypted', 'gAAAA-SEKRET-imap', 'webhook_token_hash', 'SEKRETinboundhash', 'mailgun_signing_key_encrypted', 'gAAAA-SEKRET-mailgun',
+  'last_error', 'LOGIN failed for support@realcorp.example at imap.realcorp.example', 'form_fields', '[]'::jsonb,
+  'project_id', 'c0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001'));
+select pg_temp.seed('inbound_messages', jsonb_build_object('id', 'f3000000-0000-4000-8000-000000000001', 'created_at', now(),
+  'sender_email', 'customer@realcorp.example', 'sender_name', 'Dana Realcorp', 'subject', 'Cannot sign in', 'result', 'failed',
+  'detail', 'ValueError: rejected customer@realcorp.example', 'channel_id', 'f2000000-0000-4000-8000-000000000001',
+  'project_id', 'c0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001'));
+select pg_temp.seed('coding_github_deliveries', jsonb_build_object('id', gen_random_uuid(), 'delivery_id', 'd-1', 'event', 'pull_request',
+  'action', 'closed', 'repo', 'acme/site', 'status', 'processed', 'payload',
+  '{"installation": {"id": 4242}, "sender": {"login": "alice-realcorp"}, "head_commit": {"author": {"email": "alice@realcorp.example"}}}'::jsonb));
+select pg_temp.seed('coding_github_handled_events', jsonb_build_object('id', gen_random_uuid(), 'key', 'pr_merged:acme/site#7', 'delivery_id', 'd-1'));
 
 commit;

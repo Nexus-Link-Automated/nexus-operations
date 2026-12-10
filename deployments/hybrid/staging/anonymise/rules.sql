@@ -58,6 +58,23 @@ select pg_temp.rule_set('users', 'last_logout_ip', $$''$$, 'IP address');
 select pg_temp.rule_set('users', 'last_login_uagent', $$''$$, 'browser fingerprint');
 select pg_temp.rule_set('users', 'last_location', $$''$$, 'location');
 select pg_temp.rule_set('users', 'created_location', $$''$$, 'location');
+-- Uploaded profile photos and covers: the rows go, and staging-restore.sh deletes their
+-- files from the restored uploads.
+select pg_temp.rule_set('users', 'avatar_asset_id', $$null$$, 'uploaded profile photo', 'avatar_asset_id is not null');
+select pg_temp.rule_set('users', 'cover_image_asset_id', $$null$$, 'uploaded profile cover', 'cover_image_asset_id is not null');
+select pg_temp.rule_delete('file_assets', 'profile photos and covers', $$entity_type in ('USER_AVATAR', 'USER_COVER')$$);
+-- Copies of people's names elsewhere: the assignee activity and the coding audit trail
+-- store the display name as it was, so they get the anonymised one (these rules run
+-- after the users rules above).
+select pg_temp.rule_set('issue_activities', 'new_value',
+  $$coalesce((select u.display_name from users u where u.id = new_identifier), '')$$, 'assignee''s display name',
+  $$field = 'assignees' and coalesce(new_value, '') <> ''$$);
+select pg_temp.rule_set('issue_activities', 'old_value',
+  $$coalesce((select u.display_name from users u where u.id = old_identifier), '')$$, 'assignee''s display name',
+  $$field = 'assignees' and coalesce(old_value, '') <> ''$$);
+select pg_temp.rule_set('coding_audit_events', 'actor_name',
+  $$coalesce((select case when u.is_bot then u.first_name || ' (bot)' else u.display_name end from users u where u.id = actor_id), '')$$,
+  'who did it, by name', 'actor_id is not null');
 select pg_temp.rule_set('profiles', 'billing_address', $$null$$, 'postal address');
 select pg_temp.rule_set('profiles', 'billing_address_country', $$''$$, 'postal address');
 select pg_temp.rule_set('profiles', 'company_name', $$''$$, 'identifies the person');
@@ -83,10 +100,17 @@ select pg_temp.rule_set('coding_machines', 'key_hash', $$null$$, 'machine keys')
 select pg_temp.rule_set('coding_machines', 'join_code_hash', $$null$$, 'pairing codes');
 select pg_temp.rule_set('coding_machines', 'join_code_expires_at', $$null$$, 'pairing codes');
 select pg_temp.rule_set('coding_machines', 'hostname', $$''$$, 'names people''s computers');
+select pg_temp.rule_set('coding_machines', 'name', $$'Machine ' || {n}$$, 'names people''s computers');
+select pg_temp.rule_set('coding_jobs', 'ran_on_name', $$coalesce((select m.name from coding_machines m where m.id = ran_on_id), '')$$,
+  'copy of the machine''s name', $$ran_on_name <> ''$$);
 select pg_temp.rule_set('coding_machines', 'revoked_at', $$coalesce(revoked_at, now())$$, 'machines must pair again', $$state <> 'revoked'$$);
 select pg_temp.rule_set('coding_machines', 'state', $$'revoked'$$, 'machines must pair again');
 
 -- Plane's own integrations (GitHub, Slack importers): tokens and installation data.
+-- GitHub link-back, where deployed: the raw webhook payloads name people (logins, commit
+-- authors' emails) and the App's installation.
+select pg_temp.rule_delete('coding_github_deliveries', 'raw GitHub webhook payloads');
+select pg_temp.rule_keep('coding_github_handled_events', 'key', 'which GitHub events were handled (event, repo, number); no secret');
 select pg_temp.rule_delete('github_comment_syncs', 'GitHub integration data');
 select pg_temp.rule_delete('github_issue_syncs', 'GitHub integration data');
 select pg_temp.rule_delete('github_repository_syncs', 'GitHub installation credentials');
@@ -150,19 +174,25 @@ select pg_temp.rule_set('inbound_channels', 'mailgun_signing_key_encrypted', $$'
 select pg_temp.rule_set('inbound_messages', 'sender_email', $$'sender-' || {n} || '@staging.invalid'$$, 'sender address',
   $$coalesce(sender_email, '') <> ''$$);
 select pg_temp.rule_set('inbound_messages', 'sender_name', $$'Sender ' || {n}$$, 'sender name', $$coalesce(sender_name, '') <> ''$$);
+select pg_temp.rule_set('inbound_messages', 'detail', $$''$$, 'error text, which can quote the sender or the mailbox', $$detail <> ''$$);
+select pg_temp.rule_set('inbound_channels', 'last_error', $$''$$, 'IMAP errors name the mailbox server and login', $$last_error <> ''$$);
 
--- Automation rules, where deployed: webhook actions keep their place in the rule but
--- lose their secret and point nowhere. Runs keep a copy of the rule.
-select pg_temp.rule_set('automation_rules', 'actions',
-  $$(select coalesce(jsonb_agg(case when a->>'type' = 'webhook'
-      then jsonb_set(a #- '{config,secret}', '{config,url}', '"https://webhook.staging.invalid/"') else a end order by i), '[]'::jsonb)
-     from jsonb_array_elements(actions) with ordinality as e(a, i))$$,
-  'webhook URLs and secrets', $$jsonb_typeof(actions) = 'array' and actions @> '[{"type": "webhook"}]'$$);
-select pg_temp.rule_set('automation_runs', 'definition',
-  $$jsonb_set(definition, '{actions}', (select coalesce(jsonb_agg(case when a->>'type' = 'webhook'
-      then jsonb_set(a #- '{config,secret}', '{config,url}', '"https://webhook.staging.invalid/"') else a end order by i), '[]'::jsonb)
-     from jsonb_array_elements(definition->'actions') with ordinality as e(a, i)))$$,
-  'copies of webhook URLs and secrets', $$jsonb_typeof(definition->'actions') = 'array' and definition->'actions' @> '[{"type": "webhook"}]'$$);
+-- Automation rules, where deployed. Actions keep their place in the rule, but every
+-- action's config loses anything secret-looking (call_webhook's signing secret), and a
+-- URL (call_webhook's receiver) points nowhere. Without its secret a webhook action
+-- fails instead of sending. Runs keep a copy of the rule, so they get the same.
+create function pg_temp.anon_actions(actions jsonb) returns jsonb language sql immutable as $fn$
+  select coalesce(jsonb_agg(case when jsonb_typeof(a -> 'config') = 'object' then jsonb_set(a, '{config}', (
+      select coalesce(jsonb_object_agg(k, case when k = 'url' then '"https://webhook.staging.invalid/"'::jsonb else v end), '{}'::jsonb)
+        from jsonb_each(a -> 'config') as c(k, v)
+       where k !~* '(secret|token|passw|key|private|credential)'))
+    else a end order by i), '[]'::jsonb)
+  from jsonb_array_elements(actions) with ordinality as e(a, i)
+$fn$;
+select pg_temp.rule_set('automation_rules', 'actions', $$pg_temp.anon_actions(actions)$$,
+  'webhook URLs and secrets', $$jsonb_typeof(actions) = 'array'$$);
+select pg_temp.rule_set('automation_runs', 'definition', $$jsonb_set(definition, '{actions}', pg_temp.anon_actions(definition -> 'actions'))$$,
+  'copies of webhook URLs and secrets', $$jsonb_typeof(definition -> 'actions') = 'array'$$);
 
 -- Allowlist: names that look sensitive, data that is not ----------------------------
 select pg_temp.rule_keep('chat_channels', 'dm_key', 'the two members'' ids that identify a direct-message channel; no secret');

@@ -24,16 +24,16 @@ The scripts run `docker compose -p nexus-staging --env-file staging/.env -f vps/
 
 Staging holds production's content, so it is set up so that it cannot act as production or leak what it holds.
 
-- **Nobody's account works.** The refresh replaces every email with `user-<n>@staging.invalid` and every name with `User <n>`, and makes every password unusable. You sign in as staging's own admin, and anyone else uses "forgot password", whose email lands in Mailpit.
-- **No credential survives.** Sessions, personal access tokens, bot and agent tokens, OAuth sign-ins, coding machines' keys, members' AI provider keys and sign-ins, integration tokens, webhook secrets and instance secrets (SMTP password, OAuth client secrets, LLM and other API keys) are deleted or blanked. Agents are switched off. Production's encrypted settings were encrypted with production's `SECRET_KEY`, which staging never has, so they could not be read anyway.
+- **Nobody's account works.** The refresh replaces every email with `user-<n>@staging.invalid` and every name with `User <n>` (also where a name was copied: assignee activity, the coding audit trail), removes uploaded profile photos, and makes every password unusable. You sign in as staging's own admin, and anyone else uses "forgot password", whose email lands in Mailpit.
+- **No credential survives.** Sessions, personal access tokens, bot and agent tokens, OAuth sign-ins, coding machines' keys, members' AI provider keys and sign-ins, integration tokens, webhook secrets and instance secrets (SMTP password, OAuth client secrets, LLM and other API keys) are deleted or blanked. Agents are switched off. Production's encrypted settings were encrypted with production's `SECRET_KEY`, which staging never has, so they could not be read anyway: the refresh checks that staging's `SECRET_KEY` cannot decrypt them, and stops if it can.
 - **No email leaves.** Every email goes to Mailpit, which delivers nothing. The SMTP settings in the compose file point at it and cannot be overridden from `.env`, and the refresh points the stored settings at it too. Mailpit is on the `data` network, which has no route out.
-- **No webhook reaches production's receivers.** The refresh switches off every webhook and points it at `webhook.staging.invalid`, and does the same for webhook actions in automation rules. `WEBHOOK_ALLOWED_IPS` and `WEBHOOK_ALLOWED_HOSTS` are forced empty, so no webhook can reach a private address. See [Egress](#egress) for the rest.
+- **No webhook reaches production's receivers.** The refresh switches off every webhook and points it at `webhook.staging.invalid`, and does the same for webhook actions in automation rules (which also lose their signing secret, so they fail rather than send). `WEBHOOK_ALLOWED_IPS` and `WEBHOOK_ALLOWED_HOSTS` are forced empty, so no webhook can reach a private address. See [Egress](#egress) for the rest.
 - **No production GitHub App or AI keys.** The GitHub App and the instance's LLM key come from `STAGING_GITHUB_APP_*` and `STAGING_LLM_*`, which are empty by default. A production variable such as `GITHUB_APP_ID` or `LLM_API_KEY` in staging's `.env` has no effect.
 - **No mailbox is polled.** Inbound email channels, where deployed, are switched off and lose their mailbox credentials.
 - **Only listed networks get in.** The gateway answers 403 to anyone outside `STAGING_ALLOWED_CIDRS`, and tells search engines not to index it.
-- **What never comes from the backup:** its `env` file, its extra files and its agent workspaces, which hold members' ChatGPT and Google sign-ins. Copy only the four files the refresh needs (below). `staging-restore.sh` refuses to run if staging's `SECRET_KEY` is production's.
+- **What never comes from the backup:** its `env` file, its extra files and its agent workspaces, which hold members' ChatGPT and Google sign-ins. Copy only the four files the refresh needs (below). `staging-restore.sh` refuses to run if staging's `SECRET_KEY` is production's, and, if the backup's `env` file is there after all, if any other secret (database, Valkey, RabbitMQ, MinIO, agent bridge and runner, live server) is the same as production's.
 
-Content stays as it is: work items, pages, comments, messages, customers' names and requests, and uploads. That is the point of staging. Contact details in content (an address typed into a comment, say) are content too, so treat staging's data as confidential.
+Content stays as it is: work items, pages, comments, messages, customers' names and requests, inbound emails' subjects and the work items made from them, coding jobs' logs, and uploads (attachments and images in descriptions). That is the point of staging. The uploads lose only the files whose rows the refresh deletes: profile photos and covers, Plane's CSV exports and Messages exports (which list everyone's address). Contact details in content (an address typed into a comment, say) are content too, so treat staging's data as confidential.
 
 ## Choosing a host
 
@@ -101,8 +101,8 @@ It asks you to type staging's hostname, then:
 
 1. checks the checksums, and that the backup fits staging (bucket name, Postgres version);
 2. stops staging's services;
-3. restores the database into a scratch database and runs `anonymise/rules.sql` on it in one transaction. If anything fails, the scratch database is dropped and staging keeps its old data;
-4. swaps the scratch database in and replaces the uploads;
+3. restores the database into a scratch database, checks that staging's `SECRET_KEY` cannot decrypt production's encrypted settings, and runs `anonymise/rules.sql` on it in one transaction. If anything fails, the scratch database is dropped and staging keeps its old data;
+4. swaps the scratch database in and replaces the uploads, then deletes the profile photos and exports whose rows the rules deleted;
 5. empties Valkey and the task queues, runs migrations with staging's current release, and runs the rules again;
 6. creates staging's admin (`STAGING_ADMIN_EMAIL`, by default `admin@staging.invalid`) with `STAGING_ADMIN_PASSWORD`, as an instance admin and an admin of every workspace and project, turns on password sign-in, and starts everything.
 

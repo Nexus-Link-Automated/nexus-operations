@@ -206,15 +206,15 @@ if restore --yes "$backup"; then
 else
   fail "staging-restore.sh: $(cat "$work/out")"
 fi
-order="$(grep -oE '^(docker compose .* (stop|up -d|run --rm --no-deps|exec -T plane-redis|exec -T plane-mq)|anonymise apply|sql (create|drop|alter) database|docker (stop|start|run --rm -i --volumes-from)).*' "$STUB_LOG" \
-  | sed -E 's/^docker compose .* -f [^ ]*docker-compose.staging.yml //; s/--wait( --wait-timeout [0-9]+)? //; s/ -T -e STAGING_ADMIN_EMAIL -e STAGING_ADMIN_PASSWORD api python manage.py shell -c .*/ create_admin/; s/ sh -c .*//; s/(docker run --rm -i --volumes-from [^ ]*) .*/\1/' \
+order="$(grep -oE '^(docker compose .* (stop|up -d|run --rm --no-deps|exec -T plane-redis|exec -T plane-mq)|anonymise apply|sql (create|drop|alter) database|sql select (value|asset) from|secret key check|purge:|docker (stop|start|run --rm -i --volumes-from)).*' "$STUB_LOG" \
+  | sed -E 's/^docker compose .* -f [^ ]*docker-compose.staging.yml //; s/--wait( --wait-timeout [0-9]+)? //; s/ -T -e STAGING_ADMIN_EMAIL -e STAGING_ADMIN_PASSWORD api python manage.py shell -c .*/ create_admin/; s/ -T -e SECRET_KEY api python -c .*/ secret_key_check/; s/^(sql select [a-z]+ from [a-z_]+).*/\1/; s/ sh -c .*//; s/(docker run --rm -i --volumes-from [^ ]*) .*/\1/' \
   | tr '\n' ';')"
-want="stop gateway web mailpit agent-bridge chat-gateway agent-runner mcp space admin live beat-worker worker api plane-redis plane-mq;up -d plane-db plane-minio;sql drop database if exists \"plane_staging_restore\" with (force);sql create database \"plane_staging_restore\" owner \"plane\";anonymise apply;sql drop database if exists \"plane\" with (force);sql alter database \"plane_staging_restore\" rename to \"plane\";docker stop plane-minio-container;docker run --rm -i --volumes-from plane-minio-container;docker start plane-minio-container;up -d plane-redis plane-mq;exec -T plane-redis valkey-cli FLUSHALL;exec -T plane-mq;run --rm --no-deps migrator;anonymise apply;run --rm --no-deps create_admin;up -d gateway web mailpit agent-bridge chat-gateway agent-runner mcp space admin live beat-worker worker api;"
+want="stop gateway web mailpit agent-bridge chat-gateway agent-runner mcp space admin live beat-worker worker api plane-redis plane-mq;up -d plane-db plane-minio;sql drop database if exists \"plane_staging_restore\" with (force);sql create database \"plane_staging_restore\" owner \"plane\";sql select value from instance_configurations;run --rm --no-deps secret_key_check;secret key check: 1 values;sql select asset from file_assets;anonymise apply;sql drop database if exists \"plane\" with (force);sql alter database \"plane_staging_restore\" rename to \"plane\";docker stop plane-minio-container;docker run --rm -i --volumes-from plane-minio-container;docker start plane-minio-container;up -d plane-minio;purge: a1b2c3-avatar.png ;up -d plane-redis plane-mq;exec -T plane-redis valkey-cli FLUSHALL;exec -T plane-mq;run --rm --no-deps migrator;anonymise apply;run --rm --no-deps create_admin;up -d gateway web mailpit agent-bridge chat-gateway agent-runner mcp space admin live beat-worker worker api;"
 if [ "$order" = "$want" ]; then
-  pass "restore order: stop, restore into a scratch database, anonymise, swap, uploads, empty the queues, migrate, anonymise again, admin, start"
+  pass "restore order: stop, restore into a scratch database, check the SECRET_KEY, note the files to delete, anonymise, swap, uploads without those files, empty the queues, migrate, anonymise again, admin, start"
 else
   fail "restore order:"
-  diff <(tr ';' '\n' <<<"$want") <(tr ';' '\n' <<<"$order") | sed 's/^/      /'
+  diff <(tr ';' '\n' <<<"$want") <(tr ';' '\n' <<<"$order") | sed 's/^/      /' || true
 fi
 if STUB_ANON_FAIL=1 restore --yes "$backup"; then
   fail "a failed anonymisation went on"
@@ -223,6 +223,21 @@ elif ! grep -q 'rename to' "$STUB_LOG" && grep -q 'sql drop database if exists "
   pass "a failed anonymisation drops the scratch database and never swaps it in"
 else
   fail "failed anonymisation: $(cat "$STUB_LOG")"
+fi
+if STUB_KEY_DECRYPTS=1 restore --yes "$backup"; then
+  fail "a staging setup whose SECRET_KEY decrypts production's settings went on"
+elif grep -q "Staging's SECRET_KEY decrypts production's settings" "$work/out" && ! grep -q 'anonymise apply' "$STUB_LOG" \
+  && ! grep -q 'rename to' "$STUB_LOG" && grep -q 'sql drop database if exists "plane_staging_restore"' <<<"$(tail -n 3 "$STUB_LOG")"; then
+  pass "production's SECRET_KEY is refused after the restore into the scratch database, which is dropped"
+else
+  fail "SECRET_KEY decrypts: $(cat "$work/out")"
+fi
+if STUB_PURGE_FAIL=1 restore --yes "$backup"; then
+  fail "a restore went on although profile photos and exports were left in the uploads"
+elif grep -q 'FAILED after the new data was in place' "$work/out" && ! grep -q 'up -d .*gateway' "$STUB_LOG"; then
+  pass "files that could not be deleted from the uploads fail the restore, and staging stays stopped"
+else
+  fail "purge failure: $(cat "$work/out")"
 fi
 if STUB_PG_VERSION=150020 restore --yes "$backup"; then
   fail "a dump from a newer Postgres was restored"
@@ -240,6 +255,26 @@ else
 fi
 sed -i 's/"bucket": "other"/"bucket": "uploads"/' "$backup/MANIFEST.json"
 (cd "$backup" && sha256sum postgres.dump uploads.tar.gz MANIFEST.json >SHA256SUMS)
+# The backup's env file, if it was copied too: no shared secret may be production's.
+printf 'SECRET_KEY=production-secret\nAGENT_BRIDGE_SECRET=shared-bridge-secret\n' >"$backup/env"
+echo "AGENT_BRIDGE_SECRET=shared-bridge-secret" >>"$work/staging/.env"
+if restore --yes "$backup"; then
+  fail "a staging setup sharing AGENT_BRIDGE_SECRET with production went on"
+else
+  grep -q "Staging's AGENT_BRIDGE_SECRET is production's" "$work/out" && [ ! -s "$STUB_LOG" ] \
+    && pass "a secret shared with the backup's env file (not only SECRET_KEY) is refused before anything runs" \
+    || fail "shared AGENT_BRIDGE_SECRET: $(cat "$work/out")"
+fi
+rm -f "$backup/env"
+write_env
+sed -i 's|^STAGING_ALLOWED_CIDRS=.*|STAGING_ALLOWED_CIDRS="100.64.0.0/10 0.0.0.0/0"|' "$work/staging/.env"
+if restore --yes "$backup"; then
+  fail "an allowlist that lets everyone in was accepted"
+else
+  grep -q "must not let everyone in (0.0.0.0/0)" "$work/out" && [ ! -s "$STUB_LOG" ] \
+    && pass "an allowlist of 0.0.0.0/0 is refused before anything runs" || fail "0.0.0.0/0: $(cat "$work/out")"
+fi
+write_env
 if echo wrong | restore "$backup"; then
   fail "a restore went on without the hostname typed"
 else

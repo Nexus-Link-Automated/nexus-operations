@@ -57,7 +57,9 @@ for args in "--domain a.test --release x --tls internal" \
   "--domain a.test --release x --tls nope --allow 10.0.0.0/8" \
   "--domain https://a.test --release x --tls internal --allow 10.0.0.0/8" \
   "--domain a.test --release feat/x --tls internal --allow 10.0.0.0/8" \
-  "--domain a.test --release x --tls internal --allow 10.0.0.0/8;rm"; do
+  "--domain a.test --release x --tls internal --allow 10.0.0.0/8;rm" \
+  "--domain a.test --release x --tls internal --allow 0.0.0.0/0" \
+  "--domain a.test --release x --tls internal --allow ::/0"; do
   # shellcheck disable=SC2086
   if STAGING_ENV_FILE="$work/other.env" "$staging/generate-env.sh" $args >/dev/null 2>&1; then
     bad=1
@@ -89,6 +91,8 @@ LLM_API_KEY=production-llm-key
 OPENAI_API_KEY=production-openai-key
 ANTHROPIC_API_KEY=production-anthropic-key
 GOOGLE_CLIENT_SECRET=production-google-secret
+GITHUB_APP_WEBHOOK_SECRET=production-github-webhook-secret
+INBOUND_IMAP_ALLOWED_HOSTS=imap.intranet.example
 EOF
 compose_config() {
   docker compose -p nexus-staging --env-file "$work/.env" \
@@ -125,7 +129,8 @@ for service in api worker beat-worker migrator; do
   env_json="$(cfg ".services[\"$service\"].environment")"
   for pair in EMAIL_HOST=mailpit EMAIL_PORT=1025 EMAIL_HOST_USER= EMAIL_HOST_PASSWORD= EMAIL_USE_TLS=0 \
     WEBHOOK_ALLOWED_HOSTS= WEBHOOK_ALLOWED_IPS= GITHUB_APP_ID= GITHUB_APP_PRIVATE_KEY= GITHUB_APP_PRIVATE_KEY_PATH= \
-    LLM_API_KEY= OPENAI_API_KEY= ANTHROPIC_API_KEY= GOOGLE_CLIENT_SECRET= GITHUB_CLIENT_SECRET=; do
+    LLM_API_KEY= OPENAI_API_KEY= ANTHROPIC_API_KEY= GOOGLE_CLIENT_SECRET= GITHUB_CLIENT_SECRET= \
+    GITHUB_APP_WEBHOOK_SECRET= INBOUND_IMAP_ALLOWED_HOSTS=; do
     key="${pair%%=*}"
     [ "$(jq -r --arg k "$key" '.[$k] // "UNSET"' <<<"$env_json")" = "${pair#*=}" ] || leaks="$leaks $service:$key"
   done
@@ -186,6 +191,15 @@ if gateway_run "203.0.113.0/24"; then
   check_code "... and for uploads" 403 "$(code https://staging.example.test/uploads/x)"
   check_code "... and for Mailpit, even with its password" 403 \
     "$(code https://staging.example.test/__mailpit/ -u "staging:$mailpit_password")"
+  # Single-path handles (/live/*, /spaces/*, /god-mode/*) sort before named matchers in
+  # Caddy, so check that the allowlist still comes first for every route.
+  outsider_codes=""
+  for path in /live/health /chat/ws /chat/health /mcp /agents/acp /spaces/ /god-mode/ /static/x /auth/sign-in/; do
+    outsider_codes="$outsider_codes $path=$(code "https://staging.example.test$path" -H 'Connection: Upgrade' -H 'Upgrade: websocket')"
+  done
+  [ "$outsider_codes" = " /live/health=403 /chat/ws=403 /chat/health=403 /mcp=403 /agents/acp=403 /spaces/=403 /god-mode/=403 /static/x=403 /auth/sign-in/=403" ] \
+    && pass "... and for live, the chat and agent websockets, mcp, spaces, god-mode, static and auth" \
+    || fail "outsiders got:$outsider_codes"
   check_code "... though the trailing-slash redirects still answer" 301 "$(code https://staging.example.test/god-mode)"
   check_code "plain http redirects to https" 308 "$(code http://staging.example.test/)"
   if docker exec "$gateway" wget -q -O - http://127.0.0.1:8081/__gateway/health 2>/dev/null | grep -qx ok; then
