@@ -797,7 +797,8 @@ def report_range(request) -> tuple[date, date]:
     if date_to is None:
         date_to = max(timezone.now().date(), date_from) if date_from else timezone.now().date()
     if date_from is None:
-        date_from = date_to - timedelta(days=REPORT_DEFAULT_DAYS - 1)
+        # The first days of year 1 have no week before them.
+        date_from = date_to - timedelta(days=min(REPORT_DEFAULT_DAYS - 1, (date_to - date.min).days))
     if date_from > date_to:
         raise ReportRangeError("date_from must not be after date_to.")
     if (date_to - date_from).days + 1 > REPORT_MAX_DAYS:

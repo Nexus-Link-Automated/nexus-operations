@@ -4,11 +4,15 @@
 
 """Work logs get the day the work was done (`logged_on`), which time reports group by.
 
-Existing logs take the day they were written. Rolling back drops the column; the logs themselves are kept.
+Existing logs take the day they were written. The column keeps a database default (today), so an API still on the
+old code while this has run can go on writing logs. Rolling back drops the column; the logs themselves are kept.
+
+`nexus_work_logs` holds one row per time entry a person types, so the backfill is one UPDATE and the indexes are
+built in this migration's transaction (a short lock on this table only), not concurrently.
 """
 
 from django.db import migrations, models
-from django.db.models.functions import TruncDate
+from django.db.models.functions import Cast, Now, TruncDate
 
 import plane.nexus.models.work_item
 
@@ -31,7 +35,9 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="workitemworklog",
             name="logged_on",
-            field=models.DateField(default=plane.nexus.models.work_item.today),
+            field=models.DateField(
+                db_default=Cast(Now(), models.DateField()), default=plane.nexus.models.work_item.today
+            ),
         ),
         migrations.RunPython(backfill_logged_on, migrations.RunPython.noop),
         migrations.AddIndex(

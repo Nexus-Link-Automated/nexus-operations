@@ -10,6 +10,7 @@ from datetime import timedelta
 from uuid import uuid4
 
 import pytest
+from django.db import connection
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -90,6 +91,19 @@ class TestLoggedOn:
         res = client.post(logs_url(project_url, issue), {"duration": 5, "logged_on": later}, format="json")
         assert res.status_code == 400 and "logged_on" in res.data
 
+    def test_a_writer_that_predates_the_column_still_inserts(self, project):
+        # During a deploy the API may still run the old code after the migration has run: its INSERT leaves
+        # logged_on out, and the database default fills it in instead of the NOT NULL column refusing the row.
+        issue = make_issue(project)
+        log_id = uuid4()
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO nexus_work_logs (id, created_at, updated_at, issue_id, project_id, workspace_id, "
+                "description, duration) VALUES (%s, now(), now(), %s, %s, %s, '', 5)",
+                [log_id, issue.id, project.id, project.workspace_id],
+            )
+        assert WorkItemWorkLog.objects.get(pk=log_id).logged_on == today()
+
 
 @pytest.fixture
 def team(make_user, workspace, project, create_user):
@@ -163,11 +177,17 @@ class TestMyWorkLogs:
             ({"date_to": "2026-02-30"}, "date_to"),
             ({"date_from": "2026-03-02", "date_to": "2026-03-01"}, "after"),
             ({"date_from": "2025-01-01", "date_to": "2026-03-01"}, "366"),
+            ({"date_from": "0001-01-02", "date_to": "9999-12-31"}, "366"),
         ],
     )
     def test_range_validation(self, client, ws_url, params, message):
         res = client.get(ws_url("my-worklogs/"), params)
         assert res.status_code == 400 and message in res.data["error"]
+
+    def test_a_range_at_the_start_of_the_calendar_is_not_an_error(self, client, ws_url):
+        # The default week before date_to would start before year 1.
+        res = client.get(ws_url("my-worklogs/"), {"date_to": "0001-01-02"})
+        assert res.status_code == 200 and str(res.data["date_from"]) == "0001-01-01"
 
     def test_only_from_given_runs_to_today_or_that_day(self, client, ws_url):
         start = (today() - timedelta(days=3)).isoformat()

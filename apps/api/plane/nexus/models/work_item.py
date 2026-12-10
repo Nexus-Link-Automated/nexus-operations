@@ -12,6 +12,7 @@ relation definition (plane.nexus WorkItemRelationDefinition), need new ones.
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.db.models.functions import Cast, Now
 from django.utils import timezone
 
 from plane.db.models import ProjectBaseModel
@@ -30,7 +31,9 @@ class WorkItemWorkLog(ProjectBaseModel):
     issue = models.ForeignKey("db.Issue", on_delete=models.CASCADE, related_name="nexus_work_logs")
     description = models.TextField(blank=True, default="")
     duration = models.PositiveIntegerField()
-    logged_on = models.DateField(default=today)
+    # The database default serves writers that predate the column (an API still running the old code while the
+    # migration has already run), which would otherwise fail on the NOT NULL column.
+    logged_on = models.DateField(default=today, db_default=Cast(Now(), models.DateField()))
     logged_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="nexus_work_logs"
     )
