@@ -10,10 +10,13 @@ from datetime import datetime, timedelta, timezone as dt_timezone
 from uuid import uuid4
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from plane.coding.models import CodingJob
 from plane.dashboards import services
+from plane.dashboards.params import parse_params
 from plane.dashboards.scope import viewer_scope
 from plane.dashboards.widgets import WIDGETS
 from plane.db.models import Issue, IssueActivity, Project, ProjectMember, State, User, WorkspaceMember
@@ -337,3 +340,39 @@ def test_time_of_a_moved_work_item_counts_under_its_project_now(d):
     Issue.all_objects.filter(pk=item.pk).update(project=d.p, state=d.states[d.p.id]["started"])
     member = d.person("Mo", 15, {d.p: 15})
     assert series(d.compute("time_logged", user=member, group_by="project", **RANGE)) == {"Pine": [0, 25, 0]}
+
+
+def test_cycle_time_is_one_query_that_looks_up_each_start_once(d):
+    """Groups and the overall numbers come from one query, and the first-start lookup runs once per work item (a
+    flattened subquery ran it once per aggregate reading it: three times)."""
+    t0 = utc("2026-12-22T00:00")
+    day = timedelta(days=1)
+    for priority, started, done in (("high", 1, 3), ("high", 1, 5), ("low", 2, 3), ("low", None, 6)):
+        item = d.issue(d.p, "completed", created=t0, completed=t0 + done * day, priority=priority)
+        if started is not None:
+            d.moved(item, d.p, "started", t0 + started * day)
+    scope = d.scope()
+    widget = WIDGETS["cycle_time"]
+    params, _errors = parse_params(widget, {**RANGE, "group_by": "priority"}, scope.tz, strict=False)
+    with CaptureQueriesContext(connection) as ctx:
+        result = widget.compute(scope, params)
+    assert len(ctx.captured_queries) == 1
+    with connection.cursor() as cursor:
+        cursor.execute("EXPLAIN " + ctx.captured_queries[0]["sql"])
+        plan = "\n".join(row[0] for row in cursor.fetchall())
+    assert plan.count("SubPlan") <= 1, plan
+    # high: cycles 2 and 4 (median 3, p85 3.7), leads 3 and 5; low: cycle 1, leads 3 and 6.
+    rows = {
+        r["key"]: (r["completed"], r["with_start"], r["median_days"], r["p85_days"], r["lead_median_days"])
+        for r in result["rows"]
+    }
+    assert rows == {"high": (2, 2, 3.0, 3.7, 4.0), "low": (2, 1, 1.0, 1.0, 4.5)}
+    assert result["categories"] == ["high", "low"]
+    assert result["summary"] == {
+        "completed": 4,
+        "with_start": 3,
+        "without_start": 1,
+        "median_days": 2.0,  # cycles 1, 2, 4
+        "p85_days": 3.4,  # rank 0.85 * 2 = 1.7 -> 2 + 0.7 * 2
+        "lead_median_days": 4.0,  # leads 3, 3, 5, 6
+    }
