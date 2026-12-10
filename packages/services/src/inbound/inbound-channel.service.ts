@@ -20,13 +20,20 @@ export class InboundServiceError extends Error {
   readonly status: number;
   readonly code: string | null;
   readonly data: unknown;
+  /** The API's own message, or "" when the answer had none (a network error, a proxy's HTML page, a crash). */
+  readonly reason: string;
 
   constructor(status: number, data: unknown) {
-    const body = (data as { error?: unknown; detail?: unknown; code?: unknown } | undefined) ?? {};
+    const body = (data && typeof data === "object" ? data : {}) as {
+      error?: unknown;
+      detail?: unknown;
+      code?: unknown;
+    };
     const message = typeof body.error === "string" ? body.error : typeof body.detail === "string" ? body.detail : "";
     super(message || `Intake request failed (${status || "network error"})`);
     this.name = "InboundServiceError";
     this.status = status;
+    this.reason = message;
     this.code = typeof body.code === "string" ? body.code : null;
     this.data = data;
   }

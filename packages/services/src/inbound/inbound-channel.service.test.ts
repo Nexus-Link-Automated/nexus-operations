@@ -6,7 +6,7 @@
 
 import { describe, expect, it, vi } from "vitest";
 import { InboundChannelService, InboundServiceError } from "./inbound-channel.service";
-import { PublicFormService } from "./public-form.service";
+import { PublicFormService, publicFormAnswerProblems, publicFormProblem } from "./public-form.service";
 
 type TSpied = {
   get: () => Promise<unknown>;
@@ -113,5 +113,52 @@ describe("PublicFormService", () => {
       .submit("abc", { token: "t", values: {} })
       .catch((e: unknown) => e)) as InboundServiceError;
     expect([error.status, error.code]).toEqual([429, "RATE_LIMITED"]);
+  });
+});
+
+describe("InboundServiceError.reason", () => {
+  it("is the API's own message, or empty when the answer had none", () => {
+    expect(new InboundServiceError(400, { error: "Bad.", code: "X" }).reason).toBe("Bad.");
+    expect(new InboundServiceError(429, { detail: "Request was throttled." }).reason).toBe("Request was throttled.");
+    const crash = new InboundServiceError(502, "<html>Bad gateway</html>");
+    expect(crash.reason).toBe("");
+    expect(crash.message).toContain("502");
+    expect(new InboundServiceError(0, undefined).reason).toBe("");
+  });
+});
+
+describe("public form problems", () => {
+  const refusal = (status: number, data: unknown) => new InboundServiceError(status, data);
+
+  it("tells the page what went wrong", () => {
+    expect(publicFormProblem(refusal(404, { error: "This form does not exist or is closed." }))).toBe("closed");
+    expect(publicFormProblem(refusal(429, { error: "Too many.", code: "RATE_LIMITED" }))).toBe("rate_limited");
+    expect(publicFormProblem(refusal(429, { detail: "Request was throttled." }))).toBe("rate_limited");
+    expect(publicFormProblem(refusal(400, { error: "Quick.", code: "TOO_FAST" }))).toBe("too_fast");
+    expect(publicFormProblem(refusal(400, { error: "Old.", code: "FORM_EXPIRED" }))).toBe("expired");
+    expect(publicFormProblem(refusal(400, { error: "Reload.", code: "FORM_TOKEN_INVALID" }))).toBe("expired");
+    expect(
+      publicFormProblem(refusal(400, { error: "Some.", code: "INVALID_ANSWERS", errors: { email: "Not valid." } }))
+    ).toBe("invalid");
+    expect(publicFormProblem(refusal(500, "<html>"))).toBe("failed");
+    expect(publicFormProblem(refusal(0, undefined))).toBe("failed");
+    expect(publicFormProblem(new Error("x"))).toBe("failed");
+  });
+
+  it("checks required answers and email addresses before sending", () => {
+    const field = { label: "", options: [], placeholder: "", help_text: "" };
+    const fields = [
+      { ...field, id: "subject", type: "text" as const, required: true },
+      { ...field, id: "email", type: "email" as const, required: false },
+      { ...field, id: "agree", type: "checkbox" as const, required: true },
+      { ...field, id: "notes", type: "textarea" as const, required: false },
+    ];
+    expect(publicFormAnswerProblems(fields, { subject: "  ", email: "not-an-address", agree: false })).toEqual({
+      subject: "required",
+      email: "email",
+      agree: "required",
+    });
+    expect(publicFormAnswerProblems(fields, { subject: "Help", email: "ann@acme.example", agree: true })).toEqual({});
+    expect(publicFormAnswerProblems(fields, { subject: "Help", agree: true })).toEqual({});
   });
 });
