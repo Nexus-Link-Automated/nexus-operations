@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "기록된 시간",
-        "description": "주당 기록된 시간. 내 시간과 내가 관리하는 프로젝트의 모든 사람의 시간을 볼 수 있습니다."
+        "description": "내 프로젝트의 모든 사람이 내가 볼 수 있는 작업 항목에 기록한 주당 시간입니다."
       },
       "customer_health": {
         "title": "고객 현황",
@@ -90,8 +90,7 @@
       "median_age": "경과 기간 중앙값",
       "oldest_age": "가장 오래됨",
       "total_time": "합계",
-      "includes_others": "내가 관리하는 프로젝트의 다른 사람의 시간이 포함됩니다.",
-      "own_only": "내 시간만 표시됩니다.",
+      "includes_others": "내가 볼 수 있는 작업 항목에 기록된 모든 사람의 시간입니다(프로젝트 시간 보고서와 동일).",
       "customers": "고객",
       "with_open_requests": "미해결 요청 있음",
       "open_requests": "미해결 요청",

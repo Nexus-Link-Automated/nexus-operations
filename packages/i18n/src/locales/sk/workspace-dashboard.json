@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Zaznamenaný čas",
-        "description": "Čas zaznamenaný za týždeň. Vidíte svoj vlastný čas a čas všetkých v projektoch, ktoré spravujete."
+        "description": "Čas zaznamenaný za týždeň všetkými vo vašich projektoch, pri pracovných položkách, ktoré vidíte."
       },
       "customer_health": {
         "title": "Zdravie zákazníkov",
@@ -90,8 +90,7 @@
       "median_age": "Medián veku",
       "oldest_age": "Najstaršie",
       "total_time": "Spolu",
-      "includes_others": "Zahŕňa čas ostatných ľudí v projektoch, ktoré spravujete.",
-      "own_only": "Iba váš vlastný čas.",
+      "includes_others": "Čas všetkých pri pracovných položkách, ktoré vidíte, rovnako ako v časovom prehľade projektu.",
       "customers": "Zákazníci",
       "with_open_requests": "S otvorenými požiadavkami",
       "open_requests": "Otvorené požiadavky",

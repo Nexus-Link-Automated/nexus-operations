@@ -31,7 +31,7 @@ import type {
 } from "@plane/types";
 import { cn } from "@plane/utils";
 import { useWorkspaceDashboard } from "@/hooks/store/use-workspace-dashboard";
-import { SIZE_CLASS, isEmpty, singleProject } from "./helpers";
+import { SIZE_CLASS, isDarkTheme, isEmpty, singleProject } from "./helpers";
 import { WidgetChart } from "./widget-chart";
 import { CustomerHealthTable, WidgetRowsTable, WidgetSummary } from "./widget-details";
 
@@ -133,7 +133,7 @@ export const WidgetCard = observer(function WidgetCard(props: Props) {
       <>
         <WidgetSummary data={data} />
         <div className={cn("min-h-0", asTable ? "max-h-72 overflow-auto" : "h-64")}>
-          <WidgetChart title={title} data={data} asTable={asTable} dark={resolvedTheme === "dark"} />
+          <WidgetChart title={title} data={data} asTable={asTable} dark={isDarkTheme(resolvedTheme)} />
         </div>
         <WidgetRowsTable data={data} title={title} />
       </>

@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "記録した時間",
-        "description": "週ごとの記録時間。自分の時間と、管理しているプロジェクトの全員の時間を確認できます。"
+        "description": "あなたのプロジェクトの全員が、あなたが閲覧できる作業項目に記録した週ごとの時間。"
       },
       "customer_health": {
         "title": "顧客の状況",
@@ -90,8 +90,7 @@
       "median_age": "経過期間の中央値",
       "oldest_age": "最古",
       "total_time": "合計",
-      "includes_others": "管理しているプロジェクトの他のメンバーの時間を含みます。",
-      "own_only": "自分の時間のみ。",
+      "includes_others": "閲覧できる作業項目に記録された全員の時間（プロジェクトの時間レポートと同じ）。",
       "customers": "顧客",
       "with_open_requests": "未対応のリクエストあり",
       "open_requests": "未対応のリクエスト",

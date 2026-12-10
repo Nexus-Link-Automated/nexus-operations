@@ -157,3 +157,6 @@ export const isEmpty = (data: TWorkspaceDashboardWidgetData) => {
 
 /** The project ids a widget is filtered to, as a select value: "" for all. */
 export const singleProject = (projectIds: string[] | undefined) => (projectIds?.length === 1 ? projectIds[0] : "");
+
+/** Whether a resolved theme is dark: Plane's "dark" and "dark-contrast" both are. */
+export const isDarkTheme = (resolvedTheme: string | undefined) => Boolean(resolvedTheme?.startsWith("dark"));

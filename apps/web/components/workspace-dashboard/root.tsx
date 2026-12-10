@@ -10,6 +10,7 @@ import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
 import { DashboardsOutline, PlusCircleOutline } from "@makeplane/propel/icons";
+import { ConfirmDialog } from "@plane/blocks/dialog";
 import { Loader } from "@plane/blocks/skeleton";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
@@ -26,6 +27,8 @@ export const WorkspaceDashboardRoot = observer(function WorkspaceDashboardRoot({
   const store = useWorkspaceDashboard();
   const { joinedProjectIds, getPartialProjectById } = useProject();
   const [loadFailed, setLoadFailed] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const layout = store.layoutMap[workspaceSlug];
   const widgets = store.widgetsMap[workspaceSlug];
 
@@ -58,8 +61,14 @@ export const WorkspaceDashboardRoot = observer(function WorkspaceDashboardRoot({
     }
   };
 
-  const reset = () => {
-    if (window.confirm(t("workspace_dashboard.reset_confirm"))) void run(() => store.resetLayout(workspaceSlug));
+  const reset = async () => {
+    setResetting(true);
+    try {
+      await run(() => store.resetLayout(workspaceSlug));
+    } finally {
+      setResetting(false);
+      setConfirmReset(false);
+    }
   };
 
   if (loadFailed) {
@@ -104,9 +113,22 @@ export const WorkspaceDashboardRoot = observer(function WorkspaceDashboardRoot({
               size="md"
               stretch="auto"
               label={t("workspace_dashboard.reset_layout")}
-              onClick={reset}
+              onClick={() => setConfirmReset(true)}
             />
           )}
+          <ConfirmDialog
+            isOpen={confirmReset}
+            handleClose={() => setConfirmReset(false)}
+            handleSubmit={reset}
+            isSubmitting={resetting}
+            variant="warning"
+            title={t("workspace_dashboard.reset_layout")}
+            content={t("workspace_dashboard.reset_confirm")}
+            primaryButtonText={{
+              default: t("workspace_dashboard.reset_layout"),
+              loading: t("workspace_dashboard.reset_layout"),
+            }}
+          />
           <Menu>
             <MenuTrigger
               render={

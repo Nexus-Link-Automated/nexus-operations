@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Kaydedilen süre",
-        "description": "Haftalık kaydedilen süre. Kendi sürenizi ve yönettiğiniz projelerdeki herkesin süresini görürsünüz."
+        "description": "Projelerinizdeki herkesin, görebildiğiniz iş öğelerine haftalık kaydettiği süre."
       },
       "customer_health": {
         "title": "Müşteri durumu",
@@ -90,8 +90,7 @@
       "median_age": "Medyan yaş",
       "oldest_age": "En eski",
       "total_time": "Toplam",
-      "includes_others": "Yönettiğiniz projelerde diğer kişilerin süresini de içerir.",
-      "own_only": "Yalnızca kendi süreniz.",
+      "includes_others": "Görebildiğiniz iş öğelerindeki herkesin süresi, proje zaman raporundaki gibi.",
       "customers": "Müşteriler",
       "with_open_requests": "Açık talebi olan",
       "open_requests": "Açık talepler",

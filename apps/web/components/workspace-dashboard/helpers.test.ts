@@ -14,6 +14,7 @@ import {
   formatSeconds,
   formatValue,
   formatWeek,
+  isDarkTheme,
   isEmpty,
   singleProject,
   toChartRows,
@@ -24,6 +25,14 @@ import { makeData } from "./test-utils";
 const s = (key: string | null, label: string, values: number[]) => ({ key, label, values });
 
 describe("dashboard helpers", () => {
+  it("treats Plane's dark and dark-contrast themes as dark", () => {
+    expect(isDarkTheme("dark")).toBe(true);
+    expect(isDarkTheme("dark-contrast")).toBe(true);
+    expect(isDarkTheme("light")).toBe(false);
+    expect(isDarkTheme("light-contrast")).toBe(false);
+    expect(isDarkTheme(undefined)).toBe(false);
+  });
+
   it("formats durations, rates and values", () => {
     expect(formatMinutes(0)).toBe("0m");
     expect(formatMinutes(45)).toBe("45m");

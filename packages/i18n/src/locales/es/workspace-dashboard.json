@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Tiempo registrado",
-        "description": "Tiempo registrado por semana. Ves tu propio tiempo y el de todos en los proyectos que administras."
+        "description": "Tiempo registrado por semana por todos en tus proyectos, en los elementos de trabajo que puedes ver."
       },
       "customer_health": {
         "title": "Salud de los clientes",
@@ -90,8 +90,7 @@
       "median_age": "Antigüedad mediana",
       "oldest_age": "Más antiguo",
       "total_time": "Total",
-      "includes_others": "Incluye el tiempo de otras personas en los proyectos que administras.",
-      "own_only": "Solo tu propio tiempo.",
+      "includes_others": "El tiempo de todos en los elementos de trabajo que puedes ver, como en el informe de tiempo del proyecto.",
       "customers": "Clientes",
       "with_open_requests": "Con solicitudes abiertas",
       "open_requests": "Solicitudes abiertas",

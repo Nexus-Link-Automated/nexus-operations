@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Erfasste Zeit",
-        "description": "Pro Woche erfasste Zeit. Du siehst deine eigene Zeit und die aller in Projekten, die du verwaltest."
+        "description": "Pro Woche erfasste Zeit aller Personen in deinen Projekten, bei den Arbeitselementen, die du sehen kannst."
       },
       "customer_health": {
         "title": "Kundenzustand",
@@ -90,8 +90,7 @@
       "median_age": "Mediane Alter",
       "oldest_age": "Älteste",
       "total_time": "Gesamt",
-      "includes_others": "Enthält die Zeit anderer Personen in Projekten, die du verwaltest.",
-      "own_only": "Nur deine eigene Zeit.",
+      "includes_others": "Die Zeit aller bei den Arbeitselementen, die du sehen kannst, wie im Zeitbericht des Projekts.",
       "customers": "Kunden",
       "with_open_requests": "Mit offenen Anfragen",
       "open_requests": "Offene Anfragen",

@@ -44,9 +44,8 @@ export function WidgetSummary({ data }: { data: TWorkspaceDashboardWidgetData })
       break;
     case "time_logged":
       tiles = [{ label: label("total_time"), value: formatMinutes(num(s.total_minutes) ?? 0) }];
-      note = `${label(s.includes_others ? "includes_others" : "own_only")} ${
-        s.day_field === "created_at" ? label("day_field_note") : ""
-      }`.trim();
+      // Everyone's time on the items the viewer sees, the same rule as the project time report.
+      note = `${label("includes_others")} ${s.day_field === "created_at" ? label("day_field_note") : ""}`.trim();
       break;
     case "customer_health":
       tiles = [

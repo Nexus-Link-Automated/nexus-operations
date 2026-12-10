@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "已記錄工時",
-        "description": "每週記錄的工時。你可以看到自己的工時，以及你管理的專案中所有人的工時。"
+        "description": "你的專案中所有人每週在你可見的工作項目上記錄的工時。"
       },
       "customer_health": {
         "title": "客戶健康度",
@@ -90,8 +90,7 @@
       "median_age": "帳齡中位數",
       "oldest_age": "最早",
       "total_time": "總計",
-      "includes_others": "包含你管理的專案中其他人的工時。",
-      "own_only": "僅包含你自己的工時。",
+      "includes_others": "你可見的工作項目上所有人的工時，與專案工時報告一致。",
       "customers": "客戶",
       "with_open_requests": "有未處理請求",
       "open_requests": "未處理請求",

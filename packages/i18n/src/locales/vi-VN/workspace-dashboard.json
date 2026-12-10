@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Thời gian đã ghi",
-        "description": "Thời gian đã ghi mỗi tuần. Bạn thấy thời gian của chính mình và của mọi người trong các dự án bạn quản trị."
+        "description": "Thời gian mọi người trong các dự án của bạn ghi mỗi tuần, trên các mục công việc bạn có thể xem."
       },
       "customer_health": {
         "title": "Tình trạng khách hàng",
@@ -90,8 +90,7 @@
       "median_age": "Trung vị tuổi",
       "oldest_age": "Cũ nhất",
       "total_time": "Tổng",
-      "includes_others": "Bao gồm thời gian của người khác trong các dự án bạn quản trị.",
-      "own_only": "Chỉ thời gian của riêng bạn.",
+      "includes_others": "Thời gian của mọi người trên các mục công việc bạn có thể xem, như trong báo cáo thời gian của dự án.",
       "customers": "Khách hàng",
       "with_open_requests": "Có yêu cầu đang mở",
       "open_requests": "Yêu cầu đang mở",

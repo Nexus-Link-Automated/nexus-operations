@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Timp înregistrat",
-        "description": "Timp înregistrat pe săptămână. Vezi timpul tău și al tuturor în proiectele pe care le administrezi."
+        "description": "Timp înregistrat pe săptămână de toți din proiectele tale, pe elementele de lucru pe care le poți vedea."
       },
       "customer_health": {
         "title": "Starea clienților",
@@ -90,8 +90,7 @@
       "median_age": "Vechime mediană",
       "oldest_age": "Cel mai vechi",
       "total_time": "Total",
-      "includes_others": "Include timpul altor persoane în proiectele pe care le administrezi.",
-      "own_only": "Doar timpul tău.",
+      "includes_others": "Timpul tuturor pe elementele de lucru pe care le poți vedea, ca în raportul de timp al proiectului.",
       "customers": "Clienți",
       "with_open_requests": "Cu solicitări deschise",
       "open_requests": "Solicitări deschise",

@@ -146,6 +146,28 @@ describe("WorkspaceDashboardRoot", () => {
     ]);
   });
 
+  it("asks in Plane's confirm dialog before resetting the layout", async () => {
+    const confirm = vi.spyOn(window, "confirm");
+    const service = setup([item("a", "throughput")]);
+    await waitFor(() => expect(cards()).toHaveLength(1));
+    const open = () => fireEvent.click(screen.getByRole("button", { name: "workspace_dashboard.reset_layout" }));
+
+    open();
+    const dialog = await screen.findByRole("alertdialog");
+    expect(within(dialog).getByText("workspace_dashboard.reset_confirm")).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "cancel" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(service.resetLayout).not.toHaveBeenCalled();
+
+    open();
+    const again = await screen.findByRole("alertdialog");
+    fireEvent.click(within(again).getByRole("button", { name: "workspace_dashboard.reset_layout" }));
+    await waitFor(() => expect(service.resetLayout).toHaveBeenCalledWith("acme"));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(await screen.findByText("workspace_dashboard.no_widgets")).toBeTruthy();
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
   it("moves, resizes, filters and removes a widget", async () => {
     const service = setup([item("a", "throughput"), item("b", "work_aging")]);
     await waitFor(() => expect(cards()).toHaveLength(2));
@@ -276,12 +298,12 @@ describe("WorkspaceDashboardRoot", () => {
           unit: "minutes",
           params: { group_by: "member" },
           series: [{ key: null, label: "", values: [90, 0, 45] }],
-          summary: { total_minutes: 135, includes_others: false, day_field: "created_at" },
+          summary: { total_minutes: 135, day_field: "created_at" },
         })
       ),
     });
     expect(await screen.findByText("2h 15m")).toBeTruthy();
-    expect(screen.getByText(/workspace_dashboard.summary.own_only/)).toBeTruthy();
+    expect(screen.getByText(/workspace_dashboard.summary.includes_others/)).toBeTruthy();
     const table = screen.getByRole("table");
     expect(within(table).getByText("workspace_dashboard.unknown_member")).toBeTruthy();
     expect(within(table).getByText("1h 30m")).toBeTruthy();

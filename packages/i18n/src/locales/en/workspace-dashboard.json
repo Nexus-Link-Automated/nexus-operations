@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Time logged",
-        "description": "Time logged per week. You see your own time, and everyone's in projects you administer."
+        "description": "Time logged per week by everyone in your projects, on the work items you can see."
       },
       "customer_health": {
         "title": "Customer health",
@@ -90,8 +90,7 @@
       "median_age": "Median age",
       "oldest_age": "Oldest",
       "total_time": "Total",
-      "includes_others": "Includes other people's time in projects you administer.",
-      "own_only": "Only your own time.",
+      "includes_others": "Everyone's time on the work items you can see, as in the project time report.",
       "customers": "Customers",
       "with_open_requests": "With open requests",
       "open_requests": "Open requests",

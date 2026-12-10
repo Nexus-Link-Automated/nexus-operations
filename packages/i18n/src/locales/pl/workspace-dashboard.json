@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Zarejestrowany czas",
-        "description": "Czas zarejestrowany tygodniowo. Widzisz swój czas oraz czas wszystkich w projektach, którymi zarządzasz."
+        "description": "Czas rejestrowany tygodniowo przez wszystkich w Twoich projektach, przy elementach pracy, które widzisz."
       },
       "customer_health": {
         "title": "Kondycja klientów",
@@ -90,8 +90,7 @@
       "median_age": "Mediana wieku",
       "oldest_age": "Najstarsze",
       "total_time": "Łącznie",
-      "includes_others": "Obejmuje czas innych osób w projektach, którymi zarządzasz.",
-      "own_only": "Tylko Twój własny czas.",
+      "includes_others": "Czas wszystkich przy elementach pracy, które widzisz, tak jak w raporcie czasu projektu.",
       "customers": "Klienci",
       "with_open_requests": "Z otwartymi prośbami",
       "open_requests": "Otwarte prośby",

@@ -21,7 +21,7 @@
       },
       "time_logged": {
         "title": "Geregistreerde tijd",
-        "description": "Geregistreerde tijd per week. Je ziet je eigen tijd en die van iedereen in projecten die je beheert."
+        "description": "Geregistreerde tijd per week van iedereen in je projecten, op de werkitems die je kunt zien."
       },
       "customer_health": {
         "title": "Klantgezondheid",
@@ -90,8 +90,7 @@
       "median_age": "Mediane leeftijd",
       "oldest_age": "Oudste",
       "total_time": "Totaal",
-      "includes_others": "Omvat de tijd van anderen in projecten die je beheert.",
-      "own_only": "Alleen je eigen tijd.",
+      "includes_others": "De tijd van iedereen op de werkitems die je kunt zien, zoals in het tijdrapport van het project.",
       "customers": "Klanten",
       "with_open_requests": "Met openstaande verzoeken",
       "open_requests": "Openstaande verzoeken",
