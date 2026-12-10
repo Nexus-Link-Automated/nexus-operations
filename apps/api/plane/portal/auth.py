@@ -204,6 +204,23 @@ class PortalWriteThrottle(PortalReadThrottle):
 # --------------------------------------------------------------------------- sessions
 
 
+LAST_SEEN_RESOLUTION = timedelta(minutes=1)
+
+
+def idle_limit() -> timedelta:
+    return timedelta(minutes=settings.PORTAL_SESSION_IDLE_MINUTES)
+
+
+def session_idle(session: PortalSession, now) -> bool:
+    """No request for PORTAL_SESSION_IDLE_MINUTES (on top of the PORTAL_SESSION_HOURS absolute lifetime)."""
+    return now - (session.last_seen_at or session.created_at) > idle_limit()
+
+
+def request_allowed_for_contact(contact: PortalContact) -> bool:
+    """At most PORTAL_REQUESTS_PER_CONTACT_PER_HOUR new requests per contact per hour, whatever their sessions."""
+    return _counted(f"portal:requests:contact:{contact.pk}", 3600, settings.PORTAL_REQUESTS_PER_CONTACT_PER_HOUR)
+
+
 def start_session(contact: PortalContact, request) -> tuple[PortalSession, str]:
     key = secrets.token_urlsafe(32)
     now = timezone.now()
@@ -274,8 +291,13 @@ class PortalSessionAuthentication(BaseAuthentication):
         )
         if session is None or session.contact.deleted_at is not None or not contact_may_sign_in(session.contact):
             raise AuthenticationFailed("Not signed in.")
+        if session_idle(session, now):
+            # Unused for too long: ended for good, not just refused this time.
+            PortalSession.objects.filter(pk=session.pk).delete()
+            raise AuthenticationFailed("Not signed in.")
         self.enforce_csrf(request, session)
-        if session.last_seen_at is None or now - session.last_seen_at > timedelta(minutes=1):
+        # Written at most once a minute, so the idle sign-out can come up to a minute early.
+        if session.last_seen_at is None or now - session.last_seen_at > LAST_SEEN_RESOLUTION:
             PortalSession.objects.filter(pk=session.pk).update(last_seen_at=now)
         return PortalPrincipal(contact=session.contact, portal=portal), session
 

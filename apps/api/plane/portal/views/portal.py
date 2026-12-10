@@ -31,6 +31,7 @@ from plane.portal.auth import (
     link_allowed_for_email,
     portal_for_key,
     redeem_login_token,
+    request_allowed_for_contact,
     set_session_cookie,
     start_session,
 )
@@ -231,6 +232,15 @@ class PortalRequestListEndpoint(PortalBaseView):
             return Response(
                 {"error": f"The description is text of at most {MAX_TEXT} characters.", "code": "INVALID_DESCRIPTION"},
                 status=400,
+            )
+        if not request_allowed_for_contact(self.contact):
+            return Response(
+                {
+                    "error": "You've added as many requests as you can for now. Try again in an hour, or add to an "
+                    "open request.",
+                    "code": "REQUEST_LIMIT",
+                },
+                status=status.HTTP_429_TOO_MANY_REQUESTS,
             )
         created = create_request(self.contact, self.portal, title.strip(), description)
         return Response(

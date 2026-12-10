@@ -504,6 +504,10 @@ CELERY_IMPORTS = (
 # client may ask for in PORTAL_LINK_WINDOW_MINUTES, and the shortest gap between two update emails to one contact.
 PORTAL_LINK_TTL_MINUTES = int(os.environ.get("PORTAL_LINK_TTL_MINUTES", "15"))
 PORTAL_SESSION_HOURS = int(os.environ.get("PORTAL_SESSION_HOURS", "12"))
+# A session unused this long ends, whatever is left of PORTAL_SESSION_HOURS.
+PORTAL_SESSION_IDLE_MINUTES = int(os.environ.get("PORTAL_SESSION_IDLE_MINUTES", "120"))
+# New requests one contact may add per hour (across all their sessions).
+PORTAL_REQUESTS_PER_CONTACT_PER_HOUR = int(os.environ.get("PORTAL_REQUESTS_PER_CONTACT_PER_HOUR", "30"))
 PORTAL_LINK_WINDOW_MINUTES = int(os.environ.get("PORTAL_LINK_WINDOW_MINUTES", "15"))
 PORTAL_LINK_LIMIT_PER_EMAIL = int(os.environ.get("PORTAL_LINK_LIMIT_PER_EMAIL", "3"))
 PORTAL_LINK_LIMIT_PER_IP = int(os.environ.get("PORTAL_LINK_LIMIT_PER_IP", "20"))

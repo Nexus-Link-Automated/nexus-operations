@@ -6,6 +6,7 @@
 the same work for any address, limits are per contact and per address, emails survive odd titles and quote only
 what is still shared, and the status hook never breaks the code that moved a work item."""
 
+from datetime import timedelta
 from unittest import mock
 
 import pytest
@@ -15,6 +16,7 @@ from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from plane.db.models import FileAsset, IssueActivity
+from plane.nexus.models import CustomerRequest
 from plane.portal.auth import PortalWriteThrottle, digest, issue_login_token
 from plane.portal.hooks import queue_status_checks
 from plane.portal.models import (
@@ -27,7 +29,13 @@ from plane.portal.models import (
     PortalSettings,
 )
 from plane.portal.services import PortalError, notify_contacts, reply_to_customer
-from plane.portal.tasks import check_portal_statuses, send_login_link, send_portal_email, send_portal_notices
+from plane.portal.tasks import (
+    check_portal_statuses,
+    delete_expired_portal_logins,
+    send_login_link,
+    send_portal_email,
+    send_portal_notices,
+)
 
 from .conftest import make_comment, make_customer, make_request
 
@@ -288,3 +296,73 @@ class TestFailures:
         name = res.data["attachment"]["name"]
         assert len(name) == 200 and name.endswith(".pdf")
         assert len(PortalAttachment.objects.get(pk=res.data["attachment"]["id"]).asset.asset.name) <= 800
+
+
+@pytest.mark.contract
+class TestIdleSignOut:
+    def seen(self, minutes_ago):
+        PortalSession.objects.update(last_seen_at=timezone.now() - timedelta(minutes=minutes_ago))
+
+    def test_a_session_unused_past_the_idle_limit_ends(self, world, portal_client, settings):
+        settings.PORTAL_SESSION_IDLE_MINUTES = 120
+        client = portal_client(world["ada"])
+        self.seen(121)
+        assert client.get("me/").status_code == 401
+        # Ended for good: the row is gone, so coming back later doesn't revive it.
+        assert not PortalSession.objects.exists()
+
+    def test_a_session_used_within_the_limit_lives_on_and_its_clock_restarts(self, world, portal_client, settings):
+        settings.PORTAL_SESSION_IDLE_MINUTES = 120
+        client = portal_client(world["ada"])
+        self.seen(119)
+        assert client.get("me/").status_code == 200
+        assert timezone.now() - PortalSession.objects.get().last_seen_at < timedelta(minutes=1)
+        self.seen(119)
+        assert client.get("requests/").status_code == 200
+
+    def test_last_seen_is_written_at_most_once_a_minute(self, world, portal_client):
+        client = portal_client(world["ada"])
+        self.seen(0.5)
+        before = PortalSession.objects.get().last_seen_at
+        with CaptureQueriesContext(connection) as queries:
+            assert client.get("me/").status_code == 200
+        assert not [q for q in queries if q["sql"].startswith('UPDATE "portal_sessions"')]
+        assert PortalSession.objects.get().last_seen_at == before
+        self.seen(2)
+        assert client.get("me/").status_code == 200
+        assert timezone.now() - PortalSession.objects.get().last_seen_at < timedelta(minutes=1)
+
+    def test_the_absolute_lifetime_still_applies(self, world, portal_client):
+        client = portal_client(world["ada"])
+        PortalSession.objects.update(expires_at=timezone.now() - timedelta(seconds=1), last_seen_at=timezone.now())
+        assert client.get("me/").status_code == 401
+
+    def test_cleanup_removes_idle_sessions(self, world, portal_client, settings):
+        settings.PORTAL_SESSION_IDLE_MINUTES = 120
+        portal_client(world["ada"])
+        busy = portal_client(world["gus"])
+        PortalSession.objects.filter(contact=world["ada"]).update(last_seen_at=timezone.now() - timedelta(minutes=121))
+        delete_expired_portal_logins()
+        assert list(PortalSession.objects.values_list("contact_id", flat=True)) == [world["gus"].pk]
+        assert busy.get("me/").status_code == 200
+
+
+@pytest.mark.contract
+class TestRequestCap:
+    def test_new_requests_per_contact_are_capped_across_sessions(self, world, portal_client, settings):
+        settings.PORTAL_REQUESTS_PER_CONTACT_PER_HOUR = 2
+        first, second = portal_client(world["ada"]), portal_client(world["ada"])
+        assert first.post("requests/", {"title": "One"}).status_code == 201
+        assert second.post("requests/", {"title": "Two"}).status_code == 201
+        for client in (first, second):
+            res = client.post("requests/", {"title": "Three"})
+            assert res.status_code == 429 and res.data["code"] == "REQUEST_LIMIT"
+        assert not CustomerRequest.objects.filter(name="Three").exists()
+        # Other contacts have their own.
+        assert portal_client(world["gus"]).post("requests/", {"title": "Gus"}).status_code == 201
+
+    def test_invalid_requests_do_not_use_up_the_cap(self, world, portal_client, settings):
+        settings.PORTAL_REQUESTS_PER_CONTACT_PER_HOUR = 1
+        client = portal_client(world["ada"])
+        assert client.post("requests/", {"title": ""}).status_code == 400
+        assert client.post("requests/", {"title": "Real"}).status_code == 201

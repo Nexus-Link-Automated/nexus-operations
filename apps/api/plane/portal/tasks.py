@@ -17,7 +17,7 @@ from celery.exceptions import Retry
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives, get_connection
 from django.db import transaction
-from django.db.models import Max
+from django.db.models import Max, Q
 from django.template.loader import render_to_string
 from django.utils import timezone
 
@@ -242,7 +242,9 @@ def check_portal_statuses(issue_ids):
 @shared_task
 def delete_expired_portal_logins():
     now = timezone.now()
-    PortalSession.objects.filter(expires_at__lte=now).delete()
+    from plane.portal.auth import idle_limit
+
+    PortalSession.objects.filter(Q(expires_at__lte=now) | Q(last_seen_at__lte=now - idle_limit())).delete()
     PortalLoginToken.objects.filter(expires_at__lte=now - timedelta(days=1)).delete()
     # Sent notices are only kept to space out emails.
     PortalNotice.objects.filter(sent_at__lte=now - timedelta(days=7)).delete()
