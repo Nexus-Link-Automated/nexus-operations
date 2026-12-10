@@ -502,6 +502,18 @@ class ClaudeSession implements AdapterSession {
           (numberValue(usage.cache_creation_input_tokens) ?? 0) +
           (numberValue(usage.output_tokens) ?? 0);
         const size = numberValue(modelUsage.contextWindow) ?? 1_000_000;
+        // `input_tokens` leaves out the cache; the CRM's count includes it.
+        const cachedRead = numberValue(usage.cache_read_input_tokens) ?? 0;
+        const cachedWrite = numberValue(usage.cache_creation_input_tokens) ?? 0;
+        turn.usage.add(
+          {
+            inputTokens: (numberValue(usage.input_tokens) ?? 0) + cachedRead + cachedWrite,
+            outputTokens: numberValue(usage.output_tokens) ?? 0,
+            cachedReadTokens: cachedRead,
+            cachedWriteTokens: cachedWrite,
+          },
+          host.model()
+        );
         await host.emit({
           sessionUpdate: "usage_update",
           used,

@@ -25,7 +25,7 @@
       "expected": "claude/valid/turn.out.jsonl",
       "exitCode": 0,
       "inputSha256": "dd80dd56474653f44571ee6ef4781a9310295142c47e0485b61595ad807494c1",
-      "expectedSha256": "b9670ca50d35a648d8f42212371d780d38cac29a26a732ccc4bdf6653b8ee3d5"
+      "expectedSha256": "cfefb6ed91d2e5f17e6b0d06785aa7ba36a82b6b92de0e28754f61025c57603c"
     },
     {
       "id": "codex/valid/initialize",
@@ -47,7 +47,7 @@
       "expected": "codex/valid/turn.out.jsonl",
       "exitCode": 0,
       "inputSha256": "47a825f0b3405bbfc28ae4e6611f3de263e6391edfee2d3297332f13541d5e11",
-      "expectedSha256": "9c1161fbb802087ecda32e2eae6e67baa376c2db017ab113b87dd6fb543bb93c"
+      "expectedSha256": "c179c4cc324559bbb692376e969f8d26a54998d5f8600afa7720f92f6910850d"
     },
     {
       "id": "gemini/valid/initialize",
@@ -69,7 +69,7 @@
       "expected": "gemini/valid/turn.out.jsonl",
       "exitCode": 0,
       "inputSha256": "341c5fac0293dc5a3e3cae94fcbb325f0f4695d62fa578aada0c6ca92f434c84",
-      "expectedSha256": "ee8c5634812fa1389c8cacfa9b749b462f7d0d8d5dd298e0db9ffbea92fc26dc"
+      "expectedSha256": "751ddc2676b6f88e5d1250f9274fe5dfb0a2ec6f78e1bdf1359d0edbda6cd094"
     },
     {
       "id": "deepseek/valid/initialize",
@@ -91,7 +91,7 @@
       "expected": "deepseek/valid/tool-loop.out.jsonl",
       "exitCode": 0,
       "inputSha256": "278cc83b1be823a3521323a996a68cf063e32caf8dd953480e597656e1884efa",
-      "expectedSha256": "3d33b12069885b45e79b6ad3d209c241cc1bf4fc7fd6bf5e3fb1cb9bb6b25a23"
+      "expectedSha256": "38a1ea314b25f51a5fb38c126286e92c677870c96ca0d16787a78624fb2e3b90"
     },
     {
       "id": "echo/malformed/batch",

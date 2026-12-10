@@ -27,6 +27,8 @@ export interface ScenarioOptions {
   readonly mcpServers?: McpServer[];
   /** A model id the agent offers, to switch to with `session/set_config_option`. */
   readonly otherModel?: string;
+  /** What the plain prompt's response reports in `_meta["plane/usage"]` (the provider's recorded shape). */
+  readonly usage?: Record<string, unknown>;
 }
 
 /**
@@ -57,7 +59,9 @@ export async function runWireScenario(client: TestClient, options: ScenarioOptio
 
   // Streamed reply: several chunks, one messageId per message.
   let mark = client.updates.length;
-  expect((await prompt(options.prompts.plain.text)).stopReason).toBe("end_turn");
+  const plain = await prompt(options.prompts.plain.text);
+  expect(plain.stopReason).toBe("end_turn");
+  if (options.usage) expect(plain._meta?.["plane/usage"]).toEqual(options.usage);
   const chunks = updatesOfKind(since(mark), "agent_message_chunk");
   expect(chunks.length).toBeGreaterThan(0);
   expect(textOf(since(mark), "agent_message_chunk")).toBe(options.prompts.plain.reply);

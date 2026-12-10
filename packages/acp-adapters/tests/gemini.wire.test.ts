@@ -66,6 +66,8 @@ describe("plane-acp-gemini over stdio (fake gemini --acp)", () => {
       mcpServers: [planeMcp],
       prompts: { plain: { text: "hello", reply: "Hi there" }, gated: "run", read: "read", wait: "wait" },
       otherModel: "gemini-2.5-pro",
+      // From Gemini CLI's draft ACP `usage`: thoughts are billed as output.
+      usage: { model: "gemini-test", inputTokens: 10, outputTokens: 7, cachedReadTokens: 4, cachedWriteTokens: 0 },
     });
     expect(client.stderr()).toBe("");
 

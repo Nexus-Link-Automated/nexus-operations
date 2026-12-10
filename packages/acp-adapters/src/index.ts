@@ -17,6 +17,8 @@ export type {
   TurnContext,
 } from "./core/agent.ts";
 export { runStdioAgent, sequencedStream } from "./core/stdio.ts";
+export { TurnUsage, USAGE_META_KEY, addUsage, readTurnUsage } from "./core/usage.ts";
+export type { TurnUsageReport, UsageCounts } from "./core/usage.ts";
 export {
   DEFAULT_PERMISSION_MODE,
   INITIAL_MODE_ENV,

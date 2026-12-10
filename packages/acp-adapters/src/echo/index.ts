@@ -34,7 +34,7 @@ const CATEGORIES: readonly ToolCategory[] = [
  * - `/tool <category> [title]` announces a tool call, runs it through the permission gate and
  *   reports `allowed` or `denied`.
  * - `/sleep <ms>` waits (cancellable), then echoes.
- * - `/plan`, `/usage` emit a plan or a usage update.
+ * - `/plan`, `/usage` emit a plan or a usage update; `/usage` also reports the turn's tokens.
  * - `/fail` throws, to exercise error responses.
  */
 export const echoAdapter: AgentAdapter = {
@@ -75,6 +75,7 @@ class EchoSession implements AdapterSession {
     }
     if (command === "/usage") {
       await host.emit({ sessionUpdate: "usage_update", used: 42, size: 1000 });
+      turn.usage.add({ inputTokens: 30, outputTokens: 12, cachedReadTokens: 10 });
       return "end_turn";
     }
     if (command === "/tool") {

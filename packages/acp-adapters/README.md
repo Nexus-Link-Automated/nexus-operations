@@ -36,6 +36,14 @@ ChatGPT and Google sign-ins (see [Sign-in helper](#sign-in-helper-plane-agent-lo
   even inside quotes) or changes spanning several files. `_meta["plane/memoryScope"]` on the option
   carries the scope (`command`, `file`, `path`, `host`, `request` or `tool`); the web app has translated
   labels for `command`, `file` and `tool` and shows its generic "always" label for the others.
+- **Usage**: the `session/prompt` response carries what the turn used in `_meta["plane/usage"]`:
+  `{model, inputTokens, outputTokens, cachedReadTokens, cachedWriteTokens}` (`readTurnUsage` reads it, and also
+  the draft ACP `usage` some agents send). `inputTokens` counts all input, cached included; `outputTokens`
+  includes reasoning. Claude takes it from the SDK's `result` usage, Codex from `thread/tokenUsage/updated`
+  (`last`, per model call), Gemini from Gemini CLI's own `usage`, DeepSeek from the streamed `usage`. A turn
+  whose provider reported nothing has no such key. The coding machine sends it with a job's result and the
+  bridge with a reply (or, on the agents page, to `/api/internal/agent-usage/`), for the CRM's usage records
+  and monthly caps (`plane.usage`). `usage_update` is unchanged: it is the context window, not the turn.
 - **Cancellation**: `session/cancel` is the business stop, and the prompt answers `stopReason: "cancelled"`.
   `$/cancel_request` on the prompt request is transport-level, and the prompt answers JSON-RPC `-32800`.
 

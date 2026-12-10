@@ -83,6 +83,14 @@ describe("plane-acp-claude over ndjson (mocked query())", () => {
       ],
       prompts: { plain: { text: "hello", reply: "Hi there" }, gated: "run", read: "read", wait: "wait" },
       otherModel: "claude-sonnet-5-5",
+      // The SDK's `result` usage; its input count leaves out the cache, ours includes it.
+      usage: {
+        model: "claude-opus-5-5",
+        inputTokens: 100,
+        outputTokens: 20,
+        cachedReadTokens: 0,
+        cachedWriteTokens: 0,
+      },
     });
 
     const [first, second] = fake.calls;

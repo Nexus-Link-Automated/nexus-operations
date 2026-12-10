@@ -283,8 +283,19 @@ describe("plane-acp-codex over stdio (fake app-server)", () => {
     expect(configOptions?.[0]).toMatchObject({ currentValue: "gpt-test" });
     expect((configOptions?.[0] as any)?.options.map((option: any) => option.value)).toEqual(["gpt-test", "gpt-mini"]);
 
-    await client.agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text: "hello" }] });
+    const hello = await client.agent.request("session/prompt", {
+      sessionId,
+      prompt: [{ type: "text", text: "hello" }],
+    });
     expect(textOf(client.updates, "agent_thought_chunk")).toBe("Thinking.");
+    // The turn's tokens, from `thread/tokenUsage/updated` `last` (cached input is inside Codex's input count).
+    expect(hello._meta?.["plane/usage"]).toEqual({
+      model: "gpt-test",
+      inputTokens: 100,
+      outputTokens: 20,
+      cachedReadTokens: 0,
+      cachedWriteTokens: 0,
+    });
     expect(updatesOfKind(client.updates, "usage_update")[0]).toMatchObject({ used: 120, size: 400000 });
 
     client.answers.push("reject_once");

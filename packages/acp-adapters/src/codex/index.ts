@@ -154,6 +154,8 @@ interface TurnState {
   lastError: string | undefined;
   /** Codex reported this turn's end, as opposed to the adapter giving up on it. */
   completedByCodex: boolean;
+  /** The thread's token total in the last usage notification of this turn, to skip a repeat. */
+  lastUsageTotal: number | undefined;
   /** A person is deciding on an approval; Codex says nothing until they answer. */
   awaitingApproval: boolean;
   /** When the last approval was answered: Codex's silence before that does not count as a stall. */
@@ -330,6 +332,7 @@ class CodexSession implements AdapterSession {
       fileChangePaths: new Map(),
       lastError: undefined,
       completedByCodex: false,
+      lastUsageTotal: undefined,
       awaitingApproval: false,
       approvalAnsweredAt: 0,
       approvalSignal: AbortSignal.any([context.signal, ended.signal]),
@@ -512,7 +515,24 @@ class CodexSession implements AdapterSession {
       case "thread/tokenUsage/updated": {
         const usage = objectValue(params.tokenUsage);
         const size = numberValue(usage.modelContextWindow);
-        const used = numberValue(objectValue(usage.last).totalTokens);
+        const last = objectValue(usage.last);
+        const used = numberValue(last.totalTokens);
+        // One notification per model call, `last` being that call. The same thread total twice in a turn is
+        // a repeat, not another call.
+        const total = numberValue(objectValue(usage.total).totalTokens);
+        if (total === undefined || total !== state.lastUsageTotal) {
+          state.lastUsageTotal = total;
+          state.context.usage.add(
+            {
+              // Codex counts cached input inside `inputTokens`, and reasoning inside `outputTokens`.
+              inputTokens: numberValue(last.inputTokens),
+              outputTokens: numberValue(last.outputTokens),
+              cachedReadTokens: numberValue(last.cachedInputTokens),
+              cachedWriteTokens: numberValue(last.cacheWriteInputTokens),
+            },
+            host.model()
+          );
+        }
         if (size && used !== undefined) await host.emit({ sessionUpdate: "usage_update", used, size });
         return;
       }
