@@ -293,7 +293,8 @@
       "work_item_required": "Elemento de trabajo (clave como APP-12)",
       "work_item_optional": "Elemento de trabajo (opcional)",
       "confirm": "Ejecutar",
-      "test": "Probar (simulación)"
+      "test": "Probar (simulación)",
+      "test_title": "Probar {name}"
     },
     "delete_dialog": {
       "title": "¿Eliminar {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Indica un número entero de {min} a {max}.",
       "fix_errors": "Corrige los campos resaltados.",
       "yes": "Sí",
-      "no": "No"
+      "no": "No",
+      "owner_note": "Al guardar los cambios pasarás a ser el propietario de esta regla; sus trabajos de código se ejecutarán en tus máquinas."
     },
     "triggers": {
       "work_item_created": "Elemento de trabajo creado",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "La regla no es válida: revisa los campos resaltados.",
-      "AGENT_SESSION_NOT_ALLOWED": "Una sesión de agente no puede agregar ni cambiar una acción de webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Una sesión de agente no puede añadir ni cambiar una acción de webhook, ni cambiar cuándo se ejecuta una regla que la tenga.",
       "RULE_RATE_LIMITED": "Esta regla ya se ejecutó tantas veces como permite su límite por hora.",
       "RULE_NOT_RUNNABLE": "No se pudo ejecutar la regla.",
       "forbidden": "No tienes permiso para hacer eso.",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "work_item_key": "Introduce una clave de elemento de trabajo como APP-12.",
-      "work_item_not_found": "No hay ningún elemento de trabajo con esa clave."
-    }
+      "work_item_not_found": "No hay ningún elemento de trabajo con esa clave.",
+      "RULE_RUN_NOT_ALLOWED": "Solo los administradores o el propietario de la regla pueden ejecutar una regla que inicia un trabajo de código o llama a un webhook. Aun así puedes probarla."
+    },
+    "runs_as": "Se ejecuta como {name}",
+    "test_button": "Probar"
   }
 }

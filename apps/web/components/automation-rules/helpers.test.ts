@@ -8,8 +8,10 @@ import { describe, expect, it } from "vitest";
 import { AutomationServiceError } from "@plane/services";
 import type { TAutomationConditionGroup } from "@plane/types";
 import {
+  actsAsOwner,
   AutomationInputError,
   automationErrorMessage,
+  canRunByHand,
   changedFields,
   conditionsFromForm,
   conditionsToForm,
@@ -19,6 +21,7 @@ import {
   oneOfKeys,
   parseConditionValue,
   parseWorkItemKey,
+  ruleActsAsOwner,
   ruleToForm,
   validateConfig,
   validateRuleForm,
@@ -140,6 +143,25 @@ describe("automation helpers", () => {
     });
   });
 
+  it("lets only owners and admins run coding-job and webhook rules by hand", () => {
+    const types = makeTypes();
+    const coding = makeRule("r1", { owner: "u-owner", actions: [{ type: "start_coding_job", config: {} }] });
+    const webhook = makeRule("r2", { owner: "u-owner", actions: [{ type: "call_webhook", config: {} }] });
+    const plain = makeRule("r3", { owner: "u-owner" });
+    const member = { canManage: false, userId: "u-member" };
+    expect(canRunByHand(coding, types, member)).toBe(false);
+    expect(canRunByHand(webhook, types, member)).toBe(false);
+    expect(canRunByHand(plain, types, member)).toBe(true);
+    expect(canRunByHand(coding, types, { canManage: false, userId: "u-owner" })).toBe(true);
+    expect(canRunByHand(webhook, types, { canManage: true, userId: "u-member" })).toBe(true);
+    expect(ruleActsAsOwner(coding, types)).toBe(true);
+    expect(ruleActsAsOwner(webhook, types)).toBe(false);
+    // An API that does not serve acts_as_owner yet: the coding job action is the one that acts as the owner.
+    const { acts_as_owner: _flag, ...older } = types.actions.find((a) => a.key === "start_coding_job")!;
+    expect(actsAsOwner(older)).toBe(true);
+    expect(actsAsOwner({ key: "notify", sensitive: false })).toBe(false);
+  });
+
   it("parses condition values by operator", () => {
     expect(parseConditionValue("in", "priority", "high, urgent ,")).toEqual(["high", "urgent"]);
     expect(parseConditionValue("is_empty", "date", "x")).toBeUndefined();
@@ -188,6 +210,12 @@ describe("automation helpers", () => {
       "automation_rules.errors.INVALID_RULE"
     );
     expect(automationErrorMessage(t, new AutomationServiceError(403, {}))).toBe("automation_rules.errors.forbidden");
+    expect(
+      automationErrorMessage(t, new AutomationServiceError(403, { code: "RULE_RUN_NOT_ALLOWED", error: "x" }))
+    ).toBe("automation_rules.errors.RULE_RUN_NOT_ALLOWED");
+    expect(
+      automationErrorMessage(t, new AutomationServiceError(403, { code: "AGENT_SESSION_NOT_ALLOWED", error: "x" }))
+    ).toBe("automation_rules.errors.AGENT_SESSION_NOT_ALLOWED");
     expect(automationErrorMessage(t, new Error("x"))).toBe("automation_rules.errors.generic");
     // What the user typed to pick a work item: its own (translated) message.
     expect(automationErrorMessage(t, new AutomationInputError("No work item with that key."))).toBe(

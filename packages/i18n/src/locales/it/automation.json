@@ -293,7 +293,8 @@
       "work_item_required": "Elemento di lavoro (chiave come APP-12)",
       "work_item_optional": "Elemento di lavoro (facoltativo)",
       "confirm": "Esegui",
-      "test": "Prova (simulazione)"
+      "test": "Prova (simulazione)",
+      "test_title": "Prova {name}"
     },
     "delete_dialog": {
       "title": "Eliminare {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Inserisci un numero intero da {min} a {max}.",
       "fix_errors": "Correggi i campi evidenziati.",
       "yes": "Sì",
-      "no": "No"
+      "no": "No",
+      "owner_note": "Salvando le modifiche diventi il proprietario di questa regola; i suoi job di codice verranno eseguiti sulle tue macchine."
     },
     "triggers": {
       "work_item_created": "Elemento di lavoro creato",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "La regola non è valida: vedi i campi evidenziati.",
-      "AGENT_SESSION_NOT_ALLOWED": "Una sessione agente non può aggiungere o modificare un'azione webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Una sessione agente non può aggiungere o modificare un’azione webhook, né cambiare quando viene eseguita una regola che ne ha una.",
       "RULE_RATE_LIMITED": "Questa regola è già stata eseguita tante volte quante consentite dal suo limite orario.",
       "RULE_NOT_RUNNABLE": "Impossibile eseguire la regola.",
       "forbidden": "Non hai l'autorizzazione per farlo.",
       "generic": "Qualcosa è andato storto. Riprova.",
       "work_item_key": "Inserisci una chiave di elemento di lavoro come APP-12.",
-      "work_item_not_found": "Nessun elemento di lavoro con questa chiave."
-    }
+      "work_item_not_found": "Nessun elemento di lavoro con questa chiave.",
+      "RULE_RUN_NOT_ALLOWED": "Solo gli amministratori o il proprietario della regola possono eseguire una regola che avvia un job di codice o chiama un webhook. Puoi comunque provarla."
+    },
+    "runs_as": "Viene eseguita come {name}",
+    "test_button": "Prova"
   }
 }

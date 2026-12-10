@@ -293,7 +293,8 @@
       "work_item_required": "Mục công việc (khóa như APP-12)",
       "work_item_optional": "Mục công việc (tùy chọn)",
       "confirm": "Chạy",
-      "test": "Kiểm tra (chạy thử)"
+      "test": "Kiểm tra (chạy thử)",
+      "test_title": "Kiểm tra {name}"
     },
     "delete_dialog": {
       "title": "Xóa {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Nhập số nguyên từ {min} đến {max}.",
       "fix_errors": "Hãy sửa các trường được đánh dấu.",
       "yes": "Có",
-      "no": "Không"
+      "no": "Không",
+      "owner_note": "Lưu thay đổi sẽ khiến bạn trở thành chủ sở hữu quy tắc này; các tác vụ lập trình của nó sẽ chạy trên máy của bạn."
     },
     "triggers": {
       "work_item_created": "Mục công việc được tạo",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Quy tắc không hợp lệ: xem các trường được đánh dấu.",
-      "AGENT_SESSION_NOT_ALLOWED": "Phiên tác tử không thể thêm hoặc thay đổi hành động webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Phiên tác tử không thể thêm hoặc thay đổi hành động webhook, hay thay đổi thời điểm chạy của quy tắc có hành động đó.",
       "RULE_RATE_LIMITED": "Quy tắc này đã chạy đủ số lần mà giới hạn theo giờ cho phép.",
       "RULE_NOT_RUNNABLE": "Không thể chạy quy tắc.",
       "forbidden": "Bạn không có quyền thực hiện việc đó.",
       "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
       "work_item_key": "Nhập khóa mục công việc, ví dụ APP-12.",
-      "work_item_not_found": "Không có mục công việc nào với khóa đó."
-    }
+      "work_item_not_found": "Không có mục công việc nào với khóa đó.",
+      "RULE_RUN_NOT_ALLOWED": "Chỉ quản trị viên hoặc chủ sở hữu quy tắc mới có thể chạy quy tắc khởi động tác vụ lập trình hoặc gọi webhook. Bạn vẫn có thể kiểm tra nó."
+    },
+    "runs_as": "Chạy với tư cách {name}",
+    "test_button": "Kiểm tra"
   }
 }

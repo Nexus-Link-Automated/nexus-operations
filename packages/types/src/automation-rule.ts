@@ -201,6 +201,8 @@ export type TAutomationActionTypeInfo = {
   needs_work_item: boolean;
   provides_work_item: boolean;
   sensitive: boolean;
+  /** Acts with the rule owner's rights (a coding job runs on the owner's machines). Not served by every API version. */
+  acts_as_owner?: boolean;
 };
 
 export type TAutomationFieldType = "id" | "enum" | "priority" | "text" | "ids" | "date" | "bool";
@@ -224,4 +226,5 @@ export type TAutomationErrorCode =
   | "INVALID_RULE"
   | "AGENT_SESSION_NOT_ALLOWED"
   | "RULE_RATE_LIMITED"
-  | "RULE_NOT_RUNNABLE";
+  | "RULE_NOT_RUNNABLE"
+  | "RULE_RUN_NOT_ALLOWED";

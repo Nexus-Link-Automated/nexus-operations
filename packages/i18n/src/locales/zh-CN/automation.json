@@ -293,7 +293,8 @@
       "work_item_required": "工作项（如 APP-12 的键）",
       "work_item_optional": "工作项（可选）",
       "confirm": "运行",
-      "test": "测试（试运行）"
+      "test": "测试（试运行）",
+      "test_title": "测试 {name}"
     },
     "delete_dialog": {
       "title": "删除 {name}？",
@@ -348,7 +349,8 @@
       "out_of_range": "请输入 {min} 到 {max} 之间的整数。",
       "fix_errors": "请修正标出的字段。",
       "yes": "是",
-      "no": "否"
+      "no": "否",
+      "owner_note": "保存更改后你将成为此规则的所有者；它的编码任务将在你的机器上运行。"
     },
     "triggers": {
       "work_item_created": "工作项已创建",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "规则无效：请查看高亮显示的字段。",
-      "AGENT_SESSION_NOT_ALLOWED": "智能体会话无法添加或更改 Webhook 操作。",
+      "AGENT_SESSION_NOT_ALLOWED": "代理会话不能添加或更改 Webhook 操作，也不能更改包含此类操作的规则的运行时机。",
       "RULE_RATE_LIMITED": "此规则的运行次数已达到每小时上限。",
       "RULE_NOT_RUNNABLE": "无法运行该规则。",
       "forbidden": "您没有执行此操作的权限。",
       "generic": "出了点问题，请重试。",
       "work_item_key": "请输入工作项键，例如 APP-12。",
-      "work_item_not_found": "没有该键对应的工作项。"
-    }
+      "work_item_not_found": "没有该键对应的工作项。",
+      "RULE_RUN_NOT_ALLOWED": "只有管理员或规则所有者可以运行会启动编码任务或调用 Webhook 的规则。你仍然可以测试它。"
+    },
+    "runs_as": "以 {name} 的身份运行",
+    "test_button": "测试"
   }
 }

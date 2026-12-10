@@ -22,6 +22,7 @@ import {
 } from "@makeplane/propel/components/dialog";
 import { InputField } from "@makeplane/propel/components/input-field";
 import { Switch } from "@makeplane/propel/components/switch";
+import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { TAutomationScope } from "@plane/services";
@@ -34,15 +35,18 @@ import { useLabel } from "@/hooks/store/use-label";
 import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
+import { useUser } from "@/hooks/store/user";
 // local imports
 import type { TPickerOptions } from "./config-form";
 import { AutomationDryRunResult } from "./dry-run-result";
 import {
   AutomationInputError,
   automationErrorMessage,
+  canRunByHand,
   isUuid,
   labelOr,
   parseWorkItemKey,
+  ruleActsAsOwner,
   RUN_STATUS_VARIANT,
 } from "./helpers";
 import { AutomationRuleBuilder } from "./rule-builder";
@@ -81,6 +85,10 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
   const scope: TAutomationScope = useMemo(() => ({ workspaceSlug, projectId }), [workspaceSlug, projectId]);
   const { getRules, fetchRules, getTypes, fetchTypes, setEnabled, deleteRule, runRule, testRule } = useAutomationRule();
   const { canView, canManage } = useAutomationAccess(workspaceSlug, projectId);
+  const { data: currentUser } = useUser();
+  // A rule that starts a coding job or calls a webhook runs by hand only for its owner and admins (the API refuses
+  // others with RULE_RUN_NOT_ALLOWED); everyone who sees it can still dry-run it.
+  const mayRun = (rule: TAutomationRule) => canRunByHand(rule, types, { canManage, userId: currentUser?.id });
   const [loadError, setLoadError] = useState<string | undefined>();
   const [open, setOpen] = useState<TOpen>(null);
   const [runItem, setRunItem] = useState("");
@@ -273,6 +281,9 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
               <span className="truncate text-body-sm-medium text-primary">{rule.name}</span>
               <span className="text-body-xs-regular text-tertiary">
                 {triggerLabel(rule)} · {t("automation_rules.action_count", { count: rule.actions.length })}
+                {ruleActsAsOwner(rule, types) &&
+                  rule.owner_name &&
+                  ` · ${t("automation_rules.runs_as", { name: rule.owner_name })}`}
                 {rule.rate_limited_count > 0 &&
                   ` · ${t("automation_rules.rate_limited", { count: rule.rate_limited_count })}`}
               </span>
@@ -292,13 +303,25 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                 label={t("automation_rules.history_button")}
                 onClick={() => openDialog({ kind: "history", rule })}
               />
-              <Button
-                variant="secondary"
-                size="sm"
-                stretch="auto"
-                label={t("automation_rules.run_button")}
-                onClick={() => openDialog({ kind: "run", rule })}
-              />
+              {mayRun(rule) ? (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  stretch="auto"
+                  label={t("automation_rules.run_button")}
+                  onClick={() => openDialog({ kind: "run", rule })}
+                />
+              ) : (
+                <Tooltip label={t("automation_rules.errors.RULE_RUN_NOT_ALLOWED")}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    stretch="auto"
+                    label={t("automation_rules.test_button")}
+                    onClick={() => openDialog({ kind: "run", rule })}
+                  />
+                </Tooltip>
+              )}
               {canManage && (
                 <>
                   <Button
@@ -336,6 +359,7 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
           types={types}
           options={options}
           {...(open.rule ? { rule: open.rule } : {})}
+          {...(currentUser?.id ? { currentUserId: currentUser.id } : {})}
           resolveWorkItem={resolveWorkItem}
           onClose={() => setOpen(null)}
         />
@@ -356,9 +380,11 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                 <DialogHeading>
                   <DialogTitle>
                     {t(
-                      open.kind === "run"
-                        ? "automation_rules.run_dialog.title"
-                        : "automation_rules.delete_dialog.title",
+                      open.kind === "delete"
+                        ? "automation_rules.delete_dialog.title"
+                        : mayRun(open.rule)
+                          ? "automation_rules.run_dialog.title"
+                          : "automation_rules.run_dialog.test_title",
                       {
                         name: open.rule.name,
                       }
@@ -390,6 +416,11 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                     disabled={busy}
                     onChange={(event) => setRunItem(event.target.value)}
                   />
+                  {!mayRun(open.rule) && (
+                    <p data-testid="run-not-allowed" className="mt-2 text-body-xs-regular text-tertiary">
+                      {t("automation_rules.errors.RULE_RUN_NOT_ALLOWED")}
+                    </p>
+                  )}
                   {dryRun && (
                     <div className="mt-3">
                       <AutomationDryRunResult result={dryRun} />
@@ -417,17 +448,21 @@ export const AutomationRulesSection = observer(function AutomationRulesSection({
                   onClick={() => void confirmTest(open.rule)}
                 />
               )}
-              <Button
-                variant={open.kind === "run" ? "primary" : "danger"}
-                size="md"
-                stretch="auto"
-                loading={busy}
-                disabled={busy || (open.kind === "run" && needsWorkItem(open.rule, types) && !runItem.trim())}
-                label={t(
-                  open.kind === "run" ? "automation_rules.run_dialog.confirm" : "automation_rules.delete_dialog.confirm"
-                )}
-                onClick={() => void (open.kind === "run" ? confirmRun(open.rule) : confirmDelete(open.rule))}
-              />
+              {(open.kind === "delete" || mayRun(open.rule)) && (
+                <Button
+                  variant={open.kind === "run" ? "primary" : "danger"}
+                  size="md"
+                  stretch="auto"
+                  loading={busy}
+                  disabled={busy || (open.kind === "run" && needsWorkItem(open.rule, types) && !runItem.trim())}
+                  label={t(
+                    open.kind === "run"
+                      ? "automation_rules.run_dialog.confirm"
+                      : "automation_rules.delete_dialog.confirm"
+                  )}
+                  onClick={() => void (open.kind === "run" ? confirmRun(open.rule) : confirmDelete(open.rule))}
+                />
+              )}
             </DialogActions>
           </DialogContent>
         </Dialog>

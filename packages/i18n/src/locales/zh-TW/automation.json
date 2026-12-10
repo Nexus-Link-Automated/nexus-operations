@@ -293,7 +293,8 @@
       "work_item_required": "工作項目（如 APP-12 的鍵）",
       "work_item_optional": "工作項目（選填）",
       "confirm": "執行",
-      "test": "測試（試執行）"
+      "test": "測試（試執行）",
+      "test_title": "測試 {name}"
     },
     "delete_dialog": {
       "title": "刪除 {name}？",
@@ -348,7 +349,8 @@
       "out_of_range": "請輸入 {min} 到 {max} 之間的整數。",
       "fix_errors": "請修正標示的欄位。",
       "yes": "是",
-      "no": "否"
+      "no": "否",
+      "owner_note": "儲存變更後你將成為此規則的擁有者；它的程式設計工作將在你的機器上執行。"
     },
     "triggers": {
       "work_item_created": "工作項目已建立",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "規則無效：請查看醒目標示的欄位。",
-      "AGENT_SESSION_NOT_ALLOWED": "代理程式工作階段無法新增或變更 Webhook 動作。",
+      "AGENT_SESSION_NOT_ALLOWED": "代理工作階段不能新增或變更 Webhook 動作，也不能變更含有此類動作的規則的執行時機。",
       "RULE_RATE_LIMITED": "此規則的執行次數已達每小時上限。",
       "RULE_NOT_RUNNABLE": "無法執行該規則。",
       "forbidden": "您沒有執行此動作的權限。",
       "generic": "發生錯誤，請再試一次。",
       "work_item_key": "請輸入工作項目鍵，例如 APP-12。",
-      "work_item_not_found": "沒有該鍵對應的工作項目。"
-    }
+      "work_item_not_found": "沒有該鍵對應的工作項目。",
+      "RULE_RUN_NOT_ALLOWED": "只有管理員或規則擁有者可以執行會啟動程式設計工作或呼叫 Webhook 的規則。你仍然可以測試它。"
+    },
+    "runs_as": "以 {name} 的身分執行",
+    "test_button": "測試"
   }
 }

@@ -43,6 +43,7 @@ import {
   formToWrite,
   labelOr,
   MAX_RUNS_PER_HOUR,
+  ruleActsAsOwner,
   ruleToForm,
   validateRuleForm,
 } from "./helpers";
@@ -55,6 +56,8 @@ type Props = {
   rule?: TAutomationRule;
   /** Turns what the user typed (a key such as APP-12, or an id) into a work item id; throws when there is none. */
   resolveWorkItem: (text: string) => Promise<string>;
+  /** Who is editing: a rule acting with its owner's rights becomes theirs when they change what it does. */
+  currentUserId?: string;
   onClose: () => void;
 };
 
@@ -76,6 +79,7 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
   options,
   rule,
   resolveWorkItem,
+  currentUserId,
   onClose,
 }: Props) {
   const { t } = useTranslation();
@@ -191,6 +195,11 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
             </DialogHeading>
           </DialogHeader>
           <DialogBody>
+            {rule && rule.owner !== currentUserId && ruleActsAsOwner(form, types) && (
+              <p data-testid="owner-note" className="mb-4 text-body-xs-regular text-tertiary">
+                {t("automation_rules.builder.owner_note")}
+              </p>
+            )}
             <form
               id="automation-rule-form"
               className="flex flex-col gap-6"

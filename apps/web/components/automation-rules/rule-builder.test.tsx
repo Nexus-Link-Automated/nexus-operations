@@ -188,6 +188,49 @@ describe("AutomationRuleBuilder", () => {
     expect(service.testDraft).not.toHaveBeenCalled();
   });
 
+  it("warns an admin that saving a coding-job rule makes them its owner, but not the owner", () => {
+    const rule = makeRule("r1", {
+      owner: "u-owner",
+      owner_name: "Ada",
+      actions: [{ type: "start_coding_job", config: { job_action: "fix_bug", agent: "codex" } }],
+    });
+    setup({ rule, currentUserId: "u-admin" });
+    expect(screen.getByTestId("owner-note").textContent).toBe("automation_rules.builder.owner_note");
+  });
+
+  it("does not warn the owner, nor about rules without a coding job", () => {
+    setup({
+      rule: makeRule("r1", { owner: "u-owner", actions: [{ type: "start_coding_job", config: {} }] }),
+      currentUserId: "u-owner",
+    });
+    expect(screen.queryByTestId("owner-note")).toBeNull();
+  });
+
+  it("shows the API's project-membership refusal for create_work_item at the project field", async () => {
+    const rule = makeRule("r1", {
+      trigger_type: "schedule",
+      trigger_config: { cron: "0 9 * * 1" },
+      actions: [{ type: "create_work_item", config: { project_id: "p9", name: "Weekly" } }],
+    });
+    setup(
+      { rule },
+      {
+        update: vi.fn().mockRejectedValue(
+          new AutomationServiceError(400, {
+            error: "The rule is not valid.",
+            code: "INVALID_RULE",
+            errors: { "actions[0].config.project_id": "You can only choose a project you are a member of." },
+          })
+        ),
+      }
+    );
+    fireEvent.change(nameInput(), { target: { value: "Weekly triage" } });
+    save();
+    const [action] = await screen.findAllByTestId("action-row");
+    expect(await within(action).findByText("You can only choose a project you are a member of.")).toBeTruthy();
+    expect(screen.getByRole("alert").textContent).toBe("automation_rules.errors.INVALID_RULE");
+  });
+
   it("adds and removes condition rows", () => {
     setup();
     fireEvent.click(screen.getByRole("button", { name: "automation_rules.builder.add_condition" }));

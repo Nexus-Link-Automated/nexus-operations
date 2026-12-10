@@ -142,6 +142,16 @@ describe("AutomationRuleStore", () => {
     expect(listRunsPage).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps the rule as the API returns it after an edit, owner included", async () => {
+    const before = makeRule("r1", { owner: "u-ada", owner_name: "Ada" });
+    const after = makeRule("r1", { owner: "u-bob", owner_name: "Bob", name: "Edited" });
+    const service = fake({ list: vi.fn().mockResolvedValue([before]), update: vi.fn().mockResolvedValue(after) });
+    const store = new AutomationRuleStore({ service });
+    await store.fetchRules(PROJECT);
+    await store.updateRule(PROJECT, "r1", { actions: [] });
+    expect(store.getRules(PROJECT)?.[0]).toMatchObject({ owner: "u-bob", owner_name: "Bob", name: "Edited" });
+  });
+
   it("passes dry runs through without keeping anything", async () => {
     const result = {
       would_run: true,

@@ -293,7 +293,8 @@
       "work_item_required": "Element pracy (klucz, np. APP-12)",
       "work_item_optional": "Element pracy (opcjonalnie)",
       "confirm": "Uruchom",
-      "test": "Test (próbne uruchomienie)"
+      "test": "Test (próbne uruchomienie)",
+      "test_title": "Testuj {name}"
     },
     "delete_dialog": {
       "title": "Usunąć {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Podaj liczbę całkowitą od {min} do {max}.",
       "fix_errors": "Popraw wyróżnione pola.",
       "yes": "Tak",
-      "no": "Nie"
+      "no": "Nie",
+      "owner_note": "Zapisanie zmian czyni cię właścicielem tej reguły; jej zadania programistyczne będą działać na twoich maszynach."
     },
     "triggers": {
       "work_item_created": "Utworzono element pracy",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Reguła jest nieprawidłowa: sprawdź wyróżnione pola.",
-      "AGENT_SESSION_NOT_ALLOWED": "Sesja agenta nie może dodawać ani zmieniać akcji webhooka.",
+      "AGENT_SESSION_NOT_ALLOWED": "Sesja agenta nie może dodać ani zmienić akcji webhooka ani zmienić, kiedy działa reguła, która ją ma.",
       "RULE_RATE_LIMITED": "Ta reguła została już uruchomiona tyle razy, ile pozwala limit godzinowy.",
       "RULE_NOT_RUNNABLE": "Nie udało się uruchomić reguły.",
       "forbidden": "Nie masz uprawnień, aby to zrobić.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
       "work_item_key": "Wpisz klucz elementu pracy, np. APP-12.",
-      "work_item_not_found": "Brak elementu pracy o tym kluczu."
-    }
+      "work_item_not_found": "Brak elementu pracy o tym kluczu.",
+      "RULE_RUN_NOT_ALLOWED": "Regułę, która uruchamia zadanie programistyczne lub wywołuje webhook, mogą uruchomić tylko administratorzy lub właściciel reguły. Nadal możesz ją przetestować."
+    },
+    "runs_as": "Działa jako {name}",
+    "test_button": "Testuj"
   }
 }

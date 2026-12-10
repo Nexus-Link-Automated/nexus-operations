@@ -293,7 +293,8 @@
       "work_item_required": "作業項目（APP-12 などのキー）",
       "work_item_optional": "作業項目（任意）",
       "confirm": "実行",
-      "test": "テスト（ドライラン）"
+      "test": "テスト（ドライラン）",
+      "test_title": "{name} をテスト"
     },
     "delete_dialog": {
       "title": "{name} を削除しますか？",
@@ -348,7 +349,8 @@
       "out_of_range": "{min} から {max} までの整数を入力してください。",
       "fix_errors": "強調表示された項目を修正してください。",
       "yes": "はい",
-      "no": "いいえ"
+      "no": "いいえ",
+      "owner_note": "変更を保存すると、あなたがこのルールの所有者になります。コーディングジョブはあなたのマシンで実行されます。"
     },
     "triggers": {
       "work_item_created": "作業項目が作成されたとき",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "ルールが無効です：強調表示されたフィールドを確認してください。",
-      "AGENT_SESSION_NOT_ALLOWED": "エージェントセッションでは Webhook アクションを追加または変更できません。",
+      "AGENT_SESSION_NOT_ALLOWED": "エージェントセッションは Webhook アクションの追加・変更や、それを含むルールの実行タイミングの変更はできません。",
       "RULE_RATE_LIMITED": "このルールは時間あたりの上限まで既に実行されています。",
       "RULE_NOT_RUNNABLE": "ルールを実行できませんでした。",
       "forbidden": "この操作を行う権限がありません。",
       "generic": "問題が発生しました。もう一度お試しください。",
       "work_item_key": "APP-12 などの作業項目キーを入力してください。",
-      "work_item_not_found": "そのキーの作業項目はありません。"
-    }
+      "work_item_not_found": "そのキーの作業項目はありません。",
+      "RULE_RUN_NOT_ALLOWED": "コーディングジョブを開始する、または Webhook を呼び出すルールを実行できるのは、管理者またはルールの所有者のみです。テストは引き続き可能です。"
+    },
+    "runs_as": "{name} として実行",
+    "test_button": "テスト"
   }
 }

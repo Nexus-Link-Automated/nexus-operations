@@ -293,7 +293,8 @@
       "work_item_required": "Élément de travail (clé comme APP-12)",
       "work_item_optional": "Élément de travail (facultatif)",
       "confirm": "Exécuter",
-      "test": "Tester (simulation)"
+      "test": "Tester (simulation)",
+      "test_title": "Tester {name}"
     },
     "delete_dialog": {
       "title": "Supprimer {name} ?",
@@ -348,7 +349,8 @@
       "out_of_range": "Indiquez un nombre entier de {min} à {max}.",
       "fix_errors": "Corrigez les champs signalés.",
       "yes": "Oui",
-      "no": "Non"
+      "no": "Non",
+      "owner_note": "Enregistrer des modifications fait de vous le propriétaire de cette règle ; ses tâches de code s’exécuteront sur vos machines."
     },
     "triggers": {
       "work_item_created": "Élément de travail créé",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "La règle n'est pas valide : voir les champs en surbrillance.",
-      "AGENT_SESSION_NOT_ALLOWED": "Une session d'agent ne peut pas ajouter ni modifier une action webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Une session d’agent ne peut pas ajouter ni modifier une action webhook, ni changer quand s’exécute une règle qui en a une.",
       "RULE_RATE_LIMITED": "Cette règle s'est déjà exécutée autant de fois que sa limite horaire le permet.",
       "RULE_NOT_RUNNABLE": "La règle n'a pas pu être exécutée.",
       "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
       "generic": "Une erreur s'est produite. Veuillez réessayer.",
       "work_item_key": "Saisissez une clé d'élément de travail comme APP-12.",
-      "work_item_not_found": "Aucun élément de travail avec cette clé."
-    }
+      "work_item_not_found": "Aucun élément de travail avec cette clé.",
+      "RULE_RUN_NOT_ALLOWED": "Seuls les administrateurs ou le propriétaire de la règle peuvent exécuter une règle qui lance une tâche de code ou appelle un webhook. Vous pouvez quand même la tester."
+    },
+    "runs_as": "S’exécute en tant que {name}",
+    "test_button": "Tester"
   }
 }

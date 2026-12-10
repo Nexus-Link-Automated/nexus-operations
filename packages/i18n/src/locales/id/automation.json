@@ -293,7 +293,8 @@
       "work_item_required": "Item kerja (kunci seperti APP-12)",
       "work_item_optional": "Item kerja (opsional)",
       "confirm": "Jalankan",
-      "test": "Uji (simulasi)"
+      "test": "Uji (simulasi)",
+      "test_title": "Uji {name}"
     },
     "delete_dialog": {
       "title": "Hapus {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Masukkan bilangan bulat dari {min} sampai {max}.",
       "fix_errors": "Perbaiki kolom yang ditandai.",
       "yes": "Ya",
-      "no": "Tidak"
+      "no": "Tidak",
+      "owner_note": "Menyimpan perubahan menjadikan Anda pemilik aturan ini; tugas kodenya akan berjalan di mesin Anda."
     },
     "triggers": {
       "work_item_created": "Item kerja dibuat",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Aturan tidak valid: lihat bidang yang disorot.",
-      "AGENT_SESSION_NOT_ALLOWED": "Sesi agen tidak dapat menambah atau mengubah aksi webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Sesi agen tidak dapat menambah atau mengubah aksi webhook, atau mengubah kapan aturan yang memilikinya berjalan.",
       "RULE_RATE_LIMITED": "Aturan ini sudah berjalan sebanyak yang diizinkan batas per jamnya.",
       "RULE_NOT_RUNNABLE": "Aturan tidak dapat dijalankan.",
       "forbidden": "Anda tidak memiliki izin untuk melakukan itu.",
       "generic": "Terjadi kesalahan. Silakan coba lagi.",
       "work_item_key": "Masukkan kunci item kerja seperti APP-12.",
-      "work_item_not_found": "Tidak ada item kerja dengan kunci tersebut."
-    }
+      "work_item_not_found": "Tidak ada item kerja dengan kunci tersebut.",
+      "RULE_RUN_NOT_ALLOWED": "Hanya admin atau pemilik aturan yang dapat menjalankan aturan yang memulai tugas kode atau memanggil webhook. Anda tetap dapat mengujinya."
+    },
+    "runs_as": "Berjalan sebagai {name}",
+    "test_button": "Uji"
   }
 }

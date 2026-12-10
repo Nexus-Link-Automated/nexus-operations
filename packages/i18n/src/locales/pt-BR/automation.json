@@ -293,7 +293,8 @@
       "work_item_required": "Item de trabalho (chave como APP-12)",
       "work_item_optional": "Item de trabalho (opcional)",
       "confirm": "Executar",
-      "test": "Testar (simulação)"
+      "test": "Testar (simulação)",
+      "test_title": "Testar {name}"
     },
     "delete_dialog": {
       "title": "Excluir {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Informe um número inteiro de {min} a {max}.",
       "fix_errors": "Corrija os campos destacados.",
       "yes": "Sim",
-      "no": "Não"
+      "no": "Não",
+      "owner_note": "Salvar alterações torna você o dono desta regra; as tarefas de código dela vão rodar nas suas máquinas."
     },
     "triggers": {
       "work_item_created": "Item de trabalho criado",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "A regra não é válida: veja os campos destacados.",
-      "AGENT_SESSION_NOT_ALLOWED": "Uma sessão de agente não pode adicionar ou alterar uma ação de webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "Uma sessão de agente não pode adicionar nem alterar uma ação de webhook, nem mudar quando uma regra com ela é executada.",
       "RULE_RATE_LIMITED": "Esta regra já foi executada tantas vezes quanto seu limite por hora permite.",
       "RULE_NOT_RUNNABLE": "Não foi possível executar a regra.",
       "forbidden": "Você não tem permissão para fazer isso.",
       "generic": "Algo deu errado. Tente novamente.",
       "work_item_key": "Insira uma chave de item de trabalho como APP-12.",
-      "work_item_not_found": "Nenhum item de trabalho com essa chave."
-    }
+      "work_item_not_found": "Nenhum item de trabalho com essa chave.",
+      "RULE_RUN_NOT_ALLOWED": "Somente administradores ou o dono da regra podem executar uma regra que inicia uma tarefa de código ou chama um webhook. Você ainda pode testá-la."
+    },
+    "runs_as": "Executa como {name}",
+    "test_button": "Testar"
   }
 }

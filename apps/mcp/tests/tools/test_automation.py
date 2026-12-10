@@ -152,6 +152,16 @@ def test_agent_session_refusal_reads_clearly(registered, spy):
     assert result.endswith("(AGENT_SESSION_NOT_ALLOWED)")
 
 
+def test_a_run_reserved_to_the_owner_reads_clearly(registered, spy):
+    body = {
+        "error": "Only admins or the rule's owner can run a rule that starts a coding job or calls a webhook.",
+        "code": "RULE_RUN_NOT_ALLOWED",
+    }
+    spy.returns["automations.run"] = HttpError("HTTP 403", 403, body)
+    result = call(registered, action="run", project_id="p", rule_id="r", workitem_id="w")
+    assert result == f"Error: {body['error']} (RULE_RUN_NOT_ALLOWED)"
+
+
 def test_a_server_error_is_not_swallowed(registered, spy):
     spy.returns["automations.retrieve"] = HttpError("HTTP 500", 500, {"error": "boom"})
     try:

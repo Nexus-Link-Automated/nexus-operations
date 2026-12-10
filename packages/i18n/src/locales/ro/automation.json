@@ -293,7 +293,8 @@
       "work_item_required": "Activitate (cheie precum APP-12)",
       "work_item_optional": "Activitate (opțional)",
       "confirm": "Rulează",
-      "test": "Testează (rulare de probă)"
+      "test": "Testează (rulare de probă)",
+      "test_title": "Testează {name}"
     },
     "delete_dialog": {
       "title": "Ștergi {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Introduceți un număr întreg de la {min} la {max}.",
       "fix_errors": "Corectați câmpurile evidențiate.",
       "yes": "Da",
-      "no": "Nu"
+      "no": "Nu",
+      "owner_note": "Salvarea modificărilor vă face proprietarul acestei reguli; sarcinile ei de cod vor rula pe mașinile dvs."
     },
     "triggers": {
       "work_item_created": "Activitate creată",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Regula nu este validă: vezi câmpurile evidențiate.",
-      "AGENT_SESSION_NOT_ALLOWED": "O sesiune de agent nu poate adăuga sau modifica o acțiune de webhook.",
+      "AGENT_SESSION_NOT_ALLOWED": "O sesiune de agent nu poate adăuga sau modifica o acțiune webhook și nici schimba când rulează o regulă care o are.",
       "RULE_RATE_LIMITED": "Această regulă a rulat deja de câte ori permite limita sa orară.",
       "RULE_NOT_RUNNABLE": "Regula nu a putut fi rulată.",
       "forbidden": "Nu ai permisiunea să faci asta.",
       "generic": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
       "work_item_key": "Introdu o cheie de activitate precum APP-12.",
-      "work_item_not_found": "Nu există nicio activitate cu această cheie."
-    }
+      "work_item_not_found": "Nu există nicio activitate cu această cheie.",
+      "RULE_RUN_NOT_ALLOWED": "Doar administratorii sau proprietarul regulii pot rula o regulă care pornește o sarcină de cod sau apelează un webhook. O puteți totuși testa."
+    },
+    "runs_as": "Rulează ca {name}",
+    "test_button": "Testează"
   }
 }

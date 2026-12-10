@@ -293,7 +293,8 @@
       "work_item_required": "Pracovná položka (kľúč, napr. APP-12)",
       "work_item_optional": "Pracovná položka (voliteľné)",
       "confirm": "Spustiť",
-      "test": "Test (skúšobný beh)"
+      "test": "Test (skúšobný beh)",
+      "test_title": "Test {name}"
     },
     "delete_dialog": {
       "title": "Zmazať {name}?",
@@ -348,7 +349,8 @@
       "out_of_range": "Zadajte celé číslo od {min} do {max}.",
       "fix_errors": "Opravte zvýraznené polia.",
       "yes": "Áno",
-      "no": "Nie"
+      "no": "Nie",
+      "owner_note": "Uložením zmien sa stanete vlastníkom tohto pravidla; jeho úlohy kódovania pobežia na vašich strojoch."
     },
     "triggers": {
       "work_item_created": "Pracovná položka vytvorená",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Pravidlo nie je platné: pozrite zvýraznené polia.",
-      "AGENT_SESSION_NOT_ALLOWED": "Relácia agenta nemôže pridať ani zmeniť akciu webhooku.",
+      "AGENT_SESSION_NOT_ALLOWED": "Relácia agenta nemôže pridať ani zmeniť akciu webhooku ani zmeniť, kedy sa pravidlo s ňou spúšťa.",
       "RULE_RATE_LIMITED": "Toto pravidlo sa už spustilo toľkokrát, koľko povoľuje jeho hodinový limit.",
       "RULE_NOT_RUNNABLE": "Pravidlo sa nepodarilo spustiť.",
       "forbidden": "Na túto akciu nemáte oprávnenie.",
       "generic": "Niečo sa pokazilo. Skúste to prosím znova.",
       "work_item_key": "Zadajte kľúč pracovnej položky, napr. APP-12.",
-      "work_item_not_found": "Neexistuje žiadna pracovná položka s týmto kľúčom."
-    }
+      "work_item_not_found": "Neexistuje žiadna pracovná položka s týmto kľúčom.",
+      "RULE_RUN_NOT_ALLOWED": "Pravidlo, ktoré spúšťa úlohu kódovania alebo volá webhook, môžu spustiť len správcovia alebo vlastník pravidla. Otestovať ho môžete aj tak."
+    },
+    "runs_as": "Spúšťa sa ako {name}",
+    "test_button": "Test"
   }
 }

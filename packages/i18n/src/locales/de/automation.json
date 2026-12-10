@@ -293,7 +293,8 @@
       "work_item_required": "Arbeitselement (Schlüssel wie APP-12)",
       "work_item_optional": "Arbeitselement (optional)",
       "confirm": "Ausführen",
-      "test": "Testen (Probelauf)"
+      "test": "Testen (Probelauf)",
+      "test_title": "{name} testen"
     },
     "delete_dialog": {
       "title": "{name} löschen?",
@@ -348,7 +349,8 @@
       "out_of_range": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
       "fix_errors": "Korrigieren Sie die markierten Felder.",
       "yes": "Ja",
-      "no": "Nein"
+      "no": "Nein",
+      "owner_note": "Wenn Sie Änderungen speichern, werden Sie Besitzer dieser Regel; ihre Coding-Jobs laufen dann auf Ihren Maschinen."
     },
     "triggers": {
       "work_item_created": "Arbeitselement erstellt",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Die Regel ist ungültig: siehe die markierten Felder.",
-      "AGENT_SESSION_NOT_ALLOWED": "Eine Agentensitzung kann keine Webhook-Aktion hinzufügen oder ändern.",
+      "AGENT_SESSION_NOT_ALLOWED": "Eine Agentensitzung kann keine Webhook-Aktion hinzufügen oder ändern und nicht ändern, wann eine Regel mit einer solchen läuft.",
       "RULE_RATE_LIMITED": "Diese Regel wurde bereits so oft ausgeführt, wie ihr Stundenlimit erlaubt.",
       "RULE_NOT_RUNNABLE": "Die Regel konnte nicht ausgeführt werden.",
       "forbidden": "Sie haben keine Berechtigung dafür.",
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
       "work_item_key": "Geben Sie einen Arbeitselement-Schlüssel wie APP-12 ein.",
-      "work_item_not_found": "Kein Arbeitselement mit diesem Schlüssel."
-    }
+      "work_item_not_found": "Kein Arbeitselement mit diesem Schlüssel.",
+      "RULE_RUN_NOT_ALLOWED": "Nur Admins oder der Besitzer der Regel können eine Regel ausführen, die einen Coding-Job startet oder einen Webhook aufruft. Testen können Sie sie trotzdem."
+    },
+    "runs_as": "Läuft als {name}",
+    "test_button": "Testen"
   }
 }

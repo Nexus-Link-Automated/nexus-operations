@@ -14,6 +14,7 @@ import { fakeAutomationService, makeRule, makeRun, permissionsFor } from "./test
 const mocks = vi.hoisted(() => ({
   store: undefined as unknown,
   role: "admin" as string,
+  userId: "u-me",
   setToast: vi.fn(),
   fetchIssueWithIdentifier: vi.fn(),
 }));
@@ -46,6 +47,7 @@ vi.mock("@/hooks/store/use-project-state", () => ({
   useProjectState: () => ({ getProjectStates: () => [], fetchProjectStates: vi.fn().mockResolvedValue([]) }),
 }));
 vi.mock("@/hooks/store/user", () => ({
+  useUser: () => ({ data: { id: mocks.userId } }),
   useUserPermissions: () =>
     mocks.role === "ws-admin-member"
       ? permissionsFor("member", "admin")
@@ -68,6 +70,7 @@ describe("AutomationRulesSection", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.role = "admin";
+    mocks.userId = "u-me";
   });
 
   it("shows the empty state with the way to start for an admin", async () => {
@@ -187,6 +190,76 @@ describe("AutomationRulesSection", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.history.refresh" }));
     expect(await within(dialog).findByText("automation_rules.run_status.succeeded")).toBeTruthy();
     expect(within(dialog).queryByText("automation_rules.run_status.queued")).toBeNull();
+  });
+
+  it("offers a member only a dry run of someone else's coding-job rule, and says why", async () => {
+    mocks.role = "member";
+    const coding = makeRule("r1", {
+      owner: "u-ada",
+      owner_name: "Ada",
+      actions: [{ type: "start_coding_job", config: { job_action: "fix_bug", agent: "codex" } }],
+    });
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([coding]),
+      test: vi.fn().mockResolvedValue({
+        trigger_matched: null,
+        conditions_matched: true,
+        condition_results: [],
+        actions: [],
+        would_run: true,
+      }),
+    });
+    const row = await screen.findByTestId("automation-rule");
+    // The types arrive after the rules; the row follows them.
+    await waitFor(() => expect(within(row).queryByRole("button", { name: "automation_rules.run_button" })).toBeNull());
+    expect(within(row).getByText(/automation_rules.runs_as \{"name":"Ada"\}/)).toBeTruthy();
+    fireEvent.click(within(row).getByRole("button", { name: "automation_rules.test_button" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByTestId("run-not-allowed").textContent).toBe(
+      "automation_rules.errors.RULE_RUN_NOT_ALLOWED"
+    );
+    expect(within(dialog).queryByRole("button", { name: "automation_rules.run_dialog.confirm" })).toBeNull();
+    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: "APP-1" } });
+    mocks.fetchIssueWithIdentifier.mockResolvedValue({ id: "w-1" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.run_dialog.test" }));
+    await within(dialog).findByTestId("dry-run-result");
+    expect(service.run).not.toHaveBeenCalled();
+  });
+
+  it("lets the owner run their own coding-job rule, and a member any other rule", async () => {
+    mocks.role = "member";
+    mocks.userId = "u-ada";
+    setup({
+      list: vi
+        .fn()
+        .mockResolvedValue([
+          makeRule("r1", { owner: "u-ada", actions: [{ type: "start_coding_job", config: {} }] }),
+          makeRule("r2", { owner: "u-bob" }),
+        ]),
+    });
+    const rows = await screen.findAllByTestId("automation-rule");
+    await waitFor(() => expect(screen.getAllByRole("button", { name: "automation_rules.run_button" })).toHaveLength(2));
+    expect(rows).toHaveLength(2);
+  });
+
+  it("explains a run the API refuses", async () => {
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([makeRule("r1")]),
+      run: vi.fn().mockRejectedValue(new AutomationServiceError(403, { error: "No.", code: "RULE_RUN_NOT_ALLOWED" })),
+    });
+    await screen.findByTestId("automation-rule");
+    fireEvent.click(screen.getByRole("button", { name: "automation_rules.run_button" }));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByRole("textbox"), {
+      target: { value: "0b9f6c1e-0000-4000-8000-000000000001" },
+    });
+    fireEvent.click(within(dialog).getByRole("button", { name: "automation_rules.run_dialog.confirm" }));
+    await waitFor(() =>
+      expect(mocks.setToast).toHaveBeenCalledWith(
+        expect.objectContaining({ message: "automation_rules.errors.RULE_RUN_NOT_ALLOWED" })
+      )
+    );
+    expect(service.run).toHaveBeenCalled();
   });
 
   it("shows nothing to a guest and makes no request", () => {

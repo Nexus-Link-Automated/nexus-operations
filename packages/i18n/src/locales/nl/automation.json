@@ -293,7 +293,8 @@
       "work_item_required": "Werkitem (sleutel zoals APP-12)",
       "work_item_optional": "Werkitem (optioneel)",
       "confirm": "Uitvoeren",
-      "test": "Testen (proefrun)"
+      "test": "Testen (proefrun)",
+      "test_title": "{name} testen"
     },
     "delete_dialog": {
       "title": "{name} verwijderen?",
@@ -348,7 +349,8 @@
       "out_of_range": "Geef een geheel getal van {min} tot {max}.",
       "fix_errors": "Herstel de gemarkeerde velden.",
       "yes": "Ja",
-      "no": "Nee"
+      "no": "Nee",
+      "owner_note": "Door wijzigingen op te slaan word je eigenaar van deze regel; de codeertaken ervan draaien dan op jouw machines."
     },
     "triggers": {
       "work_item_created": "Werkitem aangemaakt",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "De regel is ongeldig: zie de gemarkeerde velden.",
-      "AGENT_SESSION_NOT_ALLOWED": "Een agentsessie kan geen webhookactie toevoegen of wijzigen.",
+      "AGENT_SESSION_NOT_ALLOWED": "Een agentsessie kan geen webhookactie toevoegen of wijzigen, en niet wijzigen wanneer een regel met zo'n actie draait.",
       "RULE_RATE_LIMITED": "Deze regel is al zo vaak uitgevoerd als de uurlimiet toestaat.",
       "RULE_NOT_RUNNABLE": "De regel kon niet worden uitgevoerd.",
       "forbidden": "Je hebt geen toestemming om dat te doen.",
       "generic": "Er is iets misgegaan. Probeer het opnieuw.",
       "work_item_key": "Voer een werkitemsleutel in, zoals APP-12.",
-      "work_item_not_found": "Geen werkitem met die sleutel."
-    }
+      "work_item_not_found": "Geen werkitem met die sleutel.",
+      "RULE_RUN_NOT_ALLOWED": "Alleen beheerders of de eigenaar van de regel kunnen een regel uitvoeren die een codeertaak start of een webhook aanroept. Testen kan wel."
+    },
+    "runs_as": "Draait als {name}",
+    "test_button": "Testen"
   }
 }

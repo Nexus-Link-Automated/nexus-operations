@@ -7,6 +7,7 @@
 import { AutomationServiceError } from "@plane/services";
 import type {
   TAutomationAction,
+  TAutomationActionTypeInfo,
   TAutomationComparison,
   TAutomationCondition,
   TAutomationConditionGroup,
@@ -33,7 +34,12 @@ export class AutomationInputError extends Error {
   }
 }
 
-const REFUSAL_CODES = new Set(["AGENT_SESSION_NOT_ALLOWED", "RULE_RATE_LIMITED", "RULE_NOT_RUNNABLE"]);
+const REFUSAL_CODES = new Set([
+  "AGENT_SESSION_NOT_ALLOWED",
+  "RULE_RATE_LIMITED",
+  "RULE_NOT_RUNNABLE",
+  "RULE_RUN_NOT_ALLOWED",
+]);
 
 /** What to tell the user about a failed automation request. */
 export const automationErrorMessage = (t: TTranslate, error: unknown): string => {
@@ -56,6 +62,40 @@ export const automationFieldErrors = (error: unknown): Record<string, string> =>
  * they are shown as plain text, never as HTML.
  */
 export const clip = (text: string, max = 300): string => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
+// --------------------------------------------------------------------------- run rights
+
+type TActionInfo = Pick<TAutomationActionTypeInfo, "key" | "sensitive" | "acts_as_owner">;
+
+/**
+ * Whether an action type acts with the rule owner's rights (`acts_as_owner` in the types; an API that does not serve
+ * it yet means the coding job action, the one that does).
+ */
+export const actsAsOwner = (info: TActionInfo | undefined): boolean =>
+  !!info && (info.acts_as_owner ?? info.key === "start_coding_job");
+
+const actionInfos = (rule: Pick<TAutomationRule, "actions">, types: Pick<TAutomationTypes, "actions"> | undefined) =>
+  rule.actions.map((action) => types?.actions.find((item) => item.key === action.type));
+
+/** Whether the rule has an action that runs with its owner's rights (so the owner changes when it is changed). */
+export const ruleActsAsOwner = (
+  rule: Pick<TAutomationRule, "actions">,
+  types: Pick<TAutomationTypes, "actions"> | undefined
+): boolean => actionInfos(rule, types).some(actsAsOwner);
+
+/**
+ * Whether this person may run the rule by hand, as the API decides it: a rule that starts a coding job or calls a
+ * webhook only by its owner or those who manage rules (`RULE_RUN_NOT_ALLOWED`); any other rule by every member.
+ * Dry runs stay open to all members.
+ */
+export const canRunByHand = (
+  rule: Pick<TAutomationRule, "actions" | "owner">,
+  types: Pick<TAutomationTypes, "actions"> | undefined,
+  { canManage, userId }: { canManage: boolean; userId: string | undefined }
+): boolean => {
+  if (canManage || (!!userId && rule.owner === userId)) return true;
+  return !actionInfos(rule, types).some((info) => actsAsOwner(info) || !!info?.sensitive);
+};
 
 export type TBadgeVariant = "neutral" | "success" | "warning" | "danger";
 

@@ -293,7 +293,8 @@
       "work_item_required": "İş öğesi (APP-12 gibi bir anahtar)",
       "work_item_optional": "İş öğesi (isteğe bağlı)",
       "confirm": "Çalıştır",
-      "test": "Test et (deneme çalıştırması)"
+      "test": "Test et (deneme çalıştırması)",
+      "test_title": "{name} kuralını test et"
     },
     "delete_dialog": {
       "title": "{name} silinsin mi?",
@@ -348,7 +349,8 @@
       "out_of_range": "{min} ile {max} arasında bir tam sayı girin.",
       "fix_errors": "İşaretli alanları düzeltin.",
       "yes": "Evet",
-      "no": "Hayır"
+      "no": "Hayır",
+      "owner_note": "Değişiklikleri kaydetmek sizi bu kuralın sahibi yapar; kodlama işleri sizin makinelerinizde çalışır."
     },
     "triggers": {
       "work_item_created": "İş öğesi oluşturuldu",
@@ -528,13 +530,16 @@
     },
     "errors": {
       "INVALID_RULE": "Kural geçerli değil: vurgulanan alanlara bakın.",
-      "AGENT_SESSION_NOT_ALLOWED": "Bir ajan oturumu webhook eylemi ekleyemez veya değiştiremez.",
+      "AGENT_SESSION_NOT_ALLOWED": "Bir ajan oturumu webhook eylemi ekleyemez veya değiştiremez, ya da böyle bir kuralın ne zaman çalışacağını değiştiremez.",
       "RULE_RATE_LIMITED": "Bu kural, saatlik sınırının izin verdiği kadar çalıştı.",
       "RULE_NOT_RUNNABLE": "Kural çalıştırılamadı.",
       "forbidden": "Bunu yapma izniniz yok.",
       "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
       "work_item_key": "APP-12 gibi bir iş öğesi anahtarı girin.",
-      "work_item_not_found": "Bu anahtara sahip bir iş öğesi yok."
-    }
+      "work_item_not_found": "Bu anahtara sahip bir iş öğesi yok.",
+      "RULE_RUN_NOT_ALLOWED": "Kodlama işi başlatan veya webhook çağıran bir kuralı yalnızca yöneticiler veya kuralın sahibi çalıştırabilir. Yine de test edebilirsiniz."
+    },
+    "runs_as": "{name} olarak çalışır",
+    "test_button": "Test et"
   }
 }
