@@ -146,4 +146,5 @@ export type TCodingErrorCode =
   | "JOB_NOT_RETRYABLE"
   | "JOB_LIMIT"
   | "NO_OPEN_QUESTION"
-  | "ANSWER_EMPTY";
+  | "ANSWER_EMPTY"
+  | "USAGE_CAP_REACHED";

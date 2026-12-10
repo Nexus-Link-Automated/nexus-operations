@@ -138,6 +138,7 @@
         "idle_timeout": "La chat è stata chiusa dopo un periodo di inattività.",
         "session_expired": "La sessione della chat è scaduta.",
         "too_many_chats": "Ci sono troppe chat aperte. Chiuderne una in un'altra scheda e riprovare.",
+        "usage_cap_reached": "È stato raggiunto un limite mensile di utilizzo per gli agenti. Si azzera all'inizio del mese prossimo; un amministratore dello spazio di lavoro può modificare i limiti in Impostazioni dello spazio di lavoro → Utilizzo.",
         "agent_unavailable": "L'agente non è al momento disponibile. Riprovare tra poco.",
         "agent_busy": "Il servizio agenti è al momento occupato. Riprovare tra qualche minuto.",
         "unknown": "La connessione della chat si è chiusa in modo imprevisto."

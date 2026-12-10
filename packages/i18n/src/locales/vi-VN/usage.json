@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Mức sử dụng",
+      "title": "Mức sử dụng",
+      "description": "Những gì tác vụ lập trình và tác nhân đã dùng trong không gian làm việc này: token, chi phí ước tính và thời gian, theo tháng và theo người, tác nhân, dự án hoặc mô hình. Đặt giới hạn hằng tháng bên dưới."
+    },
+    "profile_tab": "Mức sử dụng",
+    "chart": {
+      "title": "Theo tháng",
+      "tokens": "Token"
+    },
+    "breakdown": "Chi tiết",
+    "period": "Từ {from} đến {to} ({timezone})",
+    "range": {
+      "label": "Khoảng thời gian",
+      "1": "Tháng này",
+      "3": "3 tháng qua",
+      "6": "6 tháng qua",
+      "12": "12 tháng qua"
+    },
+    "group_by": {
+      "label": "Nhóm theo",
+      "member": "Người hoặc bot",
+      "agent": "Tác nhân",
+      "project": "Dự án",
+      "model": "Mô hình",
+      "month": "Tháng"
+    },
+    "columns": {
+      "runs": "Lượt chạy",
+      "runs_hint": "{coding_jobs} tác vụ lập trình, {agent_turns} lượt tác nhân",
+      "tokens": "Token",
+      "tokens_hint": "{input} vào ({cached} từ bộ nhớ đệm), {output} ra",
+      "cost": "Chi phí ước tính",
+      "duration": "Thời gian"
+    },
+    "totals": {
+      "coding_jobs": "Tác vụ lập trình",
+      "agent_turns": "Lượt tác nhân",
+      "tokens": "Token",
+      "cost": "Chi phí ước tính",
+      "duration": "Thời gian"
+    },
+    "measure": {
+      "tokens": "Token",
+      "cost_usd": "Chi phí ước tính",
+      "coding_jobs": "Tác vụ lập trình"
+    },
+    "notes": {
+      "untracked": "{count, plural, other {# lượt chạy không có}} số liệu token: tác nhân này không báo cáo token. Chỉ biết thời gian.",
+      "unpriced": "{count, plural, other {# lượt chạy có}} token nhưng mô hình chưa có giá, nên chi phí hiển thị – cho đến khi quản trị viên hệ thống đặt giá trong chế độ quản trị viên → Giá sử dụng."
+    },
+    "not_reported": "Tác nhân này không báo cáo token",
+    "unknown": "Không xác định",
+    "bot": "Bot",
+    "empty": "Không có mức sử dụng trong khoảng thời gian này.",
+    "load_failed": "Không thể tải mức sử dụng. Hãy thử lại sau.",
+    "caps": {
+      "title": "Giới hạn hằng tháng",
+      "description": "Khi vượt giới hạn, việc bắt đầu tác vụ lập trình hoặc lượt tác nhân sẽ bị từ chối cho đến hết tháng (theo múi giờ của không gian làm việc). Giới hạn được kiểm tra khi bắt đầu, không bao giờ giữa chừng. Bot được tính theo giới hạn riêng của chúng.",
+      "empty": "Không có giới hạn: tác vụ lập trình và tác nhân có thể được dùng không giới hạn hằng tháng.",
+      "applies_to": "Áp dụng cho",
+      "scope": {
+        "workspace": "Toàn bộ không gian làm việc",
+        "everyone": "Mỗi thành viên (mặc định)"
+      },
+      "max_tokens": "Số token tối đa mỗi tháng",
+      "max_cost_usd": "Chi phí ước tính tối đa mỗi tháng (USD)",
+      "max_coding_jobs": "Số tác vụ lập trình tối đa mỗi tháng",
+      "no_limit": "Không giới hạn",
+      "cost_hint": "Chỉ tính mức sử dụng có mô hình đã được đặt giá.",
+      "limit_tokens": "{value} token",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} tác vụ lập trình",
+      "save": "Lưu giới hạn",
+      "saved": "Đã lưu giới hạn",
+      "save_failed": "Không thể lưu giới hạn",
+      "remove": "Xóa",
+      "removed": "Đã xóa giới hạn",
+      "remove_failed": "Không thể xóa giới hạn",
+      "invalid_number": "Nhập một số nguyên, hoặc để trống nếu không giới hạn.",
+      "invalid_cost": "Nhập số tiền như 25 hoặc 12.50, hoặc để trống nếu không giới hạn.",
+      "need_one": "Đặt ít nhất một giới hạn."
+    },
+    "my": {
+      "title": "Mức sử dụng của tôi",
+      "description": "Những gì tác vụ lập trình và cuộc trò chuyện với tác nhân của bạn đã dùng trong không gian làm việc này. Chỉ bạn và quản trị viên không gian làm việc mới xem được.",
+      "caps_title": "Giới hạn của bạn tháng này",
+      "no_caps": "Không có giới hạn nào áp dụng cho bạn.",
+      "yours": "Của bạn",
+      "used_of": "{used} / {limit}",
+      "reached": "Đã đạt giới hạn",
+      "resets": "Đặt lại vào {date}"
+    },
+    "job": {
+      "label": "Mức sử dụng",
+      "summary": "{tokens} token · {cost} · {duration}",
+      "not_reported": "tác nhân này không báo cáo token · {duration}",
+      "model": "Mô hình: {model}"
+    },
+    "prices": {
+      "title": "Giá sử dụng",
+      "description": "Chi phí của từng mô hình, tính bằng đô la Mỹ trên một triệu token. Mức sử dụng được tính giá theo đây để ước tính chi phí; mô hình chưa có giá sẽ không hiển thị chi phí. Không có gì được điền sẵn: hãy đặt giá mà nhà cung cấp của bạn tính.",
+      "add": "Thêm giá",
+      "edit": "Chỉnh sửa",
+      "delete": "Xóa",
+      "delete_title": "Xóa giá này?",
+      "delete_description": "Mức sử dụng đã được tính theo giá này vẫn giữ chi phí. Mức sử dụng mới của {model} sẽ không có chi phí cho đến khi có giá trở lại.",
+      "empty": "Chưa có giá nào, nên mức sử dụng không hiển thị chi phí.",
+      "model": "Mô hình",
+      "model_hint": "ID mô hình đúng như tác nhân báo cáo, ví dụ claude-opus-5-5.",
+      "input": "Đầu vào",
+      "cached_input": "Đầu vào từ bộ nhớ đệm",
+      "cached_input_hint": "Để trống: lượt đọc bộ nhớ đệm tính theo giá đầu vào.",
+      "output": "Đầu ra",
+      "per_million": "mỗi 1 triệu token",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "saved": "Đã lưu giá",
+      "save_failed": "Không thể lưu giá",
+      "deleted": "Đã xóa giá",
+      "delete_failed": "Không thể xóa giá",
+      "seen_title": "Mô hình do tác nhân báo cáo",
+      "seen_description": "Các mô hình trong bản ghi sử dụng. Mức sử dụng của mô hình chưa có giá sẽ không có chi phí cho đến khi bạn thêm giá; việc thêm giá cũng tính giá cho mức sử dụng đó.",
+      "seen_unpriced": "{count, plural, other {# bản ghi}} không có chi phí",
+      "set_price": "Đặt giá",
+      "load_failed": "Không thể tải giá.",
+      "invalid": "Nhập giá như 3 hoặc 0.75."
+    }
+  }
+}

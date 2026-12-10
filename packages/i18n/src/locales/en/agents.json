@@ -140,7 +140,8 @@
         "too_many_chats": "You have too many chats open. Close one in another tab and try again.",
         "agent_unavailable": "The agent is unavailable right now. Try again shortly.",
         "agent_busy": "The agent service is busy right now. Try again in a few minutes.",
-        "unknown": "The chat connection closed unexpectedly."
+        "unknown": "The chat connection closed unexpectedly.",
+        "usage_cap_reached": "A monthly usage cap for agents is reached. It resets at the start of next month; a workspace admin can change the caps in Workspace settings → Usage."
       }
     },
     "errors": {

@@ -8,6 +8,7 @@ export * from "./ai";
 export * from "./developer";
 export * from "./auth";
 export * from "./coding";
+export * from "./usage";
 export * from "./cycle";
 export * from "./dashboard";
 export * from "./instance";
