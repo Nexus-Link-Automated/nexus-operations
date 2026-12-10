@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Applies AI suggestions",
     "last_error": "Last error: {error} ({count, plural, one{# failure in a row} other{# failures in a row}})",
-    "webhook_url": "Webhook address (add your token at the end, or send it in the X-Inbound-Token header)",
     "form_url": "Public form address",
     "copy": "Copy",
     "copied": "Copied to clipboard",
@@ -114,14 +113,25 @@
         "description": "Description",
         "email": "Sender email",
         "property": "Custom property"
+      },
+      "errors": {
+        "no_fields": "Add at least one field.",
+        "too_many_fields": "A form has at most 20 fields.",
+        "label_required": "Give this field a label.",
+        "options_required": "A choice needs at least one option.",
+        "too_many_options": "A choice has at most 50 options.",
+        "options_unique": "Each option must be different.",
+        "mapping_taken": "Another field already goes there."
       }
     },
     "token_dialog": {
       "title": "Webhook token for {name}",
       "description": "Give this address to your email provider now. The token is shown only once and is not stored; make a new one if it is lost.",
-      "url": "Webhook address with token",
       "token": "Token",
-      "done": "Done"
+      "done": "Done",
+      "basic_url": "Recommended address (the token is the password)",
+      "basic_hint": "Postmark, Mailgun and most providers accept this form. It keeps the token out of server access logs.",
+      "path_url": "Fallback: the token at the end of the path"
     },
     "remove_dialog": {
       "title": "Remove {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Something went wrong. Try again.",
       "required": "Required"
-    }
+    },
+    "next_try": "Next try: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Make a new token for {name}?",
+      "title_form": "Give {name} a new address?",
+      "description_webhook": "The current token stops working at once. Mail sent with it is refused until your email provider has the new address.",
+      "description_form": "The current address stops working at once. Anyone opening it sees that the form is closed.",
+      "confirm": "Make new",
+      "confirming": "Making..."
+    },
+    "webhook_address": "Webhook address. Give your provider the token as the password (https://inbound:TOKEN@host/...), or add it at the end of the path."
   },
   "intake_suggestions": {
     "title": "AI suggestions",
@@ -183,17 +203,46 @@
     "ask_again": "Ask again",
     "asked": "Asked the AI again. Refresh in a moment.",
     "refresh": "Refresh",
-    "decided": "{applied} applied, {dismissed} dismissed"
+    "decided": "{applied} applied, {dismissed} dismissed",
+    "load_failed": "Couldn't load the AI suggestions.",
+    "retry": "Try again",
+    "duplicate_dialog": {
+      "title": "Mark as a duplicate?",
+      "description": "This intake item is marked as a duplicate of {key} and leaves the open intake list.",
+      "confirm": "Mark as duplicate",
+      "confirming": "Marking..."
+    },
+    "admin_only": "Only project admins can mark an item as a duplicate.",
+    "budget_used_title": "AI suggestions paused",
+    "budget_used": "This project used its AI suggestions for this hour. Try again later."
   },
   "public_intake_form": {
     "loading": "Loading the form...",
     "not_found": "This form does not exist or is closed.",
-    "required": "Required",
     "send": "Send",
     "sending": "Sending...",
     "sent_title": "Sent",
     "send_another": "Send another",
     "failed": "Couldn't send the form. Try again.",
-    "honeypot_label": "Leave this empty"
+    "honeypot_label": "Leave this empty",
+    "load_failed": "Couldn't load the form. Check your connection and try again.",
+    "retry": "Try again",
+    "problems": {
+      "too_fast": "That was quick. Wait a few seconds and send the form again.",
+      "expired": "The form was refreshed. Check your answers and send it again.",
+      "rate_limited": "Too many submissions right now. Try again later.",
+      "invalid": "Some answers need your attention."
+    },
+    "answer_problems": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Unverified sender",
+    "unverified_tooltip": "This address isn't verified. The sender of an email or a web form can be forged.",
+    "from": "From {email}",
+    "via_email": "Received by email",
+    "via_form": "Sent through a web form"
   }
 }

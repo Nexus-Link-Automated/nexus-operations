@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Past AI-suggesties toe",
     "last_error": "Laatste fout: {error} ({count, plural, one{# mislukking op rij} other{# mislukkingen op rij}})",
-    "webhook_url": "Webhookadres (voeg je token aan het einde toe of stuur het mee in de header X-Inbound-Token)",
     "form_url": "Openbaar formulieradres",
     "copy": "Kopiëren",
     "copied": "Gekopieerd naar klembord",
@@ -114,14 +113,25 @@
         "description": "Beschrijving",
         "email": "E-mail van afzender",
         "property": "Aangepaste eigenschap"
+      },
+      "errors": {
+        "no_fields": "Voeg minstens één veld toe.",
+        "too_many_fields": "Een formulier heeft hoogstens 20 velden.",
+        "label_required": "Geef dit veld een label.",
+        "options_required": "Een keuze heeft minstens één optie nodig.",
+        "too_many_options": "Een keuze heeft hoogstens 50 opties.",
+        "options_unique": "Elke optie moet anders zijn.",
+        "mapping_taken": "Een ander veld gaat daar al naartoe."
       }
     },
     "token_dialog": {
       "title": "Webhooktoken voor {name}",
       "description": "Geef dit adres nu aan je e-mailprovider. Het token wordt maar één keer getoond en niet opgeslagen; maak een nieuw token als je het kwijtraakt.",
-      "url": "Webhookadres met token",
       "token": "Token",
-      "done": "Klaar"
+      "done": "Klaar",
+      "basic_url": "Aanbevolen adres (het token is het wachtwoord)",
+      "basic_hint": "Postmark, Mailgun en de meeste providers accepteren deze vorm. Zo blijft het token uit de toegangslogs van de server.",
+      "path_url": "Alternatief: het token aan het eind van het pad"
     },
     "remove_dialog": {
       "title": "{name} verwijderen?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Er is iets misgegaan. Probeer het opnieuw.",
       "required": "Verplicht"
-    }
+    },
+    "next_try": "Volgende poging: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Een nieuw token maken voor {name}?",
+      "title_form": "{name} een nieuw adres geven?",
+      "description_webhook": "Het huidige token werkt meteen niet meer. Mail die ermee wordt verstuurd, wordt geweigerd tot je e-mailprovider het nieuwe adres heeft.",
+      "description_form": "Het huidige adres werkt meteen niet meer. Wie het opent, ziet dat het formulier gesloten is.",
+      "confirm": "Nieuw maken",
+      "confirming": "Bezig met maken..."
+    },
+    "webhook_address": "Webhook-adres. Geef je provider het token als wachtwoord (https://inbound:TOKEN@host/...) of zet het aan het eind van het pad."
   },
   "intake_suggestions": {
     "title": "AI-suggesties",
@@ -183,17 +203,46 @@
     "ask_again": "Opnieuw vragen",
     "asked": "AI opnieuw gevraagd. Vernieuw zo meteen.",
     "refresh": "Vernieuwen",
-    "decided": "{applied} toegepast, {dismissed} genegeerd"
+    "decided": "{applied} toegepast, {dismissed} genegeerd",
+    "load_failed": "De AI-suggesties konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "duplicate_dialog": {
+      "title": "Markeren als duplicaat?",
+      "description": "Dit intake-item wordt gemarkeerd als duplicaat van {key} en verdwijnt uit de lijst met open intake.",
+      "confirm": "Markeren als duplicaat",
+      "confirming": "Bezig met markeren..."
+    },
+    "admin_only": "Alleen projectbeheerders kunnen een item als duplicaat markeren.",
+    "budget_used_title": "AI-suggesties gepauzeerd",
+    "budget_used": "Dit project heeft zijn AI-suggesties voor dit uur gebruikt. Probeer het later opnieuw."
   },
   "public_intake_form": {
     "loading": "Formulier laden...",
     "not_found": "Dit formulier bestaat niet of is gesloten.",
-    "required": "Verplicht",
     "send": "Verzenden",
     "sending": "Verzenden...",
     "sent_title": "Verzonden",
     "send_another": "Nog een verzenden",
     "failed": "Kan het formulier niet verzenden. Probeer het opnieuw.",
-    "honeypot_label": "Laat dit leeg"
+    "honeypot_label": "Laat dit leeg",
+    "load_failed": "Het formulier kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "problems": {
+      "too_fast": "Dat ging snel. Wacht een paar seconden en verstuur het formulier opnieuw.",
+      "expired": "Het formulier is vernieuwd. Controleer je antwoorden en verstuur het opnieuw.",
+      "rate_limited": "Te veel inzendingen op dit moment. Probeer het later opnieuw.",
+      "invalid": "Sommige antwoorden vragen je aandacht."
+    },
+    "answer_problems": {
+      "required": "Dit veld is verplicht.",
+      "email": "Voer een geldig e-mailadres in."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Niet-geverifieerde afzender",
+    "unverified_tooltip": "Dit adres is niet geverifieerd. De afzender van een e-mail of webformulier kan vervalst zijn.",
+    "from": "Van {email}",
+    "via_email": "Per e-mail ontvangen",
+    "via_form": "Via een webformulier verstuurd"
   }
 }

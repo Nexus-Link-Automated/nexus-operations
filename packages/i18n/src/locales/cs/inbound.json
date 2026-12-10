@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Používá návrhy AI",
     "last_error": "Poslední chyba: {error} ({count, plural, one{# selhání v řadě} few{# selhání v řadě} many{# selhání v řadě} other{# selhání v řadě}})",
-    "webhook_url": "Adresa webhooku (připojte token na konec, nebo jej pošlete v hlavičce X-Inbound-Token)",
     "form_url": "Veřejná adresa formuláře",
     "copy": "Kopírovat",
     "copied": "Zkopírováno do schránky",
@@ -114,14 +113,25 @@
         "description": "Popis",
         "email": "E-mail odesílatele",
         "property": "Vlastní vlastnost"
+      },
+      "errors": {
+        "no_fields": "Přidejte alespoň jedno pole.",
+        "too_many_fields": "Formulář má nejvýše 20 polí.",
+        "label_required": "Dejte tomuto poli popisek.",
+        "options_required": "Výběr potřebuje alespoň jednu možnost.",
+        "too_many_options": "Výběr má nejvýše 50 možností.",
+        "options_unique": "Každá možnost musí být jiná.",
+        "mapping_taken": "Tam už vede jiné pole."
       }
     },
     "token_dialog": {
       "title": "Token webhooku pro {name}",
       "description": "Předejte tuto adresu svému poskytovateli e-mailu hned teď. Token se zobrazí jen jednou a neukládá se; pokud jej ztratíte, vytvořte nový.",
-      "url": "Adresa webhooku s tokenem",
       "token": "Token",
-      "done": "Hotovo"
+      "done": "Hotovo",
+      "basic_url": "Doporučená adresa (token je heslo)",
+      "basic_hint": "Postmark, Mailgun a většina poskytovatelů tuto podobu přijímá. Token tak nebude v přístupových protokolech serveru.",
+      "path_url": "Záloha: token na konci cesty"
     },
     "remove_dialog": {
       "title": "Odebrat {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Něco se pokazilo. Zkuste to znovu.",
       "required": "Povinné"
-    }
+    },
+    "next_try": "Další pokus: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Vytvořit pro {name} nový token?",
+      "title_form": "Dát {name} novou adresu?",
+      "description_webhook": "Současný token okamžitě přestane fungovat. Pošta odeslaná s ním bude odmítnuta, dokud váš poskytovatel e-mailu nebude mít novou adresu.",
+      "description_form": "Současná adresa okamžitě přestane fungovat. Kdo ji otevře, uvidí, že formulář je uzavřen.",
+      "confirm": "Vytvořit nový",
+      "confirming": "Vytváření..."
+    },
+    "webhook_address": "Adresa webhooku. Dejte poskytovateli token jako heslo (https://inbound:TOKEN@host/...) nebo jej přidejte na konec cesty."
   },
   "intake_suggestions": {
     "title": "Návrhy AI",
@@ -183,17 +203,46 @@
     "ask_again": "Zeptat se znovu",
     "asked": "AI byla dotázána znovu. Za chvíli obnovte.",
     "refresh": "Obnovit",
-    "decided": "Použito: {applied}, zamítnuto: {dismissed}"
+    "decided": "Použito: {applied}, zamítnuto: {dismissed}",
+    "load_failed": "Návrhy AI se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "duplicate_dialog": {
+      "title": "Označit jako duplikát?",
+      "description": "Tato položka příjmu bude označena jako duplikát {key} a zmizí ze seznamu otevřeného příjmu.",
+      "confirm": "Označit jako duplikát",
+      "confirming": "Označování..."
+    },
+    "admin_only": "Jako duplikát mohou položku označit jen správci projektu.",
+    "budget_used_title": "Návrhy AI pozastaveny",
+    "budget_used": "Tento projekt vyčerpal návrhy AI pro tuto hodinu. Zkuste to později."
   },
   "public_intake_form": {
     "loading": "Načítání formuláře...",
     "not_found": "Tento formulář neexistuje nebo je uzavřen.",
-    "required": "Povinné",
     "send": "Odeslat",
     "sending": "Odesílání...",
     "sent_title": "Odesláno",
     "send_another": "Odeslat další",
     "failed": "Formulář se nepodařilo odeslat. Zkuste to znovu.",
-    "honeypot_label": "Toto pole nechte prázdné"
+    "honeypot_label": "Toto pole nechte prázdné",
+    "load_failed": "Formulář se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "retry": "Zkusit znovu",
+    "problems": {
+      "too_fast": "To bylo rychlé. Počkejte pár sekund a odešlete formulář znovu.",
+      "expired": "Formulář byl obnoven. Zkontrolujte odpovědi a odešlete jej znovu.",
+      "rate_limited": "Příliš mnoho odeslání. Zkuste to později.",
+      "invalid": "Některé odpovědi vyžadují pozornost."
+    },
+    "answer_problems": {
+      "required": "Toto pole je povinné.",
+      "email": "Zadejte platnou e-mailovou adresu."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Neověřený odesílatel",
+    "unverified_tooltip": "Tato adresa není ověřená. Odesílatele e-mailu nebo webového formuláře lze podvrhnout.",
+    "from": "Od {email}",
+    "via_email": "Přijato e-mailem",
+    "via_form": "Odesláno webovým formulářem"
   }
 }

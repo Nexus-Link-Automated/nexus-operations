@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "自動套用 AI 建議",
     "last_error": "最近錯誤:{error}({count, plural, one{連續失敗 # 次} other{連續失敗 # 次}})",
-    "webhook_url": "Webhook 位址(在結尾加上您的權杖,或透過 X-Inbound-Token 標頭傳送)",
     "form_url": "公開表單位址",
     "copy": "複製",
     "copied": "已複製到剪貼簿",
@@ -114,14 +113,25 @@
         "description": "說明",
         "email": "寄件者電子郵件",
         "property": "自訂屬性"
+      },
+      "errors": {
+        "no_fields": "請至少新增一個欄位。",
+        "too_many_fields": "一個表單最多有 20 個欄位。",
+        "label_required": "請為此欄位加上標籤。",
+        "options_required": "選擇題至少需要一個選項。",
+        "too_many_options": "選擇題最多有 50 個選項。",
+        "options_unique": "每個選項必須不同。",
+        "mapping_taken": "已有其他欄位對應到此處。"
       }
     },
     "token_dialog": {
       "title": "{name} 的 Webhook 權杖",
       "description": "請立即將此位址提供給您的電子郵件服務商。權杖只會顯示一次且不會儲存;若遺失,請重新產生。",
-      "url": "含權杖的 Webhook 位址",
       "token": "權杖",
-      "done": "完成"
+      "done": "完成",
+      "basic_url": "建議網址(權杖作為密碼)",
+      "basic_hint": "Postmark、Mailgun 和大多數服務商都支援這種形式,權杖不會出現在伺服器存取記錄中。",
+      "path_url": "備案:權杖放在路徑末尾"
     },
     "remove_dialog": {
       "title": "要移除 {name} 嗎?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "發生錯誤,請再試一次。",
       "required": "必填"
-    }
+    },
+    "next_try": "下次嘗試:{time}",
+    "rotate_dialog": {
+      "title_webhook": "為 {name} 產生新權杖?",
+      "title_form": "為 {name} 產生新網址?",
+      "description_webhook": "目前的權杖會立即失效。在您的郵件服務商使用新網址之前,以它寄出的郵件都會被拒絕。",
+      "description_form": "目前的網址會立即失效。開啟它的人會看到表單已關閉。",
+      "confirm": "產生新的",
+      "confirming": "正在產生..."
+    },
+    "webhook_address": "Webhook 網址。請把權杖作為密碼交給郵件服務商(https://inbound:TOKEN@host/...),或加在路徑末尾。"
   },
   "intake_suggestions": {
     "title": "AI 建議",
@@ -183,17 +203,46 @@
     "ask_again": "重新詢問",
     "asked": "已再次詢問 AI。請稍後重新整理。",
     "refresh": "重新整理",
-    "decided": "已套用 {applied} 項,已略過 {dismissed} 項"
+    "decided": "已套用 {applied} 項,已略過 {dismissed} 項",
+    "load_failed": "無法載入 AI 建議。",
+    "retry": "重試",
+    "duplicate_dialog": {
+      "title": "標記為重複?",
+      "description": "此收件項目將被標記為 {key} 的重複項目,並離開未處理收件清單。",
+      "confirm": "標記為重複",
+      "confirming": "正在標記..."
+    },
+    "admin_only": "只有專案管理員可以將項目標記為重複。",
+    "budget_used_title": "AI 建議已暫停",
+    "budget_used": "此專案本小時的 AI 建議已用完。請稍後再試。"
   },
   "public_intake_form": {
     "loading": "正在載入表單...",
     "not_found": "此表單不存在或已關閉。",
-    "required": "必填",
     "send": "送出",
     "sending": "正在送出...",
     "sent_title": "已送出",
     "send_another": "再送出一份",
     "failed": "無法送出表單,請再試一次。",
-    "honeypot_label": "請將此欄留空"
+    "honeypot_label": "請將此欄留空",
+    "load_failed": "無法載入表單。請檢查網路連線後重試。",
+    "retry": "重試",
+    "problems": {
+      "too_fast": "送出太快了。請等待幾秒後再次送出表單。",
+      "expired": "表單已重新整理。請檢查您的回答後再次送出。",
+      "rate_limited": "目前送出次數過多。請稍後再試。",
+      "invalid": "部分回答需要您注意。"
+    },
+    "answer_problems": {
+      "required": "此欄位為必填。",
+      "email": "請輸入有效的電子郵件地址。"
+    }
+  },
+  "intake_sender": {
+    "unverified": "未驗證的寄件者",
+    "unverified_tooltip": "此地址未經驗證。郵件或網頁表單的寄件者可能是偽造的。",
+    "from": "來自 {email}",
+    "via_email": "透過郵件收到",
+    "via_form": "透過網頁表單送出"
   }
 }

@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Aplica sugestões de AI",
     "last_error": "Último erro: {error} ({count, plural, one{# falha seguida} other{# falhas seguidas}})",
-    "webhook_url": "Endereço do webhook (adicione seu token no final ou envie-o no cabeçalho X-Inbound-Token)",
     "form_url": "Endereço público do formulário",
     "copy": "Copiar",
     "copied": "Copiado para a área de transferência",
@@ -114,14 +113,25 @@
         "description": "Descrição",
         "email": "E-mail do remetente",
         "property": "Propriedade personalizada"
+      },
+      "errors": {
+        "no_fields": "Adicione pelo menos um campo.",
+        "too_many_fields": "Um formulário tem no máximo 20 campos.",
+        "label_required": "Dê um rótulo a este campo.",
+        "options_required": "Uma escolha precisa de pelo menos uma opção.",
+        "too_many_options": "Uma escolha tem no máximo 50 opções.",
+        "options_unique": "Cada opção deve ser diferente.",
+        "mapping_taken": "Outro campo já vai para lá."
       }
     },
     "token_dialog": {
       "title": "Token de webhook para {name}",
       "description": "Informe este endereço ao seu provedor de e-mail agora. O token é exibido apenas uma vez e não é armazenado; gere um novo se ele for perdido.",
-      "url": "Endereço do webhook com token",
       "token": "Token",
-      "done": "Concluído"
+      "done": "Concluído",
+      "basic_url": "Endereço recomendado (o token é a senha)",
+      "basic_hint": "Postmark, Mailgun e a maioria dos provedores aceitam esta forma. Ela mantém o token fora dos logs de acesso do servidor.",
+      "path_url": "Alternativa: o token no fim do caminho"
     },
     "remove_dialog": {
       "title": "Remover {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Algo deu errado. Tente novamente.",
       "required": "Obrigatório"
-    }
+    },
+    "next_try": "Próxima tentativa: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Criar um novo token para {name}?",
+      "title_form": "Dar um novo endereço para {name}?",
+      "description_webhook": "O token atual para de funcionar imediatamente. E-mails enviados com ele são recusados até que seu provedor de e-mail tenha o novo endereço.",
+      "description_form": "O endereço atual para de funcionar imediatamente. Quem abri-lo verá que o formulário está fechado.",
+      "confirm": "Criar novo",
+      "confirming": "Criando..."
+    },
+    "webhook_address": "Endereço do webhook. Dê ao seu provedor o token como senha (https://inbound:TOKEN@host/...) ou adicione-o ao fim do caminho."
   },
   "intake_suggestions": {
     "title": "Sugestões de AI",
@@ -183,17 +203,46 @@
     "ask_again": "Perguntar de novo",
     "asked": "A AI foi consultada novamente. Atualize em instantes.",
     "refresh": "Atualizar",
-    "decided": "{applied} aplicadas, {dismissed} descartadas"
+    "decided": "{applied} aplicadas, {dismissed} descartadas",
+    "load_failed": "Não foi possível carregar as sugestões de IA.",
+    "retry": "Tentar novamente",
+    "duplicate_dialog": {
+      "title": "Marcar como duplicado?",
+      "description": "Este item de entrada é marcado como duplicado de {key} e sai da lista de entradas abertas.",
+      "confirm": "Marcar como duplicado",
+      "confirming": "Marcando..."
+    },
+    "admin_only": "Só administradores do projeto podem marcar um item como duplicado.",
+    "budget_used_title": "Sugestões de IA pausadas",
+    "budget_used": "Este projeto usou suas sugestões de IA desta hora. Tente novamente mais tarde."
   },
   "public_intake_form": {
     "loading": "Carregando o formulário...",
     "not_found": "Este formulário não existe ou está fechado.",
-    "required": "Obrigatório",
     "send": "Enviar",
     "sending": "Enviando...",
     "sent_title": "Enviado",
     "send_another": "Enviar outro",
     "failed": "Não foi possível enviar o formulário. Tente novamente.",
-    "honeypot_label": "Deixe este campo vazio"
+    "honeypot_label": "Deixe este campo vazio",
+    "load_failed": "Não foi possível carregar o formulário. Verifique sua conexão e tente novamente.",
+    "retry": "Tentar novamente",
+    "problems": {
+      "too_fast": "Foi rápido. Aguarde alguns segundos e envie o formulário novamente.",
+      "expired": "O formulário foi atualizado. Confira suas respostas e envie novamente.",
+      "rate_limited": "Muitos envios no momento. Tente novamente mais tarde.",
+      "invalid": "Algumas respostas precisam da sua atenção."
+    },
+    "answer_problems": {
+      "required": "Este campo é obrigatório.",
+      "email": "Informe um endereço de e-mail válido."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Remetente não verificado",
+    "unverified_tooltip": "Este endereço não é verificado. O remetente de um e-mail ou formulário web pode ser falsificado.",
+    "from": "De {email}",
+    "via_email": "Recebido por e-mail",
+    "via_form": "Enviado por um formulário web"
   }
 }

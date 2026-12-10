@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Applique les suggestions AI",
     "last_error": "Dernière erreur : {error} ({count, plural, one{# échec consécutif} other{# échecs consécutifs}})",
-    "webhook_url": "Adresse du webhook (ajoutez votre jeton à la fin ou envoyez-le dans l'en-tête X-Inbound-Token)",
     "form_url": "Adresse publique du formulaire",
     "copy": "Copier",
     "copied": "Copié dans le presse-papiers",
@@ -114,14 +113,25 @@
         "description": "Description",
         "email": "E-mail de l'expéditeur",
         "property": "Propriété personnalisée"
+      },
+      "errors": {
+        "no_fields": "Ajoutez au moins un champ.",
+        "too_many_fields": "Un formulaire a au plus 20 champs.",
+        "label_required": "Donnez un libellé à ce champ.",
+        "options_required": "Un choix a besoin d’au moins une option.",
+        "too_many_options": "Un choix a au plus 50 options.",
+        "options_unique": "Chaque option doit être différente.",
+        "mapping_taken": "Un autre champ va déjà à cet endroit."
       }
     },
     "token_dialog": {
       "title": "Jeton de webhook pour {name}",
       "description": "Donnez cette adresse à votre fournisseur d'e-mail maintenant. Le jeton n'est affiché qu'une seule fois et n'est pas stocké ; créez-en un nouveau s'il est perdu.",
-      "url": "Adresse du webhook avec jeton",
       "token": "Jeton",
-      "done": "Terminé"
+      "done": "Terminé",
+      "basic_url": "Adresse recommandée (le jeton est le mot de passe)",
+      "basic_hint": "Postmark, Mailgun et la plupart des fournisseurs acceptent cette forme. Le jeton reste ainsi hors des journaux d’accès du serveur.",
+      "path_url": "Solution de repli : le jeton à la fin du chemin"
     },
     "remove_dialog": {
       "title": "Supprimer {name} ?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Une erreur s'est produite. Réessayez.",
       "required": "Obligatoire"
-    }
+    },
+    "next_try": "Prochaine tentative : {time}",
+    "rotate_dialog": {
+      "title_webhook": "Créer un nouveau jeton pour {name} ?",
+      "title_form": "Donner une nouvelle adresse à {name} ?",
+      "description_webhook": "Le jeton actuel cesse de fonctionner immédiatement. Les e-mails envoyés avec lui sont refusés tant que votre fournisseur n’a pas la nouvelle adresse.",
+      "description_form": "L’adresse actuelle cesse de fonctionner immédiatement. Quiconque l’ouvre voit que le formulaire est fermé.",
+      "confirm": "Créer",
+      "confirming": "Création..."
+    },
+    "webhook_address": "Adresse du webhook. Donnez le jeton à votre fournisseur comme mot de passe (https://inbound:TOKEN@host/...) ou ajoutez-le à la fin du chemin."
   },
   "intake_suggestions": {
     "title": "Suggestions AI",
@@ -183,17 +203,46 @@
     "ask_again": "Redemander",
     "asked": "L'AI a été sollicitée à nouveau. Actualisez dans un instant.",
     "refresh": "Actualiser",
-    "decided": "{applied} appliquées, {dismissed} ignorées"
+    "decided": "{applied} appliquées, {dismissed} ignorées",
+    "load_failed": "Impossible de charger les suggestions de l’IA.",
+    "retry": "Réessayer",
+    "duplicate_dialog": {
+      "title": "Marquer comme doublon ?",
+      "description": "Cet élément d’entrée est marqué comme doublon de {key} et quitte la liste des entrées ouvertes.",
+      "confirm": "Marquer comme doublon",
+      "confirming": "Marquage..."
+    },
+    "admin_only": "Seuls les administrateurs du projet peuvent marquer un élément comme doublon.",
+    "budget_used_title": "Suggestions de l’IA en pause",
+    "budget_used": "Ce projet a utilisé ses suggestions d’IA pour cette heure. Réessayez plus tard."
   },
   "public_intake_form": {
     "loading": "Chargement du formulaire...",
     "not_found": "Ce formulaire n'existe pas ou est fermé.",
-    "required": "Obligatoire",
     "send": "Envoyer",
     "sending": "Envoi...",
     "sent_title": "Envoyé",
     "send_another": "Envoyer un autre",
     "failed": "Impossible d'envoyer le formulaire. Réessayez.",
-    "honeypot_label": "Laissez ce champ vide"
+    "honeypot_label": "Laissez ce champ vide",
+    "load_failed": "Impossible de charger le formulaire. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "problems": {
+      "too_fast": "C’était rapide. Attendez quelques secondes et renvoyez le formulaire.",
+      "expired": "Le formulaire a été actualisé. Vérifiez vos réponses et renvoyez-le.",
+      "rate_limited": "Trop d’envois en ce moment. Réessayez plus tard.",
+      "invalid": "Certaines réponses demandent votre attention."
+    },
+    "answer_problems": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Expéditeur non vérifié",
+    "unverified_tooltip": "Cette adresse n’est pas vérifiée. L’expéditeur d’un e-mail ou d’un formulaire web peut être falsifié.",
+    "from": "De {email}",
+    "via_email": "Reçu par e-mail",
+    "via_form": "Envoyé via un formulaire web"
   }
 }

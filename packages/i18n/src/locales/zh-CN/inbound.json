@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "自动应用 AI 建议",
     "last_error": "最近错误:{error}({count, plural, one{连续失败 # 次} other{连续失败 # 次}})",
-    "webhook_url": "Webhook 地址(在末尾加上您的令牌,或通过 X-Inbound-Token 请求头发送)",
     "form_url": "公开表单地址",
     "copy": "复制",
     "copied": "已复制到剪贴板",
@@ -114,14 +113,25 @@
         "description": "描述",
         "email": "发件人邮箱",
         "property": "自定义属性"
+      },
+      "errors": {
+        "no_fields": "请至少添加一个字段。",
+        "too_many_fields": "一个表单最多有 20 个字段。",
+        "label_required": "请为此字段添加标签。",
+        "options_required": "选择题至少需要一个选项。",
+        "too_many_options": "选择题最多有 50 个选项。",
+        "options_unique": "每个选项必须不同。",
+        "mapping_taken": "已有其他字段映射到此处。"
       }
     },
     "token_dialog": {
       "title": "{name} 的 Webhook 令牌",
       "description": "请立即将此地址提供给您的邮件服务商。令牌只显示一次且不会被存储;如果丢失,请重新生成。",
-      "url": "带令牌的 Webhook 地址",
       "token": "令牌",
-      "done": "完成"
+      "done": "完成",
+      "basic_url": "推荐地址(令牌作为密码)",
+      "basic_hint": "Postmark、Mailgun 和大多数服务商都支持这种形式,令牌不会出现在服务器访问日志中。",
+      "path_url": "备选:令牌放在路径末尾"
     },
     "remove_dialog": {
       "title": "移除 {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "出了点问题,请重试。",
       "required": "必填"
-    }
+    },
+    "next_try": "下次尝试:{time}",
+    "rotate_dialog": {
+      "title_webhook": "为 {name} 生成新令牌?",
+      "title_form": "为 {name} 生成新地址?",
+      "description_webhook": "当前令牌将立即失效。在您的邮件服务商使用新地址之前,用它发送的邮件都会被拒绝。",
+      "description_form": "当前地址将立即失效。打开它的人会看到表单已关闭。",
+      "confirm": "生成新的",
+      "confirming": "正在生成..."
+    },
+    "webhook_address": "Webhook 地址。请把令牌作为密码交给邮件服务商(https://inbound:TOKEN@host/...),或加在路径末尾。"
   },
   "intake_suggestions": {
     "title": "AI 建议",
@@ -183,17 +203,46 @@
     "ask_again": "重新询问",
     "asked": "已再次询问 AI。请稍后刷新。",
     "refresh": "刷新",
-    "decided": "已应用 {applied} 条,已忽略 {dismissed} 条"
+    "decided": "已应用 {applied} 条,已忽略 {dismissed} 条",
+    "load_failed": "无法加载 AI 建议。",
+    "retry": "重试",
+    "duplicate_dialog": {
+      "title": "标记为重复?",
+      "description": "此收件项将被标记为 {key} 的重复项,并离开未处理收件列表。",
+      "confirm": "标记为重复",
+      "confirming": "正在标记..."
+    },
+    "admin_only": "只有项目管理员可以将条目标记为重复。",
+    "budget_used_title": "AI 建议已暂停",
+    "budget_used": "此项目本小时的 AI 建议已用完。请稍后再试。"
   },
   "public_intake_form": {
     "loading": "正在加载表单...",
     "not_found": "此表单不存在或已关闭。",
-    "required": "必填",
     "send": "发送",
     "sending": "正在发送...",
     "sent_title": "已发送",
     "send_another": "再发送一份",
     "failed": "无法发送表单,请重试。",
-    "honeypot_label": "请将此项留空"
+    "honeypot_label": "请将此项留空",
+    "load_failed": "无法加载表单。请检查网络连接后重试。",
+    "retry": "重试",
+    "problems": {
+      "too_fast": "提交太快了。请等待几秒后重新提交表单。",
+      "expired": "表单已刷新。请检查您的回答后重新提交。",
+      "rate_limited": "当前提交过多。请稍后再试。",
+      "invalid": "部分回答需要您注意。"
+    },
+    "answer_problems": {
+      "required": "此字段为必填项。",
+      "email": "请输入有效的电子邮件地址。"
+    }
+  },
+  "intake_sender": {
+    "unverified": "未验证的发件人",
+    "unverified_tooltip": "此地址未经验证。邮件或网页表单的发件人可能是伪造的。",
+    "from": "来自 {email}",
+    "via_email": "通过邮件收到",
+    "via_form": "通过网页表单提交"
   }
 }

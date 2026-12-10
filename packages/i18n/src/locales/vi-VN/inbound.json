@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Áp dụng gợi ý AI",
     "last_error": "Lỗi gần nhất: {error} ({count, plural, one{# lần thất bại liên tiếp} other{# lần thất bại liên tiếp}})",
-    "webhook_url": "Địa chỉ webhook (thêm token của bạn vào cuối hoặc gửi trong header X-Inbound-Token)",
     "form_url": "Địa chỉ biểu mẫu công khai",
     "copy": "Sao chép",
     "copied": "Đã sao chép vào bộ nhớ tạm",
@@ -114,14 +113,25 @@
         "description": "Mô tả",
         "email": "Email người gửi",
         "property": "Thuộc tính tùy chỉnh"
+      },
+      "errors": {
+        "no_fields": "Hãy thêm ít nhất một trường.",
+        "too_many_fields": "Một biểu mẫu có tối đa 20 trường.",
+        "label_required": "Hãy đặt nhãn cho trường này.",
+        "options_required": "Lựa chọn cần ít nhất một tùy chọn.",
+        "too_many_options": "Lựa chọn có tối đa 50 tùy chọn.",
+        "options_unique": "Mỗi tùy chọn phải khác nhau.",
+        "mapping_taken": "Đã có trường khác đi vào đó."
       }
     },
     "token_dialog": {
       "title": "Token webhook cho {name}",
       "description": "Hãy cung cấp địa chỉ này cho nhà cung cấp email của bạn ngay bây giờ. Token chỉ hiển thị một lần và không được lưu; hãy tạo token mới nếu bị mất.",
-      "url": "Địa chỉ webhook kèm token",
       "token": "Token",
-      "done": "Xong"
+      "done": "Xong",
+      "basic_url": "Địa chỉ khuyên dùng (mã thông báo là mật khẩu)",
+      "basic_hint": "Postmark, Mailgun và hầu hết nhà cung cấp chấp nhận dạng này. Mã thông báo sẽ không nằm trong nhật ký truy cập của máy chủ.",
+      "path_url": "Dự phòng: mã thông báo ở cuối đường dẫn"
     },
     "remove_dialog": {
       "title": "Xóa {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Đã xảy ra lỗi. Hãy thử lại.",
       "required": "Bắt buộc"
-    }
+    },
+    "next_try": "Lần thử tiếp theo: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Tạo mã thông báo mới cho {name}?",
+      "title_form": "Cấp địa chỉ mới cho {name}?",
+      "description_webhook": "Mã thông báo hiện tại ngừng hoạt động ngay lập tức. Thư gửi bằng mã này sẽ bị từ chối cho đến khi nhà cung cấp email của bạn có địa chỉ mới.",
+      "description_form": "Địa chỉ hiện tại ngừng hoạt động ngay lập tức. Ai mở nó sẽ thấy biểu mẫu đã đóng.",
+      "confirm": "Tạo mới",
+      "confirming": "Đang tạo..."
+    },
+    "webhook_address": "Địa chỉ webhook. Đưa mã thông báo cho nhà cung cấp làm mật khẩu (https://inbound:TOKEN@host/...) hoặc thêm vào cuối đường dẫn."
   },
   "intake_suggestions": {
     "title": "Gợi ý AI",
@@ -183,17 +203,46 @@
     "ask_again": "Hỏi lại",
     "asked": "Đã hỏi lại AI. Hãy làm mới sau giây lát.",
     "refresh": "Làm mới",
-    "decided": "Đã áp dụng {applied}, đã bỏ qua {dismissed}"
+    "decided": "Đã áp dụng {applied}, đã bỏ qua {dismissed}",
+    "load_failed": "Không thể tải gợi ý AI.",
+    "retry": "Thử lại",
+    "duplicate_dialog": {
+      "title": "Đánh dấu là trùng lặp?",
+      "description": "Mục tiếp nhận này được đánh dấu là trùng lặp của {key} và rời khỏi danh sách tiếp nhận đang mở.",
+      "confirm": "Đánh dấu là trùng lặp",
+      "confirming": "Đang đánh dấu..."
+    },
+    "admin_only": "Chỉ quản trị viên dự án mới có thể đánh dấu một mục là trùng lặp.",
+    "budget_used_title": "Đã tạm dừng gợi ý AI",
+    "budget_used": "Dự án này đã dùng hết gợi ý AI của giờ này. Hãy thử lại sau."
   },
   "public_intake_form": {
     "loading": "Đang tải biểu mẫu...",
     "not_found": "Biểu mẫu này không tồn tại hoặc đã đóng.",
-    "required": "Bắt buộc",
     "send": "Gửi",
     "sending": "Đang gửi...",
     "sent_title": "Đã gửi",
     "send_another": "Gửi thêm",
     "failed": "Không thể gửi biểu mẫu. Hãy thử lại.",
-    "honeypot_label": "Để trống ô này"
+    "honeypot_label": "Để trống ô này",
+    "load_failed": "Không thể tải biểu mẫu. Hãy kiểm tra kết nối và thử lại.",
+    "retry": "Thử lại",
+    "problems": {
+      "too_fast": "Nhanh quá. Hãy đợi vài giây rồi gửi lại biểu mẫu.",
+      "expired": "Biểu mẫu đã được làm mới. Hãy kiểm tra câu trả lời và gửi lại.",
+      "rate_limited": "Hiện có quá nhiều lượt gửi. Hãy thử lại sau.",
+      "invalid": "Một số câu trả lời cần bạn chú ý."
+    },
+    "answer_problems": {
+      "required": "Trường này là bắt buộc.",
+      "email": "Hãy nhập địa chỉ email hợp lệ."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Người gửi chưa xác minh",
+    "unverified_tooltip": "Địa chỉ này chưa được xác minh. Người gửi email hoặc biểu mẫu web có thể bị giả mạo.",
+    "from": "Từ {email}",
+    "via_email": "Nhận qua email",
+    "via_form": "Gửi qua biểu mẫu web"
   }
 }

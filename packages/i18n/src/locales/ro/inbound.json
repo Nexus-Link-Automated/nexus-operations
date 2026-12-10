@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Aplică sugestiile AI",
     "last_error": "Ultima eroare: {error} ({count, plural, one{# eșec consecutiv} few{# eșecuri consecutive} other{# de eșecuri consecutive}})",
-    "webhook_url": "Adresa webhook (adaugă tokenul la final sau trimite-l în antetul X-Inbound-Token)",
     "form_url": "Adresa publică a formularului",
     "copy": "Copiază",
     "copied": "Copiat în clipboard",
@@ -114,14 +113,25 @@
         "description": "Descriere",
         "email": "E-mailul expeditorului",
         "property": "Proprietate personalizată"
+      },
+      "errors": {
+        "no_fields": "Adaugă cel puțin un câmp.",
+        "too_many_fields": "Un formular are cel mult 20 de câmpuri.",
+        "label_required": "Dă o etichetă acestui câmp.",
+        "options_required": "O alegere are nevoie de cel puțin o opțiune.",
+        "too_many_options": "O alegere are cel mult 50 de opțiuni.",
+        "options_unique": "Fiecare opțiune trebuie să fie diferită.",
+        "mapping_taken": "Alt câmp merge deja acolo."
       }
     },
     "token_dialog": {
       "title": "Token webhook pentru {name}",
       "description": "Dă acum această adresă furnizorului tău de e-mail. Tokenul este afișat o singură dată și nu este stocat; generează unul nou dacă îl pierzi.",
-      "url": "Adresa webhook cu token",
       "token": "Token",
-      "done": "Gata"
+      "done": "Gata",
+      "basic_url": "Adresă recomandată (tokenul este parola)",
+      "basic_hint": "Postmark, Mailgun și majoritatea furnizorilor acceptă această formă. Tokenul nu ajunge astfel în jurnalele de acces ale serverului.",
+      "path_url": "Alternativă: tokenul la finalul căii"
     },
     "remove_dialog": {
       "title": "Elimini {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Ceva nu a mers bine. Încearcă din nou.",
       "required": "Obligatoriu"
-    }
+    },
+    "next_try": "Următoarea încercare: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Creezi un token nou pentru {name}?",
+      "title_form": "Dai o adresă nouă pentru {name}?",
+      "description_webhook": "Tokenul actual nu mai funcționează imediat. E-mailurile trimise cu el sunt refuzate până când furnizorul de e-mail are noua adresă.",
+      "description_form": "Adresa actuală nu mai funcționează imediat. Oricine o deschide vede că formularul este închis.",
+      "confirm": "Creează nou",
+      "confirming": "Se creează..."
+    },
+    "webhook_address": "Adresa webhookului. Dă furnizorului tokenul ca parolă (https://inbound:TOKEN@host/...) sau adaugă-l la finalul căii."
   },
   "intake_suggestions": {
     "title": "Sugestii AI",
@@ -183,17 +203,46 @@
     "ask_again": "Întreabă din nou",
     "asked": "AI a fost întrebat din nou. Reîmprospătează în câteva momente.",
     "refresh": "Reîmprospătează",
-    "decided": "{applied} aplicate, {dismissed} respinse"
+    "decided": "{applied} aplicate, {dismissed} respinse",
+    "load_failed": "Sugestiile AI nu au putut fi încărcate.",
+    "retry": "Încearcă din nou",
+    "duplicate_dialog": {
+      "title": "Marchezi ca duplicat?",
+      "description": "Acest element de intrare este marcat ca duplicat al {key} și iese din lista intrărilor deschise.",
+      "confirm": "Marchează ca duplicat",
+      "confirming": "Se marchează..."
+    },
+    "admin_only": "Doar administratorii proiectului pot marca un element ca duplicat.",
+    "budget_used_title": "Sugestii AI în pauză",
+    "budget_used": "Acest proiect și-a folosit sugestiile AI pentru această oră. Încearcă mai târziu."
   },
   "public_intake_form": {
     "loading": "Se încarcă formularul...",
     "not_found": "Acest formular nu există sau este închis.",
-    "required": "Obligatoriu",
     "send": "Trimite",
     "sending": "Se trimite...",
     "sent_title": "Trimis",
     "send_another": "Trimite altul",
     "failed": "Formularul nu a putut fi trimis. Încearcă din nou.",
-    "honeypot_label": "Lasă acest câmp gol"
+    "honeypot_label": "Lasă acest câmp gol",
+    "load_failed": "Formularul nu a putut fi încărcat. Verifică conexiunea și încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "problems": {
+      "too_fast": "A fost rapid. Așteaptă câteva secunde și trimite formularul din nou.",
+      "expired": "Formularul a fost reîmprospătat. Verifică răspunsurile și trimite-l din nou.",
+      "rate_limited": "Prea multe trimiteri acum. Încearcă mai târziu.",
+      "invalid": "Unele răspunsuri necesită atenție."
+    },
+    "answer_problems": {
+      "required": "Acest câmp este obligatoriu.",
+      "email": "Introdu o adresă de e-mail validă."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Expeditor neverificat",
+    "unverified_tooltip": "Această adresă nu este verificată. Expeditorul unui e-mail sau al unui formular web poate fi falsificat.",
+    "from": "De la {email}",
+    "via_email": "Primit prin e-mail",
+    "via_form": "Trimis printr-un formular web"
   }
 }

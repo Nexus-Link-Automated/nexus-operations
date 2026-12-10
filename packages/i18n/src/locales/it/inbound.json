@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Applica i suggerimenti AI",
     "last_error": "Ultimo errore: {error} ({count, plural, one{# errore di fila} other{# errori di fila}})",
-    "webhook_url": "Indirizzo del webhook (aggiungi il tuo token alla fine o invialo nell'header X-Inbound-Token)",
     "form_url": "Indirizzo pubblico del modulo",
     "copy": "Copia",
     "copied": "Copiato negli appunti",
@@ -114,14 +113,25 @@
         "description": "Descrizione",
         "email": "Email del mittente",
         "property": "Proprietà personalizzata"
+      },
+      "errors": {
+        "no_fields": "Aggiungi almeno un campo.",
+        "too_many_fields": "Un modulo ha al massimo 20 campi.",
+        "label_required": "Dai un’etichetta a questo campo.",
+        "options_required": "Una scelta richiede almeno un’opzione.",
+        "too_many_options": "Una scelta ha al massimo 50 opzioni.",
+        "options_unique": "Ogni opzione deve essere diversa.",
+        "mapping_taken": "Un altro campo va già lì."
       }
     },
     "token_dialog": {
       "title": "Token webhook per {name}",
       "description": "Fornisci subito questo indirizzo al tuo provider email. Il token viene mostrato una sola volta e non viene memorizzato; creane uno nuovo se lo perdi.",
-      "url": "Indirizzo del webhook con token",
       "token": "Token",
-      "done": "Fatto"
+      "done": "Fatto",
+      "basic_url": "Indirizzo consigliato (il token è la password)",
+      "basic_hint": "Postmark, Mailgun e la maggior parte dei provider accettano questa forma. Così il token resta fuori dai log di accesso del server.",
+      "path_url": "Alternativa: il token alla fine del percorso"
     },
     "remove_dialog": {
       "title": "Rimuovere {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Qualcosa è andato storto. Riprova.",
       "required": "Obbligatorio"
-    }
+    },
+    "next_try": "Prossimo tentativo: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Creare un nuovo token per {name}?",
+      "title_form": "Dare un nuovo indirizzo a {name}?",
+      "description_webhook": "Il token attuale smette subito di funzionare. Le email inviate con esso vengono rifiutate finché il tuo provider email non ha il nuovo indirizzo.",
+      "description_form": "L’indirizzo attuale smette subito di funzionare. Chi lo apre vede che il modulo è chiuso.",
+      "confirm": "Crea nuovo",
+      "confirming": "Creazione..."
+    },
+    "webhook_address": "Indirizzo del webhook. Dai al tuo provider il token come password (https://inbound:TOKEN@host/...) oppure aggiungilo alla fine del percorso."
   },
   "intake_suggestions": {
     "title": "Suggerimenti AI",
@@ -183,17 +203,46 @@
     "ask_again": "Chiedi di nuovo",
     "asked": "Richiesta inviata di nuovo all'AI. Aggiorna tra un momento.",
     "refresh": "Aggiorna",
-    "decided": "{applied} applicati, {dismissed} ignorati"
+    "decided": "{applied} applicati, {dismissed} ignorati",
+    "load_failed": "Impossibile caricare i suggerimenti dell’IA.",
+    "retry": "Riprova",
+    "duplicate_dialog": {
+      "title": "Segnare come duplicato?",
+      "description": "Questo elemento in arrivo viene segnato come duplicato di {key} ed esce dall’elenco degli elementi aperti.",
+      "confirm": "Segna come duplicato",
+      "confirming": "Segnalazione..."
+    },
+    "admin_only": "Solo gli amministratori del progetto possono segnare un elemento come duplicato.",
+    "budget_used_title": "Suggerimenti dell’IA in pausa",
+    "budget_used": "Questo progetto ha usato i suggerimenti dell’IA per quest’ora. Riprova più tardi."
   },
   "public_intake_form": {
     "loading": "Caricamento del modulo...",
     "not_found": "Questo modulo non esiste o è chiuso.",
-    "required": "Obbligatorio",
     "send": "Invia",
     "sending": "Invio...",
     "sent_title": "Inviato",
     "send_another": "Invia un altro",
     "failed": "Impossibile inviare il modulo. Riprova.",
-    "honeypot_label": "Lascia vuoto questo campo"
+    "honeypot_label": "Lascia vuoto questo campo",
+    "load_failed": "Impossibile caricare il modulo. Controlla la connessione e riprova.",
+    "retry": "Riprova",
+    "problems": {
+      "too_fast": "È stato veloce. Attendi qualche secondo e invia di nuovo il modulo.",
+      "expired": "Il modulo è stato aggiornato. Controlla le risposte e invialo di nuovo.",
+      "rate_limited": "Troppi invii in questo momento. Riprova più tardi.",
+      "invalid": "Alcune risposte richiedono attenzione."
+    },
+    "answer_problems": {
+      "required": "Questo campo è obbligatorio.",
+      "email": "Inserisci un indirizzo email valido."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Mittente non verificato",
+    "unverified_tooltip": "Questo indirizzo non è verificato. Il mittente di un’email o di un modulo web può essere falsificato.",
+    "from": "Da {email}",
+    "via_email": "Ricevuto via email",
+    "via_form": "Inviato tramite un modulo web"
   }
 }

@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "AI 제안 적용",
     "last_error": "마지막 오류: {error} ({count, plural, one{#회 연속 실패} other{#회 연속 실패}})",
-    "webhook_url": "웹훅 주소 (끝에 토큰을 붙이거나 X-Inbound-Token 헤더로 보내세요)",
     "form_url": "공개 양식 주소",
     "copy": "복사",
     "copied": "클립보드에 복사됨",
@@ -114,14 +113,25 @@
         "description": "설명",
         "email": "발신자 이메일",
         "property": "사용자 지정 속성"
+      },
+      "errors": {
+        "no_fields": "필드를 하나 이상 추가하세요.",
+        "too_many_fields": "양식의 필드는 최대 20개입니다.",
+        "label_required": "이 필드에 레이블을 지정하세요.",
+        "options_required": "선택 항목에는 옵션이 하나 이상 필요합니다.",
+        "too_many_options": "선택 항목의 옵션은 최대 50개입니다.",
+        "options_unique": "각 옵션은 서로 달라야 합니다.",
+        "mapping_taken": "다른 필드가 이미 그곳으로 연결되어 있습니다."
       }
     },
     "token_dialog": {
       "title": "{name}의 웹훅 토큰",
       "description": "지금 이 주소를 이메일 제공자에 입력하세요. 토큰은 한 번만 표시되며 저장되지 않습니다. 잃어버리면 새로 만드세요.",
-      "url": "토큰이 포함된 웹훅 주소",
       "token": "토큰",
-      "done": "완료"
+      "done": "완료",
+      "basic_url": "권장 주소 (토큰이 비밀번호)",
+      "basic_hint": "Postmark, Mailgun 등 대부분의 제공업체가 이 형식을 지원합니다. 토큰이 서버 접근 로그에 남지 않습니다.",
+      "path_url": "대안: 경로 끝에 토큰"
     },
     "remove_dialog": {
       "title": "{name}을(를) 제거할까요?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "문제가 발생했습니다. 다시 시도하세요.",
       "required": "필수"
-    }
+    },
+    "next_try": "다음 시도: {time}",
+    "rotate_dialog": {
+      "title_webhook": "{name}의 새 토큰을 만들까요?",
+      "title_form": "{name}에 새 주소를 지정할까요?",
+      "description_webhook": "현재 토큰은 즉시 작동을 멈춥니다. 이메일 제공업체에 새 주소를 설정할 때까지 이 토큰으로 보낸 메일은 거부됩니다.",
+      "description_form": "현재 주소는 즉시 작동을 멈춥니다. 이 주소를 여는 사람에게는 양식이 닫혔다고 표시됩니다.",
+      "confirm": "새로 만들기",
+      "confirming": "만드는 중..."
+    },
+    "webhook_address": "웹훅 주소. 토큰을 비밀번호로 제공업체에 설정하거나(https://inbound:TOKEN@host/...) 경로 끝에 추가하세요."
   },
   "intake_suggestions": {
     "title": "AI 제안",
@@ -183,17 +203,46 @@
     "ask_again": "다시 요청",
     "asked": "AI에 다시 요청했습니다. 잠시 후 새로 고치세요.",
     "refresh": "새로 고침",
-    "decided": "{applied}개 적용, {dismissed}개 무시"
+    "decided": "{applied}개 적용, {dismissed}개 무시",
+    "load_failed": "AI 제안을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "duplicate_dialog": {
+      "title": "중복으로 표시할까요?",
+      "description": "이 인테이크 항목은 {key}의 중복으로 표시되고 열린 인테이크 목록에서 빠집니다.",
+      "confirm": "중복으로 표시",
+      "confirming": "표시하는 중..."
+    },
+    "admin_only": "프로젝트 관리자만 항목을 중복으로 표시할 수 있습니다.",
+    "budget_used_title": "AI 제안 일시 중지됨",
+    "budget_used": "이 프로젝트는 이번 시간의 AI 제안을 모두 사용했습니다. 나중에 다시 시도하세요."
   },
   "public_intake_form": {
     "loading": "양식을 불러오는 중...",
     "not_found": "이 양식은 존재하지 않거나 마감되었습니다.",
-    "required": "필수",
     "send": "보내기",
     "sending": "보내는 중...",
     "sent_title": "보냄",
     "send_another": "하나 더 보내기",
     "failed": "양식을 보내지 못했습니다. 다시 시도하세요.",
-    "honeypot_label": "이 칸은 비워 두세요"
+    "honeypot_label": "이 칸은 비워 두세요",
+    "load_failed": "양식을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    "retry": "다시 시도",
+    "problems": {
+      "too_fast": "너무 빨랐습니다. 몇 초 기다린 후 양식을 다시 보내세요.",
+      "expired": "양식이 새로 고쳐졌습니다. 답변을 확인하고 다시 보내세요.",
+      "rate_limited": "지금은 제출이 너무 많습니다. 나중에 다시 시도하세요.",
+      "invalid": "일부 답변을 확인해야 합니다."
+    },
+    "answer_problems": {
+      "required": "필수 항목입니다.",
+      "email": "올바른 이메일 주소를 입력하세요."
+    }
+  },
+  "intake_sender": {
+    "unverified": "확인되지 않은 발신자",
+    "unverified_tooltip": "이 주소는 확인되지 않았습니다. 이메일이나 웹 양식의 발신자는 위조될 수 있습니다.",
+    "from": "{email}에서",
+    "via_email": "이메일로 받음",
+    "via_form": "웹 양식으로 보냄"
   }
 }

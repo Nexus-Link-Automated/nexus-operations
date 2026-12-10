@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Stosuje sugestie AI",
     "last_error": "Ostatni błąd: {error} ({count, plural, one{# niepowodzenie z rzędu} few{# niepowodzenia z rzędu} many{# niepowodzeń z rzędu} other{# niepowodzenia z rzędu}})",
-    "webhook_url": "Adres webhooka (dodaj token na końcu lub wyślij go w nagłówku X-Inbound-Token)",
     "form_url": "Publiczny adres formularza",
     "copy": "Kopiuj",
     "copied": "Skopiowano do schowka",
@@ -114,14 +113,25 @@
         "description": "Opis",
         "email": "E-mail nadawcy",
         "property": "Własna właściwość"
+      },
+      "errors": {
+        "no_fields": "Dodaj co najmniej jedno pole.",
+        "too_many_fields": "Formularz ma najwyżej 20 pól.",
+        "label_required": "Nadaj temu polu etykietę.",
+        "options_required": "Wybór wymaga co najmniej jednej opcji.",
+        "too_many_options": "Wybór ma najwyżej 50 opcji.",
+        "options_unique": "Każda opcja musi być inna.",
+        "mapping_taken": "Inne pole już tam trafia."
       }
     },
     "token_dialog": {
       "title": "Token webhooka dla {name}",
       "description": "Przekaż teraz ten adres swojemu dostawcy poczty. Token jest pokazywany tylko raz i nie jest przechowywany; jeśli go zgubisz, utwórz nowy.",
-      "url": "Adres webhooka z tokenem",
       "token": "Token",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "basic_url": "Zalecany adres (token jest hasłem)",
+      "basic_hint": "Postmark, Mailgun i większość dostawców akceptuje tę formę. Token nie trafia wtedy do logów dostępu serwera.",
+      "path_url": "Alternatywa: token na końcu ścieżki"
     },
     "remove_dialog": {
       "title": "Usunąć {name}?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
       "required": "Wymagane"
-    }
+    },
+    "next_try": "Następna próba: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Utworzyć nowy token dla {name}?",
+      "title_form": "Nadać {name} nowy adres?",
+      "description_webhook": "Obecny token od razu przestaje działać. Poczta wysłana z nim jest odrzucana, dopóki dostawca poczty nie otrzyma nowego adresu.",
+      "description_form": "Obecny adres od razu przestaje działać. Każdy, kto go otworzy, zobaczy, że formularz jest zamknięty.",
+      "confirm": "Utwórz nowy",
+      "confirming": "Tworzenie..."
+    },
+    "webhook_address": "Adres webhooka. Podaj dostawcy token jako hasło (https://inbound:TOKEN@host/...) lub dodaj go na końcu ścieżki."
   },
   "intake_suggestions": {
     "title": "Sugestie AI",
@@ -183,17 +203,46 @@
     "ask_again": "Zapytaj ponownie",
     "asked": "Ponownie zapytano AI. Odśwież za chwilę.",
     "refresh": "Odśwież",
-    "decided": "Zastosowano: {applied}, odrzucono: {dismissed}"
+    "decided": "Zastosowano: {applied}, odrzucono: {dismissed}",
+    "load_failed": "Nie udało się wczytać sugestii AI.",
+    "retry": "Spróbuj ponownie",
+    "duplicate_dialog": {
+      "title": "Oznaczyć jako duplikat?",
+      "description": "Ten element zgłoszeń zostanie oznaczony jako duplikat {key} i zniknie z listy otwartych zgłoszeń.",
+      "confirm": "Oznacz jako duplikat",
+      "confirming": "Oznaczanie..."
+    },
+    "admin_only": "Tylko administratorzy projektu mogą oznaczyć element jako duplikat.",
+    "budget_used_title": "Sugestie AI wstrzymane",
+    "budget_used": "Ten projekt wykorzystał sugestie AI na tę godzinę. Spróbuj później."
   },
   "public_intake_form": {
     "loading": "Wczytywanie formularza...",
     "not_found": "Ten formularz nie istnieje lub jest zamknięty.",
-    "required": "Wymagane",
     "send": "Wyślij",
     "sending": "Wysyłanie...",
     "sent_title": "Wysłano",
     "send_another": "Wyślij kolejny",
     "failed": "Nie udało się wysłać formularza. Spróbuj ponownie.",
-    "honeypot_label": "Pozostaw to pole puste"
+    "honeypot_label": "Pozostaw to pole puste",
+    "load_failed": "Nie udało się wczytać formularza. Sprawdź połączenie i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "problems": {
+      "too_fast": "To było szybko. Odczekaj kilka sekund i wyślij formularz ponownie.",
+      "expired": "Formularz został odświeżony. Sprawdź odpowiedzi i wyślij go ponownie.",
+      "rate_limited": "Zbyt wiele zgłoszeń w tej chwili. Spróbuj później.",
+      "invalid": "Niektóre odpowiedzi wymagają uwagi."
+    },
+    "answer_problems": {
+      "required": "To pole jest wymagane.",
+      "email": "Wpisz prawidłowy adres e-mail."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Niezweryfikowany nadawca",
+    "unverified_tooltip": "Ten adres nie jest zweryfikowany. Nadawcę e-maila lub formularza można sfałszować.",
+    "from": "Od {email}",
+    "via_email": "Otrzymano e-mailem",
+    "via_form": "Wysłano przez formularz"
   }
 }

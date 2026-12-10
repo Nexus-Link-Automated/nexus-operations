@@ -29,7 +29,6 @@
     },
     "auto_apply_badge": "Wendet AI-Vorschläge an",
     "last_error": "Letzter Fehler: {error} ({count, plural, one{# Fehlschlag in Folge} other{# Fehlschläge in Folge}})",
-    "webhook_url": "Webhook-Adresse (Token am Ende anhängen oder im Header X-Inbound-Token senden)",
     "form_url": "Öffentliche Formularadresse",
     "copy": "Kopieren",
     "copied": "In die Zwischenablage kopiert",
@@ -114,14 +113,25 @@
         "description": "Beschreibung",
         "email": "Absender-E-Mail",
         "property": "Benutzerdefinierte Eigenschaft"
+      },
+      "errors": {
+        "no_fields": "Fügen Sie mindestens ein Feld hinzu.",
+        "too_many_fields": "Ein Formular hat höchstens 20 Felder.",
+        "label_required": "Geben Sie diesem Feld eine Bezeichnung.",
+        "options_required": "Eine Auswahl braucht mindestens eine Option.",
+        "too_many_options": "Eine Auswahl hat höchstens 50 Optionen.",
+        "options_unique": "Jede Option muss anders sein.",
+        "mapping_taken": "Ein anderes Feld geht bereits dorthin."
       }
     },
     "token_dialog": {
       "title": "Webhook-Token für {name}",
       "description": "Geben Sie diese Adresse jetzt an Ihren E-Mail-Anbieter weiter. Der Token wird nur einmal angezeigt und nicht gespeichert; erstellen Sie einen neuen, falls er verloren geht.",
-      "url": "Webhook-Adresse mit Token",
       "token": "Token",
-      "done": "Fertig"
+      "done": "Fertig",
+      "basic_url": "Empfohlene Adresse (das Token ist das Passwort)",
+      "basic_hint": "Postmark, Mailgun und die meisten Anbieter akzeptieren diese Form. Das Token bleibt so aus den Zugriffsprotokollen des Servers heraus.",
+      "path_url": "Alternative: das Token am Ende des Pfads"
     },
     "remove_dialog": {
       "title": "{name} entfernen?",
@@ -161,7 +171,17 @@
     "errors": {
       "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
       "required": "Erforderlich"
-    }
+    },
+    "next_try": "Nächster Versuch: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Neues Token für {name} erstellen?",
+      "title_form": "{name} eine neue Adresse geben?",
+      "description_webhook": "Das aktuelle Token funktioniert sofort nicht mehr. Damit gesendete E-Mails werden abgelehnt, bis Ihr E-Mail-Anbieter die neue Adresse hat.",
+      "description_form": "Die aktuelle Adresse funktioniert sofort nicht mehr. Wer sie öffnet, sieht, dass das Formular geschlossen ist.",
+      "confirm": "Neu erstellen",
+      "confirming": "Wird erstellt..."
+    },
+    "webhook_address": "Webhook-Adresse. Geben Sie Ihrem Anbieter das Token als Passwort (https://inbound:TOKEN@host/...) oder hängen Sie es an das Ende des Pfads an."
   },
   "intake_suggestions": {
     "title": "AI-Vorschläge",
@@ -183,17 +203,46 @@
     "ask_again": "Erneut fragen",
     "asked": "AI erneut gefragt. Aktualisieren Sie gleich.",
     "refresh": "Aktualisieren",
-    "decided": "{applied} angewendet, {dismissed} verworfen"
+    "decided": "{applied} angewendet, {dismissed} verworfen",
+    "load_failed": "Die KI-Vorschläge konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "duplicate_dialog": {
+      "title": "Als Duplikat markieren?",
+      "description": "Dieses Eingangselement wird als Duplikat von {key} markiert und verlässt die Liste offener Eingänge.",
+      "confirm": "Als Duplikat markieren",
+      "confirming": "Wird markiert..."
+    },
+    "admin_only": "Nur Projektadmins können ein Element als Duplikat markieren.",
+    "budget_used_title": "KI-Vorschläge pausiert",
+    "budget_used": "Dieses Projekt hat seine KI-Vorschläge für diese Stunde aufgebraucht. Versuchen Sie es später erneut."
   },
   "public_intake_form": {
     "loading": "Formular wird geladen...",
     "not_found": "Dieses Formular existiert nicht oder ist geschlossen.",
-    "required": "Erforderlich",
     "send": "Senden",
     "sending": "Wird gesendet...",
     "sent_title": "Gesendet",
     "send_another": "Weitere senden",
     "failed": "Das Formular konnte nicht gesendet werden. Versuchen Sie es erneut.",
-    "honeypot_label": "Dieses Feld leer lassen"
+    "honeypot_label": "Dieses Feld leer lassen",
+    "load_failed": "Das Formular konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "problems": {
+      "too_fast": "Das ging schnell. Warten Sie ein paar Sekunden und senden Sie das Formular erneut.",
+      "expired": "Das Formular wurde aktualisiert. Prüfen Sie Ihre Antworten und senden Sie es erneut.",
+      "rate_limited": "Gerade zu viele Einsendungen. Versuchen Sie es später erneut.",
+      "invalid": "Einige Antworten benötigen Ihre Aufmerksamkeit."
+    },
+    "answer_problems": {
+      "required": "Dieses Feld ist erforderlich.",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Nicht verifizierter Absender",
+    "unverified_tooltip": "Diese Adresse ist nicht verifiziert. Der Absender einer E-Mail oder eines Webformulars kann gefälscht sein.",
+    "from": "Von {email}",
+    "via_email": "Per E-Mail erhalten",
+    "via_form": "Über ein Webformular gesendet"
   }
 }
