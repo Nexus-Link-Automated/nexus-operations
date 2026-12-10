@@ -159,12 +159,21 @@ def _wall(day: date, minutes: int, tz: ZoneInfo) -> datetime:
 def _day_intervals(calendar: Calendar, day: date) -> tuple[tuple[datetime, datetime], ...]:
     if day in calendar.holidays:
         return ()
-    result = []
+    converted = []
     for start, end in calendar.week[day.weekday()]:
         start_at, end_at = _wall(day, start, calendar.tz), _wall(day, end, calendar.tz)
         if end_at > start_at:
-            result.append((start_at, end_at))
-    return tuple(result)
+            converted.append((start_at, end_at))
+    # A time in a spring-forward gap moves forward by the gap, so on that day an interval ending in the gap
+    # (01:00-02:30 in Berlin ends at 03:30 summer time) can reach past the start of the next one (03:00-05:00), or
+    # even start after it: sort and merge, or that time would be counted twice.
+    result: list[list[datetime]] = []
+    for start_at, end_at in sorted(converted):
+        if result and start_at <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end_at)
+        else:
+            result.append([start_at, end_at])
+    return tuple((start_at, end_at) for start_at, end_at in result)
 
 
 def _aware(instant: datetime) -> datetime:
