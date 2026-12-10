@@ -2,13 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""The portal session opens the portal endpoints and nothing else, and they open to nothing but it.
+"""The portal session opens the portal endpoints and nothing else (reads or writes), and they open to nothing but it.
 
 The routes come from Django's own resolver, so a route added later is covered without editing this file.
 """
 
 import re
 import uuid
+from unittest import mock
 
 import pytest
 from django.conf import settings
@@ -110,5 +111,59 @@ def test_the_portal_cookie_opens_no_plane_endpoint(world, portal_client):
         checked += 1
         if answer != anonymous:
             differences.append((path, anonymous, answer))
+    assert checked > 300
+    assert differences == []
+
+
+_UNSAFE = ("post", "put", "patch", "delete")
+
+
+def _unsafe_methods(view, callback):
+    """The write methods a route answers: a viewset's mapped actions, or an APIView's handlers it allows."""
+    actions = getattr(callback, "actions", None)
+    if actions is not None:
+        return [m for m in _UNSAFE if m in actions]
+    allowed = (getattr(callback, "view_initkwargs", None) or {}).get("http_method_names") or getattr(
+        view, "http_method_names", _UNSAFE
+    )
+    return [m for m in _UNSAFE if m in allowed and hasattr(view, m)]
+
+
+@pytest.mark.contract
+def test_the_portal_cookie_opens_no_plane_write(world, portal_client):
+    """Every write route outside the portal that turns an anonymous request away turns away a request carrying a
+    live portal session (with its CSRF token and Plane's origin) the same way."""
+    from celery.app.task import Task
+
+    contact = portal_client(world["ada"])
+    cookie = contact.cookie.value
+    slug = world["acme"].workspace.slug
+    differences, checked = [], 0
+    # Nothing a stray request sets off may reach a broker.
+    with mock.patch.object(Task, "apply_async"):
+        for route, view, callback in _routes():
+            if _is_portal(route):
+                continue
+            path = _fill(route, slug)
+            if path is None:
+                continue
+            for method in _unsafe_methods(view, callback):
+                cache.delete_pattern("throttle_*")
+                cache.delete_pattern("api_key:*")
+                anonymous = getattr(APIClient(raise_request_exception=False), method)(
+                    path, {}, format="json", HTTP_ORIGIN="http://testserver"
+                ).status_code
+                if anonymous not in (401, 403):
+                    # Open to anyone already: a cookie no Plane view reads can't widen it.
+                    continue
+                cache.delete_pattern("throttle_*")
+                with_cookie = APIClient(raise_request_exception=False)
+                with_cookie.cookies["portal-session"] = cookie
+                answer = getattr(with_cookie, method)(
+                    path, {}, format="json", HTTP_ORIGIN="http://testserver", HTTP_X_PORTAL_CSRF=contact.csrf
+                ).status_code
+                checked += 1
+                if answer != anonymous:
+                    differences.append((method, path, anonymous, answer))
     assert checked > 300
     assert differences == []

@@ -24,7 +24,13 @@ from plane.db.models import Issue, IssueComment, Project
 from plane.license.utils.instance_value import get_email_configuration
 from plane.nexus.models import Customer
 from plane.nexus.views.base import NexusAPIView
-from plane.portal.auth import end_sessions, issue_login_token
+from plane.portal.auth import (
+    digest,
+    end_sessions,
+    invite_allowed_for_workspace,
+    issue_login_token,
+    link_allowed_for_email,
+)
 from plane.portal.models import PortalComment, PortalContact, PortalCustomer, PortalSettings
 from plane.portal.services import (
     PortalError,
@@ -227,6 +233,13 @@ class PortalContactListAPIEndpoint(PortalAdminView):
                 "CONTACT_EXISTS",
                 status.HTTP_409_CONFLICT,
             )
+        invite = body.get("invite") is True
+        if invite:
+            # The same checks and limits as the invite endpoint, before anything is saved: removing and re-adding
+            # an address must not be a way round them.
+            problem = invite_problem(self.portal(), customer.id, email)
+            if problem is not None:
+                return self.error(*problem)
         try:
             with transaction.atomic():
                 contact = PortalContact.objects.create(
@@ -238,7 +251,7 @@ class PortalContactListAPIEndpoint(PortalAdminView):
                 "CONTACT_EXISTS",
                 status.HTTP_409_CONFLICT,
             )
-        if body.get("invite") is True:
+        if invite:
             send_invite(contact)
         return Response(contact_data(contact), status=status.HTTP_201_CREATED)
 
@@ -280,6 +293,37 @@ class PortalContactDetailAPIEndpoint(PortalAdminView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+def invite_problem(portal: PortalSettings, customer_id, email: str, contact_active: bool = True):
+    """Why an invite to `email` can't go out now, as (message, code, status), or None. Counts the invite against
+    the per-address and per-workspace limits when it can."""
+    if not portal.enabled:
+        return "Turn the workspace portal on first.", "PORTAL_DISABLED", status.HTTP_409_CONFLICT
+    if not PortalCustomer.objects.filter(customer_id=customer_id, enabled=True).exists():
+        return "Turn the portal on for this customer first.", "CUSTOMER_DISABLED", status.HTTP_409_CONFLICT
+    if not contact_active:
+        return "This contact is deactivated.", "CONTACT_INACTIVE", status.HTTP_409_CONFLICT
+    if not get_email_configuration()[0]:
+        return "Email is not set up on this instance.", "EMAIL_NOT_CONFIGURED", status.HTTP_409_CONFLICT
+    if portal_url(portal) is None:
+        return "Plane's web address (WEB_URL) is not set, so no link can be made.", "NO_BASE_URL", 409
+    # Per address, not per contact row: removing and re-adding a contact doesn't reset it.
+    if not cache.add(f"portal:invite:{digest(email)}", 1, timeout=INVITE_COOLDOWN_SECONDS):
+        return "An invite was just sent; wait a minute.", "INVITE_TOO_SOON", status.HTTP_429_TOO_MANY_REQUESTS
+    if not link_allowed_for_email(email):
+        return (
+            "This address was sent several sign-in emails recently; try again later.",
+            "INVITE_TOO_SOON",
+            status.HTTP_429_TOO_MANY_REQUESTS,
+        )
+    if not invite_allowed_for_workspace(portal.workspace_id):
+        return (
+            "This workspace has sent as many invites as it can this hour; try again later.",
+            "INVITE_LIMIT",
+            status.HTTP_429_TOO_MANY_REQUESTS,
+        )
+    return None
+
+
 def send_invite(contact: PortalContact) -> None:
     portal = PortalSettings.objects.select_related("workspace").get(workspace_id=contact.workspace_id)
     url = portal_url(portal)
@@ -296,17 +340,9 @@ def send_invite(contact: PortalContact) -> None:
 class PortalContactInviteAPIEndpoint(PortalContactDetailAPIEndpoint):
     def post(self, request, slug, customer_id, contact_id):
         contact = self.get_contact(customer_id, contact_id)
-        portal = self.portal()
-        if not portal.enabled:
-            return self.error("Turn the workspace portal on first.", "PORTAL_DISABLED", status.HTTP_409_CONFLICT)
-        if not PortalCustomer.objects.filter(customer_id=customer_id, enabled=True).exists():
-            return self.error("Turn the portal on for this customer first.", "CUSTOMER_DISABLED", 409)
-        if not contact.is_active:
-            return self.error("This contact is deactivated.", "CONTACT_INACTIVE", status.HTTP_409_CONFLICT)
-        if not get_email_configuration()[0]:
-            return self.error("Email is not set up on this instance.", "EMAIL_NOT_CONFIGURED", 409)
-        if not cache.add(f"portal:invite:{contact.pk}", 1, timeout=INVITE_COOLDOWN_SECONDS):
-            return self.error("An invite was just sent; wait a minute.", "INVITE_TOO_SOON", 429)
+        problem = invite_problem(self.portal(), customer_id, contact.email, contact.is_active)
+        if problem is not None:
+            return self.error(*problem)
         send_invite(contact)
         return Response(contact_data(contact))
 

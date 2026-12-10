@@ -42,6 +42,12 @@ def portal_name(portal: PortalSettings) -> str:
     return portal.display_name or portal.workspace.name
 
 
+def _subject(text: str) -> str:
+    """One line: a request title or portal name with a line break in it would make Django refuse the whole email
+    (BadHeaderError), and the contact would silently get nothing."""
+    return " ".join(text.split())[:200]
+
+
 @shared_task(bind=True, max_retries=EMAIL_TASK_MAX_RETRIES)
 def send_portal_email(self, to, subject, text, html):
     """Send one portal email through Plane's mail settings, retrying a failed delivery."""
@@ -79,7 +85,7 @@ def login_link_email(contact: PortalContact, portal: PortalSettings, link: str, 
         else f"Your sign-in link for the {context['portal_name']} portal"
     )
     return (
-        subject,
+        _subject(subject),
         render_to_string("emails/portal/login_link.txt", context),
         render_to_string("emails/portal/login_link.html", context),
     )
@@ -91,16 +97,11 @@ def _update_email(contact: PortalContact, portal: PortalSettings, notices, base_
         url = f"{base_url}/portal/{portal.key}/requests/{notice.customer_request_id}" if base_url else ""
         if notice.kind == PortalNoticeKind.STATUS:
             text = f"Status is now {STATUS_LABELS.get(notice.detail, notice.detail)}"
+            quote = ""
         else:
             text = "New reply"
-        items.append(
-            {
-                "title": notice.customer_request.name,
-                "text": text,
-                "preview": notice.detail if notice.kind == PortalNoticeKind.REPLY else "",
-                "url": url,
-            }
-        )
+            quote = _reply_preview(notice)
+        items.append({"title": notice.customer_request.name, "text": text, "preview": quote, "url": url})
     context = {
         "name": contact.name,
         "portal_name": portal_name(portal),
@@ -114,10 +115,49 @@ def _update_email(contact: PortalContact, portal: PortalSettings, notices, base_
     else:
         subject = f"{len(notices)} updates on your requests"
     return (
-        subject[:200],
+        _subject(subject),
         render_to_string("emails/portal/updates.txt", context),
         render_to_string("emails/portal/updates.html", context),
     )
+
+
+def _reply_preview(notice: PortalNotice) -> str:
+    """The shared comment as it reads now (it may have been edited since it was shared)."""
+    if notice.portal_comment_id is None:
+        return notice.detail
+    from plane.portal.content import preview
+
+    return preview(notice.portal_comment.comment.comment_html)
+
+
+def _still_news(notice: PortalNotice) -> bool:
+    """A reply whose comment was deleted since it was shared is not sent. (Stopping the share deletes the notice.)"""
+    if notice.kind != PortalNoticeKind.REPLY or notice.portal_comment_id is None:
+        return True
+    comment = notice.portal_comment.comment
+    return comment.deleted_at is None and comment.issue.deleted_at is None
+
+
+@shared_task
+def send_login_link(portal_id, email):
+    """Email a sign-in link to `email` if it is a contact of this portal who may sign in; otherwise do nothing.
+
+    The link endpoint queues this for every address it accepts, so the lookup happens here and the request does
+    the same work for a registered address as for any other."""
+    from plane.portal.auth import contact_may_sign_in, issue_login_token
+    from plane.portal.services import portal_url
+
+    portal = PortalSettings.objects.filter(pk=portal_id, enabled=True).select_related("workspace").first()
+    if portal is None:
+        return False
+    contact = PortalContact.objects.filter(workspace_id=portal.workspace_id, email=email).first()
+    url = portal_url(portal)
+    if contact is None or not url or not contact_may_sign_in(contact):
+        return False
+    token = issue_login_token(contact)
+    subject, text, html = login_link_email(contact, portal, f"{url}verify#token={token}", False)
+    send_portal_email.delay(contact.email, subject, text, html)
+    return True
 
 
 @shared_task
@@ -164,9 +204,10 @@ def _send_for_contact(contact_id, now, min_gap, due_before, base_url, may_sign_i
             return 0
         notices = list(
             pending.filter(created_at__lte=due_before, customer_request__deleted_at__isnull=True)
-            .select_related("customer_request")
+            .select_related("customer_request", "portal_comment__comment__issue")
             .order_by("created_at")
         )
+        notices = [n for n in notices if _still_news(n)]
         # Several changes to one request's status: only the latest is news.
         latest_status = {}
         for notice in notices:

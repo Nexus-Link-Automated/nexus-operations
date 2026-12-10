@@ -15,7 +15,7 @@ from django.utils import timezone
 
 from plane.portal.auth import digest, issue_login_token
 from plane.portal.models import PortalContact, PortalCustomer, PortalLoginToken, PortalSession, PortalSettings
-from plane.portal.tasks import send_portal_email
+from plane.portal.tasks import send_login_link, send_portal_email
 
 from .conftest import make_contact, make_customer
 
@@ -29,8 +29,11 @@ def ask_link(client, email, **extra):
 
 @pytest.fixture
 def send_now():
-    """Run the email task in-process when the view's transaction commits."""
-    with mock.patch.object(send_portal_email, "delay", side_effect=lambda *a: send_portal_email(*a)):
+    """Run the email tasks in-process when the view's transaction commits."""
+    with (
+        mock.patch.object(send_portal_email, "delay", side_effect=lambda *a: send_portal_email(*a)),
+        mock.patch.object(send_login_link, "delay", side_effect=lambda *a: send_login_link(*a)),
+    ):
         yield
 
 

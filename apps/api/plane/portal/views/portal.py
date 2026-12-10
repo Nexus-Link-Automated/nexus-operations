@@ -26,10 +26,8 @@ from plane.portal.auth import (
     PortalSessionAuthentication,
     PortalWriteThrottle,
     clear_session_cookie,
-    contact_may_sign_in,
     csrf_token_for,
     digest,
-    issue_login_token,
     link_allowed_for_email,
     portal_for_key,
     redeem_login_token,
@@ -46,14 +44,13 @@ from plane.portal.services import (
     contact_requests,
     create_request,
     finish_attachment,
-    portal_url,
     primary_work_item,
     start_attachment,
     visible_attachments,
     visible_comments,
 )
 from plane.portal.status import request_status, request_statuses
-from plane.portal.tasks import login_link_email, portal_name, send_portal_email
+from plane.portal.tasks import portal_name, send_login_link
 
 GENERIC_LINK_ANSWER = {"message": "If this address is registered, we sent a sign-in link to it."}
 PAGE_SIZE = 50
@@ -121,8 +118,9 @@ class PortalInfoEndpoint(PublicPortalView):
 
 
 class PortalRequestLinkEndpoint(PublicPortalView):
-    """Email a sign-in link. The answer is the same whether or not the address is a contact who may sign in, and the
-    email is sent from a background task, so neither the answer nor its timing tells them apart."""
+    """Email a sign-in link. The answer is the same whether or not the address is a contact who may sign in, and
+    the request does the same work either way: looking the address up, making the token and the email all happen
+    in a background task, so neither the answer nor its timing tells them apart."""
 
     throttle_classes = [PortalLinkIpThrottle]
 
@@ -134,13 +132,8 @@ class PortalRequestLinkEndpoint(PublicPortalView):
         if not link_allowed_for_email(email):
             # Also the same answer: a limit hit says nothing about whether the address is registered.
             return Response(GENERIC_LINK_ANSWER, status=status.HTTP_202_ACCEPTED)
-        contact = PortalContact.objects.filter(workspace=self.portal.workspace, email=email).first()
-        url = portal_url(self.portal)
-        if contact is not None and url and contact_may_sign_in(contact):
-            with transaction.atomic():
-                token = issue_login_token(contact)
-                subject, text, html = login_link_email(contact, self.portal, f"{url}verify#token={token}", False)
-                transaction.on_commit(lambda: send_portal_email.delay(contact.email, subject, text, html))
+        portal_id = str(self.portal.pk)
+        transaction.on_commit(lambda: send_login_link.delay(portal_id, email))
         return Response(GENERIC_LINK_ANSWER, status=status.HTTP_202_ACCEPTED)
 
 
@@ -158,6 +151,10 @@ class PortalVerifyEndpoint(PublicPortalView):
                     {"error": "This sign-in link is not valid any more. Ask for a new one.", "code": "INVALID_LINK"},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+            # A new session, never the one the browser may already hold (which ends here).
+            previous = request.COOKIES.get(PORTAL_COOKIE)
+            if previous:
+                PortalSession.objects.filter(key_hash=digest(previous)).delete()
             session, key = start_session(contact, request)
         response = Response(me_data(contact, self.portal, session))
         set_session_cookie(response, request, key, session.expires_at)

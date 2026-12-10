@@ -507,6 +507,8 @@ PORTAL_SESSION_HOURS = int(os.environ.get("PORTAL_SESSION_HOURS", "12"))
 PORTAL_LINK_WINDOW_MINUTES = int(os.environ.get("PORTAL_LINK_WINDOW_MINUTES", "15"))
 PORTAL_LINK_LIMIT_PER_EMAIL = int(os.environ.get("PORTAL_LINK_LIMIT_PER_EMAIL", "3"))
 PORTAL_LINK_LIMIT_PER_IP = int(os.environ.get("PORTAL_LINK_LIMIT_PER_IP", "20"))
+# Invites staff may send per workspace per hour (each address also counts against PORTAL_LINK_LIMIT_PER_EMAIL).
+PORTAL_INVITE_LIMIT_PER_HOUR = int(os.environ.get("PORTAL_INVITE_LIMIT_PER_HOUR", "50"))
 PORTAL_NOTICE_MIN_INTERVAL_MINUTES = int(os.environ.get("PORTAL_NOTICE_MIN_INTERVAL_MINUTES", "15"))
 # How long after the first update a contact's email waits, so updates close together go out as one.
 PORTAL_NOTICE_DELAY_SECONDS = int(os.environ.get("PORTAL_NOTICE_DELAY_SECONDS", "60"))

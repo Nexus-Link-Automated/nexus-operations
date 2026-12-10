@@ -39,6 +39,15 @@ def queue_status_checks(activities) -> None:
         from plane.portal.tasks import check_portal_statuses
 
         ids = [str(pk) for pk in linked]
-        transaction.on_commit(lambda: check_portal_statuses.delay(ids))
+
+        def queue():
+            # Runs at commit, outside this try when the caller holds a transaction: a broker error here must not
+            # reach the code that changed the work item.
+            try:
+                check_portal_statuses.delay(ids)
+            except Exception as error:
+                log_exception(error)
+
+        transaction.on_commit(queue)
     except Exception as error:
         log_exception(error)

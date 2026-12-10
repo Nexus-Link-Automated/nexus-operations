@@ -125,20 +125,36 @@ def redeem_login_token(portal: PortalSettings, token: str) -> PortalContact | No
     contact = row.contact
     if contact.deleted_at is not None or not contact_may_sign_in(contact):
         return None
+    # Signing in uses up every other link the contact was sent: one sitting in an inbox can't open a second session.
+    PortalLoginToken.objects.filter(contact=contact, used_at__isnull=True).exclude(pk=row.pk).delete()
     return contact
 
 
-def link_allowed_for_email(email: str) -> bool:
-    """At most PORTAL_LINK_LIMIT_PER_EMAIL links per address per window, counted whether or not it is registered."""
-    key = f"portal:link:email:{digest(email)}"
-    window = settings.PORTAL_LINK_WINDOW_MINUTES * 60
-    cache.add(key, 0, timeout=window)
+def _counted(key: str, window_seconds: int, limit: int) -> bool:
+    """Count one more use of `key` in its window; False once the window holds more than `limit`."""
+    cache.add(key, 0, timeout=window_seconds)
     try:
         count = cache.incr(key)
     except ValueError:
-        cache.set(key, 1, timeout=window)
+        cache.set(key, 1, timeout=window_seconds)
         count = 1
-    return count <= settings.PORTAL_LINK_LIMIT_PER_EMAIL
+    return count <= limit
+
+
+def link_allowed_for_email(email: str) -> bool:
+    """At most PORTAL_LINK_LIMIT_PER_EMAIL sign-in emails (asked-for links and staff invites together) per address
+    per window, counted whether or not it is registered."""
+    return _counted(
+        f"portal:link:email:{digest(email)}",
+        settings.PORTAL_LINK_WINDOW_MINUTES * 60,
+        settings.PORTAL_LINK_LIMIT_PER_EMAIL,
+    )
+
+
+def invite_allowed_for_workspace(workspace_id) -> bool:
+    """At most PORTAL_INVITE_LIMIT_PER_HOUR invites per workspace per hour: staff can't turn the portal into a
+    mass mailer to addresses they make up."""
+    return _counted(f"portal:invite:workspace:{workspace_id}", 3600, settings.PORTAL_INVITE_LIMIT_PER_HOUR)
 
 
 class PortalLinkIpThrottle(SimpleRateThrottle):
@@ -158,19 +174,23 @@ class PortalLinkIpThrottle(SimpleRateThrottle):
 
 
 class PortalReadThrottle(SimpleRateThrottle):
-    """Everything else a signed-in contact does, per session (or per IP before sign-in)."""
+    """Everything else a signed-in contact does, per contact (or per IP before sign-in). Per contact, not per
+    session: signing in again doesn't buy a fresh budget."""
 
     scope = "portal"
     rate = "120/minute"
 
     def get_cache_key(self, request, view):
-        session = getattr(request, "auth", None)
-        ident = session.key_hash if isinstance(session, PortalSession) else self.get_ident(request)
+        principal = getattr(request, "user", None)
+        if isinstance(principal, PortalPrincipal):
+            ident = f"contact:{principal.contact.pk}"
+        else:
+            ident = self.get_ident(request)
         return self.cache_format % {"scope": self.scope, "ident": ident}
 
 
 class PortalWriteThrottle(PortalReadThrottle):
-    """New requests and comments, per session."""
+    """New requests, comments and files, per contact."""
 
     scope = "portal_write"
     rate = "20/minute"

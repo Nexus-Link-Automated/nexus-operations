@@ -189,6 +189,11 @@ class PortalNotice(models.Model):
     kind = models.CharField(max_length=16, choices=PortalNoticeKind.choices)
     # For a status change, the new status; for a reply, a short plain-text preview.
     detail = models.TextField(blank=True, default="")
+    # For a reply, the share it is about: stopping the share (deleting the row) drops a notice not yet sent, and the
+    # email quotes the comment as it is when it goes out (not at all once it is deleted).
+    portal_comment = models.ForeignKey(
+        PortalComment, on_delete=models.CASCADE, null=True, blank=True, related_name="notices"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     sent_at = models.DateTimeField(null=True, blank=True)
 

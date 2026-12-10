@@ -17,7 +17,7 @@ from crum import impersonate
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.core.serializers.json import DjangoJSONEncoder
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from plane.app.permissions import ROLE
@@ -321,7 +321,7 @@ def start_attachment(contact: PortalContact, customer_request: CustomerRequest, 
         )
     if PortalAttachment.objects.filter(customer_request=customer_request).count() >= MAX_ATTACHMENTS_PER_REQUEST:
         raise PortalError("This request has as many files as it can hold.", "TOO_MANY_FILES", 409)
-    name = sanitize_filename(name if isinstance(name, str) else "") or "unnamed"
+    name = _short_filename(sanitize_filename(name if isinstance(name, str) else "") or "unnamed")
     bot = portal_bot(contact.workspace)
     with impersonate(bot), transaction.atomic():
         asset = FileAsset.objects.create(
@@ -343,7 +343,26 @@ def start_attachment(contact: PortalContact, customer_request: CustomerRequest, 
     upload = S3Storage(request=request).generate_presigned_post(
         object_name=asset.asset.name, file_type=file_type, file_size=size
     )
+    if not upload:
+        # No upload address: drop the half-made file rather than leave a placeholder that counts against the limit.
+        attachment.delete()
+        asset.delete(soft=False)
+        raise PortalError("Files can't be added right now. Try again later.", "UPLOAD_UNAVAILABLE", 503)
     return attachment, upload
+
+
+MAX_FILENAME = 200
+
+
+def _short_filename(name: str) -> str:
+    """At most MAX_FILENAME characters, keeping a short extension: the name is part of the storage key, which has
+    its own length limit."""
+    if len(name) <= MAX_FILENAME:
+        return name
+    stem, dot, extension = name.rpartition(".")
+    if not dot or not stem or len(extension) > 16:
+        return name[:MAX_FILENAME]
+    return f"{stem[: MAX_FILENAME - len(extension) - 1]}.{extension}"
 
 
 def finish_attachment(contact: PortalContact, customer_request: CustomerRequest, attachment_id) -> PortalAttachment:
@@ -392,11 +411,14 @@ def attachment_download_url(customer_request: CustomerRequest, attachment_id, re
     attachment = visible_attachments(customer_request).filter(pk=attachment_id).first()
     if attachment is None:
         raise PortalError("File not found.", "FILE_NOT_FOUND", 404)
-    return S3Storage(request=request).generate_presigned_url(
+    url = S3Storage(request=request).generate_presigned_url(
         object_name=attachment.asset.asset.name,
         disposition="attachment",
         filename=attachment.asset.attributes.get("name"),
     )
+    if not url:
+        raise PortalError("The file can't be fetched right now. Try again later.", "FILE_UNAVAILABLE", 503)
+    return url
 
 
 # --------------------------------------------------------------------------- staff: reply to customer
@@ -440,26 +462,33 @@ def can_reply_to_customer(user, issue: Issue, comment: IssueComment | None = Non
 
 
 def reply_to_customer(user, comment: IssueComment, customer_request: CustomerRequest) -> PortalComment:
+    already_shared = PortalError("This comment is already shared with a customer.", "ALREADY_SHARED", 409)
     if hasattr(comment, "portal_visibility"):
-        raise PortalError("This comment is already shared with a customer.", "ALREADY_SHARED", 409)
+        raise already_shared
     if comment.actor is not None and comment.actor.is_bot:
         raise PortalError("Bot comments can't be shared with a customer.", "BOT_COMMENT")
-    with transaction.atomic():
-        visibility = PortalComment.objects.create(
-            workspace_id=comment.workspace_id,
-            customer_request=customer_request,
-            comment=comment,
-            source=PortalCommentSource.STAFF,
-            marked_by=user,
-        )
-        notify_contacts(customer_request, PortalNoticeKind.REPLY, preview(comment.comment_html))
+    try:
+        with transaction.atomic():
+            visibility = PortalComment.objects.create(
+                workspace_id=comment.workspace_id,
+                customer_request=customer_request,
+                comment=comment,
+                source=PortalCommentSource.STAFF,
+                marked_by=user,
+            )
+            notify_contacts(
+                customer_request, PortalNoticeKind.REPLY, preview(comment.comment_html), portal_comment=visibility
+            )
+    except IntegrityError:
+        # Two people shared it at once: one comment, one share.
+        raise already_shared
     return visibility
 
 
 # --------------------------------------------------------------------------- emails to contacts
 
 
-def notify_contacts(customer_request: CustomerRequest, kind: str, detail: str = "") -> int:
+def notify_contacts(customer_request: CustomerRequest, kind: str, detail: str = "", portal_comment=None) -> int:
     """Queue a notice for each active contact of the request's customer (when its portal is on). Sent in a digest
     by `plane.portal.tasks.send_portal_notices` once the transaction commits."""
     if not customer_portal_enabled(customer_request.customer_id):
@@ -469,7 +498,13 @@ def notify_contacts(customer_request: CustomerRequest, kind: str, detail: str = 
     contacts = PortalContact.objects.filter(customer_id=customer_request.customer_id, is_active=True)
     notices = PortalNotice.objects.bulk_create(
         [
-            PortalNotice(contact=contact, customer_request=customer_request, kind=kind, detail=detail[:2000])
+            PortalNotice(
+                contact=contact,
+                customer_request=customer_request,
+                kind=kind,
+                detail=detail[:2000],
+                portal_comment=portal_comment,
+            )
             for contact in contacts
         ]
     )
