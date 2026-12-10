@@ -11,6 +11,7 @@ import {
   ImageOutline,
   LockOutline,
   MailOutline,
+  SearchOutline,
   SettingsOutline,
   WorkspaceOutline,
 } from "@makeplane/propel/icons";
@@ -25,6 +26,7 @@ export type TCoreSidebarMenuKey =
   | "ai"
   | "agents"
   | "messages"
+  | "search"
   | "image";
 
 export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
@@ -70,6 +72,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Messages",
     description: "Message retention, exports and rate limits.",
     href: `/messages/`,
+  },
+  search: {
+    Icon: SearchOutline,
+    name: "Search",
+    description: "Search index, backfill and optional embeddings.",
+    href: `/search/`,
   },
   image: {
     Icon: ImageOutline,

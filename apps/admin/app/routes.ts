@@ -22,6 +22,7 @@ export default [
     route("ai", "./(all)/(dashboard)/ai/page.tsx"),
     route("agents", "./(all)/(dashboard)/agents/page.tsx"),
     route("messages", "./(all)/(dashboard)/messages/page.tsx"),
+    route("search", "./(all)/(dashboard)/search/page.tsx"),
     route("image", "./(all)/(dashboard)/image/page.tsx"),
   ]),
   // Catch-all route for 404 handling - must be last
