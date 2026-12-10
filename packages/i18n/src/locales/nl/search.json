@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Zoeken",
+    "placeholder": "Zoek in werkitems, pagina's en berichten",
+    "results": "Zoekresultaten",
+    "hint": "Typ minstens 2 tekens om te zoeken.",
+    "loading": "Zoeken…",
+    "empty_title": "Geen resultaten",
+    "empty": "Niets wat je kunt zien komt overeen met “{query}”.",
+    "retry": "Opnieuw proberen",
+    "load_more": "Meer laden",
+    "hybrid": "De resultaten bevatten treffers op betekenis.",
+    "direct_message": "Direct bericht",
+    "archived": "Gearchiveerd",
+    "private": "Privé",
+    "matched_in": {
+      "comment": "in een opmerking"
+    },
+    "errors": {
+      "failed": "Zoeken mislukt. Probeer het opnieuw.",
+      "rate_limited": "Te veel zoekopdrachten. Wacht even en probeer het opnieuw.",
+      "invalid": "Deze zoekopdracht kon niet worden uitgevoerd. Controleer de filters."
+    },
+    "tabs": {
+      "label": "Resultaattypen",
+      "all": "Alles",
+      "work_item": "Werkitems",
+      "page": "Pagina's",
+      "message": "Berichten"
+    },
+    "filters": {
+      "project": "Project",
+      "any_project": "Alle projecten",
+      "state_group": "Status",
+      "any_state": "Elke status",
+      "updated": "Bijgewerkt",
+      "include_archived": "Gearchiveerde opnemen",
+      "periods": {
+        "any": "Altijd",
+        "week": "Afgelopen 7 dagen",
+        "month": "Afgelopen 30 dagen",
+        "year": "Afgelopen jaar"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Niet gestart",
+      "started": "Gestart",
+      "completed": "Voltooid",
+      "cancelled": "Geannuleerd"
+    },
+    "ask": {
+      "title": "Vraag het de werkruimte",
+      "placeholder": "Stel een vraag over je werkitems, pagina's en berichten",
+      "submit": "Vragen",
+      "asking": "Aan het nadenken…",
+      "disabled": "Vragen heeft een AI-provider nodig. Een instantiebeheerder kan er een instellen via God mode → AI.",
+      "sources": "Bronnen",
+      "disclaimer": "Geschreven door AI op basis van wat je kunt zien. Controleer de bronnen.",
+      "errors": {
+        "not_configured": "Vragen heeft een AI-provider nodig. Een instantiebeheerder kan er een instellen via God mode → AI.",
+        "rate_limited": "Je hebt te vaak gevraagd. Wacht even en probeer het opnieuw.",
+        "provider": "De AI-provider gaf geen antwoord. Probeer het zo meteen opnieuw.",
+        "invalid": "Stel een vraag van 3 tot 500 tekens.",
+        "failed": "De vraag kon niet worden beantwoord. Probeer het opnieuw."
+      }
+    },
+    "power_k": {
+      "search_all": "Overal zoeken naar “{query}”"
+    },
+    "admin": {
+      "title": "Zoeken",
+      "description": "Zoek in werkitems, pagina's en berichten. Volledige tekst werkt direct; embeddings voegen treffers op betekenis toe.",
+      "load_failed": "De zoekinstellingen konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "status": {
+        "title": "Index",
+        "text_config": "Taal van tekstzoeken: {config}",
+        "trigrams": "Titels met typfouttolerantie (pg_trgm): {state}",
+        "on": "aan",
+        "off": "uit",
+        "ask": "Vraag het de werkruimte: {state}",
+        "ask_on": "aan (gebruikt de AI-provider)",
+        "ask_off": "uit (stel een AI-provider in onder AI)",
+        "documents": "{work_items} werkitems, {comments} opmerkingen, {pages} pagina's geïndexeerd"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Indexeert alles wat al bestaat. Voer het één keer uit na de installatie en na het wijzigen van de taal van tekstzoeken (opnieuw opbouwen).",
+        "start": "Backfill starten",
+        "rebuild": "Alles opnieuw opbouwen",
+        "started": "Backfill gestart.",
+        "running": "Er draait al een backfill.",
+        "failed_to_start": "De backfill kon niet worden gestart.",
+        "none": "Er is nog geen backfill uitgevoerd.",
+        "progress": "{kind}: {done} van {total}",
+        "status": {
+          "queued": "In de wachtrij",
+          "running": "Bezig",
+          "done": "Klaar",
+          "failed": "Mislukt"
+        },
+        "kinds": {
+          "work_item": "Werkitems",
+          "comment": "Opmerkingen",
+          "page": "Pagina's"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddings (optioneel)",
+        "description": "Een OpenAI-compatibel embeddings-endpoint. Vereist de pgvector-extensie in de database.",
+        "enabled": "Embeddings gebruiken",
+        "base_url": "Basis-URL",
+        "base_url_hint": "Het endpoint is <basis-URL>/embeddings, bijv. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "API-sleutel",
+        "api_key_hint": "Versleuteld opgeslagen. Laat ongewijzigd om de opgeslagen sleutel te behouden.",
+        "dimensions": "Vectorgrootte",
+        "dimensions_hint": "Het aantal waarden in elke embedding, bijv. 1536.",
+        "daily_token_limit": "Dagelijkse tokenlimiet",
+        "daily_token_limit_hint": "Embedden stopt voor vandaag zodra zoveel tokens zijn verzonden.",
+        "save": "Opslaan",
+        "saving": "Opslaan",
+        "saved": "Zoekinstellingen opgeslagen.",
+        "save_failed": "De instellingen konden niet worden opgeslagen.",
+        "prepare": "Vectortabel maken",
+        "prepared": "Vectortabel klaar.",
+        "prepare_failed": "De vectortabel kon niet worden gemaakt.",
+        "usage": "{embedded} van {documents} documenten geëmbed · {tokens} van {limit} tokens vandaag gebruikt",
+        "last_error": "Laatste fout: {error}",
+        "reasons": {
+          "ready": "Embeddings worden gebruikt: zoeken combineert volledige tekst en betekenis.",
+          "disabled": "Embeddings staan uit: zoeken gebruikt volledige tekst.",
+          "incomplete_settings": "Stel de basis-URL, het model en de vectorgrootte in.",
+          "extension_unavailable": "Deze database heeft geen pgvector. Zoeken gebruikt volledige tekst. Zie de deploynotities om het toe te voegen.",
+          "extension_not_installed": "pgvector is beschikbaar maar niet geïnstalleerd. Voer `python manage.py search_vectors enable` uit.",
+          "table_missing": "De vectortabel bestaat nog niet. Maak hem hier aan, of hij wordt gemaakt bij de volgende embedding-run.",
+          "dimension_mismatch": "De vectortabel heeft een andere grootte. Voer `python manage.py search_vectors enable --recreate` uit."
+        }
+      }
+    }
+  }
+}

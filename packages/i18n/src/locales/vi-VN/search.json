@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Tìm kiếm",
+    "placeholder": "Tìm hạng mục công việc, trang và tin nhắn",
+    "results": "Kết quả tìm kiếm",
+    "hint": "Nhập ít nhất 2 ký tự để tìm kiếm.",
+    "loading": "Đang tìm kiếm…",
+    "empty_title": "Không có kết quả",
+    "empty": "Không có nội dung nào bạn xem được khớp với “{query}”.",
+    "retry": "Thử lại",
+    "load_more": "Tải thêm",
+    "hybrid": "Kết quả bao gồm các mục khớp theo ngữ nghĩa.",
+    "direct_message": "Tin nhắn trực tiếp",
+    "archived": "Đã lưu trữ",
+    "private": "Riêng tư",
+    "matched_in": {
+      "comment": "trong một bình luận"
+    },
+    "errors": {
+      "failed": "Tìm kiếm thất bại. Hãy thử lại.",
+      "rate_limited": "Bạn tìm kiếm quá nhiều lần. Hãy chờ một lát rồi thử lại.",
+      "invalid": "Không thể chạy tìm kiếm này. Hãy kiểm tra các bộ lọc."
+    },
+    "tabs": {
+      "label": "Loại kết quả",
+      "all": "Tất cả",
+      "work_item": "Hạng mục công việc",
+      "page": "Trang",
+      "message": "Tin nhắn"
+    },
+    "filters": {
+      "project": "Dự án",
+      "any_project": "Tất cả dự án",
+      "state_group": "Trạng thái",
+      "any_state": "Mọi trạng thái",
+      "updated": "Cập nhật",
+      "include_archived": "Bao gồm đã lưu trữ",
+      "periods": {
+        "any": "Mọi lúc",
+        "week": "7 ngày qua",
+        "month": "30 ngày qua",
+        "year": "Năm qua"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Chưa bắt đầu",
+      "started": "Đã bắt đầu",
+      "completed": "Hoàn thành",
+      "cancelled": "Đã hủy"
+    },
+    "ask": {
+      "title": "Hỏi không gian làm việc",
+      "placeholder": "Đặt câu hỏi về hạng mục công việc, trang và tin nhắn của bạn",
+      "submit": "Hỏi",
+      "asking": "Đang suy nghĩ…",
+      "disabled": "Tính năng Hỏi cần một nhà cung cấp AI. Quản trị viên phiên bản có thể thiết lập trong God mode → AI.",
+      "sources": "Nguồn",
+      "disclaimer": "Do AI viết dựa trên những gì bạn xem được. Hãy kiểm tra các nguồn.",
+      "errors": {
+        "not_configured": "Tính năng Hỏi cần một nhà cung cấp AI. Quản trị viên phiên bản có thể thiết lập trong God mode → AI.",
+        "rate_limited": "Bạn đã hỏi quá nhiều lần. Hãy chờ một lát rồi thử lại.",
+        "provider": "Nhà cung cấp AI không phản hồi. Hãy thử lại sau ít phút.",
+        "invalid": "Hãy đặt câu hỏi dài từ 3 đến 500 ký tự.",
+        "failed": "Không thể trả lời câu hỏi. Hãy thử lại."
+      }
+    },
+    "power_k": {
+      "search_all": "Tìm “{query}” trong mọi nơi"
+    },
+    "admin": {
+      "title": "Tìm kiếm",
+      "description": "Tìm kiếm trong hạng mục công việc, trang và tin nhắn. Tìm toàn văn dùng được ngay; embedding bổ sung kết quả khớp theo ngữ nghĩa.",
+      "load_failed": "Không thể tải cài đặt tìm kiếm.",
+      "retry": "Thử lại",
+      "status": {
+        "title": "Chỉ mục",
+        "text_config": "Ngôn ngữ tìm kiếm văn bản: {config}",
+        "trigrams": "Tiêu đề chịu lỗi chính tả (pg_trgm): {state}",
+        "on": "bật",
+        "off": "tắt",
+        "ask": "Hỏi không gian làm việc: {state}",
+        "ask_on": "bật (dùng nhà cung cấp AI)",
+        "ask_off": "tắt (hãy đặt nhà cung cấp AI trong AI)",
+        "documents": "Đã lập chỉ mục {work_items} hạng mục công việc, {comments} bình luận, {pages} trang"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Lập chỉ mục mọi thứ đã có. Chạy một lần sau khi cài đặt và sau khi đổi ngôn ngữ tìm kiếm văn bản (xây dựng lại).",
+        "start": "Bắt đầu backfill",
+        "rebuild": "Xây dựng lại tất cả",
+        "started": "Đã bắt đầu backfill.",
+        "running": "Một backfill đang chạy.",
+        "failed_to_start": "Không thể bắt đầu backfill.",
+        "none": "Chưa có backfill nào được chạy.",
+        "progress": "{kind}: {done} / {total}",
+        "status": {
+          "queued": "Đang chờ",
+          "running": "Đang chạy",
+          "done": "Xong",
+          "failed": "Thất bại"
+        },
+        "kinds": {
+          "work_item": "Hạng mục công việc",
+          "comment": "Bình luận",
+          "page": "Trang"
+        }
+      },
+      "embeddings": {
+        "title": "Embedding (tùy chọn)",
+        "description": "Một endpoint embedding tương thích OpenAI. Cần tiện ích mở rộng pgvector trong cơ sở dữ liệu.",
+        "enabled": "Dùng embedding",
+        "base_url": "URL cơ sở",
+        "base_url_hint": "Endpoint là <URL cơ sở>/embeddings, ví dụ https://api.openai.com/v1",
+        "model": "Mô hình",
+        "api_key": "Khóa API",
+        "api_key_hint": "Được lưu dưới dạng mã hóa. Giữ nguyên để giữ khóa đã lưu.",
+        "dimensions": "Kích thước vector",
+        "dimensions_hint": "Số giá trị trong mỗi embedding, ví dụ 1536.",
+        "daily_token_limit": "Giới hạn token hằng ngày",
+        "daily_token_limit_hint": "Embedding sẽ dừng trong ngày khi đã gửi đủ số token này.",
+        "save": "Lưu",
+        "saving": "Đang lưu",
+        "saved": "Đã lưu cài đặt tìm kiếm.",
+        "save_failed": "Không thể lưu cài đặt.",
+        "prepare": "Tạo bảng vector",
+        "prepared": "Bảng vector đã sẵn sàng.",
+        "prepare_failed": "Không thể tạo bảng vector.",
+        "usage": "Đã embedding {embedded} / {documents} tài liệu · hôm nay đã dùng {tokens} / {limit} token",
+        "last_error": "Lỗi gần nhất: {error}",
+        "reasons": {
+          "ready": "Đang dùng embedding: tìm kiếm kết hợp toàn văn và ngữ nghĩa.",
+          "disabled": "Embedding đang tắt: tìm kiếm dùng toàn văn.",
+          "incomplete_settings": "Hãy đặt URL cơ sở, mô hình và kích thước vector.",
+          "extension_unavailable": "Cơ sở dữ liệu này không có pgvector. Tìm kiếm dùng toàn văn. Xem ghi chú triển khai để thêm.",
+          "extension_not_installed": "pgvector có sẵn nhưng chưa được cài đặt. Hãy chạy `python manage.py search_vectors enable`.",
+          "table_missing": "Bảng vector chưa tồn tại. Hãy tạo tại đây, hoặc nó sẽ được tạo ở lần chạy embedding tiếp theo.",
+          "dimension_mismatch": "Bảng vector có kích thước khác. Hãy chạy `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

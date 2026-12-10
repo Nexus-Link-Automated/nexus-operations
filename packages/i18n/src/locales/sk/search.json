@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Hľadať",
+    "placeholder": "Hľadajte pracovné položky, stránky a správy",
+    "results": "Výsledky hľadania",
+    "hint": "Na hľadanie zadajte aspoň 2 znaky.",
+    "loading": "Hľadanie…",
+    "empty_title": "Žiadne výsledky",
+    "empty": "Nič, čo vidíte, nezodpovedá „{query}“.",
+    "retry": "Skúsiť znova",
+    "load_more": "Načítať ďalšie",
+    "hybrid": "Výsledky zahŕňajú zhody podľa významu.",
+    "direct_message": "Priama správa",
+    "archived": "Archivované",
+    "private": "Súkromné",
+    "matched_in": {
+      "comment": "v komentári"
+    },
+    "errors": {
+      "failed": "Hľadanie zlyhalo. Skúste to znova.",
+      "rate_limited": "Príliš veľa hľadaní. Chvíľu počkajte a skúste to znova.",
+      "invalid": "Toto hľadanie sa nepodarilo spustiť. Skontrolujte filtre."
+    },
+    "tabs": {
+      "label": "Typy výsledkov",
+      "all": "Všetko",
+      "work_item": "Pracovné položky",
+      "page": "Stránky",
+      "message": "Správy"
+    },
+    "filters": {
+      "project": "Projekt",
+      "any_project": "Všetky projekty",
+      "state_group": "Stav",
+      "any_state": "Ľubovoľný stav",
+      "updated": "Aktualizované",
+      "include_archived": "Zahrnúť archivované",
+      "periods": {
+        "any": "Kedykoľvek",
+        "week": "Posledných 7 dní",
+        "month": "Posledných 30 dní",
+        "year": "Posledný rok"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nezačaté",
+      "started": "Začaté",
+      "completed": "Dokončené",
+      "cancelled": "Zrušené"
+    },
+    "ask": {
+      "title": "Opýtať sa pracovného priestoru",
+      "placeholder": "Položte otázku o svojich pracovných položkách, stránkach a správach",
+      "submit": "Opýtať sa",
+      "asking": "Premýšľam…",
+      "disabled": "Funkcia Opýtať sa vyžaduje poskytovateľa AI. Správca inštancie ho môže nastaviť v God mode → AI.",
+      "sources": "Zdroje",
+      "disclaimer": "Napísala umelá inteligencia podľa toho, čo vidíte. Skontrolujte zdroje.",
+      "errors": {
+        "not_configured": "Funkcia Opýtať sa vyžaduje poskytovateľa AI. Správca inštancie ho môže nastaviť v God mode → AI.",
+        "rate_limited": "Pýtali ste sa príliš často. Chvíľu počkajte a skúste to znova.",
+        "provider": "Poskytovateľ AI neodpovedal. Skúste to o chvíľu znova.",
+        "invalid": "Zadajte otázku s dĺžkou 3 až 500 znakov.",
+        "failed": "Na otázku sa nepodarilo odpovedať. Skúste to znova."
+      }
+    },
+    "power_k": {
+      "search_all": "Hľadať všade „{query}“"
+    },
+    "admin": {
+      "title": "Hľadanie",
+      "description": "Hľadanie v pracovných položkách, stránkach a správach. Fulltext funguje hneď; embeddingy pridávajú zhody podľa významu.",
+      "load_failed": "Nastavenia hľadania sa nepodarilo načítať.",
+      "retry": "Skúsiť znova",
+      "status": {
+        "title": "Index",
+        "text_config": "Jazyk textového hľadania: {config}",
+        "trigrams": "Názvy tolerantné voči preklepom (pg_trgm): {state}",
+        "on": "zapnuté",
+        "off": "vypnuté",
+        "ask": "Opýtať sa pracovného priestoru: {state}",
+        "ask_on": "zapnuté (používa poskytovateľa AI)",
+        "ask_off": "vypnuté (nastavte poskytovateľa AI v časti AI)",
+        "documents": "Indexované: pracovných položiek {work_items}, komentárov {comments}, stránok {pages}"
+      },
+      "backfill": {
+        "title": "Doindexovanie",
+        "description": "Zaindexuje všetko, čo už existuje. Spustite raz po inštalácii a po zmene jazyka textového hľadania (prebudovanie).",
+        "start": "Spustiť doindexovanie",
+        "rebuild": "Prebudovať všetko",
+        "started": "Doindexovanie sa spustilo.",
+        "running": "Doindexovanie už beží.",
+        "failed_to_start": "Doindexovanie sa nepodarilo spustiť.",
+        "none": "Doindexovanie zatiaľ neprebehlo.",
+        "progress": "{kind}: {done} z {total}",
+        "status": {
+          "queued": "Vo fronte",
+          "running": "Beží",
+          "done": "Hotovo",
+          "failed": "Zlyhalo"
+        },
+        "kinds": {
+          "work_item": "Pracovné položky",
+          "comment": "Komentáre",
+          "page": "Stránky"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddingy (voliteľné)",
+        "description": "Endpoint embeddingov kompatibilný s OpenAI. Vyžaduje rozšírenie pgvector v databáze.",
+        "enabled": "Používať embeddingy",
+        "base_url": "Základná URL",
+        "base_url_hint": "Endpoint je <základná URL>/embeddings, napr. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "Kľúč API",
+        "api_key_hint": "Uložené šifrovane. Ponechajte bez zmeny, ak chcete zachovať uložený kľúč.",
+        "dimensions": "Veľkosť vektora",
+        "dimensions_hint": "Počet hodnôt v každom embeddingu, napr. 1536.",
+        "daily_token_limit": "Denný limit tokenov",
+        "daily_token_limit_hint": "Embedding sa na daný deň zastaví, keď sa odošle toľko tokenov.",
+        "save": "Uložiť",
+        "saving": "Ukladanie",
+        "saved": "Nastavenia hľadania boli uložené.",
+        "save_failed": "Nastavenia sa nepodarilo uložiť.",
+        "prepare": "Vytvoriť tabuľku vektorov",
+        "prepared": "Tabuľka vektorov je pripravená.",
+        "prepare_failed": "Tabuľku vektorov sa nepodarilo vytvoriť.",
+        "usage": "Embeddingy: {embedded} z {documents} dokumentov · dnes použité {tokens} z {limit} tokenov",
+        "last_error": "Posledná chyba: {error}",
+        "reasons": {
+          "ready": "Embeddingy sa používajú: hľadanie kombinuje fulltext a význam.",
+          "disabled": "Embeddingy sú vypnuté: hľadanie používa fulltext.",
+          "incomplete_settings": "Nastavte základnú URL, model a veľkosť vektora.",
+          "extension_unavailable": "Táto databáza nemá pgvector. Hľadanie používa fulltext. Ako ho pridať, nájdete v poznámkach k nasadeniu.",
+          "extension_not_installed": "pgvector je k dispozícii, ale nie je nainštalovaný. Spustite `python manage.py search_vectors enable`.",
+          "table_missing": "Tabuľka vektorov zatiaľ neexistuje. Vytvorte ju tu, alebo sa vytvorí pri ďalšom spustení embeddingu.",
+          "dimension_mismatch": "Tabuľka vektorov má inú veľkosť. Spustite `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

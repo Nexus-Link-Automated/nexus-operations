@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Ara",
+    "placeholder": "İş öğelerinde, sayfalarda ve mesajlarda ara",
+    "results": "Arama sonuçları",
+    "hint": "Aramak için en az 2 karakter girin.",
+    "loading": "Aranıyor…",
+    "empty_title": "Sonuç yok",
+    "empty": "Görebildiğiniz hiçbir şey “{query}” ile eşleşmiyor.",
+    "retry": "Tekrar dene",
+    "load_more": "Daha fazla yükle",
+    "hybrid": "Sonuçlar anlam eşleşmelerini de içerir.",
+    "direct_message": "Doğrudan mesaj",
+    "archived": "Arşivlenmiş",
+    "private": "Özel",
+    "matched_in": {
+      "comment": "bir yorumda"
+    },
+    "errors": {
+      "failed": "Arama başarısız oldu. Tekrar deneyin.",
+      "rate_limited": "Çok fazla arama yapıldı. Biraz bekleyip tekrar deneyin.",
+      "invalid": "Bu arama çalıştırılamadı. Filtreleri kontrol edin."
+    },
+    "tabs": {
+      "label": "Sonuç türleri",
+      "all": "Tümü",
+      "work_item": "İş öğeleri",
+      "page": "Sayfalar",
+      "message": "Mesajlar"
+    },
+    "filters": {
+      "project": "Proje",
+      "any_project": "Tüm projeler",
+      "state_group": "Durum",
+      "any_state": "Herhangi bir durum",
+      "updated": "Güncellenme",
+      "include_archived": "Arşivlenenleri dahil et",
+      "periods": {
+        "any": "Her zaman",
+        "week": "Son 7 gün",
+        "month": "Son 30 gün",
+        "year": "Son 1 yıl"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Başlamadı",
+      "started": "Başladı",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal edildi"
+    },
+    "ask": {
+      "title": "Çalışma alanına sor",
+      "placeholder": "İş öğeleriniz, sayfalarınız ve mesajlarınız hakkında bir soru sorun",
+      "submit": "Sor",
+      "asking": "Düşünüyor…",
+      "disabled": "Sor özelliği için bir AI sağlayıcısı gerekir. Örnek yöneticisi bunu God mode → AI bölümünden ayarlayabilir.",
+      "sources": "Kaynaklar",
+      "disclaimer": "Görebildiklerinize dayanarak yapay zekâ tarafından yazıldı. Kaynakları kontrol edin.",
+      "errors": {
+        "not_configured": "Sor özelliği için bir AI sağlayıcısı gerekir. Örnek yöneticisi bunu God mode → AI bölümünden ayarlayabilir.",
+        "rate_limited": "Çok sık sordunuz. Biraz bekleyip tekrar deneyin.",
+        "provider": "AI sağlayıcısı yanıt vermedi. Biraz sonra tekrar deneyin.",
+        "invalid": "3 ila 500 karakter uzunluğunda bir soru sorun.",
+        "failed": "Soru yanıtlanamadı. Tekrar deneyin."
+      }
+    },
+    "power_k": {
+      "search_all": "“{query}” için her yerde ara"
+    },
+    "admin": {
+      "title": "Arama",
+      "description": "İş öğeleri, sayfalar ve mesajlar genelinde arama. Tam metin aramaları hazır çalışır; embedding’ler anlam eşleşmeleri ekler.",
+      "load_failed": "Arama ayarları yüklenemedi.",
+      "retry": "Tekrar dene",
+      "status": {
+        "title": "Dizin",
+        "text_config": "Metin arama dili: {config}",
+        "trigrams": "Yazım hatalarına toleranslı başlıklar (pg_trgm): {state}",
+        "on": "açık",
+        "off": "kapalı",
+        "ask": "Çalışma alanına sor: {state}",
+        "ask_on": "açık (AI sağlayıcısını kullanır)",
+        "ask_off": "kapalı (AI bölümünden bir AI sağlayıcısı ayarlayın)",
+        "documents": "Dizinlenen: {work_items} iş öğesi, {comments} yorum, {pages} sayfa"
+      },
+      "backfill": {
+        "title": "Yeniden dizinleme",
+        "description": "Mevcut her şeyi dizinler. Kurulumdan sonra ve metin arama dilini değiştirdikten sonra (yeniden oluşturma) bir kez çalıştırın.",
+        "start": "Yeniden dizinlemeyi başlat",
+        "rebuild": "Her şeyi yeniden oluştur",
+        "started": "Yeniden dizinleme başlatıldı.",
+        "running": "Bir yeniden dizinleme zaten çalışıyor.",
+        "failed_to_start": "Yeniden dizinleme başlatılamadı.",
+        "none": "Henüz yeniden dizinleme çalıştırılmadı.",
+        "progress": "{kind}: {done} / {total}",
+        "status": {
+          "queued": "Sırada",
+          "running": "Çalışıyor",
+          "done": "Bitti",
+          "failed": "Başarısız"
+        },
+        "kinds": {
+          "work_item": "İş öğeleri",
+          "comment": "Yorumlar",
+          "page": "Sayfalar"
+        }
+      },
+      "embeddings": {
+        "title": "Embedding’ler (isteğe bağlı)",
+        "description": "OpenAI uyumlu bir embedding uç noktası. Veritabanında pgvector eklentisi gerekir.",
+        "enabled": "Embedding kullan",
+        "base_url": "Temel URL",
+        "base_url_hint": "Uç nokta <temel URL>/embeddings biçimindedir, ör. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "API anahtarı",
+        "api_key_hint": "Şifreli olarak saklanır. Kayıtlı anahtarı korumak için olduğu gibi bırakın.",
+        "dimensions": "Vektör boyutu",
+        "dimensions_hint": "Her embedding’deki değer sayısı, ör. 1536.",
+        "daily_token_limit": "Günlük token sınırı",
+        "daily_token_limit_hint": "Bu kadar token gönderildiğinde embedding o gün için durur.",
+        "save": "Kaydet",
+        "saving": "Kaydediliyor",
+        "saved": "Arama ayarları kaydedildi.",
+        "save_failed": "Ayarlar kaydedilemedi.",
+        "prepare": "Vektör tablosu oluştur",
+        "prepared": "Vektör tablosu hazır.",
+        "prepare_failed": "Vektör tablosu oluşturulamadı.",
+        "usage": "{documents} belgenin {embedded} tanesi embedding’lendi · bugün {limit} tokenın {tokens} tanesi kullanıldı",
+        "last_error": "Son hata: {error}",
+        "reasons": {
+          "ready": "Embedding’ler kullanılıyor: arama tam metni ve anlamı birleştirir.",
+          "disabled": "Embedding’ler kapalı: arama tam metin kullanır.",
+          "incomplete_settings": "Temel URL’yi, modeli ve vektör boyutunu ayarlayın.",
+          "extension_unavailable": "Bu veritabanında pgvector yok. Arama tam metin kullanır. Eklemek için dağıtım notlarına bakın.",
+          "extension_not_installed": "pgvector mevcut ancak kurulu değil. `python manage.py search_vectors enable` komutunu çalıştırın.",
+          "table_missing": "Vektör tablosu henüz yok. Buradan oluşturun veya sonraki embedding çalıştırmasında oluşturulur.",
+          "dimension_mismatch": "Vektör tablosunda farklı bir boyut var. `python manage.py search_vectors enable --recreate` komutunu çalıştırın."
+        }
+      }
+    }
+  }
+}

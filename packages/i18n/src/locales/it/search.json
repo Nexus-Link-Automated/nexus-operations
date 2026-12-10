@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Ricerca",
+    "placeholder": "Cerca elementi di lavoro, pagine e messaggi",
+    "results": "Risultati della ricerca",
+    "hint": "Digita almeno 2 caratteri per cercare.",
+    "loading": "Ricerca in corso…",
+    "empty_title": "Nessun risultato",
+    "empty": "Niente di ciò che puoi vedere corrisponde a “{query}”.",
+    "retry": "Riprova",
+    "load_more": "Carica altro",
+    "hybrid": "I risultati includono corrispondenze per significato.",
+    "direct_message": "Messaggio diretto",
+    "archived": "Archiviato",
+    "private": "Privato",
+    "matched_in": {
+      "comment": "in un commento"
+    },
+    "errors": {
+      "failed": "Ricerca non riuscita. Riprova.",
+      "rate_limited": "Troppe ricerche. Attendi un momento e riprova.",
+      "invalid": "Impossibile eseguire questa ricerca. Controlla i filtri."
+    },
+    "tabs": {
+      "label": "Tipi di risultato",
+      "all": "Tutti",
+      "work_item": "Elementi di lavoro",
+      "page": "Pagine",
+      "message": "Messaggi"
+    },
+    "filters": {
+      "project": "Progetto",
+      "any_project": "Tutti i progetti",
+      "state_group": "Stato",
+      "any_state": "Qualsiasi stato",
+      "updated": "Aggiornato",
+      "include_archived": "Includi archiviati",
+      "periods": {
+        "any": "Qualsiasi data",
+        "week": "Ultimi 7 giorni",
+        "month": "Ultimi 30 giorni",
+        "year": "Ultimo anno"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Non iniziato",
+      "started": "Iniziato",
+      "completed": "Completato",
+      "cancelled": "Annullato"
+    },
+    "ask": {
+      "title": "Chiedi allo spazio di lavoro",
+      "placeholder": "Fai una domanda sui tuoi elementi di lavoro, pagine e messaggi",
+      "submit": "Chiedi",
+      "asking": "Sto pensando…",
+      "disabled": "Chiedi richiede un provider AI. Un amministratore dell'istanza può configurarlo in God mode → AI.",
+      "sources": "Fonti",
+      "disclaimer": "Scritto dall'AI in base a ciò che puoi vedere. Controlla le fonti.",
+      "errors": {
+        "not_configured": "Chiedi richiede un provider AI. Un amministratore dell'istanza può configurarlo in God mode → AI.",
+        "rate_limited": "Hai fatto troppe domande. Attendi un momento e riprova.",
+        "provider": "Il provider AI non ha risposto. Riprova tra un momento.",
+        "invalid": "Fai una domanda da 3 a 500 caratteri.",
+        "failed": "Non è stato possibile rispondere alla domanda. Riprova."
+      }
+    },
+    "power_k": {
+      "search_all": "Cerca ovunque “{query}”"
+    },
+    "admin": {
+      "title": "Ricerca",
+      "description": "Cerca tra elementi di lavoro, pagine e messaggi. Il testo completo funziona subito; gli embedding aggiungono corrispondenze per significato.",
+      "load_failed": "Impossibile caricare le impostazioni di ricerca.",
+      "retry": "Riprova",
+      "status": {
+        "title": "Indice",
+        "text_config": "Lingua della ricerca testuale: {config}",
+        "trigrams": "Titoli tolleranti ai refusi (pg_trgm): {state}",
+        "on": "attivo",
+        "off": "disattivato",
+        "ask": "Chiedi allo spazio di lavoro: {state}",
+        "ask_on": "attivo (usa il provider AI)",
+        "ask_off": "disattivato (imposta un provider AI in AI)",
+        "documents": "{work_items} elementi di lavoro, {comments} commenti, {pages} pagine indicizzati"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Indicizza tutto ciò che esiste già. Eseguilo una volta dopo l'installazione e dopo aver cambiato la lingua della ricerca testuale (ricostruzione).",
+        "start": "Avvia backfill",
+        "rebuild": "Ricostruisci tutto",
+        "started": "Backfill avviato.",
+        "running": "Un backfill è già in esecuzione.",
+        "failed_to_start": "Impossibile avviare il backfill.",
+        "none": "Nessun backfill è stato ancora eseguito.",
+        "progress": "{kind}: {done} di {total}",
+        "status": {
+          "queued": "In coda",
+          "running": "In esecuzione",
+          "done": "Completato",
+          "failed": "Non riuscito"
+        },
+        "kinds": {
+          "work_item": "Elementi di lavoro",
+          "comment": "Commenti",
+          "page": "Pagine"
+        }
+      },
+      "embeddings": {
+        "title": "Embedding (facoltativo)",
+        "description": "Un endpoint di embedding compatibile con OpenAI. Richiede l'estensione pgvector nel database.",
+        "enabled": "Usa gli embedding",
+        "base_url": "URL di base",
+        "base_url_hint": "L'endpoint è <URL di base>/embeddings, ad es. https://api.openai.com/v1",
+        "model": "Modello",
+        "api_key": "Chiave API",
+        "api_key_hint": "Salvata cifrata. Lasciala invariata per mantenere la chiave salvata.",
+        "dimensions": "Dimensione del vettore",
+        "dimensions_hint": "Il numero di valori in ogni embedding, ad es. 1536.",
+        "daily_token_limit": "Limite giornaliero di token",
+        "daily_token_limit_hint": "Gli embedding si fermano per la giornata una volta inviati tutti questi token.",
+        "save": "Salva",
+        "saving": "Salvataggio",
+        "saved": "Impostazioni di ricerca salvate.",
+        "save_failed": "Impossibile salvare le impostazioni.",
+        "prepare": "Crea tabella dei vettori",
+        "prepared": "Tabella dei vettori pronta.",
+        "prepare_failed": "Impossibile creare la tabella dei vettori.",
+        "usage": "{embedded} documenti su {documents} con embedding · {tokens} token su {limit} usati oggi",
+        "last_error": "Ultimo errore: {error}",
+        "reasons": {
+          "ready": "Gli embedding sono in uso: la ricerca unisce testo completo e significato.",
+          "disabled": "Gli embedding sono disattivati: la ricerca usa il testo completo.",
+          "incomplete_settings": "Imposta URL di base, modello e dimensione del vettore.",
+          "extension_unavailable": "Questo database non ha pgvector. La ricerca usa il testo completo. Consulta le note di deploy per aggiungerlo.",
+          "extension_not_installed": "pgvector è disponibile ma non installato. Esegui `python manage.py search_vectors enable`.",
+          "table_missing": "La tabella dei vettori non esiste ancora. Creala qui, oppure verrà creata alla prossima esecuzione degli embedding.",
+          "dimension_mismatch": "La tabella dei vettori ha una dimensione diversa. Esegui `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

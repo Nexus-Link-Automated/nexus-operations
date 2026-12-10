@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Căutare",
+    "placeholder": "Caută în activități, pagini și mesaje",
+    "results": "Rezultatele căutării",
+    "hint": "Introdu cel puțin 2 caractere pentru a căuta.",
+    "loading": "Se caută…",
+    "empty_title": "Niciun rezultat",
+    "empty": "Nimic din ce poți vedea nu se potrivește cu „{query}”.",
+    "retry": "Încearcă din nou",
+    "load_more": "Încarcă mai multe",
+    "hybrid": "Rezultatele includ potriviri după sens.",
+    "direct_message": "Mesaj direct",
+    "archived": "Arhivat",
+    "private": "Privat",
+    "matched_in": {
+      "comment": "într-un comentariu"
+    },
+    "errors": {
+      "failed": "Căutarea a eșuat. Încearcă din nou.",
+      "rate_limited": "Prea multe căutări. Așteaptă puțin și încearcă din nou.",
+      "invalid": "Această căutare nu a putut fi executată. Verifică filtrele."
+    },
+    "tabs": {
+      "label": "Tipuri de rezultate",
+      "all": "Toate",
+      "work_item": "Activități",
+      "page": "Pagini",
+      "message": "Mesaje"
+    },
+    "filters": {
+      "project": "Proiect",
+      "any_project": "Toate proiectele",
+      "state_group": "Stare",
+      "any_state": "Orice stare",
+      "updated": "Actualizat",
+      "include_archived": "Include arhivate",
+      "periods": {
+        "any": "Oricând",
+        "week": "Ultimele 7 zile",
+        "month": "Ultimele 30 de zile",
+        "year": "Ultimul an"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Neînceput",
+      "started": "Început",
+      "completed": "Finalizat",
+      "cancelled": "Anulat"
+    },
+    "ask": {
+      "title": "Întreabă spațiul de lucru",
+      "placeholder": "Pune o întrebare despre activitățile, paginile și mesajele tale",
+      "submit": "Întreabă",
+      "asking": "Mă gândesc…",
+      "disabled": "Funcția Întreabă necesită un furnizor AI. Un administrator al instanței îl poate configura în God mode → AI.",
+      "sources": "Surse",
+      "disclaimer": "Scris de AI pe baza a ceea ce poți vedea. Verifică sursele.",
+      "errors": {
+        "not_configured": "Funcția Întreabă necesită un furnizor AI. Un administrator al instanței îl poate configura în God mode → AI.",
+        "rate_limited": "Ai întrebat prea des. Așteaptă puțin și încearcă din nou.",
+        "provider": "Furnizorul AI nu a răspuns. Încearcă din nou peste puțin timp.",
+        "invalid": "Pune o întrebare de 3 până la 500 de caractere.",
+        "failed": "Nu s-a putut răspunde la întrebare. Încearcă din nou."
+      }
+    },
+    "power_k": {
+      "search_all": "Caută peste tot „{query}”"
+    },
+    "admin": {
+      "title": "Căutare",
+      "description": "Caută în activități, pagini și mesaje. Căutarea în text integral funcționează din start; embedding-urile adaugă potriviri după sens.",
+      "load_failed": "Setările de căutare nu au putut fi încărcate.",
+      "retry": "Încearcă din nou",
+      "status": {
+        "title": "Index",
+        "text_config": "Limba căutării în text: {config}",
+        "trigrams": "Titluri tolerante la greșeli de scriere (pg_trgm): {state}",
+        "on": "activat",
+        "off": "dezactivat",
+        "ask": "Întreabă spațiul de lucru: {state}",
+        "ask_on": "activat (folosește furnizorul AI)",
+        "ask_off": "dezactivat (setează un furnizor AI în AI)",
+        "documents": "Indexate: {work_items} activități, {comments} comentarii, {pages} pagini"
+      },
+      "backfill": {
+        "title": "Reindexare",
+        "description": "Indexează tot ce există deja. Rulează o singură dată după instalare și după schimbarea limbii căutării în text (reconstruire).",
+        "start": "Pornește reindexarea",
+        "rebuild": "Reconstruiește tot",
+        "started": "Reindexarea a pornit.",
+        "running": "O reindexare rulează deja.",
+        "failed_to_start": "Reindexarea nu a putut fi pornită.",
+        "none": "Nu a rulat încă nicio reindexare.",
+        "progress": "{kind}: {done} din {total}",
+        "status": {
+          "queued": "În coadă",
+          "running": "În execuție",
+          "done": "Finalizat",
+          "failed": "Eșuat"
+        },
+        "kinds": {
+          "work_item": "Activități",
+          "comment": "Comentarii",
+          "page": "Pagini"
+        }
+      },
+      "embeddings": {
+        "title": "Embedding-uri (opțional)",
+        "description": "Un endpoint de embedding-uri compatibil cu OpenAI. Necesită extensia pgvector în baza de date.",
+        "enabled": "Folosește embedding-uri",
+        "base_url": "URL de bază",
+        "base_url_hint": "Endpointul este <URL de bază>/embeddings, de ex. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "Cheie API",
+        "api_key_hint": "Stocată criptat. Lasă neschimbat pentru a păstra cheia salvată.",
+        "dimensions": "Dimensiunea vectorului",
+        "dimensions_hint": "Numărul de valori din fiecare embedding, de ex. 1536.",
+        "daily_token_limit": "Limită zilnică de tokeni",
+        "daily_token_limit_hint": "Generarea de embedding-uri se oprește pentru ziua respectivă după ce au fost trimiși atâția tokeni.",
+        "save": "Salvează",
+        "saving": "Se salvează",
+        "saved": "Setările de căutare au fost salvate.",
+        "save_failed": "Setările nu au putut fi salvate.",
+        "prepare": "Creează tabelul de vectori",
+        "prepared": "Tabelul de vectori este pregătit.",
+        "prepare_failed": "Tabelul de vectori nu a putut fi creat.",
+        "usage": "{embedded} din {documents} documente au embedding-uri · {tokens} din {limit} tokeni folosiți astăzi",
+        "last_error": "Ultima eroare: {error}",
+        "reasons": {
+          "ready": "Embedding-urile sunt folosite: căutarea combină textul integral și sensul.",
+          "disabled": "Embedding-urile sunt dezactivate: căutarea folosește textul integral.",
+          "incomplete_settings": "Setează URL-ul de bază, modelul și dimensiunea vectorului.",
+          "extension_unavailable": "Această bază de date nu are pgvector. Căutarea folosește textul integral. Consultă notele de implementare pentru a-l adăuga.",
+          "extension_not_installed": "pgvector este disponibil, dar nu este instalat. Rulează `python manage.py search_vectors enable`.",
+          "table_missing": "Tabelul de vectori nu există încă. Creează-l aici sau va fi creat la următoarea rulare de embedding.",
+          "dimension_mismatch": "Tabelul de vectori are altă dimensiune. Rulează `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

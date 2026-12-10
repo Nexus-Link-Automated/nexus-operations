@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Cari",
+    "placeholder": "Cari item kerja, halaman, dan pesan",
+    "results": "Hasil pencarian",
+    "hint": "Ketik minimal 2 karakter untuk mencari.",
+    "loading": "Mencari…",
+    "empty_title": "Tidak ada hasil",
+    "empty": "Tidak ada yang dapat Anda lihat yang cocok dengan “{query}”.",
+    "retry": "Coba lagi",
+    "load_more": "Muat lebih banyak",
+    "hybrid": "Hasil mencakup kecocokan berdasarkan makna.",
+    "direct_message": "Pesan langsung",
+    "archived": "Diarsipkan",
+    "private": "Privat",
+    "matched_in": {
+      "comment": "di komentar"
+    },
+    "errors": {
+      "failed": "Pencarian gagal. Coba lagi.",
+      "rate_limited": "Terlalu banyak pencarian. Tunggu sebentar lalu coba lagi.",
+      "invalid": "Pencarian ini tidak dapat dijalankan. Periksa filter."
+    },
+    "tabs": {
+      "label": "Jenis hasil",
+      "all": "Semua",
+      "work_item": "Item kerja",
+      "page": "Halaman",
+      "message": "Pesan"
+    },
+    "filters": {
+      "project": "Proyek",
+      "any_project": "Semua proyek",
+      "state_group": "Status",
+      "any_state": "Status apa pun",
+      "updated": "Diperbarui",
+      "include_archived": "Sertakan yang diarsipkan",
+      "periods": {
+        "any": "Kapan saja",
+        "week": "7 hari terakhir",
+        "month": "30 hari terakhir",
+        "year": "Tahun lalu"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Belum dimulai",
+      "started": "Dimulai",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "ask": {
+      "title": "Tanya workspace",
+      "placeholder": "Ajukan pertanyaan tentang item kerja, halaman, dan pesan Anda",
+      "submit": "Tanya",
+      "asking": "Berpikir…",
+      "disabled": "Fitur Tanya memerlukan penyedia AI. Admin instans dapat menyiapkannya di God mode → AI.",
+      "sources": "Sumber",
+      "disclaimer": "Ditulis oleh AI dari apa yang dapat Anda lihat. Periksa sumbernya.",
+      "errors": {
+        "not_configured": "Fitur Tanya memerlukan penyedia AI. Admin instans dapat menyiapkannya di God mode → AI.",
+        "rate_limited": "Anda terlalu sering bertanya. Tunggu sebentar lalu coba lagi.",
+        "provider": "Penyedia AI tidak menjawab. Coba lagi sebentar lagi.",
+        "invalid": "Ajukan pertanyaan sepanjang 3 hingga 500 karakter.",
+        "failed": "Pertanyaan tidak dapat dijawab. Coba lagi."
+      }
+    },
+    "power_k": {
+      "search_all": "Cari “{query}” di semua tempat"
+    },
+    "admin": {
+      "title": "Cari",
+      "description": "Cari di seluruh item kerja, halaman, dan pesan. Teks lengkap langsung berfungsi; embedding menambahkan kecocokan berdasarkan makna.",
+      "load_failed": "Pengaturan pencarian tidak dapat dimuat.",
+      "retry": "Coba lagi",
+      "status": {
+        "title": "Indeks",
+        "text_config": "Bahasa pencarian teks: {config}",
+        "trigrams": "Judul toleran salah ketik (pg_trgm): {state}",
+        "on": "aktif",
+        "off": "nonaktif",
+        "ask": "Tanya workspace: {state}",
+        "ask_on": "aktif (memakai penyedia AI)",
+        "ask_off": "nonaktif (atur penyedia AI di AI)",
+        "documents": "{work_items} item kerja, {comments} komentar, {pages} halaman terindeks"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Indeks semua yang sudah ada. Jalankan sekali setelah instalasi, dan setelah mengubah bahasa pencarian teks (bangun ulang).",
+        "start": "Mulai backfill",
+        "rebuild": "Bangun ulang semuanya",
+        "started": "Backfill dimulai.",
+        "running": "Backfill sedang berjalan.",
+        "failed_to_start": "Backfill tidak dapat dimulai.",
+        "none": "Belum ada backfill yang dijalankan.",
+        "progress": "{kind}: {done} dari {total}",
+        "status": {
+          "queued": "Antre",
+          "running": "Berjalan",
+          "done": "Selesai",
+          "failed": "Gagal"
+        },
+        "kinds": {
+          "work_item": "Item kerja",
+          "comment": "Komentar",
+          "page": "Halaman"
+        }
+      },
+      "embeddings": {
+        "title": "Embedding (opsional)",
+        "description": "Endpoint embedding yang kompatibel dengan OpenAI. Memerlukan ekstensi pgvector di database.",
+        "enabled": "Gunakan embedding",
+        "base_url": "URL dasar",
+        "base_url_hint": "Endpoint-nya adalah <URL dasar>/embeddings, mis. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "Kunci API",
+        "api_key_hint": "Disimpan terenkripsi. Biarkan apa adanya untuk mempertahankan kunci yang tersimpan.",
+        "dimensions": "Ukuran vektor",
+        "dimensions_hint": "Jumlah nilai dalam setiap embedding, mis. 1536.",
+        "daily_token_limit": "Batas token harian",
+        "daily_token_limit_hint": "Embedding berhenti untuk hari itu setelah sejumlah token ini terkirim.",
+        "save": "Simpan",
+        "saving": "Menyimpan",
+        "saved": "Pengaturan pencarian disimpan.",
+        "save_failed": "Pengaturan tidak dapat disimpan.",
+        "prepare": "Buat tabel vektor",
+        "prepared": "Tabel vektor siap.",
+        "prepare_failed": "Tabel vektor tidak dapat dibuat.",
+        "usage": "{embedded} dari {documents} dokumen di-embed · {tokens} dari {limit} token terpakai hari ini",
+        "last_error": "Error terakhir: {error}",
+        "reasons": {
+          "ready": "Embedding digunakan: pencarian memadukan teks lengkap dan makna.",
+          "disabled": "Embedding nonaktif: pencarian memakai teks lengkap.",
+          "incomplete_settings": "Atur URL dasar, model, dan ukuran vektor.",
+          "extension_unavailable": "Database ini tidak memiliki pgvector. Pencarian memakai teks lengkap. Lihat catatan deploy untuk menambahkannya.",
+          "extension_not_installed": "pgvector tersedia tetapi belum terpasang. Jalankan `python manage.py search_vectors enable`.",
+          "table_missing": "Tabel vektor belum ada. Buat di sini, atau akan dibuat pada proses embedding berikutnya.",
+          "dimension_mismatch": "Tabel vektor memiliki ukuran lain. Jalankan `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

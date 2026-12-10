@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Suche",
+    "placeholder": "Arbeitselemente, Seiten und Nachrichten durchsuchen",
+    "results": "Suchergebnisse",
+    "hint": "Gib mindestens 2 Zeichen ein, um zu suchen.",
+    "loading": "Suche läuft…",
+    "empty_title": "Keine Ergebnisse",
+    "empty": "Nichts, was du sehen kannst, passt zu „{query}“.",
+    "retry": "Erneut versuchen",
+    "load_more": "Mehr laden",
+    "hybrid": "Die Ergebnisse enthalten Treffer nach Bedeutung.",
+    "direct_message": "Direktnachricht",
+    "archived": "Archiviert",
+    "private": "Privat",
+    "matched_in": {
+      "comment": "in einem Kommentar"
+    },
+    "errors": {
+      "failed": "Die Suche ist fehlgeschlagen. Versuche es erneut.",
+      "rate_limited": "Zu viele Suchanfragen. Warte einen Moment und versuche es erneut.",
+      "invalid": "Diese Suche konnte nicht ausgeführt werden. Prüfe die Filter."
+    },
+    "tabs": {
+      "label": "Ergebnistypen",
+      "all": "Alle",
+      "work_item": "Arbeitselemente",
+      "page": "Seiten",
+      "message": "Nachrichten"
+    },
+    "filters": {
+      "project": "Projekt",
+      "any_project": "Alle Projekte",
+      "state_group": "Status",
+      "any_state": "Beliebiger Status",
+      "updated": "Aktualisiert",
+      "include_archived": "Archivierte einbeziehen",
+      "periods": {
+        "any": "Beliebiger Zeitraum",
+        "week": "Letzte 7 Tage",
+        "month": "Letzte 30 Tage",
+        "year": "Letztes Jahr"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nicht gestartet",
+      "started": "Gestartet",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgebrochen"
+    },
+    "ask": {
+      "title": "Den Arbeitsbereich fragen",
+      "placeholder": "Stelle eine Frage zu deinen Arbeitselementen, Seiten und Nachrichten",
+      "submit": "Fragen",
+      "asking": "Denkt nach…",
+      "disabled": "Fragen erfordert einen KI-Anbieter. Ein Instanzadministrator kann ihn unter God mode → AI einrichten.",
+      "sources": "Quellen",
+      "disclaimer": "Von KI auf Basis dessen verfasst, was du sehen kannst. Prüfe die Quellen.",
+      "errors": {
+        "not_configured": "Fragen erfordert einen KI-Anbieter. Ein Instanzadministrator kann ihn unter God mode → AI einrichten.",
+        "rate_limited": "Du hast zu oft gefragt. Warte einen Moment und versuche es erneut.",
+        "provider": "Der KI-Anbieter hat nicht geantwortet. Versuche es gleich noch einmal.",
+        "invalid": "Stelle eine Frage mit 3 bis 500 Zeichen.",
+        "failed": "Die Frage konnte nicht beantwortet werden. Versuche es erneut."
+      }
+    },
+    "power_k": {
+      "search_all": "Alles nach „{query}“ durchsuchen"
+    },
+    "admin": {
+      "title": "Suche",
+      "description": "Durchsuche Arbeitselemente, Seiten und Nachrichten. Die Volltextsuche funktioniert sofort; Embeddings ergänzen Treffer nach Bedeutung.",
+      "load_failed": "Die Sucheinstellungen konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "status": {
+        "title": "Index",
+        "text_config": "Sprache der Textsuche: {config}",
+        "trigrams": "Tippfehlertolerante Titel (pg_trgm): {state}",
+        "on": "an",
+        "off": "aus",
+        "ask": "Den Arbeitsbereich fragen: {state}",
+        "ask_on": "an (nutzt den KI-Anbieter)",
+        "ask_off": "aus (KI-Anbieter unter AI festlegen)",
+        "documents": "{work_items} Arbeitselemente, {comments} Kommentare, {pages} Seiten indexiert"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Indexiert alles, was bereits existiert. Führe es einmal nach der Installation aus und nach einer Änderung der Sprache der Textsuche (neu aufbauen).",
+        "start": "Backfill starten",
+        "rebuild": "Alles neu aufbauen",
+        "started": "Backfill gestartet.",
+        "running": "Ein Backfill läuft bereits.",
+        "failed_to_start": "Der Backfill konnte nicht gestartet werden.",
+        "none": "Es wurde noch kein Backfill ausgeführt.",
+        "progress": "{kind}: {done} von {total}",
+        "status": {
+          "queued": "In der Warteschlange",
+          "running": "Läuft",
+          "done": "Fertig",
+          "failed": "Fehlgeschlagen"
+        },
+        "kinds": {
+          "work_item": "Arbeitselemente",
+          "comment": "Kommentare",
+          "page": "Seiten"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddings (optional)",
+        "description": "Ein OpenAI-kompatibler Embeddings-Endpunkt. Erfordert die pgvector-Erweiterung in der Datenbank.",
+        "enabled": "Embeddings verwenden",
+        "base_url": "Basis-URL",
+        "base_url_hint": "Der Endpunkt ist <Basis-URL>/embeddings, z. B. https://api.openai.com/v1",
+        "model": "Modell",
+        "api_key": "API-Schlüssel",
+        "api_key_hint": "Wird verschlüsselt gespeichert. Unverändert lassen, um den gespeicherten Schlüssel zu behalten.",
+        "dimensions": "Vektorgröße",
+        "dimensions_hint": "Die Anzahl der Werte in jedem Embedding, z. B. 1536.",
+        "daily_token_limit": "Tägliches Token-Limit",
+        "daily_token_limit_hint": "Das Embedding stoppt für den Tag, sobald so viele Tokens gesendet wurden.",
+        "save": "Speichern",
+        "saving": "Speichern",
+        "saved": "Sucheinstellungen gespeichert.",
+        "save_failed": "Die Einstellungen konnten nicht gespeichert werden.",
+        "prepare": "Vektortabelle erstellen",
+        "prepared": "Vektortabelle bereit.",
+        "prepare_failed": "Die Vektortabelle konnte nicht erstellt werden.",
+        "usage": "{embedded} von {documents} Dokumenten eingebettet · {tokens} von {limit} Tokens heute verbraucht",
+        "last_error": "Letzter Fehler: {error}",
+        "reasons": {
+          "ready": "Embeddings sind aktiv: Die Suche kombiniert Volltext und Bedeutung.",
+          "disabled": "Embeddings sind aus: Die Suche nutzt Volltext.",
+          "incomplete_settings": "Lege Basis-URL, Modell und Vektorgröße fest.",
+          "extension_unavailable": "Diese Datenbank hat kein pgvector. Die Suche nutzt Volltext. Siehe die Deploy-Hinweise zum Hinzufügen.",
+          "extension_not_installed": "pgvector ist verfügbar, aber nicht installiert. Führe `python manage.py search_vectors enable` aus.",
+          "table_missing": "Die Vektortabelle existiert noch nicht. Erstelle sie hier, oder sie wird beim nächsten Embedding-Lauf erstellt.",
+          "dimension_mismatch": "Die Vektortabelle hat eine andere Größe. Führe `python manage.py search_vectors enable --recreate` aus."
+        }
+      }
+    }
+  }
+}

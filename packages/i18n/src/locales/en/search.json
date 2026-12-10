@@ -1,0 +1,143 @@
+{
+  "workspace_search": {
+    "title": "Search",
+    "placeholder": "Search work items, pages and messages",
+    "results": "Search results",
+    "hint": "Type at least 2 characters to search.",
+    "loading": "Searching…",
+    "empty_title": "No results",
+    "empty": "Nothing you can see matches “{query}”.",
+    "retry": "Try again",
+    "load_more": "Load more",
+    "hybrid": "Results include matches by meaning.",
+    "direct_message": "Direct message",
+    "archived": "Archived",
+    "private": "Private",
+    "matched_in": {
+      "comment": "in a comment"
+    },
+    "errors": {
+      "failed": "Search failed. Try again.",
+      "rate_limited": "Too many searches. Wait a moment and try again.",
+      "invalid": "This search could not be run. Check the filters."
+    },
+    "tabs": {
+      "label": "Result types",
+      "all": "All",
+      "work_item": "Work items",
+      "page": "Pages",
+      "message": "Messages"
+    },
+    "filters": {
+      "project": "Project",
+      "any_project": "All projects",
+      "state_group": "State",
+      "any_state": "Any state",
+      "updated": "Updated",
+      "include_archived": "Include archived",
+      "periods": {
+        "any": "Any time",
+        "week": "Last 7 days",
+        "month": "Last 30 days",
+        "year": "Last year"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Unstarted",
+      "started": "Started",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "ask": {
+      "title": "Ask the workspace",
+      "placeholder": "Ask a question about your work items, pages and messages",
+      "submit": "Ask",
+      "asking": "Thinking…",
+      "disabled": "Ask needs an AI provider. An instance admin can set one up in God mode → AI.",
+      "sources": "Sources",
+      "disclaimer": "Written by AI from what you can see. Check the sources.",
+      "errors": {
+        "not_configured": "Ask needs an AI provider. An instance admin can set one up in God mode → AI.",
+        "rate_limited": "You have asked too often. Wait a moment and try again.",
+        "provider": "The AI provider did not answer. Try again in a moment.",
+        "invalid": "Ask a question of 3 to 500 characters.",
+        "failed": "The question could not be answered. Try again."
+      }
+    },
+    "power_k": {
+      "search_all": "Search everything for “{query}”"
+    },
+    "admin": {
+      "title": "Search",
+      "description": "Search across work items, pages and messages. Full text works out of the box; embeddings add matches by meaning.",
+      "load_failed": "Search settings could not be loaded.",
+      "retry": "Try again",
+      "status": {
+        "title": "Index",
+        "text_config": "Text search language: {config}",
+        "trigrams": "Typo-tolerant titles (pg_trgm): {state}",
+        "on": "on",
+        "off": "off",
+        "ask": "Ask the workspace: {state}",
+        "ask_on": "on (uses the AI provider)",
+        "ask_off": "off (set an AI provider under AI)",
+        "documents": "{work_items} work items, {comments} comments, {pages} pages indexed"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Index everything that already exists. Run it once after installing, and after changing the text search language (rebuild).",
+        "start": "Start backfill",
+        "rebuild": "Rebuild everything",
+        "started": "Backfill started.",
+        "running": "A backfill is already running.",
+        "failed_to_start": "The backfill could not be started.",
+        "none": "No backfill has run yet.",
+        "progress": "{kind}: {done} of {total}",
+        "status": {
+          "queued": "Queued",
+          "running": "Running",
+          "done": "Done",
+          "failed": "Failed"
+        },
+        "kinds": {
+          "work_item": "Work items",
+          "comment": "Comments",
+          "page": "Pages"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddings (optional)",
+        "description": "An OpenAI-compatible embeddings endpoint. Needs the pgvector extension in the database.",
+        "enabled": "Use embeddings",
+        "base_url": "Base URL",
+        "base_url_hint": "The endpoint is <base URL>/embeddings, e.g. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "API key",
+        "api_key_hint": "Stored encrypted. Leave as it is to keep the saved key.",
+        "dimensions": "Vector size",
+        "dimensions_hint": "The number of values in each embedding, e.g. 1536.",
+        "daily_token_limit": "Daily token limit",
+        "daily_token_limit_hint": "Embedding stops for the day once this many tokens were sent.",
+        "save": "Save",
+        "saving": "Saving",
+        "saved": "Search settings saved.",
+        "save_failed": "The settings could not be saved.",
+        "prepare": "Create vector table",
+        "prepared": "Vector table ready.",
+        "prepare_failed": "The vector table could not be created.",
+        "usage": "{embedded} of {documents} documents embedded · {tokens} of {limit} tokens used today",
+        "last_error": "Last error: {error}",
+        "reasons": {
+          "ready": "Embeddings are in use: search fuses full text and meaning.",
+          "disabled": "Embeddings are off: search uses full text.",
+          "incomplete_settings": "Set the base URL, model and vector size.",
+          "extension_unavailable": "This database has no pgvector. Search uses full text. See the deploy notes to add it.",
+          "extension_not_installed": "pgvector is available but not installed. Run `python manage.py search_vectors enable`.",
+          "table_missing": "The vector table does not exist yet. Create it here, or it is created by the next embedding run.",
+          "dimension_mismatch": "The vector table has another size. Run `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}
