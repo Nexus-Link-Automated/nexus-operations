@@ -9,6 +9,7 @@ show only pages the caller can open, and the session routes under /api/ that mir
 from uuid import uuid4
 
 import pytest
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from plane.db.models import Page, Project, ProjectMember, ProjectPage, User, WorkspaceMember
@@ -148,6 +149,90 @@ class TestProjectPagesInCollections:
         # Without project_id it is the workspace pages, as before.
         assert client.get(ws_url(f"collections/{cid}/pages-search/")).data == []
         assert client.get(ws_url(f"collections/{cid}/pages/"), {"project_id": "x"}).status_code == 400
+
+
+@pytest.mark.contract
+class TestFilingNeverExposesAProjectPage:
+    """Whoever can see a collection sees in it only the project pages they could open in the project itself."""
+
+    @pytest.fixture
+    def filed(self, client, ws_url, project_url):
+        cid = _collection(client, ws_url)  # public: every workspace member sees it
+        public = _project_page(client, project_url, name="Public runbook")
+        private = _project_page(client, project_url, name="Admin's private notes", access=1)
+        assert _file(client, ws_url, cid, public["id"], private["id"]).status_code == 201
+        return cid, public, private
+
+    @staticmethod
+    def listed(api, ws_url, cid, **params):
+        res = api.get(ws_url(f"collections/{cid}/pages/"), params)
+        assert res.status_code == 200, res.data
+        return [row["page"]["id"] for row in res.data["results"]]
+
+    def test_outside_the_project_nothing_shows(self, people, ws_url, project_url, project, filed):
+        cid, _, _ = filed
+        _, outside_api = people["outside"]
+        unfiled = _project_page(people["member"][1], project_url, name="Loose")
+        assert self.listed(outside_api, ws_url, cid) == []
+        assert self.listed(outside_api, ws_url, cid, project_id=str(project.id)) == []
+        res = outside_api.get(ws_url(f"collections/{cid}/pages-search/"), {"project_id": str(project.id)})
+        assert res.status_code == 200 and unfiled["id"] not in [row["id"] for row in res.data]
+        assert outside_api.get(project_url("page-collections/")).status_code == 403
+
+    def test_a_private_page_stays_its_owners(self, client, people, ws_url, project_url, project, filed):
+        cid, public, private = filed
+        _, member_api = people["member"]
+        assert self.listed(member_api, ws_url, cid) == [public["id"]]
+        assert set(self.listed(client, ws_url, cid)) == {public["id"], private["id"]}
+        loose = _project_page(client, project_url, name="Also private", access=1)
+        res = member_api.get(ws_url(f"collections/{cid}/pages-search/"), {"project_id": str(project.id)})
+        assert loose["id"] not in [row["id"] for row in res.data]
+        # Nor can the member move or unfile it.
+        link = PageCollection.objects.get(page_id=private["id"])
+        res = member_api.delete(ws_url(f"collections/{cid}/pages/{link.id}/"))
+        assert res.status_code == 404
+
+    def test_a_project_guest_sees_what_the_project_shows_them(self, people, ws_url, project, filed):
+        cid, public, _ = filed
+        guest, guest_api = people["project_guest"]
+        assert self.listed(guest_api, ws_url, cid) == []
+        Project.objects.filter(pk=project.id).update(guest_view_all_features=True)
+        assert self.listed(guest_api, ws_url, cid) == [public["id"]]
+
+    def test_archived_and_deleted_pages_leave_the_listing(self, client, people, ws_url, filed):
+        cid, public, private = filed
+        _, member_api = people["member"]
+        Page.objects.filter(pk=public["id"]).update(archived_at=timezone.now())
+        assert self.listed(member_api, ws_url, cid) == []
+        Page.objects.filter(pk=public["id"]).update(archived_at=None)
+        Page.objects.filter(pk=public["id"]).update(deleted_at=timezone.now())
+        assert self.listed(member_api, ws_url, cid) == []
+        assert self.listed(client, ws_url, cid) == [private["id"]]
+
+    def test_workspace_guests_have_no_collections(self, guest_client, ws_url, filed):
+        cid, _, _ = filed
+        assert guest_client.get(ws_url("collections/")).status_code == 403
+        assert guest_client.get(ws_url(f"collections/{cid}/pages/")).status_code == 403
+
+    def test_deleting_a_collection_archives_only_what_the_caller_may_archive(self, client, people, ws_url, project_url):
+        member, member_api = people["member"]
+        _, outside_api = people["outside"]
+        theirs = _project_page(member_api, project_url, name="Member's")
+        admins = _project_page(client, project_url, name="Admin's")
+
+        # The collection's owner is not in the project: the pages are unfiled, never archived.
+        cid = _collection(outside_api, ws_url)
+        assert _file(member_api, ws_url, cid, theirs["id"], admins["id"]).status_code == 201
+        assert outside_api.delete(ws_url(f"collections/{cid}/")).status_code == 204
+        assert not Page.objects.filter(pk__in=[theirs["id"], admins["id"]], archived_at__isnull=False).exists()
+        assert not PageCollection.objects.filter(page_id__in=[theirs["id"], admins["id"]]).exists()
+
+        # A project member archives their own page, as in the project, but not the admin's.
+        cid = _collection(member_api, ws_url)
+        assert _file(member_api, ws_url, cid, theirs["id"], admins["id"]).status_code == 201
+        assert member_api.delete(ws_url(f"collections/{cid}/")).status_code == 204
+        assert Page.objects.get(pk=theirs["id"]).archived_at is not None
+        assert Page.objects.get(pk=admins["id"]).archived_at is None
 
 
 @pytest.mark.contract

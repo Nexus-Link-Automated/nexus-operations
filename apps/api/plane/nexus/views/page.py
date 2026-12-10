@@ -296,6 +296,20 @@ def project_page_blockers(user, slug, page_ids):
     ]
 
 
+def archivable_project_page_ids(user, slug, page_ids):
+    """Project pages among `page_ids` that `user` may archive, as Plane's page archive allows: the pages they own, and
+    every page of a project they administer."""
+    administered = ProjectMember.objects.filter(workspace__slug=slug, member=user, is_active=True, role=ADMIN)
+    in_administered = Exists(
+        ProjectPage.objects.filter(page_id=OuterRef("pk"), project_id__in=administered.values("project_id"))
+    )
+    return list(
+        Page.objects.filter(pk__in=page_ids, is_global=False)
+        .filter(Q(owned_by=user) | in_administered)
+        .values_list("id", flat=True)
+    )
+
+
 def _is_uuid(value) -> bool:
     try:
         uuid.UUID(str(value))
@@ -824,13 +838,17 @@ class CollectionDetailEndpoint(_CollectionBase):
         with transaction.atomic():
             links = PageCollection.objects.filter(collection=collection)
             page_ids = list(links.values_list("page_id", flat=True))
-            to_archive = page_ids
-            if not archive:
+            workspace_page_ids = list(Page.objects.filter(pk__in=page_ids, is_global=True).values_list("id", flat=True))
+            if archive:
+                # A project page is archived only by whoever may archive it in its project (its owner or a project
+                # admin); the others are just unfiled, since the collection's owner may not even see them.
+                to_archive = workspace_page_ids + archivable_project_page_ids(request.user, slug, page_ids)
+            elif collection.access == COLLECTION_PRIVATE:
                 # A private collection's workspace pages are archived anyway: unfiled, the whole workspace
                 # would see them. Project pages are seen by their project either way.
-                private = collection.access == COLLECTION_PRIVATE
-                to_archive = list(Page.objects.filter(pk__in=page_ids, is_global=True).values_list("id", flat=True))
-                to_archive = to_archive if private else []
+                to_archive = workspace_page_ids
+            else:
+                to_archive = []
             for page_id in to_archive:
                 unarchive_archive_page_and_descendants(page_id, datetime.now())
             if collection.access == COLLECTION_PRIVATE:
