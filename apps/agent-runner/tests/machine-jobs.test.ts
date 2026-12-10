@@ -610,6 +610,25 @@ describe("the job manager", () => {
     expect(bodies[1]).toEqual({ result: bodies[0]!.result, changes: FIX_CHANGES });
   });
 
+  it("keeps the usage when the CRM is down or refuses something else", async () => {
+    const answers = [
+      { status: 503, body: { error: "Unavailable" } },
+      { status: 400, body: { error: "The request is not valid.", errors: { changes: ["Too large."] } } },
+      { status: 200, body: { status: "finished", outcome: "fixed", changed: true } },
+    ];
+    crm.respond = (request) =>
+      request.url.endsWith("/result/") ? (answers.shift() ?? { status: 409 }) : { status: 200, body: { ended: [] } };
+    const jobs = manager();
+    jobs.accept([ORDER]);
+    await jobs.idle();
+    const bodies = posted(crm.requests, "/result/").map((r) => r.body as Record<string, unknown>);
+    expect(bodies).toHaveLength(3);
+    // Only a refusal naming `usage` (a CRM from before usage tracking) sends the result without it.
+    for (const body of bodies) expect(body.usage).toMatchObject({ input_tokens: 1000, turns: 1 });
+    expect(bodies[1]).toEqual(bodies[0]);
+    expect(bodies[2]).toMatchObject({ changes_note: "the CRM did not accept the changed files" });
+  });
+
   it("clones with the order's read token, and refuses an order with a malformed one", async () => {
     const withToken = parseOrder({ ...ORDER, clone_token: "ghs_readonly123" });
     if (!withToken.ok) throw new Error(withToken.error);
