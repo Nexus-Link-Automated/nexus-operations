@@ -89,6 +89,34 @@ def test_test_and_run_on_a_work_item(registered, spy):
     ]
 
 
+def test_test_without_a_rule_dry_runs_the_definition_given(registered, spy):
+    call(
+        registered,
+        action="test",
+        project_id="p",
+        trigger_type="state_changed",
+        trigger_config='{"to_state_group": "completed"}',
+        actions=ACTIONS,
+        workitem_id="w",
+    )
+    recorded = spy.recorder.only()
+    assert recorded.method == "automations.test_draft" and recorded.kwargs["project_id"] == "p"
+    assert recorded.kwargs["data"] == {
+        "trigger_type": "state_changed",
+        "trigger_config": {"to_state_group": "completed"},
+        "actions": json.loads(ACTIONS),
+        "work_item_id": "w",
+    }
+
+
+def test_test_needs_a_rule_or_a_definition(registered, spy):
+    result = call(registered, action="test", trigger_type="manual")
+    assert result == "Error: action 'test' requires rule_id, or trigger_type and actions (an unsaved rule)."
+    result = call(registered, action="test", trigger_type="manual", actions="not json")
+    assert result.startswith("Error: actions is not valid JSON")
+    assert not spy.recorder.calls
+
+
 def test_runs_list_and_detail(registered, spy):
     call(registered, action="runs", project_id="p", rule_id="r", status="failed", workitem_id="w")
     call(registered, action="runs", project_id="p", rule_id="r", run_id="x")

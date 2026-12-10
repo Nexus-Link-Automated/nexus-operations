@@ -596,6 +596,18 @@ async def scenario(c: Client) -> None:
         {"action": "test", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"},
         check=lambda d: same(d["would_run"], True, "dry run"),
     )
+    await s(
+        "automation",
+        {
+            "action": "test",
+            "project_id": P,
+            "trigger_type": "manual",
+            "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
+            "workitem_id": "$w1",
+        },
+        check=lambda d: same(d["would_run"], True, "draft dry run"),
+        label="unsaved rule",
+    )
     await s("automation", {"action": "run", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"}, {"run": "id"})
     await s(
         "automation",

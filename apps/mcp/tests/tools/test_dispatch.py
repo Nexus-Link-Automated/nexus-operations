@@ -73,6 +73,8 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     ("coding_job", "settings_update"): {"enabled": True},
     ("bot_member", "update"): {"name": "Renamed"},
     ("automation", "update"): {"name": "Renamed"},
+    # A dry run of a saved rule; without one it needs the definition to test.
+    ("automation", "test"): {"rule_id": "r"},
 }
 
 # Actions whose guard clause legitimately answers without calling the SDK.

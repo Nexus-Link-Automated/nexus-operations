@@ -35,7 +35,12 @@ ACTIONS = (
     Action("delete", ("rule_id",), ("project_id",), destructive=True),
     Action("enable", ("rule_id",), ("project_id",)),
     Action("disable", ("rule_id",), ("project_id",)),
-    Action("test", ("rule_id",), ("project_id", "workitem_id"), note="dry run"),
+    Action(
+        "test",
+        (),
+        ("rule_id", "project_id", "workitem_id", "trigger_type", "trigger_config", "conditions", "actions"),
+        note="dry run; no rule_id: of the definition",
+    ),
     Action("run", ("rule_id",), ("project_id", "workitem_id")),
     Action("runs", ("rule_id",), ("project_id", "run_id", "status", "workitem_id", "cursor", "per_page"), read=True),
 )
@@ -79,6 +84,9 @@ class Automations(BaseResource):
 
     def test(self, workspace_slug: str, project_id: str, rule_id: str, data: Mapping[str, Any]) -> Any:
         return self._post(f"{self._rules(workspace_slug, project_id)}/{rule_id}/test", data)
+
+    def test_draft(self, workspace_slug: str, project_id: str, data: Mapping[str, Any]) -> Any:
+        return self._post(f"{self._rules(workspace_slug, project_id)}/test", data)
 
     def run(self, workspace_slug: str, project_id: str, rule_id: str, data: Mapping[str, Any]) -> Any:
         return self._post(f"{self._rules(workspace_slug, project_id)}/{rule_id}/run", data)
@@ -158,7 +166,7 @@ def register(mcp: FastMCP) -> None:
                 flag = None if enabled is None else ("true" if enabled else "false")
                 params = page_params(cursor, per_page, enabled=flag, trigger_type=trigger_type)
                 return api.list(workspace_slug, project_id, params=params)
-            if action in ("create", "update"):
+            if action in ("create", "update") or (action == "test" and not rule_id):
                 data: dict[str, Any] = {}
                 for key, text, kind in (
                     ("actions", actions, list),
@@ -178,6 +186,13 @@ def register(mcp: FastMCP) -> None:
                         data[key] = value
                 if max_runs_per_hour:
                     data["max_runs_per_hour"] = max_runs_per_hour
+                if action == "test":
+                    # A rule not saved yet: what it would do now, changing nothing.
+                    if not (trigger_type and actions):
+                        return "Error: action 'test' requires rule_id, or trigger_type and actions (an unsaved rule)."
+                    if workitem_id:
+                        data["work_item_id"] = workitem_id
+                    return api.test_draft(workspace_slug, project_id, data)
                 if action == "create":
                     if error := needs(action, name=name, trigger_type=trigger_type, actions=actions):
                         return error
