@@ -10,6 +10,7 @@ import {
   ArchiveOutline,
   ChatOutline,
   CyclesOutline,
+  DashboardsOutline,
   DraftsOutline,
   HomeOutline,
   InboxOutline,
@@ -28,6 +29,8 @@ export const getSidebarNavigationItemIcon = (key: string, className: string = ""
       return <ChatOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "agents":
       return <AiStarFourOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "dashboard":
+      return <DashboardsOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "inbox":
       return <InboxOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "projects":
