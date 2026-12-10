@@ -13,11 +13,14 @@ import { E_SORT_ORDER, EActivityFilterType, defaultActivityFilters } from "@plan
 import { useLocalStorage } from "@plane/hooks";
 // i18n
 import { useTranslation } from "@plane/i18n";
+import { setToast } from "@plane/blocks/toast";
 //types
 import type { TFileSignedURLResponse, TIssueComment } from "@plane/types";
 // components
 import { CommentCreate } from "@/components/comments/comment-create";
+import { ReplyToCustomerControl, useWorkItemPortal } from "@/components/portal/work-item-portal";
 // hooks
+import { usePortal } from "@/hooks/store/use-portal";
 import { useProject } from "@/hooks/store/use-project";
 // local imports
 import { IssueActivityCommentRoot } from "./activity-comment-root";
@@ -104,17 +107,40 @@ export const IssueActivity = observer(function IssueActivity(props: TIssueActivi
   };
 
   // helper hooks
-  const activityOperations = useWorkItemCommentOperations(workspaceSlug, projectId, issueId);
+  const commentOperations = useWorkItemCommentOperations(workspaceSlug, projectId, issueId);
+  // customer portal: "Reply to customer" shares the new comment with the chosen request's contacts
+  const workItemPortal = useWorkItemPortal(workspaceSlug, projectId, issueId);
+  const { replyTarget, setReplyTarget, shareComment } = usePortal();
+  const portalTarget = workItemPortal?.can_reply ? (replyTarget[issueId] ?? null) : null;
+  const activityOperations = useMemo(() => {
+    if (!portalTarget) return commentOperations;
+    return {
+      ...commentOperations,
+      createComment: async (data: Partial<TIssueComment>) => {
+        const comment = await commentOperations.createComment(data);
+        if (comment?.id) {
+          setReplyTarget(issueId, null);
+          await shareComment(workspaceSlug, projectId, issueId, comment.id, portalTarget).catch(() =>
+            setToast({ type: "error", title: t("portal.comments.toasts.not_shared") })
+          );
+        }
+        return comment;
+      },
+    };
+  }, [commentOperations, portalTarget, setReplyTarget, shareComment, workspaceSlug, projectId, issueId, t]);
 
   const project = getProjectById(projectId);
   const renderCommentCreationBox = useMemo(
     () => (
-      <CommentCreate
-        workspaceSlug={workspaceSlug}
-        entityId={issueId}
-        activityOperations={activityOperations}
-        projectId={projectId}
-      />
+      <div>
+        <CommentCreate
+          workspaceSlug={workspaceSlug}
+          entityId={issueId}
+          activityOperations={activityOperations}
+          projectId={projectId}
+        />
+        <ReplyToCustomerControl workItemId={issueId} />
+      </div>
     ),
     [workspaceSlug, issueId, activityOperations, projectId]
   );

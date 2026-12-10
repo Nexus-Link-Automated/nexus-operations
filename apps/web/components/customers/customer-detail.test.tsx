@@ -43,6 +43,14 @@ vi.mock("@/hooks/store/user", () => ({
   }),
 }));
 
+vi.mock("@/components/portal/customer-portal-tab", () => ({
+  CustomerPortalTab: (props: { customerId: string; isWorkspaceAdmin: boolean }) => (
+    <div data-testid="portal-tab">
+      portal for {props.customerId} {props.isWorkspaceAdmin ? "admin" : "member"}
+    </div>
+  ),
+}));
+
 // oxlint-disable-next-line import/first -- the module under test must load after the mocks
 import { CustomerDetail } from "./customer-detail";
 
@@ -101,6 +109,14 @@ describe("CustomerDetail", () => {
     // VIP has no value.
     expect(values.getByText("VIP").nextElementSibling?.textContent).toBe("customers.value.not_set");
     expect(screen.queryByRole("link", { name: "customers.detail.overview.manage_properties" })).toBeNull();
+  });
+
+  it("opens the Portal tab only when chosen", async () => {
+    setup();
+    await screen.findByRole("heading", { name: "Acme" });
+    expect(screen.queryByTestId("portal-tab")).toBeNull();
+    openTab(/portal.customer.tab/);
+    expect((await screen.findByTestId("portal-tab")).textContent).toBe("portal for c1 member");
   });
 
   it("links admins to the property settings", async () => {
