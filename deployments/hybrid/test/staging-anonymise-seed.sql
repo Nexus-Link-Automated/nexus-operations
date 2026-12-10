@@ -268,6 +268,11 @@ select pg_temp.seed('automation_rules', jsonb_build_object('id', 'f0000000-0000-
   'trigger_type', 'work_item_created', 'trigger_config', '{}'::jsonb, 'conditions', '{}'::jsonb, 'enabled', true, 'actions', '[
   {"type": "set_priority", "config": {"priority": "high"}},
   {"type": "call_webhook", "config": {"url": "https://crm.realcorp.example/hook", "secret": "SEKRETautomation", "include_work_item": true}}]'::jsonb));
+select pg_temp.seed('automation_rules', jsonb_build_object('id', 'f0000000-0000-4000-8000-000000000002', 'name', 'Morning triage',
+  'workspace_id', 'b0000000-0000-4000-8000-000000000001', 'project_id', 'c0000000-0000-4000-8000-000000000001',
+  'trigger_type', 'schedule', 'trigger_config', '{"cron": "0 8 * * 1-5", "timezone": "UTC"}'::jsonb, 'conditions', '{}'::jsonb,
+  'enabled', true, 'next_run_at', now() + interval '1 hour',
+  'actions', '[{"type": "add_comment", "config": {"text": "Good morning"}}]'::jsonb));
 select pg_temp.seed('automation_runs', jsonb_build_object('id', 'f1000000-0000-4000-8000-000000000001',
   'rule_id', 'f0000000-0000-4000-8000-000000000001', 'workspace_id', 'b0000000-0000-4000-8000-000000000001',
   'event_id', 'e1', 'trigger_type', 'work_item_created', 'status', 'succeeded', 'event', '{}'::jsonb,

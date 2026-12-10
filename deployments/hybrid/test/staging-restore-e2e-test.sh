@@ -194,8 +194,10 @@ check "work item properties: email values masked, others kept" \
   "select string_agg(p.name || '=' || v.value_text, ',' order by p.name) from nexus_work_item_property_values v join nexus_work_item_properties p on p.id = v.property_id" \
   "browser=Safari 18,reporter_email=contact-1@staging.invalid"
 check "intake: the sender's address is masked" "select source_email from intake_issues" "intake-1@staging.invalid"
+check "automations: every rule is switched off, the scheduled one too" \
+  "select string_agg(name || '=' || enabled::text, ',' order by name) from automation_rules" "Morning triage=false,Notify CRM=false"
 check "automations: call_webhook actions lose their secret and URL; other actions are kept" \
-  "select actions::text from automation_rules" \
+  "select actions::text from automation_rules where name = 'Notify CRM'" \
   '[{"type": "set_priority", "config": {"priority": "high"}}, {"type": "call_webhook", "config": {"url": "https://webhook.staging.invalid/", "include_work_item": true}}]'
 check "automation runs: the copy of the rule loses them too" \
   "select definition::text from automation_runs" \

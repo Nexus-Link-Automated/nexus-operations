@@ -189,6 +189,9 @@ create function pg_temp.anon_actions(actions jsonb) returns jsonb language sql i
     else a end order by i), '[]'::jsonb)
   from jsonb_array_elements(actions) with ordinality as e(a, i)
 $fn$;
+-- Every rule is switched off: staging must not run scheduled agents or post anything on
+-- its own. Turn a rule back on by hand to test it.
+select pg_temp.rule_set('automation_rules', 'enabled', $$false$$, 'staging acts only when someone tests a rule', 'enabled');
 select pg_temp.rule_set('automation_rules', 'actions', $$pg_temp.anon_actions(actions)$$,
   'webhook URLs and secrets', $$jsonb_typeof(actions) = 'array'$$);
 select pg_temp.rule_set('automation_runs', 'definition', $$jsonb_set(definition, '{actions}', pg_temp.anon_actions(definition -> 'actions'))$$,
