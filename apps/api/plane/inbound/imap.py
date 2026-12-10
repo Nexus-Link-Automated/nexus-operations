@@ -220,7 +220,7 @@ def claim_due(now=None, limit: int = 50) -> list:
     now = now or timezone.now()
     with transaction.atomic():
         due = list(
-            InboundChannel.objects.select_for_update(skip_locked=True)
+            InboundChannel.objects.select_for_update(skip_locked=True, of=("self",))
             .filter(kind=ChannelKind.IMAP, is_enabled=True, project__archived_at__isnull=True)
             .filter(Q(next_poll_at__isnull=True) | Q(next_poll_at__lte=now))
             .order_by("next_poll_at")[:limit]
