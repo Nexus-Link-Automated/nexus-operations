@@ -446,7 +446,7 @@ def execute(run_id) -> AutomationRun | None:
             )
 
     if run.conditions_matched is None:
-        values = conditions_module.snapshot(issue, event)
+        values = conditions_module.snapshot(issue, event, rule)
         matched, results = conditions_module.evaluate(spec.get("conditions") or {}, values, _workspace_zone(rule))
         run.conditions_matched = matched
         run.condition_results = _json_safe(results)
@@ -584,7 +584,7 @@ def dry_run(rule: AutomationRule, issue=None, event: dict | None = None, actor=N
     trigger_matched = None
     if event.get("kind") not in (MANUAL, "dry-run") and trigger is not None:
         trigger_matched = event.get("kind") in trigger.events and trigger.matches(rule.trigger_config or {}, event)
-    values = conditions_module.snapshot(issue, event)
+    values = conditions_module.snapshot(issue, event, rule)
     matched, results = conditions_module.evaluate(rule.conditions or {}, values, _workspace_zone(rule))
     ctx = ActionContext(rule=rule, event=event, issue=issue, dry_run=True, origin=_origin())
     scope = runtime_scope(rule)

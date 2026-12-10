@@ -7,6 +7,10 @@
 Only the names in `VARIABLES` exist; anything else renders as nothing. There are no expressions, filters or loops.
 Values are plain text: `to_html` escapes the rendered text into paragraphs, so a work item title can never become
 markup in a comment or a message.
+
+Customer data is for workspace admins: `customer_request.name` and `customer.name` are looked up for workspace rules
+only (`events.customer_names`). In a project rule, which project admins make, they are accepted when saved and always
+render as nothing.
 """
 
 import html
@@ -26,7 +30,8 @@ VARIABLES = {
     "rule.name": "This rule's name",
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
-    "customer_request.name": "The customer request's title (customer_request_created)",
+    "customer_request.name": "The customer request's title (customer_request_created; workspace rules only)",
+    "customer.name": "The customer's name (customer_request_created; workspace rules only)",
     "now.date": "Today's date (UTC)",
 }
 
@@ -35,6 +40,7 @@ MAX_TEMPLATE = 5000
 
 
 def variables_for(rule, issue, event, origin: str = "") -> dict:
+    from plane.automation.events import customer_names
     from plane.db.models import User
 
     values = {"rule.name": rule.name, "now.date": timezone.now().date().isoformat()}
@@ -61,7 +67,7 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
         actor = User.objects.filter(pk=actor_id).only("display_name", "first_name").first()
         values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
     values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
-    values["customer_request.name"] = ((event or {}).get("customer_request") or {}).get("name") or ""
+    values["customer_request.name"], values["customer.name"] = customer_names(rule, event)
     return values
 
 

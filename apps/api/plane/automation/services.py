@@ -43,6 +43,12 @@ def check_definition(trigger_type, trigger_config, conditions, actions, scope: R
         errors.update(_prefixed("conditions", error.errors))
     if trigger is not None and not trigger.provides_work_item and _uses_work_item(cleaned["conditions"]):
         errors.setdefault("conditions", "This trigger has no work item to compare.")
+    customer_fields = conditions_module.fields_used(cleaned["conditions"]) & conditions_module.CUSTOMER_FIELDS
+    if scope.project is not None and customer_fields:
+        errors.setdefault(
+            "conditions",
+            f"{', '.join(sorted(customer_fields))}: customer data is for workspace admins; use a workspace rule.",
+        )
 
     if not isinstance(actions, list) or not actions:
         errors["actions"] = "Give at least one action."
