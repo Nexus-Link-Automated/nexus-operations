@@ -10,6 +10,8 @@ import { index, layout, route } from "@react-router/dev/routes";
 export default [
   index("./page.tsx"),
   route(":workspaceSlug/:projectId", "./[workspaceSlug]/[projectId]/page.tsx"),
+  // A project's public intake form (plane.inbound): no sign-in.
+  route("forms/:anchor", "./forms/[anchor]/page.tsx"),
   layout("./issues/[anchor]/layout.tsx", [route("issues/:anchor", "./issues/[anchor]/page.tsx")]),
   // Catch-all route for 404 handling
   route("*", "./not-found.tsx"),
