@@ -35,8 +35,11 @@ logger = logging.getLogger(__name__)
 
 CHECK_BATCH = 200
 RECOMPUTE_BATCH = 200
-RECONCILE_LIMIT = 500
-RECONCILE_KEY = "sla:reconcile:since"
+# Rows read per source per reconcile pass (a source with more carries on from where it stopped next pass).
+RECONCILE_LIMIT = 200
+# Requests synced inside the beat task per pass; the rest are queued as `sync_sla_request` tasks.
+RECONCILE_INLINE = 300
+RECONCILE_KEY = "sla:reconcile:cursors"
 # Rows are noticed by their timestamps, set before their transaction commits: look back a little further.
 RECONCILE_OVERLAP = timedelta(minutes=5)
 MEMBER_ROLE = 15
@@ -348,33 +351,50 @@ def queue_sync(request_id) -> None:
 
 
 def on_work_item_activity(type, activities, issue_id, workspace_id, actor_id=None) -> None:
-    """Called by `issue_activity` once a change's activities are saved. Never raises."""
+    """Called by `issue_activity` once a change's activities are saved. Never raises. Costs one indexed query in a
+    workspace without SLA policies; otherwise runs in its own savepoint (each request in one of its own), so an
+    error here cannot spoil a transaction the caller is in, nor the other requests' timers."""
+    if not issue_id:
+        return
     try:
-        if not issue_id or not workspace_has_policies(workspace_id):
+        if not workspace_has_policies(workspace_id):
             return
-        from plane.nexus.models import CustomerWorkItem
-
-        links = list(
-            CustomerWorkItem.objects.filter(
-                issue_id=issue_id, customer_request__isnull=False, customer_request__deleted_at__isnull=True
-            ).values_list("customer_request_id", flat=True)
-        )
-        if not links:
-            return
-        if type == "issue.activity.deleted":
-            for request_id in links:
-                sync_request(request_id)
-            return
-        moving = sorted(
-            (activity for activity in activities if _is_response(activity)), key=lambda activity: activity.created_at
-        )
-        rematch = any(activity.field in ("priority", "project") for activity in activities)
-        if not moving and not rematch:
-            return
-        for request_id in dict.fromkeys(links):
-            _apply_to_request(request_id, issue_id, moving, rematch)
+        with transaction.atomic():
+            _on_work_item_activity(type, activities, issue_id)
     except Exception as error:
         log_exception(error)
+
+
+def _isolated(function, *args, **kwargs) -> None:
+    try:
+        with transaction.atomic():
+            function(*args, **kwargs)
+    except Exception as error:
+        log_exception(error)
+
+
+def _on_work_item_activity(type, activities, issue_id) -> None:
+    from plane.nexus.models import CustomerWorkItem
+
+    links = list(
+        CustomerWorkItem.objects.filter(
+            issue_id=issue_id, customer_request__isnull=False, customer_request__deleted_at__isnull=True
+        ).values_list("customer_request_id", flat=True)
+    )
+    if not links:
+        return
+    if type == "issue.activity.deleted":
+        for request_id in dict.fromkeys(links):
+            _isolated(sync_request, request_id)
+        return
+    moving = sorted(
+        (activity for activity in activities if _is_response(activity)), key=lambda activity: activity.created_at
+    )
+    rematch = any(activity.field in ("priority", "project") for activity in activities)
+    if not moving and not rematch:
+        return
+    for request_id in dict.fromkeys(links):
+        _isolated(_apply_to_request, request_id, issue_id, moving, rematch)
 
 
 def _apply_to_request(request_id, issue_id, activities, rematch: bool) -> None:
@@ -506,54 +526,99 @@ def _queue_emit(event: SLAEvent) -> None:
 # --------------------------------------------------------------------------- reconcile and recompute
 
 
-def reconcile(now=None, limit: int = RECONCILE_LIMIT) -> int:
-    """Sync the requests whose links, property values or rows changed since the last pass (Plane changes those with
-    bulk queries, which send no signals). Requests of workspaces with policies only."""
+def _reconcile_sources():
+    """What the reconcile pass reads: (name, rows, timestamp field, value, whether the value is a request or a
+    customer id)."""
     from plane.nexus.models import Customer, CustomerPropertyValue, CustomerRequest, CustomerWorkItem
 
+    links = CustomerWorkItem.all_objects.filter(customer_request__isnull=False)
+    return (
+        ("link.created", links, "created_at", "customer_request_id", "request"),
+        ("link.deleted", links, "deleted_at", "customer_request_id", "request"),
+        # updated_at is set on creation too.
+        ("request.updated", CustomerRequest.all_objects, "updated_at", "pk", "request"),
+        ("request.deleted", CustomerRequest.all_objects, "deleted_at", "pk", "request"),
+        ("value.created", CustomerPropertyValue.all_objects, "created_at", "customer_id", "customer"),
+        ("value.deleted", CustomerPropertyValue.all_objects, "deleted_at", "customer_id", "customer"),
+        ("customer.deleted", Customer.all_objects, "deleted_at", "pk", "customer"),
+    )
+
+
+def _load_cursors() -> dict:
+    value = cache.get(RECONCILE_KEY)
+    return value if isinstance(value, dict) else {}
+
+
+def _read_source(queryset, field, value, cursor, default_since, limit):
+    """Up to `limit` rows changed after the source's cursor, oldest first. A cursor is `[iso, None]` (caught up at
+    that instant: read from a little before it, as rows are stamped before they commit) or `[iso, pk]` (paging
+    through more rows than one pass reads: carry on strictly after that row)."""
+    try:
+        at = datetime.fromisoformat(cursor[0])
+        pk = cursor[1]
+    except (TypeError, ValueError, IndexError, KeyError):
+        at, pk = default_since, None
+    if pk:
+        queryset = queryset.filter(Q(**{f"{field}__gt": at}) | Q(**{field: at, "pk__gt": pk}))
+    else:
+        queryset = queryset.filter(**{f"{field}__gte": at - RECONCILE_OVERLAP})
+    rows = queryset.order_by(field, "pk").values_list(field, "pk", *([] if value == "pk" else [value]))[:limit]
+    return [(row[0], row[1], row[-1]) for row in rows]
+
+
+def reconcile(now=None, limit: int = RECONCILE_LIMIT, inline: int = RECONCILE_INLINE) -> int:
+    """Sync the requests whose links, property values or rows changed since the last pass (Plane changes those with
+    bulk queries, which send no signals). Requests of workspaces with policies only.
+
+    Each source keeps its own cursor (in the cache), read oldest first: a burst of more changes than one pass reads
+    is worked through over the next passes, and the cursor always moves on. Returns the requests synced or queued."""
     now = now or timezone.now()
     workspaces = list(SLAPolicy.objects.filter(enabled=True).values_list("workspace_id", flat=True).distinct())
+    cursors = _load_cursors()
+    caught_up = [now.isoformat(), None]
     if not workspaces:
-        cache.set(RECONCILE_KEY, now.isoformat(), timeout=None)
+        cache.set(RECONCILE_KEY, {name: caught_up for name, *_rest in _reconcile_sources()}, timeout=None)
         return 0
-    try:
-        since = datetime.fromisoformat(cache.get(RECONCILE_KEY))
-    except (TypeError, ValueError):
-        since = now - timedelta(hours=1)
-    since -= RECONCILE_OVERLAP
+    default_since = now - timedelta(hours=1)
 
-    request_ids = set(
-        CustomerWorkItem.all_objects.filter(workspace_id__in=workspaces, customer_request__isnull=False)
-        .filter(Q(created_at__gte=since) | Q(deleted_at__gte=since))
-        .values_list("customer_request_id", flat=True)[:limit]
-    )
-    request_ids |= set(
-        CustomerRequest.all_objects.filter(workspace_id__in=workspaces)
-        .filter(Q(created_at__gte=since) | Q(updated_at__gte=since) | Q(deleted_at__gte=since))
-        .values_list("pk", flat=True)[:limit]
-    )
-    customers = set(
-        CustomerPropertyValue.all_objects.filter(workspace_id__in=workspaces)
-        .filter(Q(created_at__gte=since) | Q(deleted_at__gte=since))
-        .values_list("customer_id", flat=True)[:limit]
-    ) | set(
-        Customer.all_objects.filter(workspace_id__in=workspaces, deleted_at__gte=since).values_list("pk", flat=True)[
-            :limit
-        ]
-    )
-    if customers:
-        request_ids |= set(
-            CustomerRequest.all_objects.filter(customer_id__in=customers).values_list("pk", flat=True)[:limit]
+    request_ids: dict = {}
+    customers: set = set()
+    for name, queryset, field, value, kind in _reconcile_sources():
+        rows = _read_source(
+            queryset.filter(workspace_id__in=workspaces), field, value, cursors.get(name), default_since, limit
         )
+        for _at, _pk, target in rows:
+            if kind == "request":
+                request_ids[target] = None
+            else:
+                customers.add(target)
+        if len(rows) < limit:
+            cursors[name] = caught_up
+        else:
+            last_at, last_pk, _target = rows[-1]
+            cursors[name] = [last_at.isoformat(), str(last_pk)]
+    if customers:
+        # A customer's properties changed (their open requests may match another policy now), or it was deleted.
+        for request_id in (
+            SLATimer.objects.filter(customer_id__in=customers)
+            .filter(Q(closed=False) | Q(customer__deleted_at__isnull=False))
+            .values_list("customer_request_id", flat=True)
+        ):
+            request_ids[request_id] = None
+
     count = 0
-    for request_id in list(request_ids)[:limit]:
+    for index, request_id in enumerate(request_ids):
         try:
-            sync_request(request_id, now=now)
+            if index < inline:
+                sync_request(request_id, now=now)
+            else:
+                from plane.sla.tasks import sync_sla_request
+
+                sync_sla_request.delay(str(request_id))
             count += 1
         except Exception as error:
             log_exception(error)
-    if len(request_ids) <= limit:
-        cache.set(RECONCILE_KEY, now.isoformat(), timeout=None)
+    cache.set(RECONCILE_KEY, cursors, timeout=None)
     return count
 
 

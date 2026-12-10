@@ -7,6 +7,8 @@
 Their events carry the customer request, its customer and `sla` details (policy, metric, due time, time left), and
 the request's primary work item when it has one, so work item actions (reassign, change priority, comment) act on it.
 A request with no work item yet reaches workspace rules only, and actions that need a work item fail in that run.
+The event carries the customer's and request's ids only; workspace rules get their names as template variables
+(`plane.automation.templates`), project rules do not (customer data is for workspace admins).
 """
 
 from plane.automation.registry import ConfigError, TriggerType, register_trigger
@@ -54,7 +56,7 @@ class SLAWarning(_SLATrigger):
     description = (
         "A customer request's SLA clock passes its policy's warning threshold; optionally only one metric "
         "(first_response, resolution) or one policy. The work item is the request's primary one (none yet: "
-        "workspace rules only)."
+        "workspace rules only). Customer and request names: workspace rules only."
     )
     events = (SLA_WARNING,)
 
@@ -65,6 +67,7 @@ class SLABreached(_SLATrigger):
     label = "SLA breached"
     description = (
         "A customer request's SLA clock passes its target; optionally only one metric (first_response, resolution) "
-        "or one policy. The work item is the request's primary one (none yet: workspace rules only)."
+        "or one policy. The work item is the request's primary one (none yet: workspace rules only). Customer and "
+        "request names: workspace rules only."
     )
     events = (SLA_BREACHED,)

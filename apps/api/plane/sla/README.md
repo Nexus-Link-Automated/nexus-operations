@@ -71,7 +71,8 @@ request of the workspace in batches (`recompute_sla_timers`). Resolved requests 
   flag changed, and when an activity arrives older than the timer's checkpoint.
 - Reconcile (every minute, in `check_sla_timers`): customer links, property values and request deletions are made
   with bulk queries that send no signals; rows created, changed or deleted since the last pass (with a five-minute
-  overlap) sync their requests.
+  overlap) sync their requests. Each source keeps its own cursor and is read oldest first, at most 200 rows a pass:
+  a bigger burst is worked through over the next passes (syncs beyond 300 a pass are queued as tasks).
 
 ## Warnings, breaches, escalation
 
@@ -81,14 +82,17 @@ kind and crossing instant), then after commit `emit_sla_event`:
 
 1. The automation event, when the workspace has a rule listening. `sla_warning` / `sla_breached` take an optional
    `metric` (`first_response`, `resolution`) and `policy_id`. The event's work item is the primary one (project
-   and workspace rules); without one, only workspace rules see it. Template variables: `customer.name`,
-   `customer_request.name`, `sla.policy`, `sla.metric`, `sla.due`, `sla.time_left`, `sla.overdue_by`. Condition
-   fields: `sla.metric`, `sla.policy_id`, `customer_request.customer_id`. Rules can reassign, change priority,
-   comment, post, call a webhook and so on.
+   and workspace rules); without one, only workspace rules see it. Template variables: `sla.policy`, `sla.metric`,
+   `sla.due`, `sla.time_left`, `sla.overdue_by`, and in **workspace rules only** `customer.name` and
+   `customer_request.name`. Condition fields: `sla.metric`, `sla.policy_id`, `customer_request.customer_id`. Rules
+   can reassign, change priority, comment, post, call a webhook and so on. The event itself carries ids, not names:
+   run logs show it to members, and project rules are made by project admins, while customer data is for workspace
+   admins.
 2. The default escalation (once per event, under a row lock): with `channel_id`, an automatic message in that
    channel (readers who cannot see the work item read only that an SLA alert was posted about one); with
    `notify_assignees`, an inbox notification to each assignee who is a project member. `on_warning` / `on_breach`
-   switch either kind off.
+   switch either kind off. Neither names the customer or the request (their readers are project members, or
+   everyone in the channel when the request has no work item yet); admins find the request in the SLA timers.
 
 No duplicates: the timer row is locked while a crossing is marked handled, the event row is unique, the automation
 run is unique per `(rule, "sla:<event id>")`, and the escalation sets `escalated_at` under a lock. A warning first

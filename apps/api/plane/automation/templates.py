@@ -26,8 +26,10 @@ VARIABLES = {
     "rule.name": "This rule's name",
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
-    "customer_request.name": "The customer request's title (customer_request_created, sla_warning, sla_breached)",
-    "customer.name": "The customer's name (sla_warning, sla_breached)",
+    "customer_request.name": (
+        "The customer request's title (customer_request_created; sla_warning and sla_breached in workspace rules)"
+    ),
+    "customer.name": "The customer's name (sla_warning and sla_breached in workspace rules)",
     "sla.policy": "The SLA policy's name (sla_warning, sla_breached)",
     "sla.metric": "first response or resolution (sla_warning, sla_breached)",
     "sla.due": "When the SLA target is due, in the policy's time zone (sla_warning, sla_breached)",
@@ -67,8 +69,11 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
         actor = User.objects.filter(pk=actor_id).only("display_name", "first_name").first()
         values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
     values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
-    values["customer_request.name"] = ((event or {}).get("customer_request") or {}).get("name") or ""
+    request = (event or {}).get("customer_request") or {}
+    values["customer_request.name"] = request.get("name") or ""
     values["customer.name"] = ((event or {}).get("customer") or {}).get("name") or ""
+    if "name" not in request and request.get("id") and rule.project_id is None:
+        values["customer_request.name"], values["customer.name"] = _customer_names(rule, request["id"])
     sla = (event or {}).get("sla") or {}
     values.update(
         {
@@ -80,6 +85,20 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
         }
     )
     return values
+
+
+def _customer_names(rule, request_id) -> tuple[str, str]:
+    """The request's and its customer's names, looked up for a workspace rule (made by a workspace admin, who may see
+    customers). SLA events carry ids only: run logs show the event to members, and project rules (made by project
+    admins) must not reveal customer data, which is for workspace admins."""
+    from plane.nexus.models import CustomerRequest
+
+    row = (
+        CustomerRequest.all_objects.filter(pk=request_id, workspace_id=rule.workspace_id)
+        .values_list("name", "customer__name")
+        .first()
+    )
+    return (row[0] or "", row[1] or "") if row else ("", "")
 
 
 def render(template: str, values: dict) -> str:

@@ -144,10 +144,14 @@ class TestEscalation:
         message = messages.get()
         assert message.system_event == "automation"
         assert "SLA breached: first response" in message.system_data["html"]
-        assert "ACME" in message.system_data["html"] and "APP-" in message.system_data["html"]
+        assert "APP-" in message.system_data["html"] and issue.name in message.system_data["html"]
+        # Customer data is for workspace admins; the post's readers are project members.
+        assert "ACME" not in message.system_data["html"] and request.name not in message.system_data["html"]
+        assert "ACME" not in message.body_html and request.name not in message.body_html
         assert message.system_data["issue"] == str(issue.id)
         notes = Notification.objects.filter(receiver=member[0], entity_identifier=issue.id, sender="in_app:sla")
         assert notes.count() == 1
+        assert "ACME" not in notes.get().title and request.name not in notes.get().title
         assert notes.get().data["issue_activity"]["field"] == "sla"
         # Emitting again does nothing more.
         for pk in flow.emitted:
@@ -182,8 +186,11 @@ class TestEscalation:
         with freeze_time(T0 + 49 * M), flow.run():
             services.check_due()
         message = Message.objects.get(channel=channel)
-        # No work item to hide behind: the text is the body.
-        assert "Login broken" in message.body_html and message.system_data["issue"] is None
+        # No work item to hide behind: every channel reader sees the body, so it names neither the request nor its
+        # customer.
+        assert "SLA warning: first response on a customer request with no work item yet" in message.body_html
+        assert request.name not in message.body_html and "ACME" not in message.body_html
+        assert message.system_data["issue"] is None
         assert not Notification.objects.filter(sender="in_app:sla").exists()
         assert events(request)[0].escalation_result["notified"] == []
 
@@ -219,7 +226,28 @@ class TestAutomationTriggers:
         issue.refresh_from_db()
         assert issue.priority == "urgent"
         text = IssueComment.objects.filter(issue=issue).latest("created_at").comment_stripped
-        assert "Standard: first response for ACME was due 2026-01-05 10:00 UTC" in text
+        # A project rule (made by a project admin) gets no customer data, and the run log shows the event to
+        # project members: ids only.
+        assert "Standard: first response for" in text and "was due 2026-01-05 10:00 UTC" in text
+        assert "ACME" not in text
+        assert "ACME" not in str(run.event) and request.name not in str(run.event)
+        assert run.event["customer_request"]["id"] == str(request.id)
+
+    def test_workspace_rule_gets_the_customer_names(self, started, workspace, flow, create_user):
+        _policy, request, issue = started
+        rule = make_rule(
+            workspace=workspace,
+            owner=create_user,
+            trigger_type="sla_breached",
+            actions=[{"type": "add_comment", "config": {"text": "{{customer.name}}: {{customer_request.name}}"}}],
+        )
+        with freeze_time(T0 + 61 * M), flow.run():
+            services.check_due()
+        run = AutomationRun.objects.get(rule=rule, event__kind="sla.breached", event__sla__metric="first_response")
+        assert run.status == "succeeded", (run.error, run.action_results)
+        assert "ACME" not in str(run.event) and request.name not in str(run.event)
+        text = IssueComment.objects.filter(issue=issue).latest("created_at").comment_stripped
+        assert f"ACME: {request.name}" in text
 
     def test_warning_rule_filtered_by_metric(self, started, project, flow, create_user):
         _policy, request, _issue = started

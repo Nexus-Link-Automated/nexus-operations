@@ -13,7 +13,8 @@
 Each `SLAEvent` is escalated once: the row is locked and `escalated_at` set in the same transaction.
 
 The channel post is an automatic message like an automation rule's (`plane.automation.actions.notify`): readers who
-cannot see its work item read only that an SLA alert was posted about a work item.
+cannot see its work item read only that an SLA alert was posted about a work item. Neither the post nor the
+notification names the customer or the request (customer data is for workspace admins).
 """
 
 from __future__ import annotations
@@ -87,6 +88,9 @@ def details(event: SLAEvent, now=None) -> dict:
 
 
 def automation_event(event: SLAEvent) -> dict:
+    """The automation event. It carries ids, not the customer's or request's names: automation run logs show the
+    event to members, and customer data is for workspace admins. Workspace rules get the names as template
+    variables (`plane.automation.templates`)."""
     timer = event.timer
     request = timer.customer_request
     return {
@@ -97,8 +101,8 @@ def automation_event(event: SLAEvent) -> dict:
         "issue_id": str(timer.issue_id) if timer.issue_id else None,
         "actor_id": None,
         "changes": [],
-        "customer_request": {"id": str(request.id), "name": request.name, "customer_id": str(request.customer_id)},
-        "customer": {"id": str(timer.customer_id), "name": timer.customer.name},
+        "customer_request": {"id": str(request.id), "customer_id": str(request.customer_id)},
+        "customer": {"id": str(timer.customer_id)},
         "sla": details(event),
         "automation": None,
         "at": event.crossed_at.isoformat(),
@@ -106,17 +110,21 @@ def automation_event(event: SLAEvent) -> dict:
 
 
 def summary(event: SLAEvent, data: dict) -> str:
+    """The channel post's and the inbox notification's text. No customer or request names: their readers are
+    project members (and, without a work item, everyone in the channel), and customer data is for workspace
+    admins, who find the request in the SLA timers."""
     timer = event.timer
-    what = f"{data['metric_label']} for “{timer.customer_request.name}” ({timer.customer.name})"
-    if event.kind == SLAEventKind.WARNING:
-        line = f"SLA warning: {what} is due in {data['time_left']} of business time ({data['due_local']})."
-    else:
-        overdue = f", overdue by {data['overdue_by']}" if data.get("overdue_by") else ""
-        line = f"SLA breached: {what} was due {data['due_local']}{overdue}."
     issue = timer.issue
-    if issue is not None:
-        line += f" Work item {issue.project.identifier}-{issue.sequence_id}: {issue.name}."
-    return line
+    subject = (
+        f"work item {issue.project.identifier}-{issue.sequence_id} ({issue.name})"
+        if issue is not None
+        else "a customer request with no work item yet"
+    )
+    what = f"{data['metric_label']} on {subject}"
+    if event.kind == SLAEventKind.WARNING:
+        return f"SLA warning: {what} is due in {data['time_left']} of business time ({data['due_local']})."
+    overdue = f", overdue by {data['overdue_by']}" if data.get("overdue_by") else ""
+    return f"SLA breached: {what} was due {data['due_local']}{overdue}."
 
 
 def _post(event: SLAEvent, channel_id, text: str, policy_name: str) -> str | None:
@@ -210,7 +218,7 @@ def escalate(event_id) -> dict | None:
         event = (
             SLAEvent.objects.select_for_update(of=("self",))
             .filter(pk=event_id, escalated_at__isnull=True, silent=False)
-            .select_related("timer", "timer__customer", "timer__customer_request", "timer__issue", "policy")
+            .select_related("timer", "timer__customer_request", "timer__issue__project", "policy")
             .first()
         )
         if event is None:
@@ -239,7 +247,7 @@ def emit(event_id) -> None:
     """The automation event (when a rule listens) and the default escalation of one recorded crossing."""
     event = (
         SLAEvent.objects.filter(pk=event_id, silent=False)
-        .select_related("timer", "timer__customer", "timer__customer_request", "timer__issue", "policy")
+        .select_related("timer", "timer__customer_request", "timer__issue__project", "policy")
         .first()
     )
     if event is None:
