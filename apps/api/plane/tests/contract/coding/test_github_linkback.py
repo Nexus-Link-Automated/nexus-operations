@@ -31,6 +31,7 @@ from plane.db.models import IntakeIssue, Issue, IssueComment, IssueLink, Project
 
 from .conftest import make_issue, make_state
 from .github_payloads import (
+    LONG_AGO,
     SECRET,
     check_run_completed,
     check_suite_completed,
@@ -187,13 +188,47 @@ class TestPullRequestClosed:
         assert delivery.status == DeliveryStatus.IGNORED and "Not a pull request" in delivery.result
         assert len(comments(issue)) == before
 
-    def test_matched_by_its_job_branch_when_the_number_is_unknown(self, hook, opened, issue, done):
-        job, _, _ = opened()
-        CodingJob.objects.filter(pk=job.pk).update(pr_url="https://github.com/example/app/pull/1")
-        delivery = hook("pull_request", pull_request_closed(number=77, head_ref=job.pr_branch))
-        assert delivery.status == DeliveryStatus.PROCESSED
+    def test_a_fork_pull_request_with_the_job_branch_name_is_not_the_crms(
+        self, hook, opened, failing, issue, project, done
+    ):
+        # Anyone can open a pull request from a fork whose branch is named like a job branch.
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        failing(head)
+        hook("check_suite", check_suite_completed(head_sha=head))
+        follow_up = CodingJob.objects.get(follow_up_of=job)
+        before = len(comments(issue))
+        fork = pull_request_closed(number=77, merged=False, head_ref=job.pr_branch, merged_by="stranger")
+        fork["pull_request"]["head"]["repo"] = {"full_name": "stranger/app"}
+        delivery = hook("pull_request", fork)
+        assert delivery.status == DeliveryStatus.IGNORED and "Not a pull request" in delivery.result
+        merged = pull_request_closed(number=77, head_ref=job.pr_branch, merged_by="stranger")
+        merged["pull_request"]["head"]["repo"] = {"full_name": "stranger/app"}
+        assert hook("pull_request", merged).status == DeliveryStatus.IGNORED
+        # Neither the work item nor the running follow-up was touched.
         issue.refresh_from_db()
-        assert issue.state_id == done.id
+        follow_up.refresh_from_db()
+        assert issue.state_id != done.id and len(comments(issue)) == before and follow_up.is_active
+
+    def test_another_pull_request_from_the_same_branch_is_not_the_crms(self, hook, opened, issue, done):
+        job, _, _ = opened()
+        delivery = hook("pull_request", pull_request_closed(number=77, head_ref=job.pr_branch))
+        assert delivery.status == DeliveryStatus.IGNORED
+        issue.refresh_from_db()
+        assert issue.state_id != done.id
+
+    def test_a_replayed_old_merge_is_not_acted_on(self, hook, opened, issue, done):
+        # The signature covers the body only: an old body under a new delivery id, after its handled key is gone.
+        opened()
+        delivery = hook("pull_request", pull_request_closed(closed_at=LONG_AGO))
+        assert delivery.status == DeliveryStatus.IGNORED and "more than 7 days ago" in delivery.result
+        issue.refresh_from_db()
+        assert issue.state_id != done.id
+
+    def test_a_merge_without_a_time_is_not_acted_on(self, hook, opened, issue, done):
+        opened()
+        delivery = hook("pull_request", pull_request_closed(closed_at=None))
+        assert delivery.status == DeliveryStatus.IGNORED and "does not say when" in delivery.result
 
     def test_another_repository_is_not_a_match(self, hook, opened, issue, project, done):
         opened()
@@ -480,6 +515,61 @@ class TestChecksFailed:
         assert context["checks"][0]["summary"] == "test_login failed"
         assert "could not read the checks' details" in context["note"]
 
+    def test_without_the_checks_permission_the_pull_request_is_still_confirmed(self, hook, opened, project, fake):
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        del fake.repos["example/app"].app_permissions["checks"]
+        delivery = hook("check_run", check_run_completed(head_sha="d" * 40))
+        assert delivery.status == DeliveryStatus.IGNORED and "older commit" in delivery.result
+        fake.repos["example/app"].pull_states[1]["state"] = "closed"
+        delivery = hook("check_run", check_run_completed(head_sha=head))
+        assert delivery.status == DeliveryStatus.IGNORED and "no longer open" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+
+    def test_unconfirmed_checks_fail_the_delivery_and_start_nothing(self, hook, opened, failing, project, fake):
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        failing(head)
+        fake.fail[r"GET .*/pulls/1$"] = (502, {"message": "Server Error"})
+        delivery = hook("check_suite", check_suite_completed(head_sha=head))
+        assert delivery.status == DeliveryStatus.FAILED and "could not confirm" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+        # Nothing was marked handled: a redelivery acts.
+        del fake.fail[r"GET .*/pulls/1$"]
+        assert hook("check_suite", check_suite_completed(head_sha=head)).status == DeliveryStatus.PROCESSED
+
+    def test_a_fork_branch_named_like_the_job_branch_is_not_the_crms(self, hook, opened, failing, project, issue):
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        fork_head = "f" * 40
+        failing(fork_head)
+        before = len(comments(issue))
+        # GitHub lists no pull request for a fork's checks; its branch may carry the job branch's name.
+        suite = hook("check_suite", check_suite_completed(head_sha=fork_head, numbers=(), head_branch=job.pr_branch))
+        assert suite.status == DeliveryStatus.IGNORED and "older commit" in suite.result
+        # And a fork pull request GitHub does list is matched by its own number, not by the branch.
+        listed = hook("check_suite", check_suite_completed(head_sha=head, numbers=(77,), head_branch=job.pr_branch))
+        assert listed.status == DeliveryStatus.IGNORED and "Not a pull request" in listed.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists() and len(comments(issue)) == before
+
+    def test_checks_listed_without_a_pull_request_are_matched_by_the_job_branch(self, hook, opened, failing, project):
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        failing(head)
+        delivery = hook("check_suite", check_suite_completed(head_sha=head, numbers=(), head_branch=job.pr_branch))
+        assert delivery.status == DeliveryStatus.PROCESSED, delivery.result
+        assert CodingJob.objects.filter(follow_up_of=job).exists()
+
+    def test_old_checks_are_not_acted_on(self, hook, opened, failing, project):
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        failing(head)
+        payload = check_run_completed(head_sha=head)
+        payload["check_run"]["completed_at"] = LONG_AGO
+        delivery = hook("check_run", payload)
+        assert delivery.status == DeliveryStatus.IGNORED and "more than 7 days ago" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+
     def test_check_output_is_cut_and_escaped(self, hook, opened, failing, project, issue):
         set_settings(project, retry_on_ci_failure=True)
         job, _, head = opened()
@@ -497,7 +587,8 @@ class TestChecksFailed:
         failing("d" * 40)
         fake_head = "d" * 40
         # A new head while the first follow-up is still queued.
-        with mock.patch("plane.coding.github.pull_request", return_value={"state": "open", "head_sha": fake_head}):
+        pull = {"state": "open", "head_sha": fake_head, "head_repo": "example/app"}
+        with mock.patch("plane.coding.github.pull_request", return_value=pull):
             hook("check_suite", check_suite_completed(head_sha=fake_head))
         assert CodingJob.objects.filter(follow_up_of__isnull=False).count() == 1
         assert "still working on this pull request" in comments(issue)[-1]
@@ -567,6 +658,57 @@ class TestReviewChangesRequested:
         delivery = hook("pull_request_review", review_submitted(association=association))
         assert delivery.status == DeliveryStatus.IGNORED and "no write access" in delivery.result
         assert not CodingJob.objects.filter(follow_up_of=job).exists() and len(comments(issue)) == before
+
+    @pytest.mark.parametrize("role", ["read", "triage", None])
+    def test_members_and_collaborators_without_write_access_are_ignored(self, hook, opened, project, issue, fake, role):
+        # MEMBER or COLLABORATOR says nothing about write access: GitHub is asked.
+        set_settings(project, follow_up_on_review=True)
+        job, _, _ = opened()
+        repo = fake.repos["example/app"]
+        if role is None:
+            del repo.collaborators["reviewer"]
+        else:
+            repo.collaborators["reviewer"] = role
+        before = len(comments(issue))
+        for association in ("MEMBER", "COLLABORATOR"):
+            delivery = hook("pull_request_review", review_submitted(association=association, review_id=90))
+            assert delivery.status == DeliveryStatus.IGNORED and "no write access" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists() and len(comments(issue)) == before
+        assert fake.calls("GET", r"/collaborators/reviewer/permission$")
+
+    @pytest.mark.parametrize("role", ["maintain", "admin"])
+    def test_maintainers_and_admins_count_as_write_access(self, hook, opened, project, fake, role):
+        set_settings(project, follow_up_on_review=True)
+        job, _, _ = opened()
+        fake.repos["example/app"].collaborators["reviewer"] = role
+        assert hook("pull_request_review", review_submitted()).status == DeliveryStatus.PROCESSED
+        assert CodingJob.objects.filter(follow_up_of=job).exists()
+
+    def test_an_unconfirmed_reviewer_fails_the_delivery(self, hook, opened, project, fake):
+        set_settings(project, follow_up_on_review=True)
+        job, _, _ = opened()
+        fake.fail[r"/collaborators/"] = (502, {"message": "Server Error"})
+        delivery = hook("pull_request_review", review_submitted())
+        assert delivery.status == DeliveryStatus.FAILED and "reviewer's access" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+
+    def test_a_review_on_a_fork_pull_request_with_the_job_branch_is_ignored(self, hook, opened, project):
+        set_settings(project, follow_up_on_review=True)
+        job, _, _ = opened()
+        payload = review_submitted(number=77)
+        payload["pull_request"]["head"].update(ref=job.pr_branch, repo={"full_name": "stranger/app"})
+        delivery = hook("pull_request_review", payload)
+        assert delivery.status == DeliveryStatus.IGNORED and "Not a pull request" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+
+    def test_an_old_review_is_not_acted_on(self, hook, opened, project):
+        set_settings(project, follow_up_on_review=True)
+        job, _, _ = opened()
+        payload = review_submitted()
+        payload["review"]["submitted_at"] = LONG_AGO
+        delivery = hook("pull_request_review", payload)
+        assert delivery.status == DeliveryStatus.IGNORED and "more than 7 days ago" in delivery.result
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
 
     @pytest.mark.parametrize("state", ["approved", "commented"])
     def test_other_reviews_are_ignored(self, hook, opened, project, state):
@@ -692,6 +834,19 @@ class TestIssueSync:
         second = hook("issues", issue_event())
         assert second.status == DeliveryStatus.IGNORED
         assert GitHubIssueLink.objects.filter(project=project).count() == 1
+
+    def test_a_flood_of_issues_is_capped_per_hour(self, hook, syncing, project, settings):
+        settings.GITHUB_ISSUE_SYNC_HOURLY_LIMIT = 2
+        for number in (1, 2, 3):
+            hook("issues", issue_event(number=number))
+        assert sorted(GitHubIssueLink.objects.filter(project=project).values_list("number", flat=True)) == [1, 2]
+        error = ProjectCodingSettings.objects.get(project=project).issue_sync_error
+        assert "Issue #3 was not synced" in error and "the limit" in error
+
+    def test_an_old_issue_is_not_synced(self, hook, syncing, project):
+        delivery = hook("issues", issue_event(created_at=LONG_AGO))
+        assert delivery.status == DeliveryStatus.IGNORED and "more than 7 days ago" in delivery.result
+        assert not GitHubIssueLink.objects.exists()
 
     def test_off_by_default(self, hook, project, coding_settings):
         project.intake_view = True

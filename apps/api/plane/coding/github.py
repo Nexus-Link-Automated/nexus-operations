@@ -397,6 +397,36 @@ def review_comments(repo: Repo, number: int, review_id: int, token: RepoToken, l
     return [item for item in body if isinstance(item, dict)][:limit] if isinstance(body, list) else []
 
 
+_WRITE_ROLES = {"admin", "maintain", "write"}
+
+
+def has_write_access(repo: Repo, login: str, token: RepoToken) -> bool:
+    """Whether GitHub user `login` may push to `repo` (admin, maintain or write), asked of GitHub itself.
+
+    A review's `author_association` is not enough: an organisation member (`MEMBER`) or an invited collaborator
+    (`COLLABORATOR`) may have read or triage access only. Any installation token may ask (metadata: read)."""
+    if not login:
+        return False
+    with client(token.token) as http:
+        response = request(http, "GET", f"{repo.path}/collaborators/{quote(login, safe='')}/permission")
+    if response.status_code == 404:
+        return False
+    if response.status_code != 200:
+        raise GitHubError(
+            f"GitHub did not say what access {login} has to {repo.full_name}: {_message(response)}.",
+            status=response.status_code,
+        )
+    try:
+        body = response.json()
+    except ValueError as error:
+        raise GitHubError("GitHub's answer about a collaborator's access is not JSON.") from error
+    body = body if isinstance(body, dict) else {}
+    # `permission` is the legacy level (maintain reads as write, triage as read); `role_name` the precise one.
+    return str(body.get("permission") or "").lower() in ("admin", "write") or (
+        str(body.get("role_name") or "").lower() in _WRITE_ROLES
+    )
+
+
 def close_issue(repo: Repo, number: int, token: RepoToken) -> None:
     with client(token.token) as http:
         response = request(

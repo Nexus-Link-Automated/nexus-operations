@@ -65,6 +65,25 @@ class TestSignature:
         assert res.status_code == 503 and res.json()["code"] == "WEBHOOK_NOT_CONFIGURED"
         assert not GitHubDelivery.objects.exists() and not queued.called
 
+    def test_a_signature_with_non_ascii_characters_is_refused_not_an_error(self, db, secret, queued):
+        res = deliver("pull_request", pull_request_closed(), signature="sha256=" + "\u00e9" * 64)
+        assert res.status_code == 401 and res.json()["code"] == "SIGNATURE_INVALID"
+
+    def test_a_large_body_is_refused_before_its_signature_is_checked(self, db, secret, queued, settings):
+        settings.GITHUB_WEBHOOK_MAX_BODY_BYTES = 4096
+        payload = issue_event(body="x" * 5000)
+        res = deliver("issues", payload)
+        assert res.status_code == 413 and res.json()["code"] == "PAYLOAD_TOO_LARGE"
+        # Unsigned or wrongly signed makes no difference: nothing is recorded.
+        assert deliver("issues", payload, secret="wrong").status_code == 413
+        assert not GitHubDelivery.objects.exists() and not queued.called
+        assert deliver("issues", issue_event()).status_code == 202
+
+    def test_without_a_secret_even_a_large_body_is_503(self, db, settings, queued):
+        settings.GITHUB_APP_WEBHOOK_SECRET = ""
+        settings.GITHUB_WEBHOOK_MAX_BODY_BYTES = 4096
+        assert deliver("issues", issue_event(body="x" * 5000)).status_code == 503
+
     def test_no_session_or_token_is_needed_or_used(self, db, secret, queued, create_user):
         # A logged-in session changes nothing: the signature is the only proof.
         from rest_framework.test import APIClient

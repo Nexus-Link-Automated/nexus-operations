@@ -52,6 +52,8 @@ class FakeRepo:
     annotations: dict = field(default_factory=dict)
     review_comments: dict = field(default_factory=dict)
     issues: dict = field(default_factory=dict)
+    # Collaborators' roles by login (admin, maintain, write, triage, read); others read a public repository.
+    collaborators: dict = field(default_factory=lambda: {"reviewer": "write"})
 
 
 class FakeGitHub:
@@ -168,6 +170,17 @@ class FakeGitHub:
             if not self._token_for(request, repo, "contents", "read"):
                 return httpx.Response(404, json={"message": "Not Found"})
             return httpx.Response(200, json={"private": repo.private, "default_branch": repo.default_branch})
+
+        if cp := re.fullmatch(r"/collaborators/([^/]+)/permission", rest):
+            # Metadata: read, which every installation token has.
+            grant = self.tokens.get(self._auth(request) or "")
+            if not grant or grant["repo"] != f"{repo.owner}/{repo.name}".lower():
+                return httpx.Response(403, json={"message": "Resource not accessible by integration"})
+            role = repo.collaborators.get(cp[1].lower(), None if repo.private else "read")
+            if role is None:
+                return httpx.Response(404, json={"message": "Not Found"})
+            legacy = {"maintain": "write", "triage": "read"}.get(role, role)
+            return httpx.Response(200, json={"permission": legacy, "role_name": role, "user": {"login": cp[1]}})
 
         write = request.method != "GET"
         if rest.startswith("/pulls"):

@@ -7,6 +7,7 @@ ignore), and a client that signs and posts them like GitHub does."""
 
 import json
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from rest_framework.test import APIClient
 
@@ -17,6 +18,9 @@ URL = "/api/v1/github/webhook/"
 REPO = {"id": 1, "name": "app", "full_name": "example/app", "private": False, "owner": {"login": "example"}}
 INSTALLATION = {"id": 42}
 HEAD = "c" * 40
+# When things happened on GitHub: recent, as in a live delivery (older events are refused as replays).
+NOW = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+LONG_AGO = (datetime.now(UTC) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def deliver(event: str, payload: dict, *, secret: str = SECRET, delivery: str | None = None, signature=None):
@@ -40,8 +44,8 @@ def pull_request_closed(number=1, merged=True, head_ref="nexus/fix-bug/abcd1234"
         "state": "closed",
         "title": "APP-1 Fix: Login breaks",
         "merged": merged,
-        "merged_at": "2026-12-10T10:00:00Z" if merged else None,
-        "closed_at": "2026-12-10T10:00:00Z",
+        "merged_at": NOW if merged else None,
+        "closed_at": NOW,
         "merged_by": {"login": merged_by, "type": "User"} if merged else None,
         "head": {"ref": head_ref, "sha": HEAD, "repo": {"full_name": "example/app"}},
         "base": {"ref": "main", "sha": "a" * 40},
@@ -67,6 +71,7 @@ def check_suite_completed(conclusion="failure", head_sha=HEAD, numbers=(1,), hea
             "head_sha": head_sha,
             "status": "completed",
             "conclusion": conclusion,
+            "updated_at": NOW,
             "app": {"slug": "github-actions", "name": "GitHub Actions"},
             "pull_requests": [
                 {"number": n, "head": {"ref": head_branch, "sha": head_sha}, "base": {"ref": "main"}} for n in numbers
@@ -87,6 +92,7 @@ def check_run_completed(conclusion="failure", head_sha=HEAD, numbers=(1,), name=
             "head_sha": head_sha,
             "status": "completed",
             "conclusion": conclusion,
+            "completed_at": NOW,
             "html_url": "https://github.com/example/app/runs/4",
             "output": {"title": "1 test failed", "summary": "test_login failed", "text": None, "annotations_count": 0},
             "check_suite": {"id": 5, "head_branch": head_branch},
@@ -120,6 +126,7 @@ def review_submitted(number=1, review_id=80, state="changes_requested", body="Pl
             "html_url": f"https://github.com/example/app/pull/{number}#pullrequestreview-{review_id}",
             "user": {"login": "reviewer", "type": "User"},
             "author_association": association,
+            "submitted_at": NOW,
             "commit_id": HEAD,
         },
         "pull_request": {
@@ -145,7 +152,8 @@ def issue_event(action="opened", number=7, title="Crash on save", body="Steps:\n
             "html_url": f"https://github.com/example/app/issues/{number}",
             "state": "closed" if action == "closed" else "open",
             "state_reason": extra.pop("state_reason", "completed" if action == "closed" else None),
-            "closed_at": "2026-12-10T11:00:00Z" if action == "closed" else None,
+            "created_at": NOW,
+            "closed_at": NOW if action == "closed" else None,
             "user": {"login": "someone", "type": "User"},
             **extra,
         },

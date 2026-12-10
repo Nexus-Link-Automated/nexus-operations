@@ -125,8 +125,11 @@ on the repository, has its outcome applied at once, and the comment says why the
 ## GitHub link-back
 
 The GitHub App also tells the CRM what happens to the pull requests jobs opened, through its webhook. Only pull
-requests a coding job opened count (matched by the job's `pr_url`, else by its `nexus/...` branch), in the
-repository the project's coding settings name. Every change is the coding bot's (comments, state changes, intake
+requests a coding job opened count: matched by repository and number against the job's `pr_url` (which the CRM
+stored), never by the head branch's name, since a fork's branch can carry any name; and only in the repository the
+project's coding settings name. Checks GitHub lists no pull request for (they started before it was opened) are
+matched by the job branch, and then acted on only when GitHub confirms that the pull request is open, its head is
+that branch of this repository, and the checked commit is its head. Every change is the coding bot's (comments, state changes, intake
 items) or a follow-up job's; never a person's.
 
 | GitHub event | The CRM |
@@ -134,7 +137,7 @@ items) or a follow-up job's; never a person's.
 | `pull_request` closed and merged | moves the work item to the project's **done state** (`done_state`; unset: its first state in the completed group) unless it is already completed, and comments with the link. Follow-up jobs still running on it end |
 | `pull_request` closed, not merged | comments |
 | `check_suite` / `check_run` completed with `failure`, `timed_out` or `startup_failure` | once every check on the pull request's latest commit has finished: with `retry_on_ci_failure`, a follow-up job "fix CI failure" with the failed checks' names, output and annotations; otherwise (or past a limit) a comment saying why not. Not for a `bug_found` pull request (it carries a failing test on purpose), nor for checks of an older commit |
-| `pull_request_review` submitted, `changes_requested`, by an owner, member or collaborator of the repository | with `follow_up_on_review`, a follow-up job with the review and its line comments; otherwise a comment quoting it. Reviews from anyone else (anyone can review on a public repository) are ignored |
+| `pull_request_review` submitted, `changes_requested`, by someone with write access to the repository | with `follow_up_on_review`, a follow-up job with the review and its line comments; otherwise a comment quoting it. Write access (admin, maintain or write) is asked of GitHub (`GET /collaborators/<login>/permission`): an organisation member or invited collaborator may only read or triage. Reviews from anyone else (anyone can review on a public repository) are ignored |
 | `issues` opened (with `issue_sync`) | an intake work item: the issue's title, its text as plain text (never rendered as Markdown or HTML), and a link |
 | `issues` closed (with `issue_sync`) | a comment on the synced work item (not when the CRM closed it) |
 
@@ -164,14 +167,22 @@ drop the review's context, and the checks above make updating the job's own bran
 
 **Once only**: each delivery is taken once by its `X-GitHub-Delivery` id (a delivery whose handling failed may be
 redelivered from GitHub), and a merge, a check failure (per head commit) or a review is acted on once whichever
-deliveries bring it (`GitHubHandledEvent`).
+deliveries bring it (`GitHubHandledEvent`). The signature covers the body only, so the delivery id and event headers
+of a captured body can be changed: what happened more than `GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS` ago (by the event's own
+time: closed, submitted, completed, created) is not acted on, which is shorter than the handled keys are kept. When
+GitHub cannot confirm a pull request's head or a reviewer's access, the delivery is `failed` (nothing is marked
+handled) and can be redelivered.
+
+**Issue sync** creates at most `GITHUB_ISSUE_SYNC_HOURLY_LIMIT` intake items per project and hour (anyone can open
+issues on a public repository); past it, the issue is not synced and `issue_sync_error` says so.
 
 ### The webhook
 
 `POST /api/v1/github/webhook/`, with no personal token or cookie. A delivery is taken only when its
 `X-Hub-Signature-256` is the HMAC-SHA256 of the body with `GITHUB_APP_WEBHOOK_SECRET`; without that setting every
 delivery is refused (503 `WEBHOOK_NOT_CONFIGURED`). Bad or missing signatures are 401 (`SIGNATURE_INVALID`,
-`SIGNATURE_MISSING`); a delivery without `X-GitHub-Delivery` or `X-GitHub-Event` is 400. A delivery is answered 202
+`SIGNATURE_MISSING`); a delivery without `X-GitHub-Delivery` or `X-GitHub-Event` is 400. A body larger than
+`GITHUB_WEBHOOK_MAX_BODY_BYTES` is refused (413 `PAYLOAD_TOO_LARGE`) before it is read. A delivery is answered 202
 (`{"delivery", "status": "queued", "duplicate": false}`) and handled by `process_github_delivery`; the same id again
 is 200 with `"duplicate": true`; an event the CRM does not act on (and `ping`) is 200 and recorded as ignored.
 
@@ -180,6 +191,9 @@ is 200 with `"duplicate": true`; an event the CRM does not act on (and `ping`) i
 | `GITHUB_APP_WEBHOOK_SECRET` | empty | the App's webhook secret; empty refuses every delivery |
 | `GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS` | 14 | deliveries (and what came of them) are kept this long |
 | `GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS` | 90 | how long a merge, check failure or review is remembered as handled |
+| `GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS` | 7 | events that happened longer ago are not acted on (replays); keep it below the line above |
+| `GITHUB_WEBHOOK_MAX_BODY_BYTES` | 5242880 | larger deliveries are refused |
+| `GITHUB_ISSUE_SYNC_HOURLY_LIMIT` | 30 | GitHub issues synced into one project's intake per hour |
 
 **GitHub App settings** for the link-back, besides those for pull requests:
 

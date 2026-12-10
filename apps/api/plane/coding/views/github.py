@@ -13,6 +13,7 @@
 """
 
 from django.core.cache import cache
+from django.core.exceptions import RequestDataTooBig
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -44,8 +45,21 @@ class GitHubWebhookEndpoint(APIView):
     throttle_classes: list = []
 
     def post(self, request):
-        body = request.body
         try:
+            webhooks.require_secret()
+            # Capped before the body is read: it is read in full to check its signature.
+            try:
+                length = int(request.META.get("CONTENT_LENGTH") or 0)
+            except ValueError:
+                length = 0
+            if length > webhooks.max_body_bytes():
+                raise webhooks.WebhookRefused("The delivery is too large.", "PAYLOAD_TOO_LARGE", 413)
+            try:
+                body = request.body
+            except RequestDataTooBig:
+                raise webhooks.WebhookRefused("The delivery is too large.", "PAYLOAD_TOO_LARGE", 413) from None
+            if len(body) > webhooks.max_body_bytes():
+                raise webhooks.WebhookRefused("The delivery is too large.", "PAYLOAD_TOO_LARGE", 413)
             webhooks.verify_signature(body, request.headers.get("X-Hub-Signature-256", ""))
             taken = webhooks.take_delivery(body, request.headers, request.content_type or "")
         except webhooks.WebhookRefused as refused:

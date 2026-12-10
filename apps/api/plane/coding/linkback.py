@@ -32,9 +32,12 @@ in a follow-up's instructions.
 import html
 import logging
 from dataclasses import dataclass, field
+from datetime import UTC, timedelta
 
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from plane.coding import github
 from plane.coding.audit import record
@@ -70,6 +73,8 @@ REVIEW_TEXT_MAX = 4_000
 COMMENT_QUOTE_MAX = 1_500
 ISSUE_TITLE_MAX = 255
 ISSUE_BODY_MAX = 20_000
+DEFAULT_MAX_EVENT_AGE_DAYS = 7
+DEFAULT_ISSUE_SYNC_HOURLY_LIMIT = 30
 
 
 @dataclass
@@ -126,6 +131,34 @@ def _first_time(key: str, delivery: GitHubDelivery) -> bool:
         return False
 
 
+def _setting_int(name: str, default: int) -> int:
+    try:
+        return max(1, int(getattr(settings, name, default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def _too_old(value) -> str | None:
+    """Why an event is not acted on because of when it happened, or None.
+
+    The signature covers the body only, and a body can be sent again under a new delivery id: what was handled is
+    remembered (`GitHubHandledEvent`) for `GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS`, and anything older than
+    `GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS` (7; GitHub keeps deliveries for redelivery only a few days) is refused, so a
+    captured delivery cannot be replayed once its record is gone."""
+    try:
+        when = parse_datetime(value) if isinstance(value, str) else None
+    except ValueError:
+        when = None
+    if when is None:
+        return "The delivery does not say when this happened, so it is not acted on."
+    if timezone.is_naive(when):
+        when = timezone.make_aware(when, UTC)
+    days = _setting_int("GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS", DEFAULT_MAX_EVENT_AGE_DAYS)
+    if when < timezone.now() - timedelta(days=days):
+        return f"This happened more than {days} days ago (a replayed delivery?), so it is not acted on."
+    return None
+
+
 def done_state(project_id, coding_settings):
     """`(state, chosen)`: the state a merged pull request moves its work item to."""
     states = State.objects.filter(project_id=project_id)
@@ -140,18 +173,41 @@ def _settings(project_id) -> ProjectCodingSettings | None:
     return ProjectCodingSettings.objects.filter(project_id=project_id).first()
 
 
-def _pr_jobs(repo: Repo, number: int | None, head_ref: str = "") -> list[CodingJob]:
-    """The jobs of a pull request a coding job opened in `repo`, oldest first; empty when it is none of the CRM's."""
+def _pr_jobs(repo: Repo, number: int | None) -> list[CodingJob]:
+    """The jobs of pull request `number` of `repo` when a coding job opened it, oldest first; else empty.
+
+    Matched on the repository and number only (the job's `pr_url`, which the CRM itself stored): never on the head
+    branch's name, which anyone can give a branch of a fork."""
     jobs = pull_request_jobs(github.canonical_pr_url(repo, number)) if number else []
-    if not jobs and head_ref.startswith("nexus/"):
-        first = (
-            CodingJob.objects.filter(pr_branch=head_ref, follow_up_reason="")
-            .exclude(pr_url="")
-            .order_by("created_at")
-            .first()
-        )
-        jobs = pull_request_jobs(first.pr_url) if first else []
     return [job for job in jobs if _same_repo(_settings_repo(job.project_id), repo)]
+
+
+def _pr_jobs_by_branch(repo: Repo, head_ref: str) -> list[CodingJob]:
+    """For checks GitHub lists no pull request for: the jobs of the pull request whose job branch is `head_ref`.
+    Only a candidate: `_checks` then confirms with GitHub that the pull request's head is this repository's branch at
+    the checked commit."""
+    if not head_ref.startswith("nexus/"):
+        return []
+    first = (
+        CodingJob.objects.filter(
+            pr_branch=head_ref,
+            follow_up_reason="",
+            pr_url__istartswith=f"{github.web_url()}/{repo.owner}/{repo.name}/pull/",
+        )
+        .order_by("created_at")
+        .first()
+    )
+    return _pr_jobs(repo, _pr_number(first.pr_url)) if first else []
+
+
+def _head_repo(pull: dict) -> str | None:
+    """The pull request's head repository (`owner/name`, lowercased) as the delivery names it; None when absent."""
+    head = pull.get("head") if isinstance(pull.get("head"), dict) else {}
+    head_repo = head.get("repo")
+    if not isinstance(head_repo, dict):
+        return None
+    name = head_repo.get("full_name")
+    return name.lower() if isinstance(name, str) else None
 
 
 def _pr_number(pr_url: str) -> int | None:
@@ -206,11 +262,12 @@ def _pull_request(delivery: GitHubDelivery, payload: dict) -> Result:
     number = _int(pull.get("number")) or _int(payload.get("number"))
     if repo is None or number is None:
         return _ignored("The delivery names no repository or pull request.")
-    jobs = _pr_jobs(repo, number, str((pull.get("head") or {}).get("ref") or ""))
-    if not jobs:
+    jobs = _pr_jobs(repo, number)
+    if not jobs or _head_repo(pull) not in (None, repo.full_name.lower()):
         return _ignored("Not a pull request a coding job opened.")
-    # Matched by its branch, the job's own link names the pull request.
-    number = _pr_number(jobs[-1].pr_url) or number
+    stale = _too_old(pull.get("closed_at"))
+    if stale:
+        return _ignored(stale, jobs[-1].project_id)
     merged = bool(pull.get("merged"))
     key = (
         f"merged:{repo.full_name.lower()}:{number}"
@@ -326,14 +383,21 @@ def _checks(delivery: GitHubDelivery, payload: dict) -> Result:
     head_sha = str(item.get("head_sha") or "")
     if repo is None or len(head_sha) != 40:
         return _ignored("The delivery names no repository or commit.")
+    stale = _too_old(item.get("completed_at") if kind == "check_run" else item.get("updated_at"))
+    if stale:
+        return _ignored(stale)
     suite = item if kind == "check_suite" else (item.get("check_suite") or {})
     head_ref = str(suite.get("head_branch") or "")
-    numbers = [_int((pr or {}).get("number")) for pr in item.get("pull_requests") or [] if isinstance(pr, dict)]
+    listed = [pr for pr in item.get("pull_requests") or [] if isinstance(pr, dict)]
     jobs = []
-    for number in [n for n in numbers if n] or [None]:
-        jobs = _pr_jobs(repo, number, head_ref)
+    for pr in listed:
+        jobs = _pr_jobs(repo, _int(pr.get("number")))
         if jobs:
             break
+    if not jobs and not listed:
+        # GitHub lists no pull request for checks that started before it was opened (or for a fork's branch, which
+        # may carry the same name): a candidate by its job branch, confirmed against GitHub just below.
+        jobs = _pr_jobs_by_branch(repo, head_ref)
     if not jobs:
         return _ignored("Not a pull request a coding job opened.")
     latest = jobs[-1]
@@ -346,23 +410,40 @@ def _checks(delivery: GitHubDelivery, payload: dict) -> Result:
 
     note = ""
     failed = []
+    token = None
     try:
         token = github.repo_token(repo, github.CHECKS_PERMISSIONS)
-        pull = github.pull_request(repo, number, token)
-        if pull["state"] != "open":
-            return _ignored("The pull request is no longer open.", project_id)
-        if pull["head_sha"] != head_sha:
-            return _ignored("The checks were for an older commit of the pull request.", project_id)
-        runs = github.check_runs(repo, head_sha, token)
-        if any(run.get("status") != "completed" for run in runs):
-            return _ignored("Other checks are still running; the CRM acts when the last one ends.", project_id)
-        for run in [run for run in runs if run.get("conclusion") in FAILED_CONCLUSIONS][:CHECKS_MAX]:
-            check = _check_from_payload(run)
-            check["annotations"] = _annotations(repo, run, token)
-            failed.append(check)
     except GitHubError as error:
-        # Without the checks permission (or GitHub down): only what the delivery itself says.
+        # Without the checks permission: only what the delivery itself says, once the pull request is confirmed.
         note = f"The CRM could not read the checks' details from GitHub: {_cut(error.message, 300)}"
+    try:
+        pull = github.pull_request(repo, number, token or github.repo_token(repo, github.REVIEW_PERMISSIONS))
+    except GitHubError as error:
+        # Never acted on unconfirmed: the checks may be a fork's, or of a commit the pull request no longer has.
+        return Result(
+            DeliveryStatus.FAILED,
+            f"GitHub could not confirm the pull request's head: {_cut(error.message, 300)} Redeliver it from GitHub.",
+            project_id,
+        )
+    if pull.get("state") != "open":
+        return _ignored("The pull request is no longer open.", project_id)
+    if pull.get("head_repo") != repo.full_name.lower():
+        return _ignored("The pull request's head is not a branch of the repository.", project_id)
+    if pull.get("head_sha") != head_sha:
+        return _ignored("The checks were for an older commit of the pull request.", project_id)
+    if token is not None:
+        try:
+            runs = github.check_runs(repo, head_sha, token)
+            if any(run.get("status") != "completed" for run in runs):
+                return _ignored("Other checks are still running; the CRM acts when the last one ends.", project_id)
+            for run in [run for run in runs if run.get("conclusion") in FAILED_CONCLUSIONS][:CHECKS_MAX]:
+                check = _check_from_payload(run)
+                check["annotations"] = _annotations(repo, run, token)
+                failed.append(check)
+        except GitHubError as error:
+            note = f"The CRM could not read the checks' details from GitHub: {_cut(error.message, 300)}"
+            token = None
+    if token is None:
         if kind == "check_run":
             failed = [_check_from_payload(item)]
         else:
@@ -440,19 +521,35 @@ def _review(delivery: GitHubDelivery, payload: dict) -> Result:
     review_id = _int(review.get("id"))
     if repo is None or number is None or review_id is None:
         return _ignored("The delivery names no repository, pull request or review.")
-    jobs = _pr_jobs(repo, number, str((pull.get("head") or {}).get("ref") or ""))
-    if not jobs:
+    jobs = _pr_jobs(repo, number)
+    if not jobs or _head_repo(pull) not in (None, repo.full_name.lower()):
         return _ignored("Not a pull request a coding job opened.")
     project_id = jobs[-1].project_id
+    stale = _too_old(review.get("submitted_at"))
+    if stale:
+        return _ignored(stale, project_id)
     if str(review.get("author_association") or "") not in TRUSTED_ASSOCIATIONS:
         # On a public repository anyone may review: only people with write access steer a coding job.
         return _ignored("The reviewer has no write access to the repository.", project_id)
     if pull.get("state") not in (None, "open"):
         return _ignored("The pull request is no longer open.", project_id)
+    reviewer = _login(review.get("user"))
+    try:
+        token = github.repo_token(repo, github.REVIEW_PERMISSIONS)
+        # The association alone is not write access: an organisation member or an invited collaborator may only
+        # read or triage. GitHub says what the reviewer may do.
+        allowed = github.has_write_access(repo, reviewer, token)
+    except GitHubError as error:
+        return Result(
+            DeliveryStatus.FAILED,
+            f"GitHub could not confirm the reviewer's access: {_cut(error.message, 300)} Redeliver it from GitHub.",
+            project_id,
+        )
+    if not allowed:
+        return _ignored("The reviewer has no write access to the repository.", project_id)
     if not _first_time(f"review:{repo.full_name.lower()}:{review_id}", delivery):
         return _ignored("Already handled.", project_id)
 
-    reviewer = _login(review.get("user"))
     comments = []
     context = {
         "review_id": review_id,
@@ -462,7 +559,6 @@ def _review(delivery: GitHubDelivery, payload: dict) -> Result:
         "comments": comments,
     }
     try:
-        token = github.repo_token(repo, github.REVIEW_PERMISSIONS)
         for comment in github.review_comments(repo, number, review_id, token, limit=REVIEW_COMMENTS_MAX):
             # Only the reviewer's own line comments, in case the page holds others.
             if reviewer and _login(comment.get("user")).lower() != reviewer.lower():
@@ -559,6 +655,20 @@ def _create_intake_item(coding_settings, repo: Repo, issue_data: dict) -> Issue 
     if not project.intake_view:
         _sync_error(coding_settings, f"Issue #{number} was not synced: Intake is off in this project.")
         return None
+    if GitHubIssueLink.objects.filter(project=project, repo=repo.full_name.lower(), number=number).exists():
+        return None
+    limit = _setting_int("GITHUB_ISSUE_SYNC_HOURLY_LIMIT", DEFAULT_ISSUE_SYNC_HOURLY_LIMIT)
+    if (
+        GitHubIssueLink.objects.filter(project=project, created_at__gte=timezone.now() - timedelta(hours=1)).count()
+        >= limit
+    ):
+        # Anyone can open issues on a public repository: a flood must not bury the project's intake (nor set off
+        # its automation rules once per issue).
+        _sync_error(
+            coding_settings,
+            f"Issue #{number} was not synced: {limit} GitHub issues were synced in the last hour, the limit.",
+        )
+        return None
     bot = coding_bot(project.workspace)
     with transaction.atomic(), impersonate(bot):
         if GitHubIssueLink.objects.filter(project=project, repo=repo.full_name.lower(), number=number).exists():
@@ -629,6 +739,9 @@ def _issues(delivery: GitHubDelivery, payload: dict) -> Result:
     projects = _sync_projects(repo)
     if not projects:
         return _ignored("No project syncs this repository's issues.")
+    stale = _too_old(item.get("created_at") if action == "opened" else item.get("closed_at"))
+    if stale:
+        return _ignored(stale)
 
     if action == "opened":
         data = {

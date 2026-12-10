@@ -23,6 +23,7 @@ from plane.coding.models import DeliveryStatus, GitHubDelivery
 
 __all__ = [
     "HANDLED_EVENTS",
+    "max_body_bytes",
     "Taken",
     "WebhookRefused",
     "secret",
@@ -35,6 +36,9 @@ __all__ = [
 HANDLED_EVENTS = {"pull_request", "check_suite", "check_run", "pull_request_review", "issues"}
 _DELIVERY_ID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
 _EVENT = re.compile(r"^[a-z_]{1,64}$")
+# GitHub caps payloads at 25 MB, but the events the CRM acts on are far smaller (issue and check texts are at most
+# 65,536 characters each). Unsigned bodies are read before the signature can be checked, so they are capped first.
+DEFAULT_MAX_BODY_BYTES = 5 * 1024 * 1024
 
 
 class WebhookRefused(Exception):
@@ -49,20 +53,34 @@ def secret() -> str:
     return (getattr(settings, "GITHUB_APP_WEBHOOK_SECRET", "") or "").strip()
 
 
+def max_body_bytes() -> int:
+    try:
+        return max(1024, int(getattr(settings, "GITHUB_WEBHOOK_MAX_BODY_BYTES", DEFAULT_MAX_BODY_BYTES)))
+    except (TypeError, ValueError):
+        return DEFAULT_MAX_BODY_BYTES
+
+
+def require_secret() -> str:
+    key = secret()
+    if not key:
+        raise WebhookRefused(
+            "The GitHub webhook is not set up on this CRM (no webhook secret).", "WEBHOOK_NOT_CONFIGURED", 503
+        )
+    return key
+
+
 def sign(body: bytes, key: str) -> str:
     return "sha256=" + hmac.new(key.encode(), body, hashlib.sha256).hexdigest()
 
 
 def verify_signature(body: bytes, header: str) -> None:
     """Raise `WebhookRefused` unless `header` is the body's signature with the App's webhook secret."""
-    key = secret()
-    if not key:
-        raise WebhookRefused(
-            "The GitHub webhook is not set up on this CRM (no webhook secret).", "WEBHOOK_NOT_CONFIGURED", 503
-        )
+    key = require_secret()
     if not header or not header.startswith("sha256="):
         raise WebhookRefused("The delivery is not signed.", "SIGNATURE_MISSING", 401)
-    if not hmac.compare_digest(sign(body, key), header.strip()):
+    # Bytes, so a header with non-ASCII characters is a mismatch, not an error (`compare_digest` refuses such str).
+    expected = sign(body, key).encode()
+    if not hmac.compare_digest(expected, header.strip().encode("utf-8", "surrogateescape")):
         raise WebhookRefused("The delivery's signature does not match.", "SIGNATURE_INVALID", 401)
 
 
