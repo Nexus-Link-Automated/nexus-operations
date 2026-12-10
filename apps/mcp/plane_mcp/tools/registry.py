@@ -25,6 +25,7 @@ from plane_mcp.tools import (
     customer_property,
     customer_request,
     cycle,
+    dashboard,
     get_pql_reference,
     initiative,
     intake,
@@ -86,6 +87,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    dashboard,
 )
 
 
