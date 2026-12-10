@@ -62,8 +62,8 @@ async function setup(overrides: Parameters<typeof fakeSchemaService>[0] = {}) {
   return { service, store, hook };
 }
 
-const watchType = (typeId: string | null) =>
-  ((name: string) => (name === "type_id" ? typeId : undefined)) as unknown as Parameters<
+const watchType = (typeId: string | null, id?: string) =>
+  ((name: string) => (name === "type_id" ? typeId : name === "id" ? id : undefined)) as unknown as Parameters<
     ReturnType<typeof useModalSchema>["handlePropertyValuesValidation"]
   >[0]["watch"];
 
@@ -130,6 +130,40 @@ describe("useModalSchema", () => {
         projectId: "p1",
         workspaceSlug: "acme",
         watch: watchType(null),
+      });
+    });
+    expect(valid).toBe(true);
+  });
+
+  it("does not check values in the edit dialog or for a draft, which show no property fields", async () => {
+    const { hook, store } = await setup();
+    await store.fetchTypeProperties("acme", "p1", "bug");
+    // A required property with no value: a new work item is refused...
+    let valid = true;
+    act(() => {
+      valid = hook.result.current.handlePropertyValuesValidation({
+        projectId: "p1",
+        workspaceSlug: "acme",
+        watch: watchType("bug"),
+      });
+    });
+    expect(valid).toBe(false);
+    // ...but an edit of an existing one (its values live in the sidebar) and a draft are saved.
+    act(() => {
+      valid = hook.result.current.handlePropertyValuesValidation({
+        projectId: "p1",
+        workspaceSlug: "acme",
+        watch: watchType("bug", "item-1"),
+      });
+    });
+    expect(valid).toBe(true);
+    expect(hook.result.current.issuePropertyValueErrors).toEqual({});
+    act(() => {
+      valid = hook.result.current.handlePropertyValuesValidation({
+        projectId: "p1",
+        workspaceSlug: "acme",
+        watch: watchType("bug"),
+        isDraft: true,
       });
     });
     expect(valid).toBe(true);

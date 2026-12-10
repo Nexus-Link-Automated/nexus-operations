@@ -15,6 +15,8 @@ export type TPropertyValuesValidationProps = {
   projectId: string | null;
   workspaceSlug: string;
   watch: UseFormWatch<TIssue>;
+  /** Saved as a draft: a draft keeps no custom property values, so none are checked. */
+  isDraft?: boolean;
 };
 
 export type TActiveAdditionalPropertiesProps = {

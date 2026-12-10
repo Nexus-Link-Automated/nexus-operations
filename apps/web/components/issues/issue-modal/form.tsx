@@ -228,6 +228,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
         projectId: projectId,
         workspaceSlug: workspaceSlug?.toString(),
         watch: watch,
+        isDraft: isDraft || is_draft_issue,
       })
     )
       return;

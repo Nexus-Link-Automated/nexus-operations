@@ -66,9 +66,17 @@ export const useModalSchema = () => {
     [typePropertiesOf]
   );
 
-  /** Checks the custom property values as the API will; shows the errors and answers whether all are valid. */
+  /**
+   * Checks the custom property values as the API will; shows the errors and answers whether all are valid. Only a new
+   * work item is checked: the edit dialog shows no property fields (values change in the sidebar), and a draft keeps
+   * none, so checking them there would refuse the save with no field to show why.
+   */
   const handlePropertyValuesValidation = useCallback(
-    ({ projectId, watch }: TPropertyValuesValidationProps) => {
+    ({ projectId, watch, isDraft }: TPropertyValuesValidationProps) => {
+      if (isDraft || watch("id")) {
+        setIssuePropertyValueErrors({});
+        return true;
+      }
       const errors = validatePropertyValues(typePropertiesOf(projectId, watch("type_id")), inputs);
       setIssuePropertyValueErrors(errors);
       return Object.keys(errors).length === 0;
