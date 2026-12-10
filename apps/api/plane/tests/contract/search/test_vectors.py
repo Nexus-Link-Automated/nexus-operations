@@ -182,7 +182,7 @@ def test_permission_matrix_holds_in_hybrid_mode(ready, endpoint):
 
 
 def test_daily_token_limit_stops_embedding_and_search_falls_back(ready, endpoint):
-    configure(SEARCH_EMBEDDINGS_DAILY_TOKEN_LIMIT="5")
+    configure(SEARCH_EMBEDDINGS_DAILY_TOKEN_LIMIT="1")
     result = vectors.embed_pending()
     assert "token limit" in result["stopped"] and result["embedded"] == 0
     assert endpoint.calls == []
