@@ -18,9 +18,10 @@ import type { Logger } from "./logger.ts";
 import type { SessionPolicy } from "./policy.ts";
 import { PolicyProxy } from "./proxy.ts";
 import type { AgentChannel } from "./transport.ts";
+import { turnUsage, type TurnUsage } from "./usage.ts";
 
 /** Why a channel session gave no answer, as the API's agent-replies endpoint names it. */
-export type ChannelSessionError = "timeout" | "unavailable" | "busy" | "credentials" | "failed";
+export type ChannelSessionError = "timeout" | "unavailable" | "busy" | "credentials" | "usage_cap" | "failed";
 
 export type ChannelSessionOutcome =
   | {
@@ -29,6 +30,8 @@ export type ChannelSessionOutcome =
       /** Titles of the tool calls whose permission prompts were refused. */
       readonly permissionRequests: readonly string[];
       readonly stopReason: string;
+      /** What the turn used, for the API's usage records. */
+      readonly usage?: TurnUsage;
     }
   | { readonly status: "failed"; readonly error: ChannelSessionError };
 
@@ -82,6 +85,7 @@ export async function driveChannelSession(options: DriveChannelSessionOptions): 
 
   let text = "";
   let afterTool = false;
+  let usage: TurnUsage | undefined;
   const permissionRequests: string[] = [];
   const app = client({ name: "plane-messages" })
     .onRequest("session/request_permission", ({ params }) => refuse(params, permissionRequests, log))
@@ -127,10 +131,12 @@ export async function driveChannelSession(options: DriveChannelSessionOptions): 
       mcpServers: [],
       _meta: { [INITIAL_MODE_META_KEY]: options.level },
     } as never)) as { sessionId: string };
+    const promptedAt = Date.now();
     const result = (await connection.agent.request("session/prompt", {
       sessionId: session.sessionId,
       prompt: [{ type: "text", text: options.prompt }],
     } as never)) as { stopReason: string };
+    usage = turnUsage(result, Date.now() - promptedAt);
     return result.stopReason;
   })();
   turn.catch(() => undefined);
@@ -143,7 +149,7 @@ export async function driveChannelSession(options: DriveChannelSessionOptions): 
       log.warn("agent-bridge: the agent went away during a channel session", { reason: closedByProxy?.reason });
       return { status: "failed", error: "failed" };
     }
-    return { status: "ok", text, permissionRequests, stopReason: first };
+    return { status: "ok", text, permissionRequests, stopReason: first, ...(usage ? { usage } : {}) };
   } catch (error) {
     const code = (error as { code?: unknown }).code;
     const message = (error as Error)?.message ?? String(error);

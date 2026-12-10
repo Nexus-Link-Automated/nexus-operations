@@ -47,6 +47,10 @@ export class StubPlaneApi {
   readonly offboardingChecks: { workspace_id: string; user_id: string }[][] = [];
   /** Answer the agent-offboarding endpoint with this status instead (e.g. 500). */
   offboardingStatus: number | undefined;
+  /** Users a monthly usage cap stops: minting answers 403 `USAGE_CAP_REACHED`. */
+  readonly usageCapped = new Set<string>();
+  /** `POST /api/internal/agent-usage/` bodies, in order. */
+  readonly usageReports: Record<string, unknown>[] = [];
   /** `POST /api/internal/chat/agent-replies/` bodies, in order. */
   readonly replies: Record<string, unknown>[] = [];
   /** Answer agent-replies with these statuses first, one per request (e.g. 503, then the default 201). */
@@ -167,6 +171,13 @@ export class StubPlaneApi {
       this.permissions.push(body);
       return { status: this.permissionStatuses.shift() ?? 201, body: {} };
     }
+    if (req.method === "POST" && url.pathname === "/api/internal/agent-usage/") {
+      if (req.headers["x-agent-bridge-secret"] !== BRIDGE_SECRET) {
+        return { status: 403, body: { detail: "Invalid agent bridge credentials." } };
+      }
+      this.usageReports.push(JSON.parse(Buffer.concat(chunks).toString("utf8")) as Record<string, unknown>);
+      return { status: 204 };
+    }
     if (url.pathname === "/api/internal/chat/agent-replies/") {
       if (req.headers["x-agent-bridge-secret"] !== BRIDGE_SECRET) {
         return { status: 403, body: { detail: "Invalid agent bridge credentials." } };
@@ -193,6 +204,9 @@ export class StubPlaneApi {
         }
         const agent = this.agents.get(body.agent_id);
         if (!agent) return { status: 404, body: {} };
+        if (this.usageCapped.has(body.user_id)) {
+          return { status: 403, body: { error: "Your monthly usage cap is reached.", code: "USAGE_CAP_REACHED" } };
+        }
         this.#seq += 1;
         const tokenId = `00000000-0000-4000-8000-${String(this.#seq).padStart(12, "0")}`;
         const token = `plane_api_token_${this.#seq}`;

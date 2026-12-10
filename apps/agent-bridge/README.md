@@ -202,6 +202,7 @@ Workspace settings → AI providers uses these to connect a member's own ChatGPT
 | ---- | ------------------------------------------------------------- |
 | 4400 | Missing or malformed `agent`/`workspace` parameters           |
 | 4401 | Not signed in                                                 |
+| 4402 | A monthly usage cap stops the user starting agent turns       |
 | 4403 | Not an active admin or member of the workspace                |
 | 4404 | Agent not found or disabled                                   |
 | 4408 | Idle timeout, or no `initialize` in time                      |
