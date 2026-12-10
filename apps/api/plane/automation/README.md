@@ -37,6 +37,7 @@ Plane's own project automations (auto-archive and auto-close) are separate and u
 | `assignee_changed` | someone is assigned or unassigned | `assignee_id`, `change`: added / removed / any |
 | `comment_added` | a comment is added | `contains` |
 | `customer_request_created` | a customer request is created (workspace rules) | – |
+| `sla_warning`, `sla_breached` | a customer request's SLA clock passes its warning threshold or target (`plane.sla`); the work item is the request's primary one, if any | `metric` (`first_response`, `resolution`), `policy_id` |
 | `schedule` | at the times a cron expression names, in a time zone | `cron`, `timezone` (default UTC) |
 | `manual` | someone runs it by hand, on a work item they choose | – |
 

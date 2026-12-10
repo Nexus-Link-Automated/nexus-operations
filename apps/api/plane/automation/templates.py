@@ -26,7 +26,13 @@ VARIABLES = {
     "rule.name": "This rule's name",
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
-    "customer_request.name": "The customer request's title (customer_request_created)",
+    "customer_request.name": "The customer request's title (customer_request_created, sla_warning, sla_breached)",
+    "customer.name": "The customer's name (sla_warning, sla_breached)",
+    "sla.policy": "The SLA policy's name (sla_warning, sla_breached)",
+    "sla.metric": "first response or resolution (sla_warning, sla_breached)",
+    "sla.due": "When the SLA target is due, in the policy's time zone (sla_warning, sla_breached)",
+    "sla.time_left": "Business time left to the target, such as 1h 05m (sla_warning)",
+    "sla.overdue_by": "Business time past the target (sla_breached, when known)",
     "now.date": "Today's date (UTC)",
 }
 
@@ -62,6 +68,17 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
         values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
     values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
     values["customer_request.name"] = ((event or {}).get("customer_request") or {}).get("name") or ""
+    values["customer.name"] = ((event or {}).get("customer") or {}).get("name") or ""
+    sla = (event or {}).get("sla") or {}
+    values.update(
+        {
+            "sla.policy": sla.get("policy_name") or "",
+            "sla.metric": sla.get("metric_label") or "",
+            "sla.due": sla.get("due_local") or "",
+            "sla.time_left": sla.get("time_left") or "",
+            "sla.overdue_by": sla.get("overdue_by") or "",
+        }
+    )
     return values
 
 

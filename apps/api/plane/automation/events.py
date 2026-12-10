@@ -9,13 +9,15 @@ public API, the MCP server, an agent, the coding agent bot or a rule's own actio
 activities it calls `queue_work_item_event`, which turns them into one event and, once the run's transaction commits,
 hands it to `dispatch_automation_event` (only when the workspace has an enabled rule listening for that kind, so
 workspaces without automations cost one indexed query). Customer requests are noticed by a `post_save` receiver
-(`plane.automation.signals`).
+(`plane.automation.signals`). SLA warnings and breaches (`sla.warning`, `sla.breached`) come from `plane.sla`, which
+registers their trigger types.
 
 An event is plain JSON:
 
     {"id": "activity:<uuid>", "kind": "work_item.updated", "workspace_id", "project_id", "issue_id", "actor_id",
      "changes": [{"field", "old", "new", "old_id", "new_id"}], "comment": {"id", "text"},
-     "customer_request": {"id", "name", "customer_id"}, "automation": {"depth", "rule_id", "run_id"} | null, "at"}
+     "customer_request": {"id", "name", "customer_id"}, "customer": {"id", "name"}, "sla": {...},
+     "automation": {"depth", "rule_id", "run_id"} | null, "at"}
 
 `id` is stable for the change it describes (the first activity's id, the comment's id, the work item's id when
 created), so a run is recorded once per rule however often the event is delivered. `automation` is set when a rule's

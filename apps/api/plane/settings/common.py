@@ -113,6 +113,7 @@ INSTALLED_APPS = [
     "plane.chat",
     "plane.coding",
     "plane.automation",
+    "plane.sla",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -498,6 +499,8 @@ CELERY_IMPORTS = (
     "plane.coding.tasks",
     # automation rules: events, runs, schedules
     "plane.automation.tasks",
+    # SLA timers: warnings, breaches, escalations, recomputes
+    "plane.sla.tasks",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
