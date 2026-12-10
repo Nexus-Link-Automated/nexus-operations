@@ -17,6 +17,7 @@ NAME = "message"
 TITLE = "Messages"
 
 KINDS = ("public", "private")
+ROLES = ("admin", "member")
 
 ACTIONS = (
     Action("me", read=True),
@@ -30,6 +31,7 @@ ACTIONS = (
     Action("leave", ("channel_id",)),
     Action("list_members", ("channel_id",), read=True),
     Action("add_members", ("channel_id", "user_ids")),
+    Action("set_role", ("channel_id", "user_id", "role")),
     Action("remove_member", ("channel_id", "user_id"), destructive=True),
     Action("open_dm", ("user_ids",), note="gets or creates"),
     Action("list", ("channel_id",), ("thread_id", "before", "after", "limit"), read=True),
@@ -44,7 +46,7 @@ ACTIONS = (
 # Kept short: the whole listing has a size budget (tests/tools/test_conformance.py).
 FOOTER = (
     f"body_html: HTML, e.g. '<p>Done.</p>'; mention with {MENTION_TOKEN}. thread_id: a top-level message. "
-    "Pages oldest first; before/after: message ids. Editing is your own; admins moderate. since/until: ISO 8601."
+    "Pages oldest first; before/after: message ids. Edit own only. since/until: ISO 8601."
 )
 
 LEGACY: dict[str, str] = {}
@@ -125,6 +127,7 @@ def register(mcp: FastMCP) -> None:
             "leave",
             "list_members",
             "add_members",
+            "set_role",
             "remove_member",
             "open_dm",
             "list",
@@ -146,6 +149,7 @@ def register(mcp: FastMCP) -> None:
         member: bool | None = None,
         archived: bool = False,
         user_id: str = "",
+        role: str = "",
         user_ids: list[str] | None = None,
         body_html: str = "",
         query: str = "",
@@ -156,7 +160,7 @@ def register(mcp: FastMCP) -> None:
         after: str = "",
         limit: int = 0,
     ) -> dict[str, Any] | list[dict[str, Any]] | str | None:
-        if error := one_of("kind", kind, KINDS):
+        if error := one_of("kind", kind, KINDS) or one_of("role", role, ROLES):
             return error
         client, workspace_slug = get_plane_client_context()
         api = chat(client)
@@ -224,6 +228,10 @@ def register(mcp: FastMCP) -> None:
                 if error := needs(action, user_ids=user_ids):
                     return error
                 return api.post(workspace_slug, f"{channel}/members", {"member_ids": user_ids})
+            if action == "set_role":
+                if error := needs(action, user_id=user_id, role=role):
+                    return error
+                return api.patch(workspace_slug, f"{channel}/members/{user_id}", {"role": role})
             if action == "remove_member":
                 if error := needs(action, user_id=user_id):
                     return error

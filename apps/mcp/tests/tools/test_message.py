@@ -47,6 +47,10 @@ def calls(spy):
             {"action": "add_members", **C, "user_ids": ["u-1", "u-2"]},
             ("chat.post", "channels/c-1/members", {"member_ids": ["u-1", "u-2"]}),
         ),
+        (
+            {"action": "set_role", **C, "user_id": "u-1", "role": "admin"},
+            ("chat.patch", "channels/c-1/members/u-1", {"role": "admin"}),
+        ),
         ({"action": "remove_member", **C, "user_id": "u-1"}, ("chat.delete", "channels/c-1/members/u-1", None)),
         ({"action": "open_dm", "user_ids": ["u-1"]}, ("chat.post", "dms", {"member_ids": ["u-1"]})),
         ({"action": "list", **C}, ("chat.get", "channels/c-1/messages", {})),
@@ -149,6 +153,8 @@ def test_search_sends_its_filters_and_reads_back_tokens(registered, spy):
         {"action": "mark_read", **C},
         {"action": "add_members", **C},
         {"action": "remove_member", **C},
+        {"action": "set_role", **C, "user_id": "u-1"},
+        {"action": "set_role", **C, "role": "admin"},
         {"action": "open_dm"},
         {"action": "search"},
     ],
@@ -160,6 +166,12 @@ def test_missing_arguments_are_refused_before_any_request(registered, spy, args)
 
 def test_an_unknown_kind_is_refused(registered, spy):
     assert run(registered, action="create_channel", name="x", kind="dm").startswith("Error: kind must be one of")
+    assert not spy.recorder.calls
+
+
+def test_an_unknown_role_is_refused(registered, spy):
+    result = run(registered, action="set_role", **C, user_id="u-1", role="owner")
+    assert result.startswith("Error: role must be one of: admin, member")
     assert not spy.recorder.calls
 
 

@@ -72,6 +72,7 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     ("coding_job", "settings_update"): {"enabled": True},
     ("bot_member", "update"): {"name": "Renamed"},
     ("message", "update_channel"): {"name": "Renamed"},
+    ("message", "set_role"): {"role": "admin"},
 }
 
 # Actions whose guard clause legitimately answers without calling the SDK.

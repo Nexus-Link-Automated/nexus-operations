@@ -552,6 +552,11 @@ async def scenario(c: Client) -> None:
     )
     await s("message", {"action": "add_members", **C, "user_ids": ["$bot"]})
     await s("message", {"action": "list_members", **C}, check=lambda d: same(len(d), 2, "members"))
+    await s(
+        "message",
+        {"action": "set_role", **C, "user_id": "$bot", "role": "admin"},
+        check=lambda d: same(d["role"], "admin", "role"),
+    )
     word = f"zebra{SUFFIX.lower()}"
     await s(
         "message",
