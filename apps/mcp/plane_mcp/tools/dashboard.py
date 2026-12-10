@@ -28,8 +28,8 @@ ACTIONS = (
 
 # Kept short: the whole listing has a size budget (tests/tools/test_conformance.py).
 FOOTER = (
-    "Counts only projects you are a member of; a restricted guest's own items; others' time only where you are an "
-    "admin. range: 4w|12w|26w|52w, or date_from/date_to (YYYY-MM-DD, workspace time zone). Cached 60 s."
+    "Counts only projects you are a member of (workspace admins too); a restricted guest's own items; time: "
+    "everyone's on items you see. range: 4w|12w|26w|52w, or date_from/date_to (YYYY-MM-DD, workspace tz). Cached 60 s."
 )
 
 LEGACY: dict[str, str] = {}

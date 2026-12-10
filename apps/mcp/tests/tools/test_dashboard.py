@@ -116,6 +116,8 @@ def test_an_unexpected_failure_is_raised(registered, spy):
 
 def test_the_description_states_the_permission_rule(registered):
     description = registered["dashboard"].description
-    assert "member" in description and "admin" in description
+    assert "member" in description and "restricted guest" in description
+    # Time follows the project time report: everyone's time on the items the caller sees, not admin-only.
+    assert "time: everyone's on items you see" in description
     assert registered["dashboard"].annotations.destructiveHint is True
     assert registered["dashboard"].annotations.readOnlyHint is False
