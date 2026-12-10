@@ -24,6 +24,7 @@ import { CodingJobsPanel } from "@/components/coding-jobs/jobs-panel";
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
+import { WorkItemSlaPanel } from "@/components/sla/work-item-sla-panel";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -179,6 +180,8 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           </>
         )}
       </div>
+
+      <WorkItemSlaPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
 
       <CodingJobsPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
 

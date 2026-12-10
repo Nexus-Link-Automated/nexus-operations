@@ -30,6 +30,8 @@ import type { IBotMemberStore } from "./bot-member.store";
 import { BotMemberStore } from "./bot-member.store";
 import type { IAutomationRuleStore } from "./automation-rule.store";
 import { AutomationRuleStore } from "./automation-rule.store";
+import type { ISlaPolicyStore } from "./sla-policy.store";
+import { SlaPolicyStore } from "./sla-policy.store";
 import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
@@ -121,6 +123,7 @@ export class CoreRootStore {
   codingMachine: ICodingMachineStore;
   botMember: IBotMemberStore;
   automationRule: IAutomationRuleStore;
+  slaPolicy: ISlaPolicyStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -159,6 +162,7 @@ export class CoreRootStore {
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
     this.automationRule = new AutomationRuleStore();
+    this.slaPolicy = new SlaPolicyStore();
   }
 
   resetOnSignOut() {
@@ -203,6 +207,7 @@ export class CoreRootStore {
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
     this.automationRule = new AutomationRuleStore();
+    this.slaPolicy = new SlaPolicyStore();
   }
 }
 

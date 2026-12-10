@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Policy SLA",
+      "title": "Policy SLA",
+      "description": "Quanto velocemente le richieste dei clienti ricevono risposta e vengono risolte. Ogni richiesta riceve un timer dalla prima policy corrispondente.",
+      "tab_policies": "Policy",
+      "tab_report": "Report"
+    },
+    "metric": {
+      "first_response": "Prima risposta",
+      "resolution": "Risoluzione"
+    },
+    "status": {
+      "none": "Non misurato",
+      "running": "In corso",
+      "warning": "In scadenza",
+      "paused": "In pausa",
+      "met": "Rispettato",
+      "breached": "Violato"
+    },
+    "filter": {
+      "open": "Aperti",
+      "closed": "Risolti",
+      "running": "In corso",
+      "warning": "In scadenza",
+      "paused": "In pausa",
+      "breached": "Violato",
+      "met": "Rispettato"
+    },
+    "clock": {
+      "left": "Mancano {time}",
+      "paused_left": "In pausa · mancano {time}",
+      "paused_overdue": "In pausa · in ritardo di {time}",
+      "overdue": "In ritardo di {time}",
+      "due": "Scadenza {time}",
+      "business_time": "Tempi in orario lavorativo della policy"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa",
+      "none": "Nessuna priorità"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Non iniziato",
+      "started": "Iniziato",
+      "triage": "Triage"
+    },
+    "weekday": {
+      "0": "Lunedì",
+      "1": "Martedì",
+      "2": "Mercoledì",
+      "3": "Giovedì",
+      "4": "Venerdì",
+      "5": "Sabato",
+      "6": "Domenica"
+    },
+    "no_policy": "Nessuna policy",
+    "reopened": "{count, plural, one {riaperto una volta} other {riaperto # volte}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Policy",
+      "description": "Provate dall'alto: a una richiesta si applica la prima policy attiva le cui condizioni sono soddisfatte.",
+      "new_policy": "Nuova policy",
+      "loading": "Caricamento policy…",
+      "empty_title": "Ancora nessuna policy SLA",
+      "empty_admin": "Aggiungi una policy per cronometrare le richieste dei clienti.",
+      "empty_member": "Un amministratore del workspace può aggiungere policy.",
+      "every_request": "Ogni richiesta",
+      "projects": "{count, plural, one {# progetto} other {# progetti}}",
+      "customers": "{count, plural, one {# cliente} other {# clienti}}",
+      "business_hours": "Orario lavorativo ({timezone})",
+      "always": "24/7",
+      "off": "Disattivata",
+      "move_up": "Sposta su",
+      "move_down": "Sposta giù",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "enabled": "Policy {name} attiva"
+    },
+    "delete_dialog": {
+      "title": "Eliminare {name}?",
+      "description": "Le richieste aperte passano alla policy corrispondente successiva. Quelle risolte mantengono il loro risultato.",
+      "confirm": "Elimina policy"
+    },
+    "form": {
+      "new_title": "Nuova policy SLA",
+      "edit_title": "Modifica policy SLA",
+      "description": "Gli obiettivi si contano nel tempo lavorativo della policy. Modificare una policy ricalcola i timer delle richieste aperte.",
+      "name": "Nome",
+      "name_required": "Dai un nome alla policy.",
+      "policy_description": "Descrizione",
+      "targets": "Obiettivi",
+      "hours": "Ore",
+      "minutes": "Minuti",
+      "target_required": "Indica un obiettivo di prima risposta, di risoluzione o entrambi.",
+      "warning_percent": "Avvisa al (% dell'obiettivo)",
+      "match": "Si applica a",
+      "match_hint": "Lascia tutto vuoto per applicarla a ogni richiesta. Priorità e progetto sono quelli dell'elemento di lavoro collegato.",
+      "priorities": "Priorità",
+      "projects": "Progetti",
+      "nothing_to_pick": "Niente da scegliere.",
+      "customer_ids": "ID clienti",
+      "customer_ids_hint": "Separa gli ID con virgole.",
+      "customer_properties": "Proprietà cliente",
+      "property_id": "ID proprietà",
+      "property_values": "Valori (separati da virgole)",
+      "add_property": "Aggiungi una condizione di proprietà",
+      "remove": "Rimuovi",
+      "open_time": "Tempo lavorativo",
+      "use_business_hours": "Conta solo l'orario lavorativo",
+      "always_open": "Conteggio 24/7.",
+      "timezone": "Fuso orario",
+      "business_hours": "Orario lavorativo",
+      "weekday": "Giorno",
+      "start": "Dalle",
+      "end": "Alle",
+      "end_hint": "HH:MM, fino a 24:00",
+      "add_hours": "Aggiungi orario",
+      "holidays": "Festività",
+      "holiday": "Data",
+      "add_holiday": "Aggiungi una festività",
+      "pause_states": "Pausa negli stati",
+      "pause_hint": "Entrambi gli orologi si fermano mentre l'elemento di lavoro è in uno di questi stati (per nome, in qualsiasi progetto).",
+      "state_name": "Nome dello stato",
+      "state_group": "Gruppo",
+      "any_group": "Qualsiasi gruppo",
+      "state_by_id": "Stato {id}",
+      "add_pause_state": "Aggiungi uno stato",
+      "escalation": "Escalation",
+      "escalation_hint": "Senza regole di automazione: pubblica in un canale e notifica gli assegnatari. Le regole con i trigger SLA possono fare di più.",
+      "channel": "Pubblica nel canale",
+      "no_channel": "Nessun canale",
+      "current_channel": "Il canale scelto in precedenza",
+      "notify_assignees": "Notifica gli assegnatari",
+      "on_warning": "Per gli avvisi",
+      "on_breach": "Per le violazioni",
+      "save": "Salva",
+      "create": "Crea policy"
+    },
+    "report": {
+      "title": "Report SLA",
+      "description": "Timer aperti ora e come sono andate le richieste iniziate nel periodo.",
+      "from": "Dal",
+      "to": "Al",
+      "export": "Esporta CSV",
+      "open_now": "Aperti ora",
+      "breach_rate_period": "Tasso di violazione nel periodo",
+      "by_policy": "Policy",
+      "by_customer": "Cliente",
+      "by_month": "Mese",
+      "total": "Totale",
+      "open": "Aperti",
+      "breach_rate": "Tasso di violazione",
+      "no_rows": "Niente in questo periodo.",
+      "timers": "Timer",
+      "status_filter": "Stato",
+      "no_timers": "Nessun timer con questo stato.",
+      "more": "Carica altri"
+    },
+    "toasts": {
+      "created": "Policy creata",
+      "updated": "Policy salvata",
+      "deleted": "Policy eliminata",
+      "delete_failed": "Impossibile eliminare la policy",
+      "reorder_failed": "Impossibile salvare l'ordine",
+      "save_failed": "Impossibile salvare la policy"
+    },
+    "errors": {
+      "invalid": "Alcuni campi non sono validi.",
+      "forbidden": "Non hai accesso a questo.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
+  }
+}

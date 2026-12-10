@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA 策略",
+      "title": "SLA 策略",
+      "description": "客户请求得到响应和解决的速度。每个请求会从第一条匹配的策略获得计时器。",
+      "tab_policies": "策略",
+      "tab_report": "报告"
+    },
+    "metric": {
+      "first_response": "首次响应",
+      "resolution": "解决"
+    },
+    "status": {
+      "none": "不计量",
+      "running": "进行中",
+      "warning": "即将到期",
+      "paused": "已暂停",
+      "met": "已达成",
+      "breached": "已违约"
+    },
+    "filter": {
+      "open": "未关闭",
+      "closed": "已解决",
+      "running": "进行中",
+      "warning": "即将到期",
+      "paused": "已暂停",
+      "breached": "已违约",
+      "met": "已达成"
+    },
+    "clock": {
+      "left": "剩余 {time}",
+      "paused_left": "已暂停 · 剩余 {time}",
+      "paused_overdue": "已暂停 · 逾期 {time}",
+      "overdue": "逾期 {time}",
+      "due": "截止 {time}",
+      "business_time": "时间按策略的工作时间计算"
+    },
+    "priority": {
+      "urgent": "紧急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "无优先级"
+    },
+    "group": {
+      "backlog": "待办",
+      "unstarted": "未开始",
+      "started": "已开始",
+      "triage": "分诊"
+    },
+    "weekday": {
+      "0": "星期一",
+      "1": "星期二",
+      "2": "星期三",
+      "3": "星期四",
+      "4": "星期五",
+      "5": "星期六",
+      "6": "星期日"
+    },
+    "no_policy": "无策略",
+    "reopened": "{count, plural, other {已重新打开 # 次}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "策略",
+      "description": "自上而下匹配：第一条条件成立的已启用策略适用于该请求。",
+      "new_policy": "新建策略",
+      "loading": "正在加载策略…",
+      "empty_title": "还没有 SLA 策略",
+      "empty_admin": "添加策略以开始为客户请求计时。",
+      "empty_member": "工作区管理员可以添加策略。",
+      "every_request": "所有请求",
+      "projects": "{count, plural, other {# 个项目}}",
+      "customers": "{count, plural, other {# 个客户}}",
+      "business_hours": "工作时间（{timezone}）",
+      "always": "全天候",
+      "off": "已关闭",
+      "move_up": "上移",
+      "move_down": "下移",
+      "edit": "编辑",
+      "delete": "删除",
+      "enabled": "策略 {name} 已启用"
+    },
+    "delete_dialog": {
+      "title": "删除 {name}？",
+      "description": "未关闭的请求会转到下一条匹配的策略。已解决的请求保留其结果。",
+      "confirm": "删除策略"
+    },
+    "form": {
+      "new_title": "新建 SLA 策略",
+      "edit_title": "编辑 SLA 策略",
+      "description": "目标按策略的工作时间计算。修改策略会重新计算未关闭请求的计时器。",
+      "name": "名称",
+      "name_required": "请为策略命名。",
+      "policy_description": "描述",
+      "targets": "目标",
+      "hours": "小时",
+      "minutes": "分钟",
+      "target_required": "请填写首次响应目标、解决目标或两者。",
+      "warning_percent": "预警阈值（目标的 %）",
+      "match": "适用于",
+      "match_hint": "全部留空则适用于所有请求。优先级和项目取自关联的工作项。",
+      "priorities": "优先级",
+      "projects": "项目",
+      "nothing_to_pick": "没有可选项。",
+      "customer_ids": "客户 ID",
+      "customer_ids_hint": "用逗号分隔 ID。",
+      "customer_properties": "客户属性",
+      "property_id": "属性 ID",
+      "property_values": "值（逗号分隔）",
+      "add_property": "添加属性条件",
+      "remove": "移除",
+      "open_time": "工作时间",
+      "use_business_hours": "仅计算工作时间",
+      "always_open": "按全天候计算。",
+      "timezone": "时区",
+      "business_hours": "工作时间",
+      "weekday": "星期",
+      "start": "从",
+      "end": "到",
+      "end_hint": "HH:MM，最晚 24:00",
+      "add_hours": "添加时间段",
+      "holidays": "节假日",
+      "holiday": "日期",
+      "add_holiday": "添加节假日",
+      "pause_states": "在这些状态下暂停",
+      "pause_hint": "工作项处于以下任一状态时（按名称，任意项目），两个计时器都会暂停。",
+      "state_name": "状态名称",
+      "state_group": "分组",
+      "any_group": "任意分组",
+      "state_by_id": "状态 {id}",
+      "add_pause_state": "添加状态",
+      "escalation": "升级",
+      "escalation_hint": "无需自动化规则：在频道中发帖并通知负责人。使用 SLA 触发器的规则可以做更多事情。",
+      "channel": "发布到频道",
+      "no_channel": "不发布",
+      "current_channel": "之前选择的频道",
+      "notify_assignees": "通知负责人",
+      "on_warning": "预警时",
+      "on_breach": "违约时",
+      "save": "保存",
+      "create": "创建策略"
+    },
+    "report": {
+      "title": "SLA 报告",
+      "description": "当前未关闭的计时器，以及期间内开始的请求的结果。",
+      "from": "从",
+      "to": "到",
+      "export": "导出 CSV",
+      "open_now": "当前未关闭",
+      "breach_rate_period": "期间违约率",
+      "by_policy": "策略",
+      "by_customer": "客户",
+      "by_month": "月份",
+      "total": "总计",
+      "open": "未关闭",
+      "breach_rate": "违约率",
+      "no_rows": "该期间没有数据。",
+      "timers": "计时器",
+      "status_filter": "状态",
+      "no_timers": "没有此状态的计时器。",
+      "more": "加载更多"
+    },
+    "toasts": {
+      "created": "策略已创建",
+      "updated": "策略已保存",
+      "deleted": "策略已删除",
+      "delete_failed": "无法删除策略",
+      "reorder_failed": "无法保存顺序",
+      "save_failed": "无法保存策略"
+    },
+    "errors": {
+      "invalid": "部分字段无效。",
+      "forbidden": "你无权访问此内容。",
+      "generic": "出错了，请重试。"
+    }
+  }
+}
