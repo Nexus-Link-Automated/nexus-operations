@@ -12,6 +12,10 @@ from plane.automation import cron
 from plane.automation.events import (
     COMMENT_CREATED,
     CUSTOMER_REQUEST_CREATED,
+    GITHUB_CHECKS_FAILED,
+    GITHUB_ISSUE_OPENED,
+    GITHUB_PR_MERGED,
+    GITHUB_REVIEW_CHANGES_REQUESTED,
     WORK_ITEM_CREATED,
     WORK_ITEM_UPDATED,
 )
@@ -206,6 +210,47 @@ class CustomerRequestCreated(TriggerType):
     description = "A customer request is recorded in the workspace. Workspace rules only; there is no work item yet."
     events = (CUSTOMER_REQUEST_CREATED,)
     scopes = ("workspace",)
+    provides_work_item = False
+
+
+# GitHub link-back (`plane.coding.linkback`): events from the CRM's GitHub App on a project's linked repository.
+# The CRM's own handling (moving the item, follow-up jobs) happens first; these let a rule add to it.
+
+
+@register_trigger
+class GitHubPullRequestMerged(TriggerType):
+    key = "github_pr_merged"
+    label = "GitHub: pull request merged"
+    description = "A pull request a coding job opened for a work item was merged on GitHub."
+    events = (GITHUB_PR_MERGED,)
+
+
+@register_trigger
+class GitHubChecksFailed(TriggerType):
+    key = "github_checks_failed"
+    label = "GitHub: checks failed"
+    description = "CI checks failed on the latest commit of a pull request a coding job opened for a work item."
+    events = (GITHUB_CHECKS_FAILED,)
+
+
+@register_trigger
+class GitHubReviewChangesRequested(TriggerType):
+    key = "github_review_changes_requested"
+    label = "GitHub: review requested changes"
+    description = "A reviewer with write access asked for changes on a pull request a coding job opened."
+    events = (GITHUB_REVIEW_CHANGES_REQUESTED,)
+
+
+@register_trigger
+class GitHubIssueOpened(TriggerType):
+    key = "github_issue_opened"
+    label = "GitHub: issue opened"
+    description = (
+        "An issue was opened in the project's linked GitHub repository and issue sync made it an intake item. There "
+        "is no work item for the rule (intake items are not on the board yet)."
+    )
+    events = (GITHUB_ISSUE_OPENED,)
+    scopes = ("project",)
     provides_work_item = False
 
 

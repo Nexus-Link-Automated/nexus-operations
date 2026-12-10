@@ -19,7 +19,15 @@ from django.db.models import Q
 
 from plane.db.models import BaseModel
 
-__all__ = ["ACTIVE_STATUSES", "CodingAction", "CodingAgent", "CodingJob", "JobOutcome", "JobStatus"]
+__all__ = [
+    "ACTIVE_STATUSES",
+    "CodingAction",
+    "CodingAgent",
+    "CodingJob",
+    "FollowUpReason",
+    "JobOutcome",
+    "JobStatus",
+]
 
 
 class CodingAction(models.TextChoices):
@@ -48,6 +56,13 @@ class JobOutcome(models.TextChoices):
     TEST_PASSED = "test_passed", "Test passed"
     BUG_FOUND = "bug_found", "Bug found"
     JOB_ERROR = "job_error", "Job error"
+
+
+class FollowUpReason(models.TextChoices):
+    """Why the CRM started a follow-up job on an earlier job's pull request (`plane.coding.follow_ups`)."""
+
+    CI_FAILURE = "ci_failure", "Fix CI failure"
+    REVIEW = "review", "Address review"
 
 
 ACTIVE_STATUSES = (JobStatus.QUEUED, JobStatus.RUNNING, JobStatus.NEEDS_INPUT)
@@ -96,6 +111,16 @@ class CodingJob(BaseModel):
     )
     started_at = models.DateTimeField(null=True, blank=True)
     finished_at = models.DateTimeField(null=True, blank=True)
+    # A follow-up job works on the pull request an earlier job (`follow_up_of`) opened, on the same branch, because
+    # its CI failed or a reviewer asked for changes. `follow_up_context` is what GitHub said (check output, the
+    # review), written by tools and people: data for the instructions, never instructions. `follow_up_depth` counts
+    # the follow-ups before it in the chain (the first follow-up is 1).
+    follow_up_of = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="follow_ups"
+    )
+    follow_up_reason = models.CharField(max_length=32, choices=FollowUpReason.choices, blank=True, default="")
+    follow_up_context = models.JSONField(default=dict, blank=True)
+    follow_up_depth = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
         db_table = "coding_jobs"
@@ -103,6 +128,7 @@ class CodingJob(BaseModel):
         indexes = [
             models.Index(fields=["issue", "-created_at"], name="coding_job_issue_created"),
             models.Index(fields=["status", "requested_by"], name="coding_job_status_requester"),
+            models.Index(fields=["pr_url"], name="coding_job_pr_url"),
         ]
         constraints = [
             models.UniqueConstraint(
@@ -115,6 +141,10 @@ class CodingJob(BaseModel):
     @property
     def is_active(self) -> bool:
         return self.status in ACTIVE_STATUSES
+
+    @property
+    def is_follow_up(self) -> bool:
+        return bool(self.follow_up_reason)
 
     @property
     def is_retryable(self) -> bool:

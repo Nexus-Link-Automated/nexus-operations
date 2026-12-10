@@ -30,10 +30,12 @@ from .machine import (
     MachineJobResultEndpoint,
     MachineJoinEndpoint,
 )
+from .github import GitHubWebhookEndpoint, ProjectGitHubStatusMixin
 from .project_settings import ProjectCodingRepositoryMixin, ProjectCodingSettingsMixin
 
 __all__ = [
     "A2AAgentCardEndpoint",
+    "GitHubWebhookEndpoint",
     "MachineA2AEndpoint",
     "MachineHeartbeatEndpoint",
     "MachineJobEventsEndpoint",
@@ -175,4 +177,12 @@ class CodingAuditAPIEndpoint(CodingAuditMixin, PublicBaseAPIView):
 
 
 class CodingAuditAppEndpoint(CodingAuditMixin, AppBaseAPIView):
+    pass
+
+
+class ProjectGitHubStatusAPIEndpoint(ProjectGitHubStatusMixin, PublicBaseAPIView):
+    pass
+
+
+class ProjectGitHubStatusAppEndpoint(ProjectGitHubStatusMixin, AppBaseAPIView):
     pass

@@ -27,6 +27,12 @@ VARIABLES = {
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
     "customer_request.name": "The customer request's title (customer_request_created)",
+    "github.url": "The pull request's or issue's link on GitHub (github_* triggers)",
+    "github.number": "Its number on GitHub (github_* triggers)",
+    "github.title": "Its title on GitHub (github_* triggers)",
+    "github.repo": "The repository, as owner/name (github_* triggers)",
+    "github.actor": "Who merged, reviewed or opened it on GitHub (github_* triggers)",
+    "github.checks": "The failed checks' names (github_checks_failed)",
     "now.date": "Today's date (UTC)",
 }
 
@@ -62,6 +68,17 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
         values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
     values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
     values["customer_request.name"] = ((event or {}).get("customer_request") or {}).get("name") or ""
+    github = (event or {}).get("github") or {}
+    values.update(
+        {
+            "github.url": str(github.get("url") or ""),
+            "github.number": str(github.get("number") or ""),
+            "github.title": str(github.get("title") or ""),
+            "github.repo": str(github.get("repo") or ""),
+            "github.actor": str(github.get("actor") or ""),
+            "github.checks": ", ".join(str(name) for name in github.get("checks") or []),
+        }
+    )
     return values
 
 

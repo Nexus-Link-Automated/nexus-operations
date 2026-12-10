@@ -18,6 +18,7 @@ urlpatterns = routes(
         "answer": views.CodingJobAnswerAppEndpoint,
         "settings": views.ProjectCodingSettingsAppEndpoint,
         "repository": views.ProjectCodingRepositoryAppEndpoint,
+        "github_status": views.ProjectGitHubStatusAppEndpoint,
         "machines": views.CodingMachineListAppEndpoint,
         "machines_all": views.CodingMachineAllAppEndpoint,
         "machine": views.CodingMachineDetailAppEndpoint,
