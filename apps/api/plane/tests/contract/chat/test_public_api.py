@@ -9,6 +9,7 @@ same answer: both mount the same views (`plane.chat.views.base`). What only the 
 refusing agent sessions, bot members) is tested on its own.
 """
 
+import re
 from datetime import timedelta
 from uuid import uuid4
 
@@ -19,7 +20,7 @@ from rest_framework.test import APIClient
 
 from plane.chat.models import Channel, ChannelKind, ChannelMember, ChannelMemberRole, ChatGuestPermission, Message
 from plane.coding.bot_members import create_bot
-from plane.db.models import Notification, WorkspaceMember
+from plane.db.models import Notification, User, WorkspaceMember
 from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL, APIToken
 from plane.settings.common import _CHAT_RATE_LIMIT_DEFAULTS
 
@@ -150,6 +151,23 @@ class TestTokens:
         WorkspaceMember.objects.filter(workspace=workspace, member=member.user).update(is_active=False)
         assert pat.get(member, "channels/").status_code == 403
 
+    def test_a_deactivated_account_is_refused(self, pat, member, make_channel):
+        channel = make_channel(members=[member.user])
+        client = token_client(member.user)
+        assert client.get(pat.url("channels/")).status_code == 200
+        User.objects.filter(pk=member.user.pk).update(is_active=False)
+        assert client.get(pat.url("channels/")).status_code in (401, 403)
+        assert client.post(pat.url(f"channels/{channel.id}/messages/"), BODY, format="json").status_code in (401, 403)
+        assert not Message.objects.exists()
+
+    def test_a_revoked_token_is_refused(self, pat, member):
+        token = APIToken.objects.create(user=member.user, label="gone", token=f"tok-{uuid4().hex}")
+        client = APIClient()
+        client.credentials(HTTP_X_API_KEY=token.token)
+        assert client.get(pat.url("channels/")).status_code == 200
+        APIToken.objects.filter(pk=token.pk).update(is_active=False)
+        assert client.get(pat.url("channels/")).status_code in (401, 403)
+
     def test_a_token_scoped_to_another_workspace_is_refused(self, pat, member, other_workspace, make_channel):
         channel = make_channel(members=[member.user])
         client = token_client(member.user, workspace=other_workspace)
@@ -207,6 +225,37 @@ class TestAgentSessions:
     def test_the_same_person_with_their_own_token_is_fine(self, pat, member, make_channel):
         channel = make_channel(members=[member.user])
         assert pat.post(member, f"channels/{channel.id}/messages/", BODY).status_code == 201
+
+    def test_every_route_and_method_of_the_public_mount_refuses_it(self, pat, agent_client, workspace):
+        """Read off the URLconf, so a route added to `urls_api` later is covered without editing this test."""
+        from django.urls import resolve
+
+        from plane.chat import urls_api
+        from plane.chat.views.base import ChatPublicEndpoint
+
+        checked = 0
+        for pattern in urls_api.urlpatterns:
+            view = pattern.callback.view_class
+            assert issubclass(view, ChatPublicEndpoint), view
+            path = pat.url(re.sub(r"<[^>]+>", lambda _: str(uuid4()), str(pattern.pattern)))
+            # The URL reaches this view through the root URLconf, not some other mount.
+            assert resolve(path).func.view_class is view, path
+            for method in ("get", "post", "put", "patch", "delete"):
+                if not hasattr(view, method):
+                    continue
+                res = getattr(agent_client, method)(path, {"body_html": "<p>x</p>", "name": "n"}, format="json")
+                assert res.status_code == 403, (method, path, res.content)
+                assert res.data.get("code") == "AGENT_SESSION_NOT_ALLOWED", (method, path, res.data)
+                checked += 1
+        assert checked >= 20
+        assert not Message.objects.exists() and not Channel.objects.exists()
+
+    def test_the_web_app_routes_take_no_token_at_all(self, session, agent_client, member, make_channel):
+        """The session mount reads no X-Api-Key, so an agent's token gets nowhere there either."""
+        channel = make_channel(members=[member.user])
+        res = agent_client.post(session.url(f"channels/{channel.id}/messages/"), BODY, format="json")
+        assert res.status_code in (401, 403)
+        assert not Message.objects.exists()
 
 
 # ── me ─────────────────────────────────────────────────────────────────────────
@@ -583,6 +632,22 @@ class TestSearch:
         assert api.get(guest, "search/", {"q": "deploy"}).data["results"] == []
         assert api.get(member, "search/", {"q": "deploy", "channel": str(private.id)}).status_code == 404
         assert api.get(member, "search/").status_code == 400
+
+    def test_a_workspace_admin_finds_nothing_from_dms_or_private_channels_they_are_not_in(
+        self, api, admin, member, member2, make_channel, send, workspace
+    ):
+        private = make_channel(kind=ChannelKind.PRIVATE, members=[member.user, member2.user])
+        dm, _ = Channel.objects.get_or_create_dm(workspace, member.user, member2.user)
+        send(private, member.user, text="payroll numbers")
+        send(dm, member.user, text="payroll gossip")
+        res = api.get(admin, "search/", {"q": "payroll"})
+        assert res.status_code == 200 and res.data["results"] == []
+        for channel in (private, dm):
+            assert api.get(admin, "search/", {"q": "payroll", "channel": str(channel.id)}).status_code == 404
+            assert api.get(admin, f"channels/{channel.id}/messages/").status_code == 404
+            assert str(channel.id) not in ids(api.get(admin, "channels/"))
+        # The people in them do find them.
+        assert len(api.get(member, "search/", {"q": "payroll"}).data["results"]) == 2
 
 
 # ── the same answer both ways ─────────────────────────────────────────────────
