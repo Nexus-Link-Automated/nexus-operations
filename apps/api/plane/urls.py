@@ -16,6 +16,8 @@ from drf_spectacular.views import (
 handler404 = "plane.app.views.error_404.custom_404_view"
 
 urlpatterns = [
+    # The customer portal's own endpoints: only the portal session works there, and it works nowhere else.
+    path("api/portal/", include("plane.portal.urls.portal")),
     path("api/", include("plane.app.urls")),
     path("api/public/", include("plane.space.urls")),
     path("api/instances/", include("plane.license.urls")),
@@ -27,6 +29,9 @@ urlpatterns = [
     # Coding jobs on work items: the public API (above) and the web app's routes (below).
     path("api/v1/", include("plane.coding.urls.api")),
     path("api/", include("plane.coding.urls.app")),
+    # Customer portal settings, contacts and "Reply to customer", for staff.
+    path("api/v1/", include("plane.portal.urls.api")),
+    path("api/", include("plane.portal.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     path("auth/", include("plane.authentication.urls")),

@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.portal",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -495,7 +496,20 @@ CELERY_IMPORTS = (
     "plane.chat.export",
     # coding jobs whose machine went quiet or ran out of time
     "plane.coding.tasks",
+    # customer portal sign-in links, contact emails and expired sessions
+    "plane.portal.tasks",
 )
+
+# Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one
+# client may ask for in PORTAL_LINK_WINDOW_MINUTES, and the shortest gap between two update emails to one contact.
+PORTAL_LINK_TTL_MINUTES = int(os.environ.get("PORTAL_LINK_TTL_MINUTES", "15"))
+PORTAL_SESSION_HOURS = int(os.environ.get("PORTAL_SESSION_HOURS", "12"))
+PORTAL_LINK_WINDOW_MINUTES = int(os.environ.get("PORTAL_LINK_WINDOW_MINUTES", "15"))
+PORTAL_LINK_LIMIT_PER_EMAIL = int(os.environ.get("PORTAL_LINK_LIMIT_PER_EMAIL", "3"))
+PORTAL_LINK_LIMIT_PER_IP = int(os.environ.get("PORTAL_LINK_LIMIT_PER_IP", "20"))
+PORTAL_NOTICE_MIN_INTERVAL_MINUTES = int(os.environ.get("PORTAL_NOTICE_MIN_INTERVAL_MINUTES", "15"))
+# How long after the first update a contact's email waits, so updates close together go out as one.
+PORTAL_NOTICE_DELAY_SECONDS = int(os.environ.get("PORTAL_NOTICE_DELAY_SECONDS", "60"))
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
 
