@@ -98,16 +98,14 @@ describe("MyTime", () => {
   it("warns when only the newest entries are shown", async () => {
     mocks.store = new TimeLogStore({
       service: fakeTimeLogService({
-        mine: vi
-          .fn()
-          .mockResolvedValue(
-            makeMine({
-              ...week,
-              truncated: true,
-              entry_count: 9000,
-              results: [makeEntry("a", { logged_on: week.date_to })],
-            })
-          ),
+        mine: vi.fn().mockResolvedValue(
+          makeMine({
+            ...week,
+            truncated: true,
+            entry_count: 9000,
+            results: [makeEntry("a", { logged_on: week.date_to })],
+          })
+        ),
       }),
     });
     render(
