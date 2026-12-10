@@ -68,6 +68,44 @@ describe("WorkItemSlaPanel", () => {
     expect(container.innerHTML).toBe("");
   });
 
+  it("refreshes every minute while a timer is open, and stops after a refusal", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.getWorkItemTimers
+        .mockResolvedValueOnce([makeTimer("t1")])
+        .mockRejectedValueOnce(new SlaServiceError(403, {}))
+        .mockResolvedValue([makeTimer("t1")]);
+      render(<WorkItemSlaPanel workspaceSlug="acme" projectId="pr1" issueId="w1" />);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(mocks.getWorkItemTimers).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(mocks.getWorkItemTimers).toHaveBeenCalledTimes(2);
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      expect(mocks.getWorkItemTimers).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops refreshing when nothing is open", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.getWorkItemTimers.mockResolvedValue([makeTimer("t1", { closed: true, status: "met" })]);
+      render(<WorkItemSlaPanel workspaceSlug="acme" projectId="pr1" issueId="w1" />);
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      expect(mocks.getWorkItemTimers).toHaveBeenCalledTimes(1);
+      mocks.getWorkItemTimers.mockClear();
+      mocks.getWorkItemTimers.mockResolvedValue([]);
+      render(<WorkItemSlaPanel workspaceSlug="acme" projectId="pr1" issueId="w2" />);
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      expect(mocks.getWorkItemTimers).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("shows a paused and a breached clock", async () => {
     mocks.getWorkItemTimers.mockResolvedValue([
       makeTimer("t1", {

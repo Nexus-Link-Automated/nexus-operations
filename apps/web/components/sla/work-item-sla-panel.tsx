@@ -18,13 +18,14 @@ type Props = {
   issueId: string;
 };
 
-/** Every minute: the clocks move on while the work item is open. */
+/** Every minute while a timer is open: its clocks move on. */
 const REFRESH_MS = 60_000;
 
 /**
  * The SLA timers of the customer requests this work item is linked to: per timer its policy and each clock's status
  * (time left in business time, overdue, paused, met, breached). Shown on the detail sidebar and the peek. Renders
- * nothing when there is no timer or the API refuses (guests).
+ * nothing when there is no timer or the API refuses (guests). Refreshes every minute while a timer is open; stops
+ * after a refusal or once nothing is open.
  */
 export function WorkItemSlaPanel({ workspaceSlug, projectId, issueId }: Props) {
   const { t } = useTranslation();
@@ -38,6 +39,8 @@ export function WorkItemSlaPanel({ workspaceSlug, projectId, issueId }: Props) {
         .getWorkItemTimers(workspaceSlug, projectId, issueId)
         .then((result) => {
           if (alive) setTimers(result);
+          // Nothing open (no customer request, or all resolved): nothing moves, so stop asking.
+          if (!result.some((timer) => !timer.closed)) clearInterval(interval);
           return result;
         })
         .catch(() => {
