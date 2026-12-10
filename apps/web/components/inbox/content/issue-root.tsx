@@ -8,6 +8,7 @@ import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useMemo, useRef } from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import type { EditorRefApi } from "@plane/editor";
 import { setToast } from "@plane/blocks/toast";
 import type { TIssue, TNameDescriptionLoader } from "@plane/types";
@@ -25,13 +26,14 @@ import { IssueTitleInput } from "@/components/issues/title-input";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProjectInbox } from "@/hooks/store/use-project-inbox";
-import { useUser } from "@/hooks/store/user";
+import { useUser, useUserPermissions } from "@/hooks/store/user";
 import useReloadConfirmations from "@/hooks/use-reload-confirmation";
 // services
 import { IntakeWorkItemVersionService } from "@/services/inbox";
 // stores
 import type { IInboxIssueStore } from "@/store/inbox/inbox-issue.store";
 // local imports
+import { UnverifiedSender } from "../unverified-sender";
 import { IntakeSuggestions } from "./intake-suggestions";
 import { InboxIssueContentProperties } from "./issue-properties";
 // services init
@@ -55,6 +57,14 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
   const { getUserDetails } = useMember();
   const { loader, fetchInboxIssueById } = useProjectInbox();
   const { removeIssue, archiveIssue } = useIssueDetail();
+  const { allowPermissions } = useUserPermissions();
+  // Marking a duplicate closes the item: project admins only, as the API enforces.
+  const isProjectAdmin = allowPermissions(
+    [EUserPermissions.ADMIN],
+    EUserPermissionsLevel.PROJECT,
+    workspaceSlug,
+    projectId
+  );
   // reload confirmation
   const { setShowAlert } = useReloadConfirmations(isSubmitting === "submitting");
 
@@ -127,6 +137,7 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
   return (
     <>
       <div className="space-y-4 pb-4">
+        <UnverifiedSender source={inboxIssue.source} email={inboxIssue.source_email} />
         <IssueTitleInput
           key={`title-${issue.id}`}
           workspaceSlug={workspaceSlug}
@@ -207,6 +218,7 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
           projectId={projectId}
           workItemId={issue.id}
           canDecide={isEditable}
+          isAdmin={isProjectAdmin}
           onApplied={() => void fetchInboxIssueById(workspaceSlug, projectId, issue.id ?? "")}
         />
       </div>
