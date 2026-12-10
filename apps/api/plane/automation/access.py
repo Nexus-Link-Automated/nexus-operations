@@ -10,6 +10,7 @@
   hand. Project admins (or workspace admins who are members of the project) create, change and delete them.
 - Workspace rules: workspace members see, test and run them; workspace admins create, change and delete them.
 - Guests have no access (403).
+- Customer data in a run (a customer request's or customer's name) is shown to workspace admins only.
 """
 
 from dataclasses import dataclass
@@ -34,6 +35,15 @@ class RuleAccess:
         if self.project is None:
             return self.role == ROLE.ADMIN.value
         return is_project_or_workspace_admin(self.user.id, self.project.id, self.slug)
+
+    @cached_property
+    def is_workspace_admin(self) -> bool:
+        """Workspace admins (only) see customer data, such as a customer request's name in a run's event."""
+        if self.project is None:
+            return self.role == ROLE.ADMIN.value
+        return WorkspaceMember.objects.filter(
+            workspace=self.workspace, member=self.user, is_active=True, role=ROLE.ADMIN.value
+        ).exists()
 
     def require_member(self):
         if self.role < ROLE.MEMBER.value:

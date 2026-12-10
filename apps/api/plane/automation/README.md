@@ -84,6 +84,13 @@ workspace members and workspace admins. Guests have no access. A rule that start
 run by hand only by its owner or those who may change it (403 `RULE_RUN_NOT_ALLOWED`); dry runs stay open to members. A workspace rule's runs are listed to each reader only
 for the projects they are a member of (and the runs about no project).
 
+Customer data (a customer's or a customer request's name) is for workspace admins. A `customer_request_created`
+event carries ids only, so the run log never stores the names; actions and conditions look them up when they run,
+for workspace rules only. `{{customer_request.name}}` and `{{customer.name}}` render as nothing in a project rule,
+and a project rule cannot have a `customer_request.name` condition (400); the value such a comparison saw is never
+recorded. As a second line, run list and detail cut the event's customer parts down to ids, and drop names from the
+action results of a run set off by a customer request, for everyone but workspace admins.
+
 ## Endpoints
 
 On `/api/v1/` (personal access tokens) and `/api/` (the web app), under `workspaces/<slug>/projects/<project_id>/`

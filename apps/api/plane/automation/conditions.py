@@ -24,7 +24,7 @@ from django.utils import timezone
 
 from plane.automation.registry import ConfigError
 
-__all__ = ["FIELDS", "OPERATORS", "evaluate", "validate", "snapshot", "describe"]
+__all__ = ["CUSTOMER_FIELDS", "FIELDS", "OPERATORS", "evaluate", "validate", "snapshot", "describe", "fields_used"]
 
 MAX_DEPTH = 3
 MAX_COMPARISONS = 50
@@ -51,9 +51,13 @@ FIELDS = {
     "event.actor_is_bot": ("bool", "Whether a bot (an agent, the coding agent or an automation) made it"),
     "event.changed_fields": ("ids", "The fields the change touched (state, priority, labels, ...)"),
     "event.comment_text": ("text", "The new comment, as plain text"),
-    "customer_request.name": ("text", "The customer request's title"),
+    "customer_request.name": ("text", "The customer request's title (workspace rules only)"),
     "customer_request.customer_id": ("id", "The customer the request is from"),
 }
+
+# Customer data, for workspace admins only: workspace rules may compare these, project rules may not
+# (`services.check_definition`), and the run log never records their values.
+CUSTOMER_FIELDS = {"customer_request.name"}
 
 _SCALAR = ["eq", "neq", "in", "not_in", "is_empty", "is_not_empty"]
 OPERATORS = {
@@ -255,7 +259,8 @@ def _evaluate(node, values, zone, results) -> bool:
     field, op, expected = node["field"], node["op"], node.get("value")
     actual = values.get(field)
     outcome = _compare(FIELDS[field][0], op, actual, expected, zone)
-    results.append({"field": field, "op": op, "value": expected, "actual": actual, "result": outcome})
+    shown = None if field in CUSTOMER_FIELDS else actual
+    results.append({"field": field, "op": op, "value": expected, "actual": shown, "result": outcome})
     return outcome
 
 
@@ -272,8 +277,19 @@ def evaluate(conditions, values: dict, zone_name: str = "UTC") -> tuple[bool, li
     return matched, results
 
 
-def snapshot(issue, event: dict) -> dict:
-    """The values conditions compare, from the work item as it is now and the event."""
+def fields_used(conditions) -> set[str]:
+    if not isinstance(conditions, dict):
+        return set()
+    if "all" in conditions or "any" in conditions:
+        items = conditions.get("all", conditions.get("any"))
+        return set().union(*(fields_used(item) for item in items)) if isinstance(items, list) else set()
+    return {conditions["field"]} if isinstance(conditions.get("field"), str) else set()
+
+
+def snapshot(issue, event: dict, rule=None) -> dict:
+    """The values conditions compare, from the work item as it is now and the event. Customer names only for a
+    workspace rule (`events.customer_names`)."""
+    from plane.automation.events import customer_names
     from plane.db.models import CycleIssue, IssueAssignee, IssueLabel, ModuleIssue, User
     from plane.utils.html_processor import strip_tags
 
@@ -312,6 +328,6 @@ def snapshot(issue, event: dict) -> dict:
     values["event.changed_fields"] = sorted({change.get("field") for change in event.get("changes") or []} - {None})
     values["event.comment_text"] = (event.get("comment") or {}).get("text")
     request = event.get("customer_request") or {}
-    values["customer_request.name"] = request.get("name")
+    values["customer_request.name"] = customer_names(rule, event)[0] or None
     values["customer_request.customer_id"] = request.get("customer_id")
     return values
