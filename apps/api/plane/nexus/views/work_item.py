@@ -402,15 +402,17 @@ class _RelationBase(_IssueScoped, NexusProjectAPIView):
 
         A pair may carry a third item, the relation definition id, which the row repeats as
         `relation_definition_id` so a caller can remove exactly that relation."""
-        others = {i.id: i for i in Issue.objects.filter(pk__in={p[0] for p in pairs}).select_related("project", "type")}
+        others = list(Issue.objects.filter(pk__in={p[0] for p in pairs}).select_related("project", "type"))
+        # One batch for every related work item (its labels and assignees are two queries), not one per relation.
+        rows = {row["id"]: row for row in related_work_items(others, lambda _: None)}
         items = []
         for other_id, label, *definition in pairs:
-            if other_id in others:
-                rows = related_work_items([others[other_id]], lambda _, label=label: label)
-                for row in rows:
-                    if definition:
-                        row["relation_definition_id"] = definition[0]
-                items.extend(rows)
+            row = rows.get(str(other_id))
+            if row is not None:
+                item = {**row, "relation_type": label}
+                if definition:
+                    item["relation_definition_id"] = definition[0]
+                items.append(item)
         return items
 
     def created(self, request, issue, project_id, relation_type, targets, activity=True, new=None) -> Response:

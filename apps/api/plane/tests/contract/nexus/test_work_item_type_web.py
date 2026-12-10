@@ -13,9 +13,22 @@ from unittest import mock
 from uuid import uuid4
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from rest_framework.test import APIClient
 
-from plane.db.models import Issue, IssueRelation, IssueType, ProjectMember, User, Workspace, WorkspaceMember
+from plane.db.models import (
+    DraftIssue,
+    Issue,
+    IssueLabel,
+    IssueRelation,
+    IssueType,
+    Label,
+    ProjectMember,
+    User,
+    Workspace,
+    WorkspaceMember,
+)
 from plane.db.models.issue_type import ProjectIssueType
 from plane.nexus.models import (
     WorkItemCustomRelation,
@@ -194,6 +207,39 @@ class TestRelationDefinitionIds:
         assert not WorkItemCustomRelation.objects.filter(definition=blocks).exists()
         assert IssueRelation.objects.filter(issue=issue, related_issue=spec).exists()
 
+    def test_query_count_does_not_grow_with_the_related_work_items(
+        self, client, project_url, workspace, project, issue
+    ):
+        implements = WorkItemRelationDefinition.objects.create(
+            workspace=workspace, name="Implements", outward="implements", inward="implemented by"
+        )
+        label = Label.objects.create(name="L", project=project, workspace=workspace)
+        url = project_url(f"work-items/{issue.id}/work-item-relations/")
+
+        def relate(n):
+            for i in range(n):
+                other = Issue.objects.create(name=f"R{i}", project=project, workspace=workspace)
+                IssueLabel.objects.create(issue=other, label=label, project=project, workspace=workspace)
+                WorkItemCustomRelation.objects.create(
+                    definition=implements, issue=issue, related_issue=other, project=project
+                )
+                IssueRelation.objects.create(
+                    issue=issue, related_issue=other, relation_type="relates_to", project=project, workspace=workspace
+                )
+
+        relate(1)
+        with CaptureQueriesContext(connection) as one:
+            assert client.get(url).status_code == 200
+        relate(5)
+        with CaptureQueriesContext(connection) as six:
+            res = client.get(url)
+        assert res.status_code == 200
+        assert len(res.data["implements"]) == 6 and len(res.data["relates_to"]) == 6
+        assert all(item["label_ids"] == [str(label.id)] for item in res.data["implements"])
+        # Each related work item was two queries (its labels and assignees) per relation before. (The first
+        # request may also touch the API token, hence at most.)
+        assert len(six.captured_queries) <= len(one.captured_queries)
+
 
 # --------------------------------------------------------------------------- type on the web app's work item routes
 
@@ -242,6 +288,31 @@ class TestWorkItemTypeOnSessionRoutes:
         issue.refresh_from_db()
         assert issue.type_id is None
         assert not Issue.objects.filter(name="X").exists()
+
+    def test_drafts_take_only_a_type_of_their_project(self, create_user, app_url, workspace, project, bug):
+        unlinked = IssueType.objects.create(workspace=workspace, name="Unlinked")
+        owner = User.objects.create(email=f"{uuid4().hex[:8]}@x.com", username=uuid4().hex[:12])
+        other_ws = Workspace.objects.create(name="Else", slug=f"else-{uuid4().hex[:6]}", owner=owner)
+        foreign = IssueType.objects.create(workspace=other_ws, name="Foreign")
+        browser = _browser(create_user)
+        url = app_url("draft-issues/")
+        with mock.patch("plane.app.views.workspace.draft.issue_activity"):
+            for issue_type in (unlinked, foreign):
+                res = browser.post(
+                    url, {"name": "D", "project_id": str(project.id), "type": str(issue_type.id)}, format="json"
+                )
+                assert res.status_code == 400, res.data
+            # Without a project there is no type to check against.
+            assert browser.post(url, {"name": "D", "type": str(bug.id)}, format="json").status_code == 400
+            assert not DraftIssue.objects.filter(name="D").exists()
+            res = browser.post(url, {"name": "D", "project_id": str(project.id), "type": str(bug.id)}, format="json")
+            assert res.status_code == 201, res.data
+            draft = DraftIssue.objects.get(name="D")
+            assert draft.type_id == bug.id
+            res = browser.patch(app_url(f"draft-issues/{draft.id}/"), {"type": str(foreign.id)}, format="json")
+            assert res.status_code == 400, res.data
+        draft.refresh_from_db()
+        assert draft.type_id == bug.id
 
     def test_list_carries_the_type(self, create_user, app_project_url, bug, issue):
         issue.type = bug
