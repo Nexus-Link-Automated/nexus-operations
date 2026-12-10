@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { Badge } from "@makeplane/propel/components/badge";
+import { EUserPermissions } from "@plane/constants";
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
@@ -21,11 +22,12 @@ import { useCodingJob } from "@/hooks/store/use-coding-job";
 import { useMember } from "@/hooks/store/use-member";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProjectState } from "@/hooks/store/use-project-state";
-import { useUser } from "@/hooks/store/user";
+import { useUser, useUserPermissions } from "@/hooks/store/user";
 // local imports
 import { codingErrorMessage, isWorkItemEligibleForCoding } from "./helpers";
 import { CodingJobProgress } from "./job-progress";
 import { CodingJobQuestions } from "./job-questions";
+import { CodingJobUsage } from "../usage/job-usage";
 import { useCodingAccess } from "./use-coding-access";
 
 type Props = {
@@ -85,6 +87,9 @@ export const CodingJobsPanel = observer(function CodingJobsPanel({ workspaceSlug
   } = useIssueDetail();
   const { getStateById } = useProjectState();
   const { canWrite, isAdmin } = useCodingAccess(workspaceSlug, projectId);
+  const { getWorkspaceRoleByWorkspaceSlug } = useUserPermissions();
+  // A job's usage is its starter's and the workspace admins' to see (the API refuses anyone else).
+  const isWorkspaceAdmin = Number(getWorkspaceRoleByWorkspaceSlug(workspaceSlug) ?? 0) === EUserPermissions.ADMIN;
   // derived values
   const jobs = getJobs(issueId);
   const settings = getSettings(projectId);
@@ -239,6 +244,15 @@ export const CodingJobsPanel = observer(function CodingJobsPanel({ workspaceSlug
                       time: renderFormattedDate(new Date(job.finished_at), DATE_FORMAT) ?? "",
                     })}
                   </span>
+                )}
+                {job.finished_at && (isWorkspaceAdmin || (!!currentUser && job.requested_by === currentUser.id)) && (
+                  <CodingJobUsage
+                    workspaceSlug={workspaceSlug}
+                    projectId={projectId}
+                    issueId={issueId}
+                    jobId={job.id}
+                    finishedAt={job.finished_at}
+                  />
                 )}
                 {job.error_reason && (
                   <p className="text-caption-sm-regular break-words text-secondary">

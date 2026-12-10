@@ -98,6 +98,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             ":workspaceSlug/profile/:userId/activity",
             "./(all)/[workspaceSlug]/(projects)/profile/[userId]/activity/page.tsx"
           ),
+          route(
+            ":workspaceSlug/profile/:userId/usage",
+            "./(all)/[workspaceSlug]/(projects)/profile/[userId]/usage/page.tsx"
+          ),
         ]),
 
         // Messages (Nexus Messages team chat)
@@ -307,6 +311,10 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(
             ":workspaceSlug/settings/bot-members",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/bot-members/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/usage",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/usage/page.tsx"
           ),
         ]),
 

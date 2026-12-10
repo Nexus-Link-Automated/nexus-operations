@@ -32,6 +32,8 @@ import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
 import { CodingMachineStore } from "./coding-machine.store";
+import type { IUsageStore } from "./usage.store";
+import { UsageStore } from "./usage.store";
 import type { ICycleStore } from "./cycle.store";
 import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
@@ -118,6 +120,7 @@ export class CoreRootStore {
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
   botMember: IBotMemberStore;
+  usage: IUsageStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -155,6 +158,7 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.usage = new UsageStore();
   }
 
   resetOnSignOut() {
@@ -198,6 +202,7 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.usage = new UsageStore();
   }
 }
 

@@ -56,6 +56,8 @@ export const isWorkItemEligibleForCoding = (
 export const codingErrorMessage = (t: (key: string) => string, error: unknown): string => {
   if (error instanceof CodingJobServiceError) {
     if (error.code && REFUSAL_CODES.has(error.code)) return t(`coding_jobs.errors.${error.code}`);
+    // Like JOB_LIMIT: the API's own message says which cap, how much is used and when it resets.
+    if (error.code === "USAGE_CAP_REACHED" && error.message) return error.message;
     if (error.status === 403) return t("coding_jobs.errors.forbidden");
     if (error.message && error.status) return error.message;
     return t("coding_jobs.errors.generic");
