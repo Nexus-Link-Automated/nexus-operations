@@ -21,7 +21,9 @@ from plane_mcp.toolkit.spec import action_names
 # coding_machine owner/audit (~1.3k).
 # Raised from 73_500 for the Customers screens: customer_request convert, customer_property delete_option and the
 # customer list's workitem_id / property_filter (~0.45k, kept terse).
-LISTING_BUDGET_CHARS = 74_000
+# Raised from 74_000 for the customer portal: six portal/contact actions on the existing customer tool instead of a
+# new tool (~1.07k, the tool count stays put).
+LISTING_BUDGET_CHARS = 75_100
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape

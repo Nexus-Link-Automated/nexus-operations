@@ -91,10 +91,11 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 
 | Tool | Actions |
 |---|---|
-| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `settings_get` · `settings_update` |
-| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` |
+| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `settings_get` · `settings_update` · `answer` · `repository` |
+| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` · `audit` |
+| `bot_member` | `list` · `get` · `create` · `update` · `new_token` · `remove` |
 | `collection` | `list` · `retrieve` · `create` · `update` · `delete` · `list_pages` · `search_pages` · `add_pages` · `remove_page` · `list_members` · `add_member` · `update_member` · `remove_member` |
-| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
+| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `get_portal` · `set_portal` · `add_contact` · `update_contact` · `remove_contact` · `invite_contact` |
 | `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `delete_option` · `get_values` · `set_values` |
 | `customer_request` | `list` · `retrieve` · `create` · `update` · `delete` · `convert` |
 | `cycle` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `transfer_workitems` · `complete` · `archive` · `unarchive` |
