@@ -32,6 +32,8 @@ import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
 import { CodingMachineStore } from "./coding-machine.store";
+import type { IWorkspaceSearchStore } from "./workspace-search.store";
+import { WorkspaceSearchStore } from "./workspace-search.store";
 import type { ICycleStore } from "./cycle.store";
 import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
@@ -117,6 +119,7 @@ export class CoreRootStore {
   chat: IChatStore;
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
+  workspaceSearch: IWorkspaceSearchStore;
   botMember: IBotMemberStore;
 
   constructor() {
@@ -154,6 +157,7 @@ export class CoreRootStore {
     this.chat = new ChatStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
+    this.workspaceSearch = new WorkspaceSearchStore();
     this.botMember = new BotMemberStore();
   }
 
@@ -197,6 +201,7 @@ export class CoreRootStore {
     this.chat = new ChatStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
+    this.workspaceSearch = new WorkspaceSearchStore();
     this.botMember = new BotMemberStore();
   }
 }
