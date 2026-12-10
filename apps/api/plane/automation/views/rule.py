@@ -76,6 +76,11 @@ class AutomationEndpointMixin:
             queryset = queryset.filter(Q(project__isnull=True) | Q(project_id__in=projects))
         return queryset
 
+    def run_context(self) -> dict:
+        """Runs show customer data (a customer request's name, in runs from before events carried ids only) to
+        workspace admins only, whatever the rule's scope."""
+        return {"show_customer_data": self.access.is_workspace_admin}
+
 
 class _ManualThrottle(SimpleRateThrottle):
     """Runs by hand and dry runs: `AUTOMATION_MANUAL_RUNS_PER_HOUR` (120) per person."""
@@ -204,7 +209,7 @@ class AutomationRuleRunMixin(_Throttled, AutomationEndpointMixin):
         if issue is None and _needs_item(rule):
             return self.invalid({"work_item_id": ["This rule acts on a work item: choose one."]})
         run = engine.start_manual(rule, request.user, issue)
-        return Response(RunSerializer(run).data, status=status.HTTP_202_ACCEPTED)
+        return Response(RunSerializer(run, context=self.run_context()).data, status=status.HTTP_202_ACCEPTED)
 
 
 def _needs_item(rule) -> bool:
@@ -236,7 +241,7 @@ class AutomationRunListMixin(AutomationEndpointMixin):
             request=request,
             queryset=queryset,
             order_by="-created_at",
-            on_results=lambda runs: RunSerializer(runs, many=True).data,
+            on_results=lambda runs: RunSerializer(runs, many=True, context=self.run_context()).data,
             default_per_page=50,
             max_per_page=100,
         )
@@ -248,7 +253,7 @@ class AutomationRunDetailMixin(AutomationEndpointMixin):
         run = self.runs_of(rule).filter(pk=run_id).first()
         if run is None:
             raise NotFound("Run not found.")
-        return Response(RunDetailSerializer(run).data)
+        return Response(RunDetailSerializer(run, context=self.run_context()).data)
 
 
 class AutomationTypesMixin(AutomationEndpointMixin):

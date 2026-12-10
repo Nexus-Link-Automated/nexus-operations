@@ -15,11 +15,16 @@ An event is plain JSON:
 
     {"id": "activity:<uuid>", "kind": "work_item.updated", "workspace_id", "project_id", "issue_id", "actor_id",
      "changes": [{"field", "old", "new", "old_id", "new_id"}], "comment": {"id", "text"},
-     "customer_request": {"id", "name", "customer_id"}, "automation": {"depth", "rule_id", "run_id"} | null, "at"}
+     "customer_request": {"id", "customer_id"}, "automation": {"depth", "rule_id", "run_id"} | null, "at"}
 
 `id` is stable for the change it describes (the first activity's id, the comment's id, the work item's id when
 created), so a run is recorded once per rule however often the event is delivered. `automation` is set when a rule's
 action made the change: the engine uses it for loop protection.
+
+Customer data (a customer's or a request's name and description) is for workspace admins only. The event is stored
+in each run, and the run log of a workspace rule is read by every workspace member, so a customer request's event
+carries ids only. `customer_names` looks the names up when an action or a condition needs them, for workspace rules
+only (only workspace admins make those). Project rules, which project admins make, never get them.
 """
 
 import json
@@ -40,6 +45,10 @@ SCHEDULE = "schedule"
 MANUAL = "manual"
 
 EVENT_KINDS = (WORK_ITEM_CREATED, WORK_ITEM_UPDATED, COMMENT_CREATED, CUSTOMER_REQUEST_CREATED)
+
+# Event parts that describe a customer, and the keys of theirs anyone who sees the run may read.
+CUSTOMER_PARTS = ("customer_request", "customer")
+_CUSTOMER_IDS = {"id", "customer_id"}
 
 # Activity fields that are not changes a rule can react to.
 _IGNORED_FIELDS = {"comment", "issue", "link", "attachment", "reaction", "vote", "archived_at", None}
@@ -192,9 +201,9 @@ def queue_customer_request_event(customer_request) -> None:
                 "issue_id": None,
                 "actor_id": _str(getattr(user, "pk", None)) if user and user.is_authenticated else None,
                 "changes": [],
+                # Ids only: see the module's docstring.
                 "customer_request": {
                     "id": str(customer_request.pk),
-                    "name": customer_request.name,
                     "customer_id": str(customer_request.customer_id),
                 },
                 "automation": None,
@@ -203,3 +212,39 @@ def queue_customer_request_event(customer_request) -> None:
         )
     except Exception as error:
         log_exception(error)
+
+
+# --------------------------------------------------------------------------- customer data
+
+
+def has_customer_data(event) -> bool:
+    return isinstance(event, dict) and any(isinstance(event.get(part), dict) for part in CUSTOMER_PARTS)
+
+
+def without_customer_data(event) -> dict:
+    """The event as a reader who is not a workspace admin sees it: customer parts cut down to their ids. Events are
+    stored with ids only; this also covers runs recorded before that and any part added later."""
+    shown = dict(event or {})
+    for part in CUSTOMER_PARTS:
+        if isinstance(shown.get(part), dict):
+            shown[part] = {key: value for key, value in shown[part].items() if key in _CUSTOMER_IDS}
+    return shown
+
+
+def customer_names(rule, event) -> tuple[str, str]:
+    """The customer request's and its customer's names for `rule`, or empty strings.
+
+    Only a workspace rule (made and changed by workspace admins, who may see customers) gets them. A project rule is
+    made by project admins, who may not, so its templates render the names as nothing and its conditions cannot
+    name them (`services.check_definition`)."""
+    from plane.nexus.models import CustomerRequest
+
+    request_id = ((event or {}).get("customer_request") or {}).get("id")
+    if rule is None or rule.project_id is not None or not request_id:
+        return "", ""
+    row = (
+        CustomerRequest.all_objects.filter(pk=request_id, workspace_id=rule.workspace_id)
+        .values_list("name", "customer__name")
+        .first()
+    )
+    return (row[0] or "", row[1] or "") if row else ("", "")
