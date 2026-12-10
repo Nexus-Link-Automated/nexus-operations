@@ -586,6 +586,11 @@
         "succeeded": "Risposto",
         "failed": "Non riuscito",
         "timed_out": "Tempo scaduto"
+      },
+      "visibility": {
+        "channel": "L'agente legge con i permessi del proprietario della regola. In una regola di progetto, i membri del canale che non sono membri del progetto vedono solo che un'automazione ha pubblicato; in una regola dello spazio di lavoro, tutto il canale legge la risposta.",
+        "owner_dm": "Solo il proprietario della regola legge la risposta, in un messaggio diretto dal bot Automazione.",
+        "work_item_comment": "Chiunque possa vedere l'elemento di lavoro legge la risposta, ospiti inclusi. L'agente legge con i permessi del proprietario della regola, quindi la risposta può citare altri elementi di lavoro."
       }
     }
   }

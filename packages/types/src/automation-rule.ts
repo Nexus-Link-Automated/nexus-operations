@@ -214,6 +214,8 @@ export type TAutomationActionTypeInfo = {
   sensitive: boolean;
   /** Acts with the rule owner's rights (a coding job runs on the owner's machines). Not served by every API version. */
   acts_as_owner?: boolean;
+  /** An agent session may not add or change it, nor change when or whether its rule runs (a webhook, an agent task). */
+  agent_session_locked?: boolean;
 };
 
 export type TAutomationFieldType = "id" | "enum" | "priority" | "text" | "ids" | "date" | "bool";

@@ -586,6 +586,11 @@
         "succeeded": "Odpowiedział",
         "failed": "Niepowodzenie",
         "timed_out": "Przekroczono czas"
+      },
+      "visibility": {
+        "channel": "Agent czyta z uprawnieniami właściciela reguły. W regule projektu członkowie kanału, którzy nie należą do projektu, widzą tylko, że automatyzacja coś opublikowała; w regule obszaru roboczego wszyscy w kanale czytają odpowiedź.",
+        "owner_dm": "Odpowiedź czyta tylko właściciel reguły, w wiadomości bezpośredniej od bota Automatyzacji.",
+        "work_item_comment": "Odpowiedź czyta każdy, kto widzi element pracy, także goście. Agent czyta z uprawnieniami właściciela reguły, więc odpowiedź może wspominać inne elementy pracy."
       }
     }
   }

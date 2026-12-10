@@ -586,6 +586,11 @@
         "succeeded": "Đã trả lời",
         "failed": "Thất bại",
         "timed_out": "Hết thời gian"
+      },
+      "visibility": {
+        "channel": "Tác tử đọc bằng quyền của chủ sở hữu quy tắc. Với quy tắc dự án, thành viên kênh không thuộc dự án chỉ thấy rằng một tự động hóa đã đăng; với quy tắc không gian làm việc, mọi người trong kênh đều đọc câu trả lời.",
+        "owner_dm": "Chỉ chủ sở hữu quy tắc đọc câu trả lời, trong tin nhắn trực tiếp từ bot Tự động hóa.",
+        "work_item_comment": "Mọi người có thể xem mục công việc đều đọc câu trả lời, kể cả khách. Tác tử đọc bằng quyền của chủ sở hữu quy tắc, nên câu trả lời có thể nhắc đến các mục công việc khác."
       }
     }
   }

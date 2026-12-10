@@ -586,6 +586,11 @@
         "succeeded": "Beantwortet",
         "failed": "Fehlgeschlagen",
         "timed_out": "Zeit abgelaufen"
+      },
+      "visibility": {
+        "channel": "Der Agent liest mit den Rechten des Regelinhabers. Bei einer Projektregel sehen Kanalmitglieder, die nicht Mitglied des Projekts sind, nur, dass eine Automatisierung etwas gepostet hat; bei einer Arbeitsbereichsregel lesen alle im Kanal die Antwort.",
+        "owner_dm": "Nur der Inhaber der Regel liest die Antwort, in einer Direktnachricht vom Automatisierungs-Bot.",
+        "work_item_comment": "Alle, die das Arbeitselement sehen können, lesen die Antwort, auch Gäste. Der Agent liest mit den Rechten des Regelinhabers, daher kann seine Antwort andere Arbeitselemente erwähnen."
       }
     }
   }

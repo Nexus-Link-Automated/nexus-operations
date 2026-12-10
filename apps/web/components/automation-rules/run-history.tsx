@@ -63,7 +63,7 @@ export function AgentTaskOutcome({ detail }: { detail: TAutomationAgentTaskDetai
       {detail.refused_tool_calls > 0 && (
         <span>{t("automation_rules.history.refused", { count: detail.refused_tool_calls })}</span>
       )}
-      {url && url.startsWith("/") && (
+      {url && url.startsWith("/") && !url.startsWith("//") && (
         <Link href={url} className="text-accent-primary underline">
           {t("automation_rules.history.open_answer")}
         </Link>

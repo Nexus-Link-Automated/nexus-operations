@@ -586,6 +586,11 @@
         "succeeded": "A răspuns",
         "failed": "Eșuat",
         "timed_out": "Timp expirat"
+      },
+      "visibility": {
+        "channel": "Agentul citește cu drepturile proprietarului regulii. Într-o regulă de proiect, membrii canalului care nu sunt membri ai proiectului văd doar că o automatizare a postat; într-o regulă de spațiu de lucru, toți cei din canal citesc răspunsul.",
+        "owner_dm": "Doar proprietarul regulii citește răspunsul, într-un mesaj direct de la botul Automatizare.",
+        "work_item_comment": "Oricine poate vedea elementul de lucru citește răspunsul, inclusiv invitații. Agentul citește cu drepturile proprietarului regulii, deci răspunsul poate menționa alte elemente de lucru."
       }
     }
   }

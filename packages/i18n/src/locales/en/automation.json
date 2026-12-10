@@ -586,6 +586,11 @@
         "succeeded": "Answered",
         "failed": "Failed",
         "timed_out": "Timed out"
+      },
+      "visibility": {
+        "channel": "The agent reads with the rule owner's rights. In a project rule, channel members who aren't members of the project see only that an automation posted; in a workspace rule, everyone in the channel reads the answer.",
+        "owner_dm": "Only the rule's owner reads the answer, in a DM from the Automation bot.",
+        "work_item_comment": "Everyone who can see the work item reads the answer, guests included. The agent reads with the rule owner's rights, so its answer may mention other work items."
       }
     }
   }

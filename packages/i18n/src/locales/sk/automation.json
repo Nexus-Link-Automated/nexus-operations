@@ -586,6 +586,11 @@
         "succeeded": "Odpovedal",
         "failed": "Zlyhalo",
         "timed_out": "Vypršal čas"
+      },
+      "visibility": {
+        "channel": "Agent číta s oprávneniami vlastníka pravidla. Pri pravidle projektu vidia členovia kanála, ktorí nie sú členmi projektu, len to, že automatizácia niečo zverejnila; pri pravidle pracovného priestoru čítajú odpoveď všetci v kanáli.",
+        "owner_dm": "Odpoveď číta len vlastník pravidla, v priamej správe od bota Automatizácie.",
+        "work_item_comment": "Odpoveď číta každý, kto vidí pracovnú položku, vrátane hostí. Agent číta s oprávneniami vlastníka pravidla, takže jeho odpoveď môže spomínať ďalšie pracovné položky."
       }
     }
   }

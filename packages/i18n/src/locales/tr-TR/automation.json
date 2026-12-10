@@ -586,6 +586,11 @@
         "succeeded": "Yanıtladı",
         "failed": "Başarısız",
         "timed_out": "Süre doldu"
+      },
+      "visibility": {
+        "channel": "Ajan, kural sahibinin yetkileriyle okur. Bir proje kuralında, projenin üyesi olmayan kanal üyeleri yalnızca bir otomasyonun gönderi yaptığını görür; bir çalışma alanı kuralında kanaldaki herkes yanıtı okur.",
+        "owner_dm": "Yanıtı yalnızca kuralın sahibi, Otomasyon botundan gelen bir doğrudan mesajda okur.",
+        "work_item_comment": "İş öğesini görebilen herkes, misafirler dahil, yanıtı okur. Ajan kural sahibinin yetkileriyle okur, bu yüzden yanıtı başka iş öğelerinden bahsedebilir."
       }
     }
   }

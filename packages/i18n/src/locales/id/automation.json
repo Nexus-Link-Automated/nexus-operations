@@ -586,6 +586,11 @@
         "succeeded": "Dijawab",
         "failed": "Gagal",
         "timed_out": "Waktu habis"
+      },
+      "visibility": {
+        "channel": "Agen membaca dengan hak pemilik aturan. Pada aturan proyek, anggota kanal yang bukan anggota proyek hanya melihat bahwa sebuah otomasi memposting; pada aturan ruang kerja, semua orang di kanal membaca jawabannya.",
+        "owner_dm": "Hanya pemilik aturan yang membaca jawabannya, dalam pesan langsung dari bot Otomasi.",
+        "work_item_comment": "Semua orang yang dapat melihat item kerja membaca jawabannya, termasuk tamu. Agen membaca dengan hak pemilik aturan, jadi jawabannya dapat menyebut item kerja lain."
       }
     }
   }

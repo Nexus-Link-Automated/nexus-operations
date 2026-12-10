@@ -586,6 +586,11 @@
         "succeeded": "Respondido",
         "failed": "Fallido",
         "timed_out": "Tiempo agotado"
+      },
+      "visibility": {
+        "channel": "El agente lee con los permisos del propietario de la regla. En una regla de proyecto, los miembros del canal que no son miembros del proyecto solo ven que una automatización publicó; en una regla del espacio de trabajo, todo el canal lee la respuesta.",
+        "owner_dm": "Solo el propietario de la regla lee la respuesta, en un mensaje directo del bot de Automatización.",
+        "work_item_comment": "Todos los que pueden ver el elemento de trabajo leen la respuesta, incluidos los invitados. El agente lee con los permisos del propietario de la regla, así que su respuesta puede mencionar otros elementos de trabajo."
       }
     }
   }

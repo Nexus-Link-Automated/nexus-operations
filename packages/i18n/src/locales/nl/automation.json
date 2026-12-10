@@ -586,6 +586,11 @@
         "succeeded": "Beantwoord",
         "failed": "Mislukt",
         "timed_out": "Tijd verstreken"
+      },
+      "visibility": {
+        "channel": "De agent leest met de rechten van de eigenaar van de regel. Bij een projectregel zien kanaalleden die geen lid van het project zijn alleen dat een automatisering iets plaatste; bij een werkruimteregel leest iedereen in het kanaal het antwoord.",
+        "owner_dm": "Alleen de eigenaar van de regel leest het antwoord, in een direct bericht van de Automatisering-bot.",
+        "work_item_comment": "Iedereen die het werkitem kan zien leest het antwoord, gasten inbegrepen. De agent leest met de rechten van de eigenaar van de regel, dus het antwoord kan andere werkitems noemen."
       }
     }
   }

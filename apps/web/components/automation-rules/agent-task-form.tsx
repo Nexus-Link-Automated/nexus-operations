@@ -150,6 +150,9 @@ export function AutomationAgentTaskForm({
           }}
           disabled={disabled}
         />
+        <p data-testid="agent-task-visibility" className="text-body-xs-regular text-warning-primary">
+          {t(`automation_rules.agent_task.visibility.${output}`)}
+        </p>
         {output === "work_item_comment" && !hasWorkItem && (
           <p className="text-body-xs-regular text-danger-primary">{t("automation_rules.agent_task.no_work_item")}</p>
         )}

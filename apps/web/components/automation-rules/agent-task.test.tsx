@@ -5,7 +5,7 @@
  */
 
 import type { ReactNode } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { TAutomationActionResult } from "@plane/types";
 import type { TRuleForm } from "./helpers";
@@ -181,6 +181,18 @@ describe("AutomationAgentTaskForm", () => {
     expect(screen.getByText("automation_rules.agent_task.no_work_item")).toBeTruthy();
   });
 
+  it("says who reads the answer, for each target", () => {
+    setup({ output: "channel" });
+    expect(screen.getByTestId("agent-task-visibility").textContent).toBe(
+      "automation_rules.agent_task.visibility.channel"
+    );
+    cleanup();
+    setup({ output: "work_item_comment" });
+    expect(screen.getByTestId("agent-task-visibility").textContent).toBe(
+      "automation_rules.agent_task.visibility.work_item_comment"
+    );
+  });
+
   it("shows the API's errors at their fields", () => {
     setup({ output: "channel" }, { errors: { channel_id: "Choose the channel to post in.", "": "Not allowed." } });
     expect(screen.getByText("Choose the channel to post in.")).toBeTruthy();
@@ -206,6 +218,9 @@ describe("the agent task in the run log", () => {
     expect(screen.getByText("automation_rules.agent_task.status.running")).toBeTruthy();
     expect(screen.queryByRole("link")).toBeNull();
     rerender(<AgentTaskOutcome detail={{ ...DETAIL, output_ref: { url: "https://evil.example/x" } }} />);
+    expect(screen.queryByRole("link")).toBeNull();
+    // Protocol-relative: another host.
+    rerender(<AgentTaskOutcome detail={{ ...DETAIL, output_ref: { url: "//evil.example/x" } }} />);
     expect(screen.queryByRole("link")).toBeNull();
   });
 

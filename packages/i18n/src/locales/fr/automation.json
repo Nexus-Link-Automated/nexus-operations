@@ -586,6 +586,11 @@
         "succeeded": "Répondu",
         "failed": "Échec",
         "timed_out": "Délai dépassé"
+      },
+      "visibility": {
+        "channel": "L'agent lit avec les droits du propriétaire de la règle. Pour une règle de projet, les membres du canal qui ne sont pas membres du projet voient seulement qu'une automatisation a publié ; pour une règle d'espace de travail, tout le canal lit la réponse.",
+        "owner_dm": "Seul le propriétaire de la règle lit la réponse, dans un message direct du bot Automatisation.",
+        "work_item_comment": "Toute personne pouvant voir l'élément de travail lit la réponse, invités compris. L'agent lit avec les droits du propriétaire de la règle : sa réponse peut mentionner d'autres éléments de travail."
       }
     }
   }
