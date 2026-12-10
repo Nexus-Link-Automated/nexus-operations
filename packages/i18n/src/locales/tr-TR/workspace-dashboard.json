@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "Pano",
+    "description": "Kendi panonuz. Yalnızca üyesi olduğunuz projeleri sayar.",
+    "add_widget": "Widget ekle",
+    "reset_layout": "Düzeni sıfırla",
+    "reset_confirm": "Varsayılan panoya dönülsün mü? Widget'larınız ve ayarları değiştirilecek.",
+    "no_widgets": "Henüz widget yok. Başlamak için bir tane ekleyin.",
+    "widgets": {
+      "throughput": {
+        "title": "İş hacmi",
+        "description": "Haftada tamamlanan iş öğeleri."
+      },
+      "cycle_time": {
+        "title": "Çevrim süresi",
+        "description": "Başlangıçtan tamamlanmaya kadar geçen gün: medyan ve 85. yüzdelik."
+      },
+      "work_aging": {
+        "title": "İş yaşı",
+        "description": "Oluşturulmasından bu yana geçen süreye göre açık iş öğeleri."
+      },
+      "time_logged": {
+        "title": "Kaydedilen süre",
+        "description": "Haftalık kaydedilen süre. Kendi sürenizi ve yönettiğiniz projelerdeki herkesin süresini görürsünüz."
+      },
+      "customer_health": {
+        "title": "Müşteri durumu",
+        "description": "En çok açık talebi olan müşteriler, en eski açık talep ve bağlı iş öğeleri."
+      },
+      "coding_activity": {
+        "title": "Kodlama etkinliği",
+        "description": "Haftalık kodlama işleri, başarı oranı ve ajana göre çalışma süresi."
+      }
+    },
+    "actions": {
+      "refresh": "Yenile",
+      "move_up": "Yukarı taşı",
+      "move_down": "Aşağı taşı",
+      "remove": "Widget'ı kaldır",
+      "size": "Boyut",
+      "show_table": "Tablo olarak göster",
+      "show_chart": "Grafik olarak göster",
+      "retry": "Tekrar dene",
+      "settings": "Widget ayarları"
+    },
+    "sizes": {
+      "S": "Küçük",
+      "M": "Orta",
+      "L": "Büyük"
+    },
+    "params": {
+      "range": "Aralık",
+      "project": "Proje",
+      "all_projects": "Tüm projelerim",
+      "group_by": "Grupla",
+      "limit": "Göster",
+      "ranges": {
+        "4w": "Son 4 hafta",
+        "12w": "Son 12 hafta",
+        "26w": "Son 26 hafta",
+        "52w": "Son 52 hafta"
+      },
+      "group_by_options": {
+        "project": "Proje",
+        "priority": "Öncelik",
+        "state_group": "Durum grubu",
+        "member": "Üye",
+        "status": "Durum",
+        "agent": "Ajan",
+        "action": "Eylem",
+        "outcome": "Sonuç"
+      },
+      "limit_value": "İlk {count}"
+    },
+    "states": {
+      "loading": "Yükleniyor…",
+      "empty": "Bu aralık için gösterilecek bir şey yok.",
+      "error": "Bu widget yüklenemedi.",
+      "save_failed": "Panonuz kaydedilemedi.",
+      "load_failed": "Pano yüklenemedi."
+    },
+    "summary": {
+      "total": "Tamamlanan",
+      "weekly_average": "Haftalık",
+      "median": "Medyan",
+      "p85": "85. yüzdelik",
+      "lead_median": "Medyan teslim süresi",
+      "without_start": "Hiç başlamayan",
+      "open": "Açık",
+      "median_age": "Medyan yaş",
+      "oldest_age": "En eski",
+      "total_time": "Toplam",
+      "includes_others": "Yönettiğiniz projelerde diğer kişilerin süresini de içerir.",
+      "own_only": "Yalnızca kendi süreniz.",
+      "customers": "Müşteriler",
+      "with_open_requests": "Açık talebi olan",
+      "open_requests": "Açık talepler",
+      "jobs": "İşler",
+      "success_rate": "Başarı oranı",
+      "median_run": "Medyan çalışma süresi",
+      "day_field_note": "Her kaydın yazıldığı güne göre sayılır."
+    },
+    "table": {
+      "category": "Kategori",
+      "week": "Hafta",
+      "age": "Yaş",
+      "group": "Grup",
+      "customer": "Müşteri",
+      "open_requests": "Açık talepler",
+      "oldest_open": "En eski açık talep",
+      "items_open": "Bağlı açık",
+      "items_done": "Bağlı tamamlanan",
+      "agent": "Ajan",
+      "jobs": "İşler",
+      "ended": "Sona eren",
+      "succeeded": "Başarılı",
+      "success_rate": "Başarı oranı",
+      "median_run": "Medyan çalışma süresi",
+      "completed": "Tamamlanan",
+      "median": "Medyan",
+      "p85": "85. yüzdelik",
+      "caption": "{title}, tablo olarak"
+    },
+    "units": {
+      "items": "İş öğeleri",
+      "days": "Gün",
+      "hours": "Saat",
+      "jobs": "İşler"
+    },
+    "age_buckets": {
+      "0-7d": "7 günden az",
+      "7-30d": "7–30 gün",
+      "30-90d": "30–90 gün",
+      "90d+": "90 gün veya daha fazla"
+    },
+    "days_value": "{count} g",
+    "other": "Diğer",
+    "unknown_member": "Kaldırılan üye",
+    "none": "Yok",
+    "chart_label": "{title} grafiği. Aynı veriler aşağıdaki tabloda yer alıyor.",
+    "updated": "{time} güncellendi"
+  }
+}

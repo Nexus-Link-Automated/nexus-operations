@@ -35,6 +35,7 @@ export const NAMESPACES = [
   "work-item-type",
   "workflow",
   "workspace",
+  "workspace-dashboard",
   "workspace-settings",
 ] as const;
 

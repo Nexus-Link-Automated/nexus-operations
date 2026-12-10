@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "Bảng điều khiển",
+    "description": "Bảng điều khiển của riêng bạn. Chỉ tính các dự án mà bạn là thành viên.",
+    "add_widget": "Thêm widget",
+    "reset_layout": "Đặt lại bố cục",
+    "reset_confirm": "Quay lại bảng điều khiển mặc định? Các widget của bạn và cài đặt của chúng sẽ bị thay thế.",
+    "no_widgets": "Chưa có widget nào. Hãy thêm một widget để bắt đầu.",
+    "widgets": {
+      "throughput": {
+        "title": "Thông lượng",
+        "description": "Số mục công việc hoàn thành mỗi tuần."
+      },
+      "cycle_time": {
+        "title": "Thời gian chu kỳ",
+        "description": "Số ngày từ lúc bắt đầu đến khi hoàn thành: trung vị và phân vị thứ 85."
+      },
+      "work_aging": {
+        "title": "Tuổi công việc",
+        "description": "Các mục công việc đang mở theo tuổi kể từ khi tạo."
+      },
+      "time_logged": {
+        "title": "Thời gian đã ghi",
+        "description": "Thời gian đã ghi mỗi tuần. Bạn thấy thời gian của chính mình và của mọi người trong các dự án bạn quản trị."
+      },
+      "customer_health": {
+        "title": "Tình trạng khách hàng",
+        "description": "Khách hàng có nhiều yêu cầu đang mở nhất, yêu cầu đang mở cũ nhất và các mục công việc được liên kết."
+      },
+      "coding_activity": {
+        "title": "Hoạt động lập trình",
+        "description": "Số tác vụ lập trình mỗi tuần, tỷ lệ thành công và thời gian chạy theo tác nhân."
+      }
+    },
+    "actions": {
+      "refresh": "Làm mới",
+      "move_up": "Di chuyển lên",
+      "move_down": "Di chuyển xuống",
+      "remove": "Xóa widget",
+      "size": "Kích thước",
+      "show_table": "Hiển thị dạng bảng",
+      "show_chart": "Hiển thị dạng biểu đồ",
+      "retry": "Thử lại",
+      "settings": "Cài đặt widget"
+    },
+    "sizes": {
+      "S": "Nhỏ",
+      "M": "Vừa",
+      "L": "Lớn"
+    },
+    "params": {
+      "range": "Khoảng thời gian",
+      "project": "Dự án",
+      "all_projects": "Tất cả dự án của tôi",
+      "group_by": "Nhóm theo",
+      "limit": "Hiển thị",
+      "ranges": {
+        "4w": "4 tuần qua",
+        "12w": "12 tuần qua",
+        "26w": "26 tuần qua",
+        "52w": "52 tuần qua"
+      },
+      "group_by_options": {
+        "project": "Dự án",
+        "priority": "Mức ưu tiên",
+        "state_group": "Nhóm trạng thái",
+        "member": "Thành viên",
+        "status": "Trạng thái",
+        "agent": "Tác nhân",
+        "action": "Hành động",
+        "outcome": "Kết quả"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Đang tải…",
+      "empty": "Không có gì để hiển thị cho khoảng thời gian này.",
+      "error": "Không thể tải widget này.",
+      "save_failed": "Không thể lưu bảng điều khiển của bạn.",
+      "load_failed": "Không thể tải bảng điều khiển."
+    },
+    "summary": {
+      "total": "Đã hoàn thành",
+      "weekly_average": "Mỗi tuần",
+      "median": "Trung vị",
+      "p85": "Phân vị thứ 85",
+      "lead_median": "Trung vị thời gian thực hiện (lead time)",
+      "without_start": "Chưa bao giờ bắt đầu",
+      "open": "Đang mở",
+      "median_age": "Trung vị tuổi",
+      "oldest_age": "Cũ nhất",
+      "total_time": "Tổng",
+      "includes_others": "Bao gồm thời gian của người khác trong các dự án bạn quản trị.",
+      "own_only": "Chỉ thời gian của riêng bạn.",
+      "customers": "Khách hàng",
+      "with_open_requests": "Có yêu cầu đang mở",
+      "open_requests": "Yêu cầu đang mở",
+      "jobs": "Tác vụ",
+      "success_rate": "Tỷ lệ thành công",
+      "median_run": "Trung vị thời gian chạy",
+      "day_field_note": "Được tính theo ngày mỗi bản ghi được viết."
+    },
+    "table": {
+      "category": "Danh mục",
+      "week": "Tuần",
+      "age": "Tuổi",
+      "group": "Nhóm",
+      "customer": "Khách hàng",
+      "open_requests": "Yêu cầu đang mở",
+      "oldest_open": "Yêu cầu đang mở cũ nhất",
+      "items_open": "Đã liên kết, đang mở",
+      "items_done": "Đã liên kết, đã xong",
+      "agent": "Tác nhân",
+      "jobs": "Tác vụ",
+      "ended": "Đã kết thúc",
+      "succeeded": "Thành công",
+      "success_rate": "Tỷ lệ thành công",
+      "median_run": "Trung vị thời gian chạy",
+      "completed": "Đã hoàn thành",
+      "median": "Trung vị",
+      "p85": "Phân vị thứ 85",
+      "caption": "{title}, dạng bảng"
+    },
+    "units": {
+      "items": "Mục công việc",
+      "days": "Ngày",
+      "hours": "Giờ",
+      "jobs": "Tác vụ"
+    },
+    "age_buckets": {
+      "0-7d": "Dưới 7 ngày",
+      "7-30d": "7–30 ngày",
+      "30-90d": "30–90 ngày",
+      "90d+": "90 ngày trở lên"
+    },
+    "days_value": "{count} ng",
+    "other": "Khác",
+    "unknown_member": "Thành viên đã bị xóa",
+    "none": "Không có",
+    "chart_label": "Biểu đồ {title}. Cùng dữ liệu có trong bảng bên dưới.",
+    "updated": "Cập nhật {time}"
+  }
+}

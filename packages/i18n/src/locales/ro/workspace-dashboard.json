@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "Panou",
+    "description": "Panoul tău personal. Numără doar proiectele în care ești membru.",
+    "add_widget": "Adaugă widget",
+    "reset_layout": "Resetează aspectul",
+    "reset_confirm": "Revii la panoul implicit? Widgeturile tale și setările lor vor fi înlocuite.",
+    "no_widgets": "Încă niciun widget. Adaugă unul pentru a începe.",
+    "widgets": {
+      "throughput": {
+        "title": "Debit",
+        "description": "Elemente de lucru finalizate pe săptămână."
+      },
+      "cycle_time": {
+        "title": "Timp de ciclu",
+        "description": "Zile de la început până la finalizare: mediană și percentila 85."
+      },
+      "work_aging": {
+        "title": "Vechimea lucrului",
+        "description": "Elemente de lucru deschise după vechimea de la creare."
+      },
+      "time_logged": {
+        "title": "Timp înregistrat",
+        "description": "Timp înregistrat pe săptămână. Vezi timpul tău și al tuturor în proiectele pe care le administrezi."
+      },
+      "customer_health": {
+        "title": "Starea clienților",
+        "description": "Clienți cu cele mai multe solicitări deschise, cea mai veche solicitare deschisă și elemente de lucru asociate."
+      },
+      "coding_activity": {
+        "title": "Activitate de codare",
+        "description": "Joburi de codare pe săptămână, rata de succes și timpul de rulare per agent."
+      }
+    },
+    "actions": {
+      "refresh": "Reîmprospătează",
+      "move_up": "Mută în sus",
+      "move_down": "Mută în jos",
+      "remove": "Elimină widgetul",
+      "size": "Dimensiune",
+      "show_table": "Afișează ca tabel",
+      "show_chart": "Afișează ca grafic",
+      "retry": "Încearcă din nou",
+      "settings": "Setările widgetului"
+    },
+    "sizes": {
+      "S": "Mic",
+      "M": "Mediu",
+      "L": "Mare"
+    },
+    "params": {
+      "range": "Interval",
+      "project": "Proiect",
+      "all_projects": "Toate proiectele mele",
+      "group_by": "Grupează după",
+      "limit": "Afișează",
+      "ranges": {
+        "4w": "Ultimele 4 săptămâni",
+        "12w": "Ultimele 12 săptămâni",
+        "26w": "Ultimele 26 de săptămâni",
+        "52w": "Ultimele 52 de săptămâni"
+      },
+      "group_by_options": {
+        "project": "Proiect",
+        "priority": "Prioritate",
+        "state_group": "Grup de stări",
+        "member": "Membru",
+        "status": "Stare",
+        "agent": "Agent",
+        "action": "Acțiune",
+        "outcome": "Rezultat"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Se încarcă…",
+      "empty": "Nimic de afișat pentru acest interval.",
+      "error": "Acest widget nu a putut fi încărcat.",
+      "save_failed": "Panoul tău nu a putut fi salvat.",
+      "load_failed": "Panoul nu a putut fi încărcat."
+    },
+    "summary": {
+      "total": "Finalizate",
+      "weekly_average": "Pe săptămână",
+      "median": "Mediană",
+      "p85": "Percentila 85",
+      "lead_median": "Timp de livrare median",
+      "without_start": "Niciodată începute",
+      "open": "Deschise",
+      "median_age": "Vechime mediană",
+      "oldest_age": "Cel mai vechi",
+      "total_time": "Total",
+      "includes_others": "Include timpul altor persoane în proiectele pe care le administrezi.",
+      "own_only": "Doar timpul tău.",
+      "customers": "Clienți",
+      "with_open_requests": "Cu solicitări deschise",
+      "open_requests": "Solicitări deschise",
+      "jobs": "Joburi",
+      "success_rate": "Rata de succes",
+      "median_run": "Timp de rulare median",
+      "day_field_note": "Numărat după ziua în care a fost scrisă fiecare înregistrare."
+    },
+    "table": {
+      "category": "Categorie",
+      "week": "Săptămână",
+      "age": "Vechime",
+      "group": "Grup",
+      "customer": "Client",
+      "open_requests": "Solicitări deschise",
+      "oldest_open": "Cea mai veche solicitare deschisă",
+      "items_open": "Asociate deschise",
+      "items_done": "Asociate finalizate",
+      "agent": "Agent",
+      "jobs": "Joburi",
+      "ended": "Încheiate",
+      "succeeded": "Reușite",
+      "success_rate": "Rata de succes",
+      "median_run": "Timp de rulare median",
+      "completed": "Finalizate",
+      "median": "Mediană",
+      "p85": "Percentila 85",
+      "caption": "{title}, ca tabel"
+    },
+    "units": {
+      "items": "Elemente de lucru",
+      "days": "Zile",
+      "hours": "Ore",
+      "jobs": "Joburi"
+    },
+    "age_buckets": {
+      "0-7d": "Sub 7 zile",
+      "7-30d": "7–30 de zile",
+      "30-90d": "30–90 de zile",
+      "90d+": "90 de zile sau mai mult"
+    },
+    "days_value": "{count} z",
+    "other": "Altele",
+    "unknown_member": "Membru eliminat",
+    "none": "Niciunul",
+    "chart_label": "Grafic {title}. Aceleași date se află în tabelul de mai jos.",
+    "updated": "Actualizat {time}"
+  }
+}

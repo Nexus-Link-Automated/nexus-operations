@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "仪表盘",
+    "description": "你自己的仪表盘。仅统计你所在的项目。",
+    "add_widget": "添加小组件",
+    "reset_layout": "重置布局",
+    "reset_confirm": "恢复为默认仪表盘？你的小组件及其设置将被替换。",
+    "no_widgets": "还没有小组件。添加一个开始使用吧。",
+    "widgets": {
+      "throughput": {
+        "title": "吞吐量",
+        "description": "每周完成的工作项。"
+      },
+      "cycle_time": {
+        "title": "周期时间",
+        "description": "从开始到完成的天数：中位数和第85百分位数。"
+      },
+      "work_aging": {
+        "title": "工作账龄",
+        "description": "按创建以来的时长统计的未完成工作项。"
+      },
+      "time_logged": {
+        "title": "已记录工时",
+        "description": "每周记录的工时。你可以看到自己的工时，以及你管理的项目中所有人的工时。"
+      },
+      "customer_health": {
+        "title": "客户健康度",
+        "description": "未处理请求最多的客户、最早的未处理请求以及关联的工作项。"
+      },
+      "coding_activity": {
+        "title": "编码活动",
+        "description": "每周编码任务数、成功率以及各代理的运行时间。"
+      }
+    },
+    "actions": {
+      "refresh": "刷新",
+      "move_up": "上移",
+      "move_down": "下移",
+      "remove": "移除小组件",
+      "size": "大小",
+      "show_table": "显示为表格",
+      "show_chart": "显示为图表",
+      "retry": "重试",
+      "settings": "小组件设置"
+    },
+    "sizes": {
+      "S": "小",
+      "M": "中",
+      "L": "大"
+    },
+    "params": {
+      "range": "范围",
+      "project": "项目",
+      "all_projects": "我的所有项目",
+      "group_by": "分组依据",
+      "limit": "显示",
+      "ranges": {
+        "4w": "最近4周",
+        "12w": "最近12周",
+        "26w": "最近26周",
+        "52w": "最近52周"
+      },
+      "group_by_options": {
+        "project": "项目",
+        "priority": "优先级",
+        "state_group": "状态组",
+        "member": "成员",
+        "status": "状态",
+        "agent": "代理",
+        "action": "操作",
+        "outcome": "结果"
+      },
+      "limit_value": "前 {count} 项"
+    },
+    "states": {
+      "loading": "加载中…",
+      "empty": "此范围内没有可显示的内容。",
+      "error": "无法加载此小组件。",
+      "save_failed": "无法保存你的仪表盘。",
+      "load_failed": "无法加载仪表盘。"
+    },
+    "summary": {
+      "total": "已完成",
+      "weekly_average": "每周",
+      "median": "中位数",
+      "p85": "第85百分位数",
+      "lead_median": "前置时间中位数",
+      "without_start": "从未开始",
+      "open": "未完成",
+      "median_age": "中位账龄",
+      "oldest_age": "最早",
+      "total_time": "总计",
+      "includes_others": "包含你管理的项目中其他人的工时。",
+      "own_only": "仅包含你自己的工时。",
+      "customers": "客户",
+      "with_open_requests": "有未处理请求",
+      "open_requests": "未处理请求",
+      "jobs": "任务",
+      "success_rate": "成功率",
+      "median_run": "运行时间中位数",
+      "day_field_note": "按每条记录的填写日期统计。"
+    },
+    "table": {
+      "category": "类别",
+      "week": "周",
+      "age": "账龄",
+      "group": "分组",
+      "customer": "客户",
+      "open_requests": "未处理请求",
+      "oldest_open": "最早的未处理请求",
+      "items_open": "已关联未完成",
+      "items_done": "已关联已完成",
+      "agent": "代理",
+      "jobs": "任务",
+      "ended": "已结束",
+      "succeeded": "成功",
+      "success_rate": "成功率",
+      "median_run": "运行时间中位数",
+      "completed": "已完成",
+      "median": "中位数",
+      "p85": "第85百分位数",
+      "caption": "{title}（表格）"
+    },
+    "units": {
+      "items": "工作项",
+      "days": "天",
+      "hours": "小时",
+      "jobs": "任务"
+    },
+    "age_buckets": {
+      "0-7d": "少于7天",
+      "7-30d": "7–30天",
+      "30-90d": "30–90天",
+      "90d+": "90天及以上"
+    },
+    "days_value": "{count} 天",
+    "other": "其他",
+    "unknown_member": "已移除的成员",
+    "none": "无",
+    "chart_label": "{title}图表。相同的数据见下方表格。",
+    "updated": "更新于 {time}"
+  }
+}

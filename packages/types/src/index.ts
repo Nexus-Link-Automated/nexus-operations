@@ -10,6 +10,7 @@ export * from "./chat";
 export * from "./bot-member";
 export * from "./coding-job";
 export * from "./coding-machine";
+export * from "./workspace-dashboard";
 export * from "./ai";
 export * from "./analytics";
 export * from "./api_token";

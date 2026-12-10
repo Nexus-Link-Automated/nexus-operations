@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "Dashboard",
+    "description": "Your own dashboard. It counts only the projects you are a member of.",
+    "add_widget": "Add widget",
+    "reset_layout": "Reset layout",
+    "reset_confirm": "Go back to the default dashboard? Your widgets and their settings will be replaced.",
+    "no_widgets": "No widgets yet. Add one to start.",
+    "widgets": {
+      "throughput": {
+        "title": "Throughput",
+        "description": "Work items completed per week."
+      },
+      "cycle_time": {
+        "title": "Cycle time",
+        "description": "Days from started to completed: median and 85th percentile."
+      },
+      "work_aging": {
+        "title": "Work aging",
+        "description": "Open work items by age since they were created."
+      },
+      "time_logged": {
+        "title": "Time logged",
+        "description": "Time logged per week. You see your own time, and everyone's in projects you administer."
+      },
+      "customer_health": {
+        "title": "Customer health",
+        "description": "Customers with the most open requests, the oldest open request, and linked work items."
+      },
+      "coding_activity": {
+        "title": "Coding activity",
+        "description": "Coding jobs per week, success rate and run time by agent."
+      }
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "remove": "Remove widget",
+      "size": "Size",
+      "show_table": "Show as table",
+      "show_chart": "Show as chart",
+      "retry": "Try again",
+      "settings": "Widget settings"
+    },
+    "sizes": {
+      "S": "Small",
+      "M": "Medium",
+      "L": "Large"
+    },
+    "params": {
+      "range": "Range",
+      "project": "Project",
+      "all_projects": "All my projects",
+      "group_by": "Group by",
+      "limit": "Show",
+      "ranges": {
+        "4w": "Last 4 weeks",
+        "12w": "Last 12 weeks",
+        "26w": "Last 26 weeks",
+        "52w": "Last 52 weeks"
+      },
+      "group_by_options": {
+        "project": "Project",
+        "priority": "Priority",
+        "state_group": "State group",
+        "member": "Member",
+        "status": "Status",
+        "agent": "Agent",
+        "action": "Action",
+        "outcome": "Outcome"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Loading…",
+      "empty": "Nothing to show for this range.",
+      "error": "Could not load this widget.",
+      "save_failed": "Your dashboard could not be saved.",
+      "load_failed": "The dashboard could not be loaded."
+    },
+    "summary": {
+      "total": "Completed",
+      "weekly_average": "Per week",
+      "median": "Median",
+      "p85": "85th percentile",
+      "lead_median": "Median lead time",
+      "without_start": "Never started",
+      "open": "Open",
+      "median_age": "Median age",
+      "oldest_age": "Oldest",
+      "total_time": "Total",
+      "includes_others": "Includes other people's time in projects you administer.",
+      "own_only": "Only your own time.",
+      "customers": "Customers",
+      "with_open_requests": "With open requests",
+      "open_requests": "Open requests",
+      "jobs": "Jobs",
+      "success_rate": "Success rate",
+      "median_run": "Median run time",
+      "day_field_note": "Counted by the day each log was written."
+    },
+    "table": {
+      "category": "Category",
+      "week": "Week",
+      "age": "Age",
+      "group": "Group",
+      "customer": "Customer",
+      "open_requests": "Open requests",
+      "oldest_open": "Oldest open request",
+      "items_open": "Linked open",
+      "items_done": "Linked done",
+      "agent": "Agent",
+      "jobs": "Jobs",
+      "ended": "Ended",
+      "succeeded": "Succeeded",
+      "success_rate": "Success rate",
+      "median_run": "Median run time",
+      "completed": "Completed",
+      "median": "Median",
+      "p85": "85th percentile",
+      "caption": "{title}, as a table"
+    },
+    "units": {
+      "items": "Work items",
+      "days": "Days",
+      "hours": "Hours",
+      "jobs": "Jobs"
+    },
+    "age_buckets": {
+      "0-7d": "Under 7 days",
+      "7-30d": "7–30 days",
+      "30-90d": "30–90 days",
+      "90d+": "90 days or more"
+    },
+    "days_value": "{count} d",
+    "other": "Other",
+    "unknown_member": "Removed member",
+    "none": "None",
+    "chart_label": "{title} chart. The same data is in the table below.",
+    "updated": "Updated {time}"
+  }
+}

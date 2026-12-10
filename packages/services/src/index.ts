@@ -16,6 +16,7 @@ export * from "./module";
 export * from "./user";
 export * from "./project";
 export * from "./workspace";
+export * from "./workspace-dashboard";
 export * from "./file";
 export * from "./label";
 export * from "./state";

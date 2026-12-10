@@ -1,0 +1,143 @@
+{
+  "workspace_dashboard": {
+    "title": "Dasbor",
+    "description": "Dasbor pribadi Anda. Hanya menghitung proyek yang Anda ikuti sebagai anggota.",
+    "add_widget": "Tambah widget",
+    "reset_layout": "Atur ulang tata letak",
+    "reset_confirm": "Kembali ke dasbor default? Widget Anda dan pengaturannya akan diganti.",
+    "no_widgets": "Belum ada widget. Tambahkan satu untuk memulai.",
+    "widgets": {
+      "throughput": {
+        "title": "Throughput",
+        "description": "Item kerja yang selesai per minggu."
+      },
+      "cycle_time": {
+        "title": "Waktu siklus",
+        "description": "Hari dari dimulai hingga selesai: median dan persentil ke-85."
+      },
+      "work_aging": {
+        "title": "Usia pekerjaan",
+        "description": "Item kerja terbuka menurut usia sejak dibuat."
+      },
+      "time_logged": {
+        "title": "Waktu tercatat",
+        "description": "Waktu tercatat per minggu. Anda melihat waktu Anda sendiri, dan waktu semua orang di proyek yang Anda kelola."
+      },
+      "customer_health": {
+        "title": "Kesehatan pelanggan",
+        "description": "Pelanggan dengan permintaan terbuka terbanyak, permintaan terbuka tertua, dan item kerja terkait."
+      },
+      "coding_activity": {
+        "title": "Aktivitas coding",
+        "description": "Pekerjaan coding per minggu, tingkat keberhasilan, dan waktu eksekusi per agen."
+      }
+    },
+    "actions": {
+      "refresh": "Segarkan",
+      "move_up": "Naikkan",
+      "move_down": "Turunkan",
+      "remove": "Hapus widget",
+      "size": "Ukuran",
+      "show_table": "Tampilkan sebagai tabel",
+      "show_chart": "Tampilkan sebagai grafik",
+      "retry": "Coba lagi",
+      "settings": "Pengaturan widget"
+    },
+    "sizes": {
+      "S": "Kecil",
+      "M": "Sedang",
+      "L": "Besar"
+    },
+    "params": {
+      "range": "Rentang",
+      "project": "Proyek",
+      "all_projects": "Semua proyek saya",
+      "group_by": "Kelompokkan menurut",
+      "limit": "Tampilkan",
+      "ranges": {
+        "4w": "4 minggu terakhir",
+        "12w": "12 minggu terakhir",
+        "26w": "26 minggu terakhir",
+        "52w": "52 minggu terakhir"
+      },
+      "group_by_options": {
+        "project": "Proyek",
+        "priority": "Prioritas",
+        "state_group": "Grup status",
+        "member": "Anggota",
+        "status": "Status",
+        "agent": "Agen",
+        "action": "Aksi",
+        "outcome": "Hasil"
+      },
+      "limit_value": "{count} teratas"
+    },
+    "states": {
+      "loading": "Memuat…",
+      "empty": "Tidak ada yang ditampilkan untuk rentang ini.",
+      "error": "Widget ini tidak dapat dimuat.",
+      "save_failed": "Dasbor Anda tidak dapat disimpan.",
+      "load_failed": "Dasbor tidak dapat dimuat."
+    },
+    "summary": {
+      "total": "Selesai",
+      "weekly_average": "Per minggu",
+      "median": "Median",
+      "p85": "Persentil ke-85",
+      "lead_median": "Median lead time",
+      "without_start": "Tidak pernah dimulai",
+      "open": "Terbuka",
+      "median_age": "Median usia",
+      "oldest_age": "Tertua",
+      "total_time": "Total",
+      "includes_others": "Termasuk waktu orang lain di proyek yang Anda kelola.",
+      "own_only": "Hanya waktu Anda sendiri.",
+      "customers": "Pelanggan",
+      "with_open_requests": "Dengan permintaan terbuka",
+      "open_requests": "Permintaan terbuka",
+      "jobs": "Pekerjaan",
+      "success_rate": "Tingkat keberhasilan",
+      "median_run": "Median waktu eksekusi",
+      "day_field_note": "Dihitung berdasarkan hari saat setiap catatan ditulis."
+    },
+    "table": {
+      "category": "Kategori",
+      "week": "Minggu",
+      "age": "Usia",
+      "group": "Grup",
+      "customer": "Pelanggan",
+      "open_requests": "Permintaan terbuka",
+      "oldest_open": "Permintaan terbuka tertua",
+      "items_open": "Terkait terbuka",
+      "items_done": "Terkait selesai",
+      "agent": "Agen",
+      "jobs": "Pekerjaan",
+      "ended": "Berakhir",
+      "succeeded": "Berhasil",
+      "success_rate": "Tingkat keberhasilan",
+      "median_run": "Median waktu eksekusi",
+      "completed": "Selesai",
+      "median": "Median",
+      "p85": "Persentil ke-85",
+      "caption": "{title}, sebagai tabel"
+    },
+    "units": {
+      "items": "Item kerja",
+      "days": "Hari",
+      "hours": "Jam",
+      "jobs": "Pekerjaan"
+    },
+    "age_buckets": {
+      "0-7d": "Kurang dari 7 hari",
+      "7-30d": "7–30 hari",
+      "30-90d": "30–90 hari",
+      "90d+": "90 hari atau lebih"
+    },
+    "days_value": "{count} h",
+    "other": "Lainnya",
+    "unknown_member": "Anggota dihapus",
+    "none": "Tidak ada",
+    "chart_label": "Grafik {title}. Data yang sama ada di tabel di bawah.",
+    "updated": "Diperbarui {time}"
+  }
+}
