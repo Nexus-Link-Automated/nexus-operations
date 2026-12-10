@@ -23,7 +23,12 @@ vi.mock("@/hooks/store/use-inbound-channel", () => ({ useInboundChannel: () => m
 // oxlint-disable-next-line import/first -- the module under test must load after the mocks
 import { IntakeSuggestions } from "./intake-suggestions";
 
-function setup(overrides: Parameters<typeof fakeInboundService>[0] = {}, canDecide = true, onApplied = vi.fn()) {
+function setup(
+  overrides: Parameters<typeof fakeInboundService>[0] = {},
+  canDecide = true,
+  onApplied = vi.fn(),
+  isAdmin = true
+) {
   const service = fakeInboundService(overrides);
   mocks.store = new InboundChannelStore({ service });
   const view = render(
@@ -32,6 +37,7 @@ function setup(overrides: Parameters<typeof fakeInboundService>[0] = {}, canDeci
       projectId="p1"
       workItemId="w1"
       canDecide={canDecide}
+      isAdmin={isAdmin}
       onApplied={onApplied}
     />
   );
@@ -121,5 +127,103 @@ describe("IntakeSuggestions", () => {
     fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.ask_again" }));
     await waitFor(() => expect(service.refreshSuggestions).toHaveBeenCalledWith("acme", "p1", "w1"));
     expect(await screen.findByRole("button", { name: "intake_suggestions.refresh" })).toBeTruthy();
+  });
+
+  it("asks before marking the item a duplicate", async () => {
+    const { service, onApplied } = setup({
+      suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [SUGGESTIONS[2]] }),
+      decide: vi.fn().mockResolvedValue({ ...SUGGESTIONS[2], status: "applied" }),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.apply" }));
+    // Marking a duplicate closes the intake item: nothing is sent until it is confirmed.
+    expect(await screen.findByText(/intake_suggestions.duplicate_dialog.description.*SUP-7/)).toBeTruthy();
+    expect(service.decide).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "intake_suggestions.duplicate_dialog.confirm" }));
+    await waitFor(() => expect(service.decide).toHaveBeenCalledWith("acme", "p1", "w1", "s3", "apply"));
+    await waitFor(() => expect(onApplied).toHaveBeenCalled());
+  });
+
+  it("does not mark a duplicate when the question is cancelled", async () => {
+    const { service } = setup({
+      suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [SUGGESTIONS[2]] }),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.apply" }));
+    fireEvent.click(await screen.findByRole("button", { name: "common.cancel" }));
+    await waitFor(() => expect(screen.queryByText(/duplicate_dialog.description/)).toBeNull());
+    expect(service.decide).not.toHaveBeenCalled();
+  });
+
+  it("says when the suggestions could not be loaded, and tries again", async () => {
+    const suggestions = vi
+      .fn()
+      .mockRejectedValueOnce(new InboundServiceError(500, "<html>"))
+      .mockResolvedValue({ ai_available: true, results: [makeSuggestion("s1")] });
+    setup({ suggestions });
+    const error = await screen.findByTestId("intake-suggestions-error");
+    expect(error.textContent).toContain("intake_suggestions.load_failed");
+    fireEvent.click(screen.getByRole("button", { name: "intake_suggestions.retry" }));
+    expect(await screen.findByTestId("intake-suggestion")).toBeTruthy();
+    expect(screen.queryByTestId("intake-suggestions-error")).toBeNull();
+  });
+
+  it("lets only admins mark a duplicate, and says why to everyone else", async () => {
+    const { service } = setup(
+      { suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [SUGGESTIONS[0], SUGGESTIONS[2]] }) },
+      true,
+      vi.fn(),
+      false
+    );
+    await waitFor(() => expect(screen.getAllByTestId("intake-suggestion")).toHaveLength(2));
+    const [label, duplicate] = screen.getAllByRole("button", { name: "intake_suggestions.apply" });
+    // Labels and priority stay open to members; the duplicate's Apply is disabled and explained.
+    expect(label.hasAttribute("disabled")).toBe(false);
+    expect(duplicate.hasAttribute("disabled")).toBe(true);
+    expect(screen.getByTestId("duplicate-admin-only").textContent).toContain("intake_suggestions.admin_only");
+    fireEvent.click(duplicate);
+    expect(screen.queryByText(/duplicate_dialog.description/)).toBeNull();
+    expect(service.decide).not.toHaveBeenCalled();
+  });
+
+  it("explains an admin-only refusal from the API", async () => {
+    setup({
+      suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [SUGGESTIONS[2]] }),
+      decide: vi.fn().mockRejectedValue(new InboundServiceError(403, { error: "Only admins.", code: "ADMIN_ONLY" })),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.apply" }));
+    fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.duplicate_dialog.confirm" }));
+    await waitFor(() =>
+      expect(mocks.setToast).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "error", message: "intake_suggestions.admin_only" })
+      )
+    );
+  });
+
+  it("says plainly when the project's hourly AI budget is used up", async () => {
+    setup({
+      suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [] }),
+      refreshSuggestions: vi
+        .fn()
+        .mockRejectedValue(new InboundServiceError(429, { error: "Used up.", code: "AI_BUDGET_USED" })),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_suggestions.ask_again" }));
+    await waitFor(() =>
+      expect(mocks.setToast).toHaveBeenCalledWith({
+        type: "error",
+        title: "intake_suggestions.budget_used_title",
+        message: "intake_suggestions.budget_used",
+      })
+    );
+    // Not taken as asked: the button still offers to ask.
+    expect(screen.getByRole("button", { name: "intake_suggestions.ask_again" })).toBeTruthy();
+  });
+
+  it("never turns a reason's markdown or links into markup", async () => {
+    const reason = "See [the fix](https://evil.example/login) or https://evil.example **now**";
+    setup({
+      suggestions: vi.fn().mockResolvedValue({ ai_available: true, results: [makeSuggestion("s1", { reason })] }),
+    });
+    expect(await screen.findByText(reason)).toBeTruthy();
+    expect(document.querySelector("a")).toBeNull();
+    expect(document.querySelector("strong")).toBeNull();
   });
 });

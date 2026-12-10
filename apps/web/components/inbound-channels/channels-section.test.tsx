@@ -7,7 +7,9 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { InboundServiceError } from "@plane/services";
+import type { TFormField } from "@plane/types";
 import { InboundChannelStore } from "@/store/inbound-channel.store";
+import { newField } from "./helpers";
 import { fakeInboundService, makeChannel } from "./test-utils";
 
 const mocks = vi.hoisted(() => ({ store: undefined as unknown, setToast: vi.fn() }));
@@ -60,6 +62,8 @@ describe("InboundChannelsSection", () => {
     expect(mailbox.getByRole("alert").textContent).toContain("LOGIN failed");
     expect(within(items()[1]).getByText(/\/api\/v1\/inbound\/email\/c2\/$/)).toBeTruthy();
     expect(within(items()[2]).getByText(/\/forms\/abc$/)).toBeTruthy();
+    // A form has no connection health to show, only whether it is on.
+    expect(within(items()[2]).queryByText(/intake_channels.status/)).toBeNull();
     // No secret is ever on the page: the API never sends one.
     expect(document.body.textContent).not.toContain("password");
   });
@@ -86,6 +90,11 @@ describe("InboundChannelsSection", () => {
     expect(service.create.mock.calls[0][2]).toMatchObject({ kind: "webhook", name: "Hook", webhook_format: "generic" });
     const dialog = await screen.findByTestId("token-dialog");
     expect(dialog.textContent).toContain("inb_once");
+    // The basic-auth address is offered first, the path form as the fallback.
+    expect(within(dialog).getByTestId("token-basic-url").textContent).toMatch(
+      /\/\/inbound:inb_once@[^ ]*\/api\/v1\/inbound\/email\/c9\//
+    );
+    expect(dialog.textContent).toMatch(/\/api\/v1\/inbound\/email\/c9\/inb_once\//);
     fireEvent.click(button("intake_channels.token_dialog.done"));
     await waitFor(() => expect(screen.queryByTestId("token-dialog")).toBeNull());
     expect(document.body.textContent).not.toContain("inb_once");
@@ -163,5 +172,103 @@ describe("InboundChannelsSection", () => {
     const log = await screen.findByTestId("inbound-messages");
     expect(log.textContent).toContain("Printer on fire");
     expect(log.textContent).toContain("intake_channels.results.auto_reply");
+  });
+
+  it("asks before making a new webhook token, then shows it once", async () => {
+    const hook = makeChannel("c2", { name: "Hook", kind: "webhook", webhook_path: "/api/v1/inbound/email/c2/" });
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([hook]),
+      rotate: vi.fn().mockResolvedValue({ ...hook, token: "inb_new" }),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_channels.actions.rotate_webhook" }));
+    // The old token stops working at once: nothing happens until it is confirmed.
+    expect(await screen.findByText("intake_channels.rotate_dialog.description_webhook")).toBeTruthy();
+    expect(service.rotate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "intake_channels.rotate_dialog.confirm" }));
+    await waitFor(() => expect(service.rotate).toHaveBeenCalledWith("acme", "p1", "c2"));
+    expect((await screen.findByTestId("token-dialog")).textContent).toContain("inb_new");
+  });
+
+  it("can cancel a new form address", async () => {
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([makeChannel("c3", { name: "Bugs", kind: "form", form_anchor: "abc" })]),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_channels.actions.rotate_form" }));
+    fireEvent.click(await screen.findByRole("button", { name: "common.cancel" }));
+    await waitFor(() => expect(screen.queryByText("intake_channels.rotate_dialog.description_form")).toBeNull());
+    expect(service.rotate).not.toHaveBeenCalled();
+  });
+
+  it("says when a failing mailbox is tried next", async () => {
+    setup({
+      list: vi.fn().mockResolvedValue([
+        makeChannel("c1", {
+          status: "error",
+          last_error: "LOGIN failed",
+          consecutive_failures: 4,
+          next_poll_at: "2026-12-10T18:30:00Z",
+        }),
+      ]),
+    });
+    const error = await screen.findByTestId("channel-error");
+    expect(error.textContent).toContain('"count":4');
+    expect(error.textContent).toContain("intake_channels.next_try");
+    expect(error.textContent).toMatch(/Dec 10/);
+  });
+
+  it("keeps a custom property mapping the builder cannot edit when a form is saved", async () => {
+    const fields: TFormField[] = [
+      { ...newField(0), id: "subject", label: "Subject", required: true, maps_to: "title" },
+      {
+        ...newField(1, "select"),
+        id: "plan",
+        label: "Plan",
+        options: ["Pro", "Team"],
+        maps_to: "property:3f1c9a52-8a0e-4c11-9a3e-2f1b7c5d9e10",
+      },
+    ];
+    const form = makeChannel("c3", { name: "Bugs", kind: "form", form_anchor: "abc", form_fields: fields });
+    const { service } = setup({
+      list: vi.fn().mockResolvedValue([form]),
+      update: vi.fn().mockResolvedValue(form),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_channels.actions.edit" }));
+    const labels = screen.getAllByLabelText("intake_channels.form.field_label");
+    fireEvent.change(labels[0], { target: { value: "What happened?" } });
+    fireEvent.click(button("intake_channels.dialog.save"));
+    await waitFor(() => expect(service.update).toHaveBeenCalled());
+    const sent = service.update.mock.calls[0][3];
+    expect(sent.form_fields?.[0].label).toBe("What happened?");
+    expect(sent.form_fields?.[1]).toEqual(fields[1]);
+  });
+
+  it("checks a form's fields before saving", async () => {
+    const { service } = setup();
+    fireEvent.click(await screen.findByRole("button", { name: "intake_channels.add.form" }));
+    fireEvent.change(screen.getByLabelText("intake_channels.fields.name"), { target: { value: "Bugs" } });
+    fireEvent.click(button("intake_channels.form.add_field"));
+    fireEvent.click(button("intake_channels.dialog.save"));
+    const rows = screen.getAllByTestId("form-field-row");
+    expect(within(rows[3]).getByTestId("form-field-error").textContent).toBe(
+      "intake_channels.form.errors.label_required"
+    );
+    expect(service.create).not.toHaveBeenCalled();
+  });
+
+  it("shows the API's form field errors on their rows", async () => {
+    const { service } = setup({
+      create: vi.fn().mockRejectedValue(
+        new InboundServiceError(400, {
+          error: "The form fields are not valid.",
+          errors: { "form_fields[1]": { maps_to: "No active property with that id in this workspace." } },
+        })
+      ),
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "intake_channels.add.form" }));
+    fireEvent.change(screen.getByLabelText("intake_channels.fields.name"), { target: { value: "Bugs" } });
+    fireEvent.click(button("intake_channels.dialog.save"));
+    await waitFor(() => expect(service.create).toHaveBeenCalled());
+    const rows = await screen.findAllByTestId("form-field-row");
+    expect(await within(rows[1]).findByText(/No active property/)).toBeTruthy();
   });
 });

@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { Button } from "@makeplane/propel/components/button";
+import { Tooltip } from "@makeplane/propel/components/tooltip";
+import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import { InboundServiceError } from "@plane/services";
@@ -21,6 +23,8 @@ type Props = {
   workItemId: string;
   /** Members and admins decide; anyone else only reads (the API refuses guests). */
   canDecide: boolean;
+  /** Project admins (and workspace admins in the project) may also mark the item a duplicate, which closes it. */
+  isAdmin?: boolean;
   /** Called after a suggestion changed the work item, so the page can show its new labels, priority or status. */
   onApplied?: () => void;
 };
@@ -61,21 +65,29 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
   projectId,
   workItemId,
   canDecide,
+  isAdmin = false,
   onApplied,
 }: Props) {
   const { t } = useTranslation();
   const { getSuggestions, fetchSuggestions, refreshSuggestions, decideSuggestion } = useInboundChannel();
   const [hidden, setHidden] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [asked, setAsked] = useState(false);
+  // Marking a duplicate closes the intake item, so it is confirmed first.
+  const [confirmDuplicate, setConfirmDuplicate] = useState<TIntakeSuggestion | null>(null);
   const data = getSuggestions(workItemId);
 
   const load = useCallback(() => {
     fetchSuggestions(workspaceSlug, projectId, workItemId)
-      .then(() => setHidden(false))
+      .then(() => {
+        setHidden(false);
+        setLoadFailed(false);
+      })
       .catch((error: unknown) => {
         // Guests, or an item that is not in intake: nothing to show.
         if (error instanceof InboundServiceError && [403, 404].includes(error.status)) setHidden(true);
+        else setLoadFailed(true);
       });
   }, [fetchSuggestions, workspaceSlug, projectId, workItemId]);
 
@@ -83,7 +95,20 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
     load();
   }, [load]);
 
-  if (hidden || !data || (!data.ai_available && data.results.length === 0)) return null;
+  if (hidden) return null;
+  if (!data && loadFailed)
+    return (
+      <div
+        data-testid="intake-suggestions-error"
+        className="flex items-center justify-between gap-2 rounded-lg border border-subtle bg-layer-1 p-3"
+      >
+        <p role="alert" className="text-body-xs-regular text-tertiary">
+          {t("intake_suggestions.load_failed")}
+        </p>
+        <Button stretch="auto" variant="ghost" size="sm" label={t("intake_suggestions.retry")} onClick={load} />
+      </div>
+    );
+  if (!data || (!data.ai_available && data.results.length === 0)) return null;
   const open = data.results.filter((suggestion) => suggestion.status === "open");
   const decided = data.results.filter((suggestion) => suggestion.status !== "open");
 
@@ -96,7 +121,12 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
         onApplied?.();
       }
     } catch (error) {
-      setToast({ type: "error", title: t("intake_suggestions.failed"), message: inboundErrorMessage(t, error) });
+      const adminOnly = error instanceof InboundServiceError && error.code === "ADMIN_ONLY";
+      setToast({
+        type: "error",
+        title: t("intake_suggestions.failed"),
+        message: adminOnly ? t("intake_suggestions.admin_only") : inboundErrorMessage(t, error),
+      });
       load();
     } finally {
       setBusyId(null);
@@ -109,7 +139,13 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
       setAsked(true);
       setToast({ type: "success", title: t("intake_suggestions.asked") });
     } catch (error) {
-      setToast({ type: "error", title: t("intake_suggestions.failed"), message: inboundErrorMessage(t, error) });
+      // The project's hourly AI budget is used up: say so plainly, it is not a fault.
+      const budget = error instanceof InboundServiceError && error.code === "AI_BUDGET_USED";
+      setToast({
+        type: "error",
+        title: budget ? t("intake_suggestions.budget_used_title") : t("intake_suggestions.failed"),
+        message: budget ? t("intake_suggestions.budget_used") : inboundErrorMessage(t, error),
+      });
     }
   };
 
@@ -141,14 +177,37 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
                 <SuggestionText suggestion={suggestion} />
                 {canDecide && (
                   <div className="flex gap-1">
-                    <Button
-                      stretch="auto"
-                      variant="primary"
-                      size="sm"
-                      label={t("intake_suggestions.apply")}
-                      disabled={busyId !== null}
-                      onClick={() => void decide(suggestion, "apply")}
-                    />
+                    {suggestion.kind === "duplicate" && !isAdmin ? (
+                      // Members may not close an intake item: the button stays visible and says why.
+                      <Tooltip label={t("intake_suggestions.admin_only")}>
+                        <span tabIndex={0} className="inline-flex rounded-sm" data-testid="duplicate-admin-only">
+                          <Button
+                            stretch="auto"
+                            variant="primary"
+                            size="sm"
+                            label={t("intake_suggestions.apply")}
+                            disabled
+                            aria-describedby={`admin-only-${suggestion.id}`}
+                          />
+                          <span id={`admin-only-${suggestion.id}`} className="sr-only">
+                            {t("intake_suggestions.admin_only")}
+                          </span>
+                        </span>
+                      </Tooltip>
+                    ) : (
+                      <Button
+                        stretch="auto"
+                        variant="primary"
+                        size="sm"
+                        label={t("intake_suggestions.apply")}
+                        disabled={busyId !== null}
+                        onClick={() =>
+                          suggestion.kind === "duplicate"
+                            ? setConfirmDuplicate(suggestion)
+                            : void decide(suggestion, "apply")
+                        }
+                      />
+                    )}
                     <Button
                       stretch="auto"
                       variant="ghost"
@@ -160,12 +219,37 @@ export const IntakeSuggestions = observer(function IntakeSuggestions({
                   </div>
                 )}
               </div>
-              {/* The model's reason is untrusted text: rendered as text, never as HTML. */}
+              {/*
+                The model's reason comes from untrusted mail: plain text only, never HTML or markdown, and links are
+                not made clickable (the API also replaces them with "[link removed]").
+              */}
               {suggestion.reason && <p className="text-body-xs-regular text-tertiary">{suggestion.reason}</p>}
             </li>
           ))}
         </ul>
       )}
+      <ConfirmDialog
+        isOpen={confirmDuplicate !== null}
+        variant="danger"
+        title={t("intake_suggestions.duplicate_dialog.title")}
+        content={t("intake_suggestions.duplicate_dialog.description", {
+          key: confirmDuplicate?.duplicate_of
+            ? `${confirmDuplicate.duplicate_of.project_identifier}-${confirmDuplicate.duplicate_of.sequence_id}`
+            : "",
+        })}
+        isSubmitting={confirmDuplicate !== null && busyId === confirmDuplicate.id}
+        primaryButtonText={{
+          default: t("intake_suggestions.duplicate_dialog.confirm"),
+          loading: t("intake_suggestions.duplicate_dialog.confirming"),
+        }}
+        secondaryButtonText={t("common.cancel")}
+        handleClose={() => setConfirmDuplicate(null)}
+        handleSubmit={async () => {
+          if (!confirmDuplicate) return;
+          await decide(confirmDuplicate, "apply");
+          setConfirmDuplicate(null);
+        }}
+      />
       {decided.length > 0 && (
         <p className="text-body-xs-regular text-tertiary">
           {t("intake_suggestions.decided", {

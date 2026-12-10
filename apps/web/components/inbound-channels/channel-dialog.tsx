@@ -20,13 +20,21 @@ import {
 import { InputField } from "@makeplane/propel/components/input-field";
 import { SelectField } from "@makeplane/propel/components/select-field";
 import { Switch } from "@makeplane/propel/components/switch";
+import { TextAreaField } from "@makeplane/propel/components/text-area-field";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import type { TInboundChannel, TInboundChannelInput, TInboundChannelKind } from "@plane/types";
 // local imports
 import { FormFieldsEditor } from "./form-fields-editor";
 import type { TChannelDraft } from "./helpers";
-import { draftFor, inboundErrorMessage, inboundFieldErrors, toInput } from "./helpers";
+import {
+  draftFor,
+  formFieldRowErrors,
+  inboundErrorMessage,
+  inboundFieldErrors,
+  toInput,
+  validateFormFields,
+} from "./helpers";
 
 type Props = {
   kind: TInboundChannelKind;
@@ -66,6 +74,7 @@ export function ChannelDialog({ kind, channel, onSave, onClose }: Props) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState<TChannelDraft>(() => draftFor(kind, channel));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [rowErrors, setRowErrors] = useState<Record<number, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const set = <K extends keyof TChannelDraft>(key: K, value: TChannelDraft[K]) =>
     setDraft((current) => ({ ...current, [key]: value }));
@@ -73,19 +82,26 @@ export function ChannelDialog({ kind, channel, onSave, onClose }: Props) {
   const isEdit = !!channel;
 
   const handleSubmit = async () => {
-    if (!draft.name.trim()) {
-      setErrors({ name: t("intake_channels.errors.required") });
-      return;
+    const found: Record<string, string> = {};
+    const foundRows: Record<number, string> = {};
+    if (!draft.name.trim()) found.name = t("intake_channels.errors.required");
+    if (draft.kind === "form") {
+      const checked = validateFormFields(draft.form_fields);
+      if (checked.form) found.form_fields = t(`intake_channels.form.errors.${checked.form}`);
+      for (const [index, keys] of Object.entries(checked.rows))
+        foundRows[Number(index)] = keys.map((key) => t(`intake_channels.form.errors.${key}`)).join(" ");
     }
-    setErrors({});
+    setErrors(found);
+    setRowErrors(foundRows);
+    if (Object.keys(found).length > 0 || Object.keys(foundRows).length > 0) return;
     setIsSubmitting(true);
     try {
       await onSave(toInput(draft, channel));
       setToast({ type: "success", title: t(isEdit ? "intake_channels.toasts.saved" : "intake_channels.toasts.added") });
       onClose();
     } catch (caught) {
-      const fieldErrors = inboundFieldErrors(caught);
-      setErrors(fieldErrors);
+      setErrors(inboundFieldErrors(caught));
+      setRowErrors(formFieldRowErrors(caught));
       setToast({
         type: "error",
         title: t("intake_channels.toasts.save_failed"),
@@ -96,10 +112,8 @@ export function ChannelDialog({ kind, channel, onSave, onClose }: Props) {
     }
   };
 
-  const formFieldErrors = Object.entries(errors)
-    .filter(([key]) => key.startsWith("form_fields"))
-    .map(([key, value]) => `${key}: ${value}`)
-    .join(" ");
+  // Errors about the list as a whole; per-field ones are shown on their row.
+  const formFieldErrors = errors.form_fields;
 
   return (
     <Dialog
@@ -265,30 +279,43 @@ export function ChannelDialog({ kind, channel, onSave, onClose }: Props) {
                     orientation="vertical"
                     label={t("intake_channels.fields.form_title")}
                     value={draft.form_title}
+                    maxLength={255}
                     disabled={isSubmitting}
+                    {...error("form_title")}
                     onChange={(event) => set("form_title", event.target.value)}
                   />
-                  <InputField
+                  <TextAreaField
                     size="lg"
-                    orientation="vertical"
                     label={t("intake_channels.fields.form_description")}
                     value={draft.form_description}
+                    maxLength={5000}
+                    autoResize
+                    maxRows={6}
                     disabled={isSubmitting}
+                    {...error("form_description")}
                     onChange={(event) => set("form_description", event.target.value)}
                   />
-                  <InputField
+                  <TextAreaField
                     size="lg"
-                    orientation="vertical"
                     label={t("intake_channels.fields.form_success_message")}
                     value={draft.form_success_message}
+                    maxLength={2000}
+                    autoResize
+                    maxRows={4}
                     disabled={isSubmitting}
+                    {...error("form_success_message")}
                     onChange={(event) => set("form_success_message", event.target.value)}
                   />
                   <FormFieldsEditor
                     fields={draft.form_fields}
                     disabled={isSubmitting}
                     error={formFieldErrors || undefined}
-                    onChange={(fields) => set("form_fields", fields)}
+                    rowErrors={rowErrors}
+                    onChange={(fields) => {
+                      set("form_fields", fields);
+                      // Row errors are by position: stale once a row moves or goes.
+                      setRowErrors({});
+                    }}
                   />
                 </>
               )}

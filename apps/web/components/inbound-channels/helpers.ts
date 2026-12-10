@@ -25,6 +25,23 @@ export function webhookUrl(channel: Pick<TInboundChannel, "id">, token?: string)
   return token ? `${base}${token}/` : base;
 }
 
+/**
+ * The recommended webhook address: the token as the HTTP basic-auth password (`https://inbound:<token>@host/...`).
+ * Postmark, Mailgun and most providers take it, and unlike a path segment it stays out of server access logs.
+ */
+export function webhookBasicAuthUrl(channel: Pick<TInboundChannel, "id">, token: string): string {
+  const plain = webhookUrl(channel);
+  try {
+    const url = new URL(plain);
+    url.username = "inbound";
+    url.password = token;
+    return url.toString();
+  } catch {
+    // No absolute base to build on (should not happen in a browser): the path form still works.
+    return webhookUrl(channel, token);
+  }
+}
+
 /** The public form's address in the space app. */
 export function formUrl(anchor: string | null | undefined): string {
   if (!anchor) return "";
@@ -146,8 +163,58 @@ export function toInput(draft: TChannelDraft, original?: TInboundChannel): TInbo
 
 /** The API's message for a refusal, or a generic one. */
 export function inboundErrorMessage(t: (key: string) => string, error: unknown): string {
-  if (error instanceof InboundServiceError && error.message && error.status > 0) return error.message;
+  // Only the API's own words: not the client's "request failed (500)" stand-in for a crash or a network error.
+  if (error instanceof InboundServiceError && error.reason) return error.reason;
   return t("intake_channels.errors.generic");
+}
+
+/** The API's limits on a form (`plane.inbound.forms`). */
+export const MAX_FORM_FIELDS = 20;
+const MAX_FORM_OPTIONS = 50;
+const SINGLE_MAPPINGS = new Set(["title", "description", "email"]);
+
+/**
+ * What the form builder can check before saving, per field index, as i18n keys under `intake_channels.form.errors`.
+ * The API checks the same and more (property mappings); its answers are shown per field by `formFieldRowErrors`.
+ */
+export function validateFormFields(fields: TFormField[]): { form?: string; rows: Record<number, string[]> } {
+  const rows: Record<number, string[]> = {};
+  const add = (index: number, key: string) => (rows[index] ??= []).push(key);
+  const seen = new Map<string, number>();
+  fields.forEach((field, index) => {
+    if (!field.label.trim()) add(index, "label_required");
+    if (field.type === "select") {
+      const options = field.options.map((option) => option.trim()).filter(Boolean);
+      if (options.length === 0) add(index, "options_required");
+      else if (options.length > MAX_FORM_OPTIONS) add(index, "too_many_options");
+      else if (new Set(options).size !== options.length) add(index, "options_unique");
+    }
+    if (field.maps_to && (SINGLE_MAPPINGS.has(field.maps_to) || field.maps_to.startsWith("property:"))) {
+      if (seen.has(field.maps_to)) add(index, "mapping_taken");
+      else seen.set(field.maps_to, index);
+    }
+  });
+  const form = fields.length === 0 ? "no_fields" : fields.length > MAX_FORM_FIELDS ? "too_many_fields" : undefined;
+  return { form, rows };
+}
+
+/** The API's per-field form errors (`{"form_fields[2]": {"label": "Required."}}`) as one line per field index. */
+export function formFieldRowErrors(error: unknown): Record<number, string> {
+  if (!(error instanceof InboundServiceError)) return {};
+  const rows: Record<number, string> = {};
+  for (const [key, value] of Object.entries(error.fieldErrors)) {
+    const match = /^form_fields\[(\d+)\]$/.exec(key);
+    if (!match) continue;
+    rows[Number(match[1])] =
+      value && typeof value === "object" && !Array.isArray(value)
+        ? Object.entries(value as Record<string, unknown>)
+            .map(([name, text]) => `${name}: ${Array.isArray(text) ? text.join(" ") : String(text)}`)
+            .join(" ")
+        : Array.isArray(value)
+          ? value.join(" ")
+          : String(value);
+  }
+  return rows;
 }
 
 /** Field errors as text per field (nested form-field errors are flattened to one line). */

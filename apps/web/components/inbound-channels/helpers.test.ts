@@ -6,7 +6,18 @@
 
 import { describe, expect, it } from "vitest";
 import { InboundServiceError } from "@plane/services";
-import { draftFor, inboundErrorMessage, inboundFieldErrors, toInput, webhookUrl, formUrl } from "./helpers";
+import {
+  draftFor,
+  formFieldRowErrors,
+  formUrl,
+  inboundErrorMessage,
+  inboundFieldErrors,
+  newField,
+  toInput,
+  validateFormFields,
+  webhookBasicAuthUrl,
+  webhookUrl,
+} from "./helpers";
 import { makeChannel } from "./test-utils";
 
 const t = (key: string) => key;
@@ -59,6 +70,15 @@ describe("addresses", () => {
     expect(webhookUrl({ id: "c1" })).toMatch(/\/api\/v1\/inbound\/email\/c1\/$/);
     expect(webhookUrl({ id: "c1" }, "inb_x")).toMatch(/\/api\/v1\/inbound\/email\/c1\/inb_x\/$/);
     expect(formUrl("abc")).toMatch(/\/forms\/abc$/);
+    // Recommended: the token as the basic-auth password, out of the logged path. Without an absolute base (no page
+    // origin here) it falls back to the path form; the dialog test checks the real basic-auth address.
+    const basic = webhookBasicAuthUrl({ id: "c1" }, "inb_x");
+    if (/^https?:/.test(webhookUrl({ id: "c1" }))) {
+      const url = new URL(basic);
+      expect([url.username, url.password, url.pathname]).toEqual(["inbound", "inb_x", "/api/v1/inbound/email/c1/"]);
+    } else {
+      expect(basic).toBe(webhookUrl({ id: "c1" }, "inb_x"));
+    }
     expect(formUrl(null)).toBe("");
   });
 });
@@ -76,5 +96,58 @@ describe("errors", () => {
     });
     expect(inboundErrorMessage(t, new Error("x"))).toBe("intake_channels.errors.generic");
     expect(inboundFieldErrors(new Error("x"))).toEqual({});
+  });
+});
+
+describe("form builder checks", () => {
+  it("passes the default form", () => {
+    expect(validateFormFields(draftFor("form").form_fields)).toEqual({ form: undefined, rows: {} });
+  });
+
+  it("names each problem on its own row", () => {
+    const fields = [
+      { ...newField(0), id: "a", label: "Subject", maps_to: "title" },
+      { ...newField(1), id: "b", label: " ", maps_to: "title" },
+      { ...newField(2, "select"), id: "c", label: "Kind" },
+      { ...newField(3, "select"), id: "d", label: "Plan", options: ["Pro", "Pro"] },
+      { ...newField(4), id: "e", label: "P1", maps_to: "property:x" },
+      { ...newField(5), id: "f", label: "P2", maps_to: "property:x" },
+    ];
+    expect(validateFormFields(fields)).toEqual({
+      form: undefined,
+      rows: {
+        1: ["label_required", "mapping_taken"],
+        2: ["options_required"],
+        3: ["options_unique"],
+        5: ["mapping_taken"],
+      },
+    });
+  });
+
+  it("needs one to twenty fields", () => {
+    expect(validateFormFields([]).form).toBe("no_fields");
+    const many = Array.from({ length: 21 }, (_, i) => ({ ...newField(i), label: `F${i}` }));
+    expect(validateFormFields(many).form).toBe("too_many_fields");
+  });
+
+  it("reads the API's per-field form errors by index", () => {
+    const error = new InboundServiceError(400, {
+      error: "The form fields are not valid.",
+      errors: { "form_fields[2]": { label: "Required.", maps_to: "Only one field can map to title." }, name: ["x"] },
+    });
+    expect(formFieldRowErrors(error)).toEqual({ 2: "label: Required. maps_to: Only one field can map to title." });
+    expect(formFieldRowErrors(new Error("x"))).toEqual({});
+  });
+});
+
+describe("error message", () => {
+  it("never shows the client's stand-in text for a crash or a network error", () => {
+    expect(inboundErrorMessage(t, new InboundServiceError(500, "<html>Bad gateway</html>"))).toBe(
+      "intake_channels.errors.generic"
+    );
+    expect(inboundErrorMessage(t, new InboundServiceError(0, undefined))).toBe("intake_channels.errors.generic");
+    expect(inboundErrorMessage(t, new InboundServiceError(429, { detail: "Request was throttled." }))).toBe(
+      "Request was throttled."
+    );
   });
 });

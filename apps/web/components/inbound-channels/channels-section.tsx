@@ -29,7 +29,7 @@ import { copyTextToClipboard, renderFormattedDate } from "@plane/utils";
 import { useInboundChannel } from "@/hooks/store/use-inbound-channel";
 // local imports
 import { ChannelDialog } from "./channel-dialog";
-import { CHANNEL_KINDS, formUrl, inboundErrorMessage, webhookUrl } from "./helpers";
+import { CHANNEL_KINDS, formUrl, inboundErrorMessage, webhookBasicAuthUrl, webhookUrl } from "./helpers";
 
 type Props = {
   workspaceSlug: string;
@@ -42,6 +42,7 @@ type TDialog =
   | { type: "add"; kind: TInboundChannelKind }
   | { type: "edit"; channel: TInboundChannel }
   | { type: "remove"; channel: TInboundChannel }
+  | { type: "rotate"; channel: TInboundChannel }
   | { type: "token"; channel: TInboundChannel; token: string }
   | null;
 
@@ -105,7 +106,7 @@ const ChannelItem = observer(function ChannelItem({
   onDialog: (dialog: TDialog) => void;
 }) {
   const { t } = useTranslation();
-  const { updateChannel, rotateChannel, testConnection, pollNow, fetchMessages } = useInboundChannel();
+  const { updateChannel, testConnection, pollNow, fetchMessages } = useInboundChannel();
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<TInboundMessage[] | null>(null);
 
@@ -126,11 +127,14 @@ const ChannelItem = observer(function ChannelItem({
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-body-sm-medium text-primary">{channel.name}</span>
         <Badge variant="neutral" size="sm" label={t(`intake_channels.kinds.${channel.kind}`)} />
-        <Badge
-          variant={status === "error" ? "danger" : status === "ok" ? "success" : "neutral"}
-          size="sm"
-          label={t(`intake_channels.status.${status}`)}
-        />
+        {/* A form has no connection to be healthy or failing: only whether it is on. */}
+        {(channel.kind !== "form" || status === "disabled") && (
+          <Badge
+            variant={status === "error" ? "danger" : status === "ok" ? "success" : "neutral"}
+            size="sm"
+            label={t(`intake_channels.status.${status}`)}
+          />
+        )}
         {channel.auto_apply_suggestions && channel.ai_triage && (
           <Badge variant="neutral" size="sm" label={t("intake_channels.auto_apply_badge")} />
         )}
@@ -140,17 +144,27 @@ const ChannelItem = observer(function ChannelItem({
           {channel.imap_username} @ {channel.imap_host}:{channel.imap_port} · {channel.imap_folder}
         </p>
       )}
-      {channel.kind === "webhook" && <CopyRow label={t("intake_channels.webhook_url")} value={webhookUrl(channel)} />}
+      {channel.kind === "webhook" && (
+        <CopyRow label={t("intake_channels.webhook_address")} value={webhookUrl(channel)} />
+      )}
       {channel.kind === "form" && channel.form_anchor && (
         <CopyRow label={t("intake_channels.form_url")} value={formUrl(channel.form_anchor)} />
       )}
       {channel.is_enabled && channel.status === "error" && channel.last_error && (
-        <p role="alert" className="text-body-xs-regular text-danger-primary" data-testid="channel-error">
-          {t("intake_channels.last_error", {
-            error: channel.last_error,
-            count: channel.consecutive_failures,
-          })}
-        </p>
+        <div className="flex flex-col gap-0.5" data-testid="channel-error">
+          <p role="alert" className="text-body-xs-regular text-danger-primary">
+            {t("intake_channels.last_error", {
+              error: channel.last_error,
+              count: channel.consecutive_failures,
+            })}
+          </p>
+          {/* After failures the mailbox is read less often (backing off up to 6 hours): say when the next try is. */}
+          {channel.kind === "imap" && channel.next_poll_at && (
+            <p className="text-body-xs-regular text-tertiary">
+              {t("intake_channels.next_try", { time: renderFormattedDate(channel.next_poll_at, "MMM d, h:mma") })}
+            </p>
+          )}
+        </div>
       )}
       <div className="flex flex-wrap gap-2">
         <Button
@@ -217,13 +231,8 @@ const ChannelItem = observer(function ChannelItem({
             size="sm"
             label={t(`intake_channels.actions.rotate_${channel.kind}`)}
             disabled={busy}
-            onClick={() =>
-              void run(async () => {
-                const rotated = await rotateChannel(workspaceSlug, projectId, channel.id);
-                if (rotated.token) onDialog({ type: "token", channel: rotated, token: rotated.token });
-                else setToast({ type: "success", title: t("intake_channels.toasts.rotated") });
-              })
-            }
+            // The old token or address stops working at once: asked first.
+            onClick={() => onDialog({ type: "rotate", channel })}
           />
         )}
         {channel.kind !== "form" && (
@@ -266,10 +275,12 @@ export const InboundChannelsSection = observer(function InboundChannelsSection({
   intakeEnabled,
 }: Props) {
   const { t } = useTranslation();
-  const { getChannels, fetchChannels, createChannel, updateChannel, removeChannel } = useInboundChannel();
+  const { getChannels, fetchChannels, createChannel, updateChannel, removeChannel, rotateChannel } =
+    useInboundChannel();
   const [loadError, setLoadError] = useState<"forbidden" | "failed" | null>(null);
   const [dialog, setDialog] = useState<TDialog>(null);
   const [isRemoving, setIsRemoving] = useState(false);
+  const [isRotating, setIsRotating] = useState(false);
   const channels = getChannels(projectId);
 
   const load = useCallback(() => {
@@ -366,8 +377,18 @@ export const InboundChannelsSection = observer(function InboundChannelsSection({
               </DialogHeader>
               <DialogBody>
                 <div className="flex flex-col gap-3" data-testid="token-dialog">
+                  {/* Recommended: the token as the basic-auth password, out of access logs. The path form is the fallback. */}
+                  <div className="flex flex-col gap-1" data-testid="token-basic-url">
+                    <CopyRow
+                      label={t("intake_channels.token_dialog.basic_url")}
+                      value={webhookBasicAuthUrl(dialog.channel, dialog.token)}
+                    />
+                    <span className="text-body-xs-regular text-tertiary">
+                      {t("intake_channels.token_dialog.basic_hint")}
+                    </span>
+                  </div>
                   <CopyRow
-                    label={t("intake_channels.token_dialog.url")}
+                    label={t("intake_channels.token_dialog.path_url")}
                     value={webhookUrl(dialog.channel, dialog.token)}
                   />
                   <CopyRow label={t("intake_channels.token_dialog.token")} value={dialog.token} />
@@ -386,6 +407,43 @@ export const InboundChannelsSection = observer(function InboundChannelsSection({
           </DialogContent>
         </Dialog>
       )}
+      <ConfirmDialog
+        isOpen={dialog?.type === "rotate"}
+        variant="danger"
+        title={t(`intake_channels.rotate_dialog.title_${dialog?.type === "rotate" ? dialog.channel.kind : "webhook"}`, {
+          name: dialog?.type === "rotate" ? dialog.channel.name : "",
+        })}
+        content={t(
+          `intake_channels.rotate_dialog.description_${dialog?.type === "rotate" ? dialog.channel.kind : "webhook"}`
+        )}
+        isSubmitting={isRotating}
+        primaryButtonText={{
+          default: t("intake_channels.rotate_dialog.confirm"),
+          loading: t("intake_channels.rotate_dialog.confirming"),
+        }}
+        secondaryButtonText={t("common.cancel")}
+        handleClose={() => setDialog(null)}
+        handleSubmit={async () => {
+          if (dialog?.type !== "rotate") return;
+          setIsRotating(true);
+          try {
+            const rotated = await rotateChannel(workspaceSlug, projectId, dialog.channel.id);
+            if (rotated.token) setDialog({ type: "token", channel: rotated, token: rotated.token });
+            else {
+              setToast({ type: "success", title: t("intake_channels.toasts.rotated") });
+              setDialog(null);
+            }
+          } catch (error) {
+            setToast({
+              type: "error",
+              title: t("intake_channels.toasts.failed"),
+              message: inboundErrorMessage(t, error),
+            });
+          } finally {
+            setIsRotating(false);
+          }
+        }}
+      />
       <ConfirmDialog
         isOpen={dialog?.type === "remove"}
         variant="danger"
