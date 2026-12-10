@@ -23,6 +23,7 @@ import hashlib
 import html
 import logging
 import re
+import uuid
 from dataclasses import dataclass
 from datetime import timedelta
 
@@ -55,18 +56,38 @@ class Outcome:
     result: str
     message: InboundMessage | None = None
     duplicate: bool = False
+    # A message that can never succeed (the parser cannot read it): recorded as failed, and done with.
+    final: bool = False
 
     @property
     def handled(self) -> bool:
         """Whether the message is done with: the IMAP poll may mark it read."""
-        return self.duplicate or self.result != MessageResult.FAILED
+        return self.duplicate or self.final or self.result != MessageResult.FAILED
 
 
 def process_raw(channel: InboundChannel, raw: bytes) -> Outcome:
     if len(raw) > channel.max_message_bytes:
         header, _, _ = raw.partition(b"\r\n\r\n")
         return process_oversized(channel, header[:65536], len(raw))
-    return process_message(channel, parse_bytes(raw), raw=raw)
+    try:
+        msg = parse_bytes(raw)
+    except Exception as exc:  # e.g. RecursionError on parts nested thousands deep
+        return _unreadable(channel, raw, exc)
+    return process_message(channel, msg, raw=raw)
+
+
+def _unreadable(channel: InboundChannel, raw: bytes | None, exc: Exception) -> Outcome:
+    """A message the parser cannot read. Trying again would fail the same way, and left unread it would block the
+    mailbox (the poll reads oldest first), so it is recorded as failed once, keyed by its content, and done with."""
+    logger.warning("inbound: a message on channel %s could not be read (%s)", channel.id, exc.__class__.__name__)
+    if raw is None:
+        raw = repr(exc).encode() + uuid.uuid4().bytes
+    outcome = _record_only(
+        channel, None, MessageResult.FAILED, f"The message could not be read ({exc.__class__.__name__}).", raw=raw
+    )
+    if outcome.message is not None and outcome.message.attempts < MAX_ATTEMPTS:
+        InboundMessage.objects.filter(pk=outcome.message.pk).update(attempts=MAX_ATTEMPTS)
+    return Outcome(outcome.result, outcome.message, duplicate=outcome.duplicate, final=True)
 
 
 def process_oversized(channel: InboundChannel, header: bytes, size: int) -> Outcome:
@@ -80,7 +101,10 @@ def process_oversized(channel: InboundChannel, header: bytes, size: int) -> Outc
 
 def process_message(channel: InboundChannel, msg, raw: bytes | None = None, size: int | None = None) -> Outcome:
     size = size if size is not None else (len(raw) if raw is not None else None)
-    parsed = parse(msg, raw=raw)
+    try:
+        parsed = parse(msg, raw=raw)
+    except Exception as exc:
+        return _unreadable(channel, raw, exc)
     if size is not None and size > channel.max_message_bytes:
         return _record_only(channel, parsed, MessageResult.TOO_LARGE, f"{size} bytes")
     existing = _existing(channel, parsed.message_id)

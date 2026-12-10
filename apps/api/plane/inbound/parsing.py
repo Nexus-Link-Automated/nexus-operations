@@ -25,8 +25,14 @@ _ID = re.compile(r"<([^<>\s]+)>")
 # Precedence values that mean "nobody typed this": bulk mail, mailing lists and auto-responders.
 _AUTO_PRECEDENCE = {"bulk", "junk", "list", "auto_reply"}
 _AUTO_HEADERS = ("x-autoreply", "x-autorespond", "x-auto-reply", "x-autoresponder")
-_BOUNCE_SENDERS = {"mailer-daemon", "postmaster"}
-_NO_IMAGES = set(ALLOWED_TAGS) - {"img", "image-component"}
+# No images (opening the item must not tell the sender it was read) and no mentions (an outsider must not be able
+# to notify or subscribe workspace users by writing the editor's mention tag into a mail).
+_EMAIL_TAGS = set(ALLOWED_TAGS) - {"img", "image-component", "mention-component"}
+# What Postgres cannot store in text (NUL) or Python cannot encode as UTF-8 (lone surrogates, which the email parser
+# makes of undecodable bytes): stripped from every value read from a message, so that no header breaks the database.
+_UNSTORABLE = re.compile("[\x00\ud800-\udfff]")
+# Longer Message-IDs are stored as a hash: a unique index entry has a size limit, and the sender chooses the value.
+MAX_MESSAGE_ID = 255
 
 
 @dataclass
@@ -43,15 +49,26 @@ class ParsedEmail:
     auto_reply_reason: str = ""
 
 
+def storable(value) -> str:
+    return _UNSTORABLE.sub("", value) if value else ""
+
+
+def _normal_id(value: str) -> str:
+    value = storable(value).lower()
+    if len(value) > MAX_MESSAGE_ID:
+        return f"sha256-{hashlib.sha256(value.encode()).hexdigest()}@long-id.invalid"
+    return value
+
+
 def message_ids(value) -> list[str]:
-    """The Message-IDs in a header value, normalised: no angle brackets, lower case."""
+    """The Message-IDs in a header value, normalised: no angle brackets, lower case, long ones hashed."""
     if not value:
         return []
     value = str(value)
     found = _ID.findall(value)
     if not found and value.strip() and " " not in value.strip():
         found = [value.strip().strip("<>")]
-    return [item.lower()[:998] for item in found if item]
+    return [normal for normal in (_normal_id(item) for item in found if item) if normal]
 
 
 def parse_bytes(raw: bytes) -> EmailMessage:
@@ -65,7 +82,7 @@ def _header(msg, name: str) -> str:
         value = None
     if value is None:
         return ""
-    return " ".join(str(value).split())
+    return " ".join(storable(str(value)).split())
 
 
 def auto_reply_reason(msg) -> str:
@@ -91,7 +108,7 @@ def _sender(msg) -> tuple[str, str]:
         except Exception:
             addresses = []
         for display, address in addresses:
-            address = (address or "").strip().lower()
+            display, address = storable(display), storable(address).strip().lower()
             if "@" in address and " " not in address:
                 return address[:320], " ".join((display or "").split())[:255]
     return "", ""
@@ -101,11 +118,11 @@ def _decoded(part) -> str:
     try:
         content = part.get_content()
         if isinstance(content, str):
-            return content
+            return storable(content)
     except Exception:  # an unknown charset or a broken transfer encoding
         pass
     payload = part.get_payload(decode=True) or b""
-    return payload.decode("utf-8", errors="replace")
+    return storable(payload.decode("utf-8", errors="replace"))
 
 
 def _is_attachment(part) -> bool:
@@ -138,7 +155,11 @@ def parse(msg: EmailMessage, raw: bytes | None = None) -> ParsedEmail:
         if _is_attachment(part):
             payload = part.get_payload(decode=True) or b""
             parsed.attachments.append(
-                Attachment(filename=part.get_filename() or "", content_type=part.get_content_type(), content=payload)
+                Attachment(
+                    filename=storable(part.get_filename() or ""),
+                    content_type=storable(part.get_content_type()),
+                    content=payload,
+                )
             )
             continue
         content_type = part.get_content_type()
@@ -158,7 +179,7 @@ def body_html(parsed: ParsedEmail) -> str:
     """The body as safe HTML: the HTML part without images, scripts or styles, else the text part."""
     if parsed.html.strip():
         try:
-            cleaned = nh3.clean(parsed.html, tags=_NO_IMAGES, attributes=ATTRIBUTES, url_schemes=SAFE_PROTOCOLS)
+            cleaned = nh3.clean(parsed.html, tags=_EMAIL_TAGS, attributes=ATTRIBUTES, url_schemes=SAFE_PROTOCOLS)
         except Exception:
             cleaned = ""
         if re.sub(r"<[^>]*>|\s|&nbsp;", "", cleaned):

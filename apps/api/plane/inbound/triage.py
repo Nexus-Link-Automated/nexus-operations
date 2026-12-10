@@ -22,10 +22,13 @@ import logging
 import os
 import re
 import secrets
+import time
 from dataclasses import dataclass, field
 
 from crum import impersonate
+from django.conf import settings
 from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
+from django.core.cache import cache
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
 from django.utils import timezone
@@ -118,6 +121,40 @@ def _clip(text: str, size: int) -> str:
     return text if len(text) <= size else text[: size - 1] + "…"
 
 
+# A reason is one sentence about the request; it never needs a link. Mail can ask the model to write one (a phishing
+# address shown in the work item's sidebar as if the AI vouched for it), so links are removed from what is stored.
+_LINK = re.compile(r"(?i)\b(?:[a-z][a-z0-9+.-]*://|www\.|mailto:)\S+")
+
+
+def _reason(text: str) -> str:
+    return _clip(_LINK.sub("[link removed]", text or ""), MAX_REASON)
+
+
+def _budget(project_id) -> tuple[str, int]:
+    limit = int(getattr(settings, "INBOUND_TRIAGE_HOURLY_LIMIT", 60))
+    return f"inbound:triage:{project_id}:{int(time.time() // 3600)}", limit
+
+
+def budget_left(project_id) -> bool:
+    key, limit = _budget(project_id)
+    return (cache.get(key) or 0) < limit
+
+
+def within_budget(project_id) -> bool:
+    """Count one AI call for the project in this hour; False once `INBOUND_TRIAGE_HOURLY_LIMIT` is reached.
+
+    Every new intake item asks the model once, and the sender limit counts a From address anyone can change, so a
+    flood of mail would otherwise be a flood of paid calls."""
+    key, limit = _budget(project_id)
+    cache.add(key, 0, 3600)
+    try:
+        used = cache.incr(key)
+    except ValueError:
+        cache.set(key, 1, 3600)
+        used = 1
+    return used <= limit
+
+
 def build_prompt(issue: Issue, labels: list[Label], found: list[Issue]) -> tuple[str, str]:
     marker = f"DATA-{secrets.token_hex(8)}"
     data = {
@@ -177,10 +214,10 @@ def parse_reply(text: str | None, labels: list[Label], count: int) -> Reply | No
             continue
         seen.add(number)
         reason = item.get("reason")
-        reply.duplicates.append((number, _clip(reason, MAX_REASON) if isinstance(reason, str) else ""))
+        reply.duplicates.append((number, _reason(reason) if isinstance(reason, str) else ""))
     reply.duplicates = reply.duplicates[:MAX_DUPLICATES]
     reason = data.get("reason")
-    reply.reason = _clip(reason, MAX_REASON) if isinstance(reason, str) else ""
+    reply.reason = _reason(reason) if isinstance(reason, str) else ""
     return reply
 
 
@@ -197,6 +234,13 @@ def triage(intake_issue_id, channel_id=None, *, force: bool = False) -> list[Int
     if channel is not None and not channel.ai_triage and not force:
         return None
     issue = intake_issue.issue
+    if not within_budget(issue.project_id):
+        logger.warning(
+            "inbound: AI triage budget for project %s used up this hour; item %s skipped",
+            issue.project_id,
+            intake_issue_id,
+        )
+        return None
     labels = list(Label.objects.filter(project_id=issue.project_id).order_by("sort_order", "name")[:200])
     found = candidates(issue)
     marker, prompt = build_prompt(issue, labels, found)

@@ -526,6 +526,8 @@ GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
 INBOUND_MAX_MESSAGE_BYTES = int(os.environ.get("INBOUND_MAX_MESSAGE_BYTES", 25 * 1024 * 1024))
 INBOUND_IMAP_ALLOWED_HOSTS = [h for h in os.environ.get("INBOUND_IMAP_ALLOWED_HOSTS", "").split(",") if h.strip()]
 INBOUND_IMAP_CA_FILE = os.environ.get("INBOUND_IMAP_CA_FILE", "")
+# AI triage calls per project per hour (each new intake item asks once); past it, items wait for a person.
+INBOUND_TRIAGE_HOURLY_LIMIT = int(os.environ.get("INBOUND_TRIAGE_HOURLY_LIMIT", 60))
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")

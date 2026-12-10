@@ -36,6 +36,7 @@ from plane.inbound.bot import intake_bot
 from plane.inbound.exceptions import BadRequest, NotFound, TooMany
 from plane.inbound.intake_items import create_intake_item
 from plane.inbound.models import ChannelKind, InboundChannel, InboundMessage, MessageResult, MessageSource
+from plane.inbound.parsing import storable
 from plane.inbound.processing import SOURCE_FORM, link_customer, queue_triage
 from plane.nexus.models import WorkItemProperty, WorkItemPropertyOption, WorkItemPropertyValue
 
@@ -64,7 +65,7 @@ def _text(value, name: str, limit: int, errors: dict, *, required: bool = False)
     if not isinstance(value, str):
         errors[name] = "Must be text."
         return ""
-    value = value.strip()
+    value = storable(value).strip()
     if required and not value:
         errors[name] = "Required."
     if len(value) > limit:

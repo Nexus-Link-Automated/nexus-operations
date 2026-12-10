@@ -129,6 +129,10 @@ def connect(channel: InboundChannel):
     except imaplib.IMAP4.error as exc:
         _logout(conn)
         raise ImapError(f"LOGIN failed: {str(exc)[:200]}") from None
+    except UnicodeEncodeError:
+        # imaplib sends LOGIN as ASCII; the codec's message would quote the offending character of the password.
+        _logout(conn)
+        raise ImapError("LOGIN failed: the user name or password has characters IMAP LOGIN cannot send.") from None
     return conn
 
 

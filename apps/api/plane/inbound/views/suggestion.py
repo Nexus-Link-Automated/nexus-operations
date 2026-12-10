@@ -8,8 +8,8 @@ from rest_framework import status
 from rest_framework.response import Response
 
 from plane.inbound import triage
-from plane.inbound.exceptions import Conflict, NotFound
-from plane.inbound.models import IntakeSuggestion
+from plane.inbound.exceptions import Conflict, Forbidden, NotFound, TooMany
+from plane.inbound.models import IntakeSuggestion, SuggestionKind
 from plane.inbound.serializers import suggestion_payload
 
 from .base import InboundEndpointMixin
@@ -45,6 +45,10 @@ class IntakeSuggestionListMixin(_SuggestionMixin):
         intake_issue = self.access.intake_issue(issue_id)
         if not triage.llm_configured():
             raise Conflict("No AI provider is configured on this instance.", code="AI_NOT_CONFIGURED")
+        if not triage.budget_left(self.access.project.id):
+            raise TooMany(
+                "This project used its AI triage calls for this hour. Try again later.", code="AI_BUDGET_USED"
+            )
         from plane.inbound.tasks import triage_intake_item
 
         triage_intake_item.delay(str(intake_issue.id), None, True)
@@ -53,7 +57,11 @@ class IntakeSuggestionListMixin(_SuggestionMixin):
 
 class IntakeSuggestionApplyMixin(_SuggestionMixin):
     def post(self, request, slug, project_id, issue_id, suggestion_id):
-        row = triage.apply(self.suggestion(), request.user)
+        suggestion = self.suggestion()
+        if suggestion.kind == SuggestionKind.DUPLICATE and not self.access.is_admin:
+            # Marking an intake item a duplicate closes it, which Plane's intake endpoints leave to project admins.
+            raise Forbidden("Only project admins can mark an intake item as a duplicate.", code="ADMIN_ONLY")
+        row = triage.apply(suggestion, request.user)
         return Response(suggestion_payload(self.suggestions(row.intake_issue).get(pk=row.pk)))
 
 

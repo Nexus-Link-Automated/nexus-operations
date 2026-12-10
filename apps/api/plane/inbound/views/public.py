@@ -4,6 +4,8 @@
 
 """The endpoints outsiders call: the inbound-email webhook (a channel token) and public web forms (no auth)."""
 
+import base64
+import binascii
 import json
 
 from django.http import QueryDict
@@ -57,9 +59,20 @@ class _PublicEndpoint(APIView):
         return super().handle_exception(exc)
 
 
-def _bearer(request) -> str:
+def _authorization_token(request) -> str:
+    """The token from `Authorization: Bearer <token>`, or the password of HTTP basic auth (`https://any:<token>@host/...`,
+    the form Postmark and Mailgun accept), which keeps the token out of the access logs that record the path."""
     scheme, _, value = request.headers.get("Authorization", "").partition(" ")
-    return value.strip() if scheme.lower() == "bearer" else ""
+    scheme, value = scheme.lower(), value.strip()
+    if scheme == "bearer":
+        return value
+    if scheme == "basic":
+        try:
+            decoded = base64.b64decode(value, validate=True).decode("utf-8")
+        except (binascii.Error, ValueError):
+            return ""
+        return decoded.partition(":")[2]
+    return ""
 
 
 def _health(channel: InboundChannel, ok: bool, error: str = "") -> None:
@@ -78,8 +91,9 @@ class InboundEmailWebhookEndpoint(_PublicEndpoint):
     parser_classes = [JSONParser, MultiPartParser, FormParser]
 
     def post(self, request, channel_id, token=None):
-        """One inbound email. The token is the last path segment, an `X-Inbound-Token` header or a bearer token."""
-        token = token or request.headers.get("X-Inbound-Token") or _bearer(request)
+        """One inbound email. The token is the last path segment, an `X-Inbound-Token` header, a bearer token or the
+        basic-auth password."""
+        token = token or request.headers.get("X-Inbound-Token") or _authorization_token(request)
         channel = (
             InboundChannel.objects.select_related("project", "project__workspace")
             .filter(pk=channel_id, kind=ChannelKind.WEBHOOK)
