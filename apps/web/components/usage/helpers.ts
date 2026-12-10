@@ -56,10 +56,57 @@ export const monthLabel = (key: string | null): string => {
   });
 };
 
-/** The `from` month for the last `months` months, this one included (`YYYY-MM`). */
-export const monthsBack = (months: number, now = new Date()): string => {
-  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (months - 1), 1));
-  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+/** The year and month (1–12) `now` falls in, in `timeZone` (UTC when it is missing or unknown). */
+const monthIn = (now: Date, timeZone?: string): [number, number] => {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: timeZone || "UTC",
+      year: "numeric",
+      month: "numeric",
+    }).formatToParts(now);
+    const year = Number(parts.find((part) => part.type === "year")?.value);
+    const month = Number(parts.find((part) => part.type === "month")?.value);
+    if (year && month) return [year, month];
+  } catch {
+    // An unknown time zone: as the API does, UTC.
+  }
+  return [now.getUTCFullYear(), now.getUTCMonth() + 1];
+};
+
+/**
+ * The `from` month for the last `months` months, this one included (`YYYY-MM`). Months are the workspace's (its
+ * `timeZone`), as the API counts them: in UTC, "this month" would be the wrong one for hours around a month's turn.
+ */
+export const monthsBack = (months: number, now = new Date(), timeZone?: string): string => {
+  const [year, month] = monthIn(now, timeZone);
+  const index = year * 12 + (month - 1) - (months - 1);
+  return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, "0")}`;
+};
+
+/** A `YYYY-MM` key as a count of months, or NaN. */
+const monthIndex = (key: string) => {
+  const [year, month] = key.split("-").map(Number);
+  return year && month ? year * 12 + month - 1 : NaN;
+};
+
+/**
+ * Tokens for every month from `from` to `to` (`YYYY-MM`, inclusive), 0 for the months without usage (the API returns
+ * only months with records), so the chart shows the gaps instead of closing them up.
+ */
+export const fillMonths = (rows: { key: string | null; tokens: number }[], from: string, to: string) => {
+  const tokens = new Map(rows.map((row) => [row.key ?? "", row.tokens]));
+  const first = monthIndex(from);
+  const last = monthIndex(to);
+  // A bad range (or a long one): only the months that have usage.
+  if (Number.isNaN(first) || Number.isNaN(last) || last < first || last - first > 36) {
+    return rows.map((row) => ({ key: row.key ?? "", tokens: row.tokens }));
+  }
+  const months = [];
+  for (let at = first; at <= last; at += 1) {
+    const key = `${Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, "0")}`;
+    months.push({ key, tokens: tokens.get(key) ?? 0 });
+  }
+  return months;
 };
 
 /** A limit typed in a field: "" is no limit; anything that is not a non-negative number is invalid (undefined). */

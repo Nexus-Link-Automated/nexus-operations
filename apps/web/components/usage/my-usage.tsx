@@ -61,7 +61,7 @@ export const MyUsage = observer(function MyUsage({ workspaceSlug }: { workspaceS
           <p className="text-caption-md-regular text-tertiary">{t("usage.empty")}</p>
         ) : (
           <>
-            <UsageMonthChart months={months} />
+            <UsageMonthChart months={months} from={usage.from} to={usage.to} />
             <UsageTable rows={months} groupBy="month" />
           </>
         )}

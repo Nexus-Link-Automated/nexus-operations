@@ -59,6 +59,9 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
   const [form, setForm] = useState<TForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  // Whether the admin has picked a target or typed a limit. Until then the form follows the loaded caps, so it shows
+  // the existing default cap's limits rather than empty fields that a save would turn into "no limit".
+  const [touched, setTouched] = useState(false);
   const caps = capsMap[workspaceSlug];
 
   useEffect(() => {
@@ -66,6 +69,15 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
       .then(() => setLoadFailed(false))
       .catch(() => setLoadFailed(true));
   }, [fetchCaps, workspaceSlug]);
+
+  useEffect(() => {
+    if (caps && !touched) setForm((current) => formFor(capFor(caps, current.target), current.target));
+  }, [caps, touched]);
+
+  const edit = (changes: Partial<TForm>) => {
+    setTouched(true);
+    setForm((current) => ({ ...current, ...changes }));
+  };
 
   const members = useMemo(
     () =>
@@ -84,6 +96,7 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
         : t("usage.caps.scope.everyone");
 
   const pick = (target: string) => {
+    setTouched(true);
     setErrors({});
     setForm(formFor(capFor(caps ?? [], target), target));
   };
@@ -202,7 +215,7 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
           value={form.tokens}
           disabled={busy}
           {...(errors.max_tokens ? { error: errors.max_tokens } : {})}
-          onChange={(event) => setForm({ ...form, tokens: event.target.value })}
+          onChange={(event) => edit({ tokens: event.target.value })}
         />
         <InputField
           id="usage-cap-cost"
@@ -215,7 +228,7 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
           value={form.cost}
           disabled={busy}
           {...(errors.max_cost_usd ? { error: errors.max_cost_usd } : {})}
-          onChange={(event) => setForm({ ...form, cost: event.target.value })}
+          onChange={(event) => edit({ cost: event.target.value })}
         />
         <InputField
           id="usage-cap-jobs"
@@ -227,7 +240,7 @@ export const UsageCapsEditor = observer(function UsageCapsEditor({ workspaceSlug
           value={form.jobs}
           disabled={busy}
           {...(errors.max_coding_jobs ? { error: errors.max_coding_jobs } : {})}
-          onChange={(event) => setForm({ ...form, jobs: event.target.value })}
+          onChange={(event) => edit({ jobs: event.target.value })}
         />
         <div className="flex justify-end sm:col-span-2">
           <Button

@@ -26,14 +26,22 @@ const RANGES = [1, 3, 6, 12] as const;
  * months (totals, tokens per month, and a table per member, agent, project or model), and the monthly caps.
  * Cost is estimated from God mode's price table and shows "–" until a model has a price.
  */
-export const WorkspaceUsage = observer(function WorkspaceUsage({ workspaceSlug }: { workspaceSlug: string }) {
+export const WorkspaceUsage = observer(function WorkspaceUsage({
+  workspaceSlug,
+  timeZone,
+}: {
+  workspaceSlug: string;
+  /** The workspace's time zone: its months are the ones the API counts in. */
+  timeZone?: string;
+}) {
   const { t } = useTranslation();
   const { getSummary, fetchSummary } = useUsage();
   const [groupBy, setGroupBy] = useState<TUsageGroupBy>("member");
   const [months, setMonths] = useState<number>(1);
   const [loadFailed, setLoadFailed] = useState(false);
-  const from = monthsBack(months);
-  const byMonthQuery: TUsageQuery = useMemo(() => ({ group_by: "month", from: monthsBack(6) }), []);
+  const from = monthsBack(months, undefined, timeZone);
+  const sixMonthsFrom = monthsBack(6, undefined, timeZone);
+  const byMonthQuery: TUsageQuery = useMemo(() => ({ group_by: "month", from: sixMonthsFrom }), [sixMonthsFrom]);
   const groupedQuery: TUsageQuery = useMemo(() => ({ group_by: groupBy, from }), [groupBy, from]);
 
   useEffect(() => {
@@ -55,7 +63,7 @@ export const WorkspaceUsage = observer(function WorkspaceUsage({ workspaceSlug }
         {byMonth && byMonth.totals.runs === 0 && (
           <p className="text-caption-md-regular text-tertiary">{t("usage.empty")}</p>
         )}
-        {byMonth && <UsageMonthChart months={byMonth.results ?? []} />}
+        {byMonth && <UsageMonthChart months={byMonth.results ?? []} from={byMonth.from} to={byMonth.to} />}
       </section>
       <section className="flex flex-col gap-3" aria-labelledby="usage-breakdown">
         <div className="flex flex-wrap items-end justify-between gap-3">

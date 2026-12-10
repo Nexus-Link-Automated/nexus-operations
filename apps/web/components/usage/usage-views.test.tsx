@@ -58,6 +58,7 @@ describe("WorkspaceUsage", () => {
         query.group_by === "month"
           ? summary({
               group_by: "month",
+              from: "2026-07",
               totals: metrics({ runs: 3 }),
               results: [group("2026-11", "2026-11", { tokens: 1200 }), group("2026-12", "2026-12", { tokens: 300 })],
             })
@@ -74,6 +75,9 @@ describe("WorkspaceUsage", () => {
     render(<WorkspaceUsage workspaceSlug="acme" />);
 
     expect(await screen.findByText("Nov 2026: 1200")).toBeTruthy();
+    // The six months, those without usage at 0.
+    expect(within(screen.getByTestId("bar-chart")).getAllByRole("listitem")).toHaveLength(6);
+    expect(screen.getByText("Oct 2026: 0")).toBeTruthy();
     const rows = await screen.findAllByTestId("usage-row");
     expect(rows).toHaveLength(2);
     expect(within(rows[0]!).getByText("Mia")).toBeTruthy();
@@ -86,6 +90,23 @@ describe("WorkspaceUsage", () => {
     expect(screen.getByTestId("usage-notes").textContent).toContain("usage.notes.untracked");
     expect(summaryFn).toHaveBeenCalledWith("acme", expect.objectContaining({ group_by: "month" }));
     expect(summaryFn).toHaveBeenCalledWith("acme", expect.objectContaining({ group_by: "member" }));
+  });
+
+  it("asks for the workspace's months, not UTC's", async () => {
+    // 04:00 UTC on 1 December: still November in the workspace's Los Angeles.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 1, 4)));
+    try {
+      const summaryFn = vi.fn().mockResolvedValue(summary());
+      mocks.store = new UsageStore({ service: service({ summary: summaryFn }) as never });
+      render(<WorkspaceUsage workspaceSlug="acme" timeZone="America/Los_Angeles" />);
+      await waitFor(() =>
+        expect(summaryFn).toHaveBeenCalledWith("acme", expect.objectContaining({ group_by: "member", from: "2026-11" }))
+      );
+      expect(summaryFn).toHaveBeenCalledWith("acme", expect.objectContaining({ group_by: "month", from: "2026-06" }));
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("says when there is no usage, and when it cannot load", async () => {

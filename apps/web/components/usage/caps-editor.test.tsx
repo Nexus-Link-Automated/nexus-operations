@@ -112,6 +112,27 @@ describe("UsageCapsEditor", () => {
     expect(mocks.setToast).toHaveBeenCalledWith(expect.objectContaining({ type: "success" }));
   });
 
+  it("starts on the existing default cap's limits, so saving one more limit keeps the others", async () => {
+    const service = setup([cap("c2", { max_tokens: 2_000_000, max_coding_jobs: 20 })], {
+      setCap: vi.fn(async (_slug: string, data: Partial<TUsageCap>) => cap("c2", data)),
+    });
+    await screen.findAllByTestId("usage-cap");
+    const tokens = screen.getByLabelText("usage.caps.max_tokens") as HTMLInputElement;
+    await waitFor(() => expect(tokens.value).toBe("2000000"));
+    expect((screen.getByLabelText("usage.caps.max_coding_jobs") as HTMLInputElement).value).toBe("20");
+    await userEvent.type(screen.getByLabelText("usage.caps.max_cost_usd"), "40");
+    await userEvent.click(screen.getByRole("button", { name: "usage.caps.save" }));
+    await waitFor(() =>
+      expect(service.setCap).toHaveBeenCalledWith("acme", {
+        scope: "member",
+        member: null,
+        max_tokens: 2_000_000,
+        max_cost_usd: 40,
+        max_coding_jobs: 20,
+      })
+    );
+  });
+
   it("edits a listed cap in place, and removes one", async () => {
     // Setting the workspace cap again replaces it (same id), as the API does.
     const service = setup([cap("c1", { scope: "workspace", max_coding_jobs: 10 })], {

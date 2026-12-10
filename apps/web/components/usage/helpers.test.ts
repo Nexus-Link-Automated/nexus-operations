@@ -12,6 +12,7 @@ import {
   formatMeasure,
   formatTokens,
   monthLabel,
+  fillMonths,
   monthsBack,
   parseLimit,
 } from "./helpers";
@@ -47,6 +48,31 @@ describe("usage helpers", () => {
     expect(monthLabel(null)).toBe("");
     expect(monthsBack(6, new Date(Date.UTC(2026, 1, 15)))).toBe("2025-09");
     expect(monthsBack(1, new Date(Date.UTC(2026, 11, 31)))).toBe("2026-12");
+  });
+
+  it("fills the months without usage in a range with 0", () => {
+    const rows = [
+      { key: "2026-10", tokens: 5 },
+      { key: "2026-12", tokens: 7 },
+    ];
+    expect(fillMonths(rows, "2026-09", "2027-01")).toEqual([
+      { key: "2026-09", tokens: 0 },
+      { key: "2026-10", tokens: 5 },
+      { key: "2026-11", tokens: 0 },
+      { key: "2026-12", tokens: 7 },
+      { key: "2027-01", tokens: 0 },
+    ]);
+    expect(fillMonths(rows, "junk", "2027-01")).toEqual(rows);
+  });
+
+  it("counts months in the workspace's time zone, as the API does", () => {
+    // 04:00 UTC on 1 December is still 30 November in Los Angeles, and already 1 December in Tokyo at 23:00 UTC.
+    const turn = new Date(Date.UTC(2026, 11, 1, 4));
+    expect(monthsBack(1, turn, "America/Los_Angeles")).toBe("2026-11");
+    expect(monthsBack(1, turn, "UTC")).toBe("2026-12");
+    expect(monthsBack(1, new Date(Date.UTC(2026, 10, 30, 23)), "Asia/Tokyo")).toBe("2026-12");
+    expect(monthsBack(3, new Date(Date.UTC(2027, 0, 1, 3)), "America/New_York")).toBe("2026-10");
+    expect(monthsBack(1, turn, "Not/AZone")).toBe("2026-12");
   });
 
   it("reads a typed limit: empty is no limit, junk is invalid", () => {

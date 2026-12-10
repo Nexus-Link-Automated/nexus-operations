@@ -40,7 +40,9 @@ function UsageSettingsPage({ params }: Route.ComponentProps) {
       <PageHead title={pageTitle} />
       <div className="flex w-full flex-col gap-6">
         <SettingsHeading title={t("usage.settings.title")} description={t("usage.settings.description")} />
-        {isWorkspaceAdmin && <WorkspaceUsage key={workspaceSlug} workspaceSlug={workspaceSlug} />}
+        {isWorkspaceAdmin && (
+          <WorkspaceUsage key={workspaceSlug} workspaceSlug={workspaceSlug} timeZone={currentWorkspace?.timezone} />
+        )}
       </div>
     </SettingsContentWrapper>
   );
