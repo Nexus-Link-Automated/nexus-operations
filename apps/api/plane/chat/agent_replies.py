@@ -62,9 +62,8 @@ from plane.chat.notifications import notify_mentions
 from plane.chat.throttles import allow
 from plane.db.models import User, Workspace, WorkspaceMember
 from plane.license.models import AgentDefinition
-from plane.usage.exceptions import UsageCapReached
 from plane.usage.models import UsageKind, UsageSource
-from plane.usage.services import check_caps, record_agent_turn
+from plane.usage.services import cap_refusal, record_agent_turn
 from plane.utils.exception_logger import log_exception
 
 AGENT_MENTION = "agent_mention"
@@ -481,11 +480,7 @@ def respond_to_mentions(message_id, agent_ids=None):
 
 def usage_cap_reached(workspace, member) -> bool:
     """Whether a monthly usage cap stops `member` starting an agent turn (`plane.usage`). Checked at the start only."""
-    try:
-        check_caps(workspace, member, UsageKind.AGENT_TURN)
-    except UsageCapReached:
-        return True
-    return False
+    return cap_refusal(workspace, member, UsageKind.AGENT_TURN) is not None
 
 
 # Turns that ran, even if they ended badly; a run the bridge never started (unavailable, busy, no credentials) or

@@ -198,6 +198,13 @@ class TestCodingJobStarts:
         with pytest.raises(UsageCapReached):
             services.check_caps(workspace, user, UsageKind.AGENT_TURN)
 
+    def test_cap_refusal_answers_instead_of_raising(self, workspace, member, make_cap):
+        user, _ = member
+        assert services.cap_refusal(workspace, user) is None
+        make_cap(max_tokens=0)
+        refusal = services.cap_refusal(workspace, user, UsageKind.AGENT_TURN)
+        assert refusal is not None and refusal.body()["code"] == "USAGE_CAP_REACHED"
+
     def test_caps_of_another_workspace_do_not_apply(self, other_workspace, member, issue, coding_settings):
         from plane.usage.models import UsageCap
 

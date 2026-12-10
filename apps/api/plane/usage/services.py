@@ -326,6 +326,16 @@ def check_caps(workspace, member, kind: str, *, lock: bool = False, now: datetim
         )
 
 
+def cap_refusal(workspace, member, kind: str = UsageKind.AGENT_TURN) -> UsageCapReached | None:
+    """The refusal a start would get, or None: `check_caps` for callers that report it their own way (a chat note,
+    an automation run's log) rather than raise. One call is the whole check, for any start of `kind`."""
+    try:
+        check_caps(workspace, member, kind)
+    except UsageCapReached as refusal:
+        return refusal
+    return None
+
+
 # Summaries.
 
 GROUPS = ("month", "member", "agent", "project", "model", "kind", "source")
