@@ -66,9 +66,26 @@ export interface EventsAnswer {
   readonly ended: readonly string[];
 }
 
+/**
+ * What a job used, sent with its result. The token counts are there only when the agent's adapter
+ * reported them; the CRM then prices them. Older machines send none of this.
+ */
+export interface UsageBody {
+  readonly model?: string;
+  readonly input_tokens?: number;
+  readonly output_tokens?: number;
+  readonly cached_read_tokens?: number;
+  readonly cached_write_tokens?: number;
+  /** The job's wall-clock time on this machine, container and clone included. */
+  readonly duration_ms: number;
+  /** Prompt turns the agent ran (more than one when it asked the CRM a question). */
+  readonly turns: number;
+}
+
 /** What the machine sends when a job ends: its result, and the files it changed for the pull request. */
 export interface ResultBody {
   readonly result: Record<string, unknown>;
+  readonly usage?: UsageBody;
   readonly changes?: JobChanges;
   /** Why changed files are not sent (too large, ...): the CRM says it on the work item. */
   readonly changes_note?: string;

@@ -15,7 +15,8 @@
 // - `crash`: exits in the middle of the turn;
 // - `ask`: asks a question (`$NEXUS_QUESTION_FILE`) and ends its turn; with the answer (its next prompt) it writes a
 //   `fixed` result whose summary is that prompt.
-// It records the mode it was started in and its env in `$NEXUS_RESULT_FILE.env.json` for the tests.
+// It records the mode it was started in and its env in `$NEXUS_RESULT_FILE.env.json` for the tests. Every turn
+// reports 1000 input tokens (600 of them cached) and 200 output tokens, except in `no_result`, which reports none.
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -42,6 +43,7 @@ const adapter: AgentAdapter = {
     async prompt(turn: TurnContext): Promise<StopReason> {
       const { host } = init;
       turns += 1;
+      if (mode !== "no_result") turn.usage.add({ inputTokens: 1000, outputTokens: 200, cachedReadTokens: 600 });
       const text = turn.prompt.map((block) => ("text" in block ? block.text : "")).join("");
       if (mode === "ask" && turns === 1) {
         writeFileSync(questionFile, JSON.stringify({ question: "Web or mobile login?" }));

@@ -191,6 +191,17 @@ describe("running one job", () => {
     expect(texts).toContain("message: Looking at the bug. Found it.");
     expect(texts).toContain("tool: Run the tests");
     expect(texts.at(-1)).toBe("status: Finished: fixed.");
+    // What the agent used, from its prompt response: the CRM prices it.
+    const { usage } = end as Extract<JobEnd, { kind: "result" }>;
+    expect(usage).toMatchObject({
+      model: "fake",
+      input_tokens: 1000,
+      output_tokens: 200,
+      cached_read_tokens: 600,
+      cached_write_tokens: 0,
+      turns: 1,
+    });
+    expect(usage!.duration_ms).toBeGreaterThanOrEqual(0);
     const [created] = sandboxes.created;
     expect(created!.destroyed).toBe(true);
     // The Claude key goes by name only; the result file is the container's.
@@ -220,7 +231,12 @@ describe("running one job", () => {
 
   it("a job error when there is no result, a broken one, or the agent crashes", async () => {
     sandboxes.agentMode = "no_result";
-    expect(resultOf(await run(order())).reason).toMatch(/without writing a result/);
+    const silent = await run(order());
+    expect(resultOf(silent).reason).toMatch(/without writing a result/);
+    // An adapter that reports no tokens: the model, turns and duration only.
+    const silentUsage = (silent as Extract<JobEnd, { kind: "result" }>).usage!;
+    expect(silentUsage).toMatchObject({ model: "fake", turns: 1 });
+    expect(silentUsage).not.toHaveProperty("input_tokens");
     sandboxes.agentMode = "bad_json";
     expect(resultOf(await run(order())).reason).toBe("The agent's result file is not valid JSON.");
     sandboxes.agentMode = "crash";
@@ -241,6 +257,11 @@ describe("running one job", () => {
       new AbortController().signal
     );
     expect(resultOf(end).reason).toMatch(/^Claude is not signed in on this machine/);
+    // The agent never ran: no turns, no tokens, no model.
+    expect((end as Extract<JobEnd, { kind: "result" }>).usage).toEqual({
+      duration_ms: expect.any(Number),
+      turns: 0,
+    });
   });
 
   it("reads nothing the container wrote when the container could not be removed", async () => {
@@ -286,6 +307,13 @@ describe("questions to the CRM", () => {
     });
     expect(asked).toEqual(["Web or mobile login?"]);
     expect(resultOf(end)).toMatchObject({ outcome: "fixed", summary: "The answer, from the CRM agent: web." });
+    // Both turns count.
+    expect((end as Extract<JobEnd, { kind: "result" }>).usage).toMatchObject({
+      input_tokens: 2000,
+      output_tokens: 400,
+      cached_read_tokens: 1200,
+      turns: 2,
+    });
     const texts = events.map((e) => e.text);
     expect(texts).toContain("Asked the CRM: Web or mobile login?");
     expect(texts).toContain("Got an answer; the agent goes on.");
@@ -427,6 +455,7 @@ describe("the job manager", () => {
     expect(results[0]!.body).toEqual({
       result: { outcome: "fixed", summary: "Added a null check.", changed_files: ["fix.txt"] },
       changes: FIX_CHANGES,
+      usage: expect.objectContaining({ model: "fake", input_tokens: 1000, turns: 1 }),
     });
     const lines = posted(crm.requests, "/jobs/events/").flatMap((r) =>
       (r.body as { jobs: { id: string; events: { text: string }[] }[] }).jobs.flatMap((j) => j.events)
@@ -553,7 +582,32 @@ describe("the job manager", () => {
     expect(bodies[1]).toEqual({
       result: { outcome: "fixed", summary: "Added a null check.", changed_files: ["fix.txt"] },
       changes_note: "the CRM did not accept the changed files",
+      usage: expect.objectContaining({ input_tokens: 1000, turns: 1 }),
     });
+  });
+
+  it("sends the job's usage with its result, and the result alone to a CRM that does not know the field", async () => {
+    const answers = [
+      { status: 400, body: { error: "The request is not valid.", errors: { usage: ["Unknown field."] } } },
+      { status: 200, body: { status: "running", outcome: null, changed: true } },
+    ];
+    crm.respond = (request) =>
+      request.url.endsWith("/result/") ? (answers.shift() ?? { status: 409 }) : { status: 200, body: { ended: [] } };
+    const jobs = manager();
+    jobs.accept([ORDER]);
+    await jobs.idle();
+    const bodies = posted(crm.requests, "/result/").map((r) => r.body as Record<string, unknown>);
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0]!.usage).toMatchObject({
+      model: "fake",
+      input_tokens: 1000,
+      output_tokens: 200,
+      cached_read_tokens: 600,
+      cached_write_tokens: 0,
+      turns: 1,
+    });
+    // The outcome and the changes are unchanged; only the usage is left out.
+    expect(bodies[1]).toEqual({ result: bodies[0]!.result, changes: FIX_CHANGES });
   });
 
   it("clones with the order's read token, and refuses an order with a malformed one", async () => {
