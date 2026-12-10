@@ -78,6 +78,16 @@ def spy(monkeypatch):
     # Resources gated on a workspace feature probe it first; answer yes so the
     # dispatch under test is what gets exercised.
     client.returns["workspaces.get_features"] = _AllFeaturesOn()
+    # work_log's time reports and collection's project page search are endpoints plane-sdk has no method for.
+    from plane_mcp.tools import collection as collection_tool
+    from plane_mcp.tools import work_log as work_log_tool
+
+    config = PlaneClient(api_key="spy", base_url="http://spy.invalid").config
+    reports, searches = work_log_tool.WorkLogReports(config), collection_tool.CollectionEndpoints(config)
+    monkeypatch.setattr(work_log_tool, "work_log_reports", lambda _c: _Namespace(client, reports, "work_log_reports"))
+    monkeypatch.setattr(
+        collection_tool, "collection_endpoints", lambda _c: _Namespace(client, searches, "collection_endpoints")
+    )
     for mod in RESOURCES:
         if hasattr(mod, "get_plane_client_context"):
             monkeypatch.setattr(mod, "get_plane_client_context", lambda: (client, "acme"))
