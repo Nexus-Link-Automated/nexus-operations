@@ -36,11 +36,14 @@ SAMPLES: dict[str, object] = {
     "template_data": '{"name": "Spec"}',
     "job_action": "fix_bug",
     "agent": "codex",
+    "scope": "member",
 }
 
 # Actions that require *one of* several optional parameters -- a condition the
 # declaration cannot express, so the case is spelled out here.
 CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
+    # A cap needs at least one limit.
+    ("usage", "set_cap"): {"max_tokens": 1000},
     # An update has to carry a field to change; page_id alone is refused.
     ("page", "update"): {"name": "Renamed"},
     # Without project_id this is the workspace catalogue, which requires a group.

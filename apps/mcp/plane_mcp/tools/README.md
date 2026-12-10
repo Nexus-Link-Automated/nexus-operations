@@ -91,8 +91,9 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 
 | Tool | Actions |
 |---|---|
-| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `settings_get` · `settings_update` |
-| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` |
+| `bot_member` | `list` · `get` · `create` · `update` · `new_token` · `remove` |
+| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `answer` · `settings_get` · `settings_update` · `repository` |
+| `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` · `audit` |
 | `collection` | `list` · `retrieve` · `create` · `update` · `delete` · `list_pages` · `search_pages` · `add_pages` · `remove_page` · `list_members` · `add_member` · `update_member` · `remove_member` |
 | `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
 | `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `get_values` · `set_values` |
@@ -113,6 +114,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `release_tag` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `state` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `template` | `list` · `create` · `update` · `delete` |
+| `usage` | `mine` · `summary` · `records` · `caps` · `set_cap` · `remove_cap` · `job` |
 | `work_log` | `list` · `create` · `update` · `delete` |
 | `workitem` | `list` · `list_archived` · `retrieve` · `retrieve_by_identifier` · `search` · `count` · `create` · `update` · `delete` · `archive` · `manage_assignee` · `manage_label` |
 | `workitem_activity` | `list` · `retrieve` |

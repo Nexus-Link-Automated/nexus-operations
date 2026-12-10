@@ -40,6 +40,7 @@ from plane_mcp.tools import (
     release_tag,
     state,
     template,
+    usage,
     work_log,
     workitem,
     workitem_activity,
@@ -86,6 +87,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    usage,
 )
 
 
