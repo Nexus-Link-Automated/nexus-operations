@@ -343,6 +343,10 @@ A restore does not apply the backed-up `.env`. If you are rebuilding on a new se
 
 The agent workspaces archive stores sparse files as holes, and is capped at `BACKUP_WORKSPACES_MAX_BYTES` (default 20 GiB, set it in `.env`). A larger archive is left out of the backup and `backup.sh` exits with an error, so the database and uploads are still backed up while the failure shows up in `systemctl status` and `status.json`. Rotation and retention are skipped for that run. Such a backup is still kept and can be restored, and a `WORKSPACES_OMITTED` file inside it records why the archive is missing. `restore.sh` says so before asking for confirmation, and leaves the `agent_workspaces` volume as it is.
 
+## Staging
+
+[`staging/`](staging/README.md) runs the whole deployment on one machine, web app included, with production's images and an anonymised copy of a production backup: `staging-restore.sh` refreshes it from a backup made by `backup.sh`, and `staging-deploy.sh` deploys one commit's images to it and runs a smoke check. Its README covers choosing a host, setting it up, and the rules that keep it from sending email, calling production's webhooks or using production's keys.
+
 ## Testing locally
 
 `test/run.sh` builds this checkout's images with the same Dockerfiles as `build-hybrid.yml` and tags them `nexus-hybrid-test/plane-*:<commit>`, adding `-dirty` if the checkout has uncommitted changes. It then starts the real topology with those images, the router and the MCP server, behind a local stand-in for the tailnet, and runs the smoke checks with `--write`.
@@ -376,6 +380,8 @@ deployments/hybrid/test/harden-ssh-test.sh         # the SSH lockout guards
 deployments/hybrid/test/backup-workspaces-test.sh  # sparse files and the workspace archive cap
 deployments/hybrid/test/backup-local-test.sh       # local backups, rotation, status, lock, units
 ```
+
+The staging kit has its own tests, described in [`staging/README.md`](staging/README.md#tests).
 
 ## Agent chat
 
