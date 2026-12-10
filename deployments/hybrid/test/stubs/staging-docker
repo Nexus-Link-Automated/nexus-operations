@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Stands in for docker in staging-deploy-test.sh, for staging-deploy.sh and
+# staging-restore.sh. It logs every call, one line each, to $STUB_LOG ("docker <args>",
+# plus "APP_RELEASE=<value>" for compose pull), answers what the scripts read, and runs
+# `docker run ... curlimages/curl ...` with the fake curl next to it.
+#   STUB_PULL_FAIL     compose pull fails
+#   STUB_MIGRATE_FAIL  the migrator fails
+#   STUB_ANON_FAIL     psql fails as the anonymisation does on an uncovered column
+#   STUB_PG_VERSION    server_version_num the database reports (default: 180006)
+set -uo pipefail
+
+log="${STUB_LOG:?set STUB_LOG}"
+printf 'docker %s\n' "$*" >>"$log"
+
+# The compose subcommand and what follows it, skipping compose's own options.
+compose_args() {
+  local seen=0 skip=0 arg
+  for arg in "$@"; do
+    if [ "$seen" -eq 0 ]; then
+      if [ "$skip" -eq 1 ]; then skip=0; continue; fi
+      case "$arg" in
+        compose) continue ;;
+        -p | -f | --env-file | --project-directory) skip=1; continue ;;
+        -*) continue ;;
+        *) seen=1 ;;
+      esac
+    fi
+    printf '%s\n' "$arg"
+  done
+}
+
+case "${1:-}" in
+  compose)
+    mapfile -t args < <(compose_args "$@")
+    sub="${args[0]:-}"
+    case "$sub" in
+      pull)
+        echo "APP_RELEASE=${APP_RELEASE:-}" >>"$log"
+        [ -z "${STUB_PULL_FAIL:-}" ] || { echo "manifest unknown" >&2; exit 1; }
+        ;;
+      run)
+        if [[ " ${args[*]} " == *" migrator "* ]]; then
+          [ -z "${STUB_MIGRATE_FAIL:-}" ] || { echo "django.db.utils.ProgrammingError: boom" >&2; exit 1; }
+          echo "Operations to perform: Apply all migrations"
+        elif [[ " ${args[*]} " == *" manage.py shell "* ]]; then
+          echo "Staging admin ${STAGING_ADMIN_EMAIL:-?}: instance admin, admin of 1 workspaces and 1 projects."
+        fi
+        ;;
+      ps) [[ " ${args[*]} " == *" -q "* ]] && echo "${args[-1]}-container" ;;
+      exec)
+        all=" ${args[*]} "
+        if [[ "$all" == *" cat /data/caddy/pki/authorities/local/root.crt "* ]]; then
+          echo "-----BEGIN CERTIFICATE-----"
+        elif [[ "$all" == *"pg_restore "* ]]; then
+          cat >/dev/null
+        elif [[ "$all" == *"psql -X -q -v ON_ERROR_STOP=1"* ]]; then
+          # The anonymisation, on stdin.
+          input="$(cat)"
+          if grep -q '^set local staging_anon.check_only = on;$' <<<"$input"; then mode=check; else mode=apply; fi
+          printf 'anonymise %s\n' "$mode" >>"$log"
+          if [ -n "${STUB_ANON_FAIL:-}" ]; then
+            echo "ERROR:  These columns look sensitive and no anonymisation rule covers them:" >&2
+            echo "  projects.deploy_secret (text)" >&2
+            exit 3
+          fi
+          echo "NOTICE:  Anonymisation rules cover every sensitive-looking column." >&2
+        elif [[ "$all" == *"psql -X -q -A -t"* ]]; then
+          sql="${args[-1]}"
+          printf 'sql %s\n' "$sql" >>"$log"
+          case "$sql" in
+            "show server_version_num") echo "${STUB_PG_VERSION:-180006}" ;;
+            "select 1 from pg_database"*) [ -z "${STUB_DB_EXISTS:-}" ] || echo 1 ;;
+          esac
+        elif [[ "$all" == *" manage.py shell "* ]]; then
+          if [[ "$all" == *"APIToken.objects.create"* ]]; then
+            echo "TOKEN plane_api_stubtoken0123456789"
+            echo "SLUG acme"
+          elif [[ "$all" == *"APIToken.all_objects"* ]]; then
+            echo "token dropped" >>"$log"
+          fi
+        elif [[ "$all" == *"pg_isready"* ]]; then
+          :
+        fi
+        ;;
+    esac
+    exit 0
+    ;;
+  run)
+    if [[ " $* " == *" curlimages/curl:"* ]]; then
+      # The host dir mounted at /work stands in for the container's /work.
+      prev=""
+      for arg in "$@"; do
+        if [ "$prev" = "-v" ] && [[ "$arg" == *:/work ]]; then work_dir="${arg%:/work}"; fi
+        prev="$arg"
+      done
+      shift_to=0
+      i=0
+      for arg in "$@"; do
+        i=$((i + 1))
+        if [[ "$arg" == curlimages/curl:* ]]; then shift_to=$i; fi
+      done
+      shift "$shift_to"
+      STUB_WORK="${work_dir:?no /work mount}" exec "$(dirname "$(readlink -f "$0")")/staging-curl" "$@"
+    fi
+    # docker run alpine ... (uploads), anything else: consume stdin.
+    [ -t 0 ] || cat >/dev/null
+    ;;
+  stop | start | inspect) [ "${1:-}" != inspect ] || echo "pgsty/silo:stub" ;;
+esac
+exit 0
