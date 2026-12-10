@@ -39,6 +39,21 @@ def test_create_sends_kind_name_and_config(registered, spy):
 def test_the_description_says_the_token_is_shown_once(registered):
     description = registered["intake_channel"].description
     assert "token once" in description and "never store" in description and "write-only" in description
+    # Both secrets are named as write-only, and how to tell one is set.
+    assert "has_password" in description and "has_signing_key" in description
+
+
+def test_a_refused_secret_is_not_echoed(registered, spy):
+    spy.returns["intake_channels.update"] = HttpError(
+        "HTTP 400",
+        400,
+        {"error": "The request is not valid.", "errors": {"imap_password": ["Ensure this field has no more than 1024."]}},
+    )
+    result = registered["intake_channel"].fn(
+        action="update", project_id="p-1", channel_id="c-1", config='{"imap_password": "hunter2-secret"}'
+    )
+    assert result.startswith("Error: The request is not valid.")
+    assert "hunter2-secret" not in result
 
 
 @pytest.mark.parametrize("config", ["not json", "[1, 2]", '"text"'])
@@ -121,3 +136,28 @@ def test_a_refusal_is_answered_with_its_code(registered, spy):
     )
     result = registered["intake_channel"].fn(action="create", project_id="p-1", kind="form", name="F")
     assert result == "Error: Turn on Intake for this project first. (INTAKE_DISABLED)"
+
+
+def test_a_used_up_ai_budget_is_answered_readably(registered, spy):
+    spy.returns["intake_channels.suggest"] = HttpError(
+        "HTTP 429",
+        429,
+        {"error": "This project used its AI triage calls for this hour. Try again later.", "code": "AI_BUDGET_USED"},
+    )
+    result = registered["intake_channel"].fn(action="suggest", project_id="p-1", workitem_id="w-1")
+    assert result == "Error: This project used its AI triage calls for this hour. Try again later. (AI_BUDGET_USED)"
+
+
+def test_a_member_marking_a_duplicate_is_told_it_needs_an_admin(registered, spy):
+    spy.returns["intake_channels.decide"] = HttpError(
+        "HTTP 403", 403, {"error": "Only project admins can mark an intake item as a duplicate.", "code": "ADMIN_ONLY"}
+    )
+    result = registered["intake_channel"].fn(
+        action="apply_suggestion", project_id="p-1", workitem_id="w-1", suggestion_id="s-1"
+    )
+    assert result == "Error: Only project admins can mark an intake item as a duplicate. (ADMIN_ONLY)"
+
+
+def test_the_description_says_duplicates_need_an_admin(registered):
+    description = registered["intake_channel"].description
+    assert "duplicate: admins only" in description and "hourly budget" in description

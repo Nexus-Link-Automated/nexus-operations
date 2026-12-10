@@ -27,16 +27,17 @@ ACTIONS = (
     Action("poll", ("project_id", "channel_id"), note="read the mailbox now"),
     Action("messages", ("project_id", "channel_id"), ("before",), read=True, note="recent mail and its result"),
     Action("suggestions", ("project_id", "workitem_id"), read=True, note="AI triage suggestions"),
-    Action("suggest", ("project_id", "workitem_id"), note="ask the AI again"),
-    Action("apply_suggestion", ("project_id", "workitem_id", "suggestion_id")),
+    Action("suggest", ("project_id", "workitem_id"), note="ask the AI again; hourly budget per project"),
+    Action("apply_suggestion", ("project_id", "workitem_id", "suggestion_id"), note="duplicate: admins only"),
     Action("dismiss_suggestion", ("project_id", "workitem_id", "suggestion_id")),
 )
 
 # Kept short: the whole listing has a size budget (tests/tools/test_conformance.py).
 FOOTER = (
     "Channels: project admins. kind: imap, webhook, form. config: JSON object of fields, e.g. imap_host, imap_port, "
-    "imap_username, imap_password (write-only), imap_folder, webhook_format (generic|postmark|mailgun), "
-    "mailgun_signing_key, form_fields, ai_triage, auto_apply_suggestions. workitem_id: the intake item's work item."
+    "imap_username, imap_password, imap_folder, webhook_format (generic|postmark|mailgun), mailgun_signing_key, "
+    "form_fields, ai_triage, auto_apply_suggestions. Secrets are write-only: never returned, only has_password/"
+    "has_signing_key; leave one out to keep it. workitem_id: the intake item's work item."
 )
 
 LEGACY: dict[str, str] = {}
@@ -88,6 +89,14 @@ class IntakeChannels(BaseResource):
 
 def intake_channels(client: Any) -> IntakeChannels:
     return IntakeChannels(client.config)
+
+
+def _answer_refusal(exc: HttpError) -> str | None:
+    """The API's reason, also for a 429 (the project's hourly AI triage budget is used up: AI_BUDGET_USED)."""
+    body = exc.response
+    if exc.status_code == 429 and isinstance(body, dict) and isinstance(body.get("error"), str):
+        return f"Error: {body['error']}" + (f" ({body['code']})" if body.get("code") else "")
+    return _refusal(exc)
 
 
 def _config(config: str) -> dict[str, Any] | str:
@@ -180,6 +189,6 @@ def register(mcp: FastMCP) -> None:
             verb = "apply" if action == "apply_suggestion" else "dismiss"
             return api.decide(workspace_slug, project_id, workitem_id, suggestion_id, verb)
         except HttpError as exc:
-            if refusal := _refusal(exc):
+            if refusal := _answer_refusal(exc):
                 return refusal
             raise
