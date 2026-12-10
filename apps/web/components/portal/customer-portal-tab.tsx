@@ -57,6 +57,8 @@ export function CustomerPortalTab(props: Props) {
   const [sendInvite, setSendInvite] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [removing, setRemoving] = useState<TPortalContact | null>(null);
+  /** Why the last add was refused (the contact was not created), shown in the form. */
+  const [addError, setAddError] = useState("");
 
   const load = useCallback(() => {
     setLoadFailed(false);
@@ -101,21 +103,32 @@ export function CustomerPortalTab(props: Props) {
   const add = () => {
     const problems = contactProblems(email, name);
     setErrors(problems);
+    setAddError("");
     if (Object.keys(problems).length > 0) return;
-    void run(async () => {
-      const contact = await service.addContact(workspaceSlug, customerId, {
-        email: email.trim(),
-        name: name.trim() || undefined,
-        invite: sendInvite && canInvite,
-      });
-      setPortal((current) => (current ? { ...current, contacts: [...current.contacts, contact] } : current));
-      setEmail("");
-      setName("");
-      setToast({
-        type: "success",
-        title: t(sendInvite && canInvite ? "portal.contacts.toasts.added_invited" : "portal.contacts.toasts.added"),
-      });
-    }, "portal.contacts.toasts.add_failed");
+    void (async () => {
+      setBusy(true);
+      try {
+        const contact = await service.addContact(workspaceSlug, customerId, {
+          email: email.trim(),
+          name: name.trim() || undefined,
+          invite: sendInvite && canInvite,
+        });
+        setPortal((current) => (current ? { ...current, contacts: [...current.contacts, contact] } : current));
+        setEmail("");
+        setName("");
+        setToast({
+          type: "success",
+          title: t(sendInvite && canInvite ? "portal.contacts.toasts.added_invited" : "portal.contacts.toasts.added"),
+        });
+      } catch (error) {
+        // The API refuses the whole add when the invite can't go out (portal off, no email, too soon, workspace
+        // limit): say why next to the form, and that nobody was added, so the address can be fixed or the invite
+        // unticked.
+        setAddError(`${portalErrorMessage(t, error)} ${t("portal.contacts.not_added")}`);
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   if (loadFailed)
@@ -325,6 +338,11 @@ export function CustomerPortalTab(props: Props) {
           />
           {t("portal.contacts.send_invite")}
         </label>
+        {addError && (
+          <p role="alert" className="text-body-xs-regular text-danger-primary">
+            {addError}
+          </p>
+        )}
         <div>
           <Button
             type="submit"

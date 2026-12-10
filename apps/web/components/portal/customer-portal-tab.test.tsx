@@ -81,6 +81,15 @@ function setup(overrides: Record<string, unknown> = {}, workspaceSettings = sett
   return service;
 }
 
+/** A promise the test settles itself. */
+function deferred<T>() {
+  let resolve: ((value: T) => void) | undefined;
+  const promise = new Promise<T>((settle) => {
+    resolve = settle;
+  });
+  return { promise, resolve: (value: T) => resolve?.(value) };
+}
+
 const row = (name: string) => within(screen.getByText(name).closest("tr")!);
 
 describe("CustomerPortalTab", () => {
@@ -97,10 +106,10 @@ describe("CustomerPortalTab", () => {
   });
 
   it("says it is loading until both answers are in", async () => {
-    let finish: (value: unknown) => void = () => undefined;
-    setup({ customerPortal: vi.fn().mockReturnValue(new Promise((resolve) => (finish = resolve))) });
+    const answer = deferred<TCustomerPortal>();
+    setup({ customerPortal: vi.fn().mockReturnValue(answer.promise) });
     expect(screen.getByRole("status").textContent).toBe("portal.customer.loading");
-    finish(portal());
+    answer.resolve(portal());
     await screen.findByText("Contact ada");
     expect(screen.queryByRole("status")).toBeNull();
   });
@@ -156,16 +165,25 @@ describe("CustomerPortalTab", () => {
     });
   });
 
-  it("explains a refusal from the API", async () => {
-    setup({ addContact: vi.fn().mockRejectedValue(new PortalServiceError(409, { code: "CONTACT_EXISTS" })) });
+  it.each([
+    [new PortalServiceError(409, { code: "CONTACT_EXISTS" }), "portal.errors.CONTACT_EXISTS"],
+    [new PortalServiceError(409, { code: "PORTAL_DISABLED" }), "portal.errors.PORTAL_DISABLED"],
+    [new PortalServiceError(409, { code: "CUSTOMER_DISABLED" }), "portal.errors.CUSTOMER_DISABLED"],
+    [new PortalServiceError(409, { code: "EMAIL_NOT_CONFIGURED" }), "portal.errors.EMAIL_NOT_CONFIGURED"],
+    [new PortalServiceError(409, { code: "NO_BASE_URL" }), "portal.errors.NO_BASE_URL"],
+    [new PortalServiceError(429, { code: "INVITE_TOO_SOON" }), "portal.errors.INVITE_TOO_SOON"],
+    [new PortalServiceError(429, { code: "INVITE_LIMIT" }), "portal.errors.INVITE_LIMIT"],
+    [new PortalServiceError(429, { detail: "Request was throttled." }), "portal.errors.too_many_requests"],
+  ])("says in the form why the contact was not added (%s)", async (refusal, message) => {
+    setup({ addContact: vi.fn().mockRejectedValue(refusal) });
     await screen.findByText("Contact ada");
     fireEvent.change(screen.getByLabelText(/portal.contacts.fields.email/), { target: { value: "gus@globex.test" } });
     fireEvent.click(screen.getByRole("button", { name: "portal.contacts.add" }));
-    await waitFor(() =>
-      expect(mocks.setToast).toHaveBeenCalledWith(
-        expect.objectContaining({ type: "error", message: "portal.errors.CONTACT_EXISTS" })
-      )
-    );
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toBe(`${message} portal.contacts.not_added`);
+    // Nothing was added, and what was typed stays to fix or retry.
+    expect(screen.queryByText("Contact bob")).toBeNull();
+    expect((screen.getByLabelText(/portal.contacts.fields.email/) as HTMLInputElement).value).toBe("gus@globex.test");
   });
 
   it("does not offer invites when email is not set up", async () => {

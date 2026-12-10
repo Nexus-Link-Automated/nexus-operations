@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Connexion en cours…",
-      "failed": "Ce lien de connexion n’est plus valide. Les liens ne fonctionnent qu’une fois et expirent après 15 minutes.",
-      "new_link": "Obtenir un nouveau lien"
+      "failed": "Ce lien n'est plus valide : il a déjà été utilisé, un lien plus récent a été envoyé, ou il a expiré après 15 minutes.",
+      "new_link": "Demander un nouveau lien"
     },
     "requests": {
       "title": "Vos demandes",
@@ -134,6 +134,7 @@
       "add_title": "Ajouter un contact",
       "add": "Ajouter le contact",
       "send_invite": "Lui envoyer un lien de connexion par e-mail maintenant",
+      "not_added": "Le contact n'a pas été ajouté.",
       "fields": {
         "email": "E-mail",
         "name": "Nom"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Ce contact est désactivé.",
       "EMAIL_NOT_CONFIGURED": "L’e-mail n’est pas configuré sur cette instance.",
       "INVITE_TOO_SOON": "Un lien vient d’être envoyé. Patientez une minute avant d’en envoyer un autre.",
+      "INVITE_LIMIT": "Cet espace de travail a envoyé le maximum d'invitations pour cette heure. Réessayez plus tard.",
       "NO_BASE_URL": "L’adresse web de Plane n’est pas configurée, aucun lien ne peut donc être créé.",
       "INVALID_LOGO_URL": "Utilisez une adresse https pour le logo.",
       "PROJECT_NOT_FOUND": "Ce projet ne figure plus dans cet espace de travail.",
       "ALREADY_SHARED": "Ce commentaire est déjà partagé avec un client.",
       "BOT_COMMENT": "Les commentaires de bots ne peuvent pas être partagés avec un client.",
       "FORBIDDEN": "Vous n’avez pas l’autorisation de faire cela.",
-      "network": "Une erreur s’est produite. Vérifiez votre connexion et réessayez."
+      "network": "Une erreur s’est produite. Vérifiez votre connexion et réessayez.",
+      "too_many_requests": "Trop de requêtes en peu de temps. Attendez une minute et réessayez."
     },
     "attachments": {
       "title": "Fichiers",
       "add": "Joindre un fichier",
       "uploading": "Téléversement…",
       "failed": "Impossible de joindre le fichier.",
+      "upload_unavailable": "Impossible d'ajouter des fichiers pour le moment. Réessayez plus tard.",
+      "file_unavailable": "Ce fichier ne peut pas être téléchargé pour le moment. Réessayez plus tard.",
+      "download_failed": "Impossible de télécharger le fichier.",
       "load_failed": "Impossible de charger les fichiers."
     }
   }

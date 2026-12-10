@@ -45,9 +45,10 @@ export const tokenFromHash = (hash: string): string | null => {
  * fragment is replaced in the current history entry (keeping the router's state), so neither the address bar, the
  * back button nor a bookmark keeps the token. Returns null when there is none (or it is malformed).
  */
-export const consumeSignInToken = (
-  win: { location: Pick<Location, "hash" | "pathname" | "search">; history: Pick<History, "state" | "replaceState"> }
-): string | null => {
+export const consumeSignInToken = (win: {
+  location: Pick<Location, "hash" | "pathname" | "search">;
+  history: Pick<History, "state" | "replaceState">;
+}): string | null => {
   const { hash, pathname, search } = win.location;
   if (!/\/verify\/?$/.test(pathname) || !hash) return null;
   win.history.replaceState(win.history.state, "", `${pathname}${search}`);
@@ -56,6 +57,20 @@ export const consumeSignInToken = (
 
 /** What to show a signed-out visitor after a failed call: the session ended (sign in again) or something else. */
 export const isSignedOut = (error: unknown): boolean => error instanceof PortalServiceError && error.status === 401;
+
+/**
+ * The i18n key explaining a refused portal call in the portal's own words, or null to show the API's message (or the
+ * page's fallback). Any 429 (the per-contact write limit, a cap the API adds later) reads as "slow down"; storage
+ * outages and network failures get their own text.
+ */
+export const portalErrorKey = (error: unknown): string | null => {
+  if (!(error instanceof PortalServiceError)) return "portal.errors.network";
+  if (error.code === "UPLOAD_UNAVAILABLE") return "portal.attachments.upload_unavailable";
+  if (error.code === "FILE_UNAVAILABLE") return "portal.attachments.file_unavailable";
+  if (error.status === 429) return "portal.errors.too_many_requests";
+  if (error.status === 0) return "portal.errors.network";
+  return null;
+};
 
 /** A plain-text title and description a contact may send. */
 export const portalRequestProblems = (title: string, description: string): Record<string, string> => {

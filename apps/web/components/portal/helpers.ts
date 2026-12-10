@@ -18,6 +18,7 @@ const KNOWN_ERRORS = new Set([
   "CONTACT_INACTIVE",
   "EMAIL_NOT_CONFIGURED",
   "INVITE_TOO_SOON",
+  "INVITE_LIMIT",
   "NO_BASE_URL",
   "INVALID_LOGO_URL",
   "PROJECT_NOT_FOUND",
@@ -30,6 +31,7 @@ export const portalErrorMessage = (t: TTranslate, error: unknown): string => {
   if (error instanceof PortalServiceError) {
     if (error.code && KNOWN_ERRORS.has(error.code)) return t(`portal.errors.${error.code}`);
     if (error.status === 403) return t("portal.errors.FORBIDDEN");
+    if (error.status === 429) return t("portal.errors.too_many_requests");
     if (error.status === 0) return t("portal.errors.network");
     return error.message;
   }

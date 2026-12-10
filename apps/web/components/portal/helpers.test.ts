@@ -18,6 +18,12 @@ describe("portal helpers", () => {
       "portal.errors.CONTACT_EXISTS"
     );
     expect(portalErrorMessage(t, new PortalServiceError(403, {}))).toBe("portal.errors.FORBIDDEN");
+    expect(portalErrorMessage(t, new PortalServiceError(429, { code: "INVITE_LIMIT" }))).toBe(
+      "portal.errors.INVITE_LIMIT"
+    );
+    expect(portalErrorMessage(t, new PortalServiceError(429, { detail: "Request was throttled." }))).toBe(
+      "portal.errors.too_many_requests"
+    );
     expect(portalErrorMessage(t, new PortalServiceError(0, undefined))).toBe("portal.errors.network");
     expect(portalErrorMessage(t, new PortalServiceError(400, { error: "Something specific." }))).toBe(
       "Something specific."

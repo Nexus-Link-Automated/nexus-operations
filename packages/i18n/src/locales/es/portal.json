@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Iniciando sesión…",
-      "failed": "Este enlace de acceso ya no es válido. Los enlaces solo funcionan una vez y caducan a los 15 minutos.",
-      "new_link": "Obtener un enlace nuevo"
+      "failed": "Este enlace ya no es válido: ya se usó, se envió uno más reciente o caducó a los 15 minutos.",
+      "new_link": "Solicitar un enlace nuevo"
     },
     "requests": {
       "title": "Sus solicitudes",
@@ -134,6 +134,7 @@
       "add_title": "Añadir un contacto",
       "add": "Añadir contacto",
       "send_invite": "Enviarle ahora un enlace de acceso por correo",
+      "not_added": "No se añadió el contacto.",
       "fields": {
         "email": "Correo electrónico",
         "name": "Nombre"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Este contacto está desactivado.",
       "EMAIL_NOT_CONFIGURED": "El correo no está configurado en esta instancia.",
       "INVITE_TOO_SOON": "Se acaba de enviar un enlace. Espere un minuto antes de enviar otro.",
+      "INVITE_LIMIT": "Este espacio de trabajo ya envió todas las invitaciones posibles en esta hora. Inténtalo más tarde.",
       "NO_BASE_URL": "La dirección web de Plane no está configurada, por lo que no se puede crear ningún enlace.",
       "INVALID_LOGO_URL": "Use una dirección https para el logotipo.",
       "PROJECT_NOT_FOUND": "Ese proyecto ya no está en este espacio de trabajo.",
       "ALREADY_SHARED": "Este comentario ya está compartido con un cliente.",
       "BOT_COMMENT": "Los comentarios de bots no se pueden compartir con un cliente.",
       "FORBIDDEN": "No tiene permiso para hacer eso.",
-      "network": "Algo salió mal. Compruebe su conexión e inténtelo de nuevo."
+      "network": "Algo salió mal. Compruebe su conexión e inténtelo de nuevo.",
+      "too_many_requests": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo."
     },
     "attachments": {
       "title": "Archivos",
       "add": "Adjuntar un archivo",
       "uploading": "Subiendo…",
       "failed": "No se pudo adjuntar el archivo.",
+      "upload_unavailable": "Ahora no se pueden añadir archivos. Inténtalo más tarde.",
+      "file_unavailable": "Ahora no se puede descargar este archivo. Inténtalo más tarde.",
+      "download_failed": "No se pudo descargar el archivo.",
       "load_failed": "No se pudieron cargar los archivos."
     }
   }

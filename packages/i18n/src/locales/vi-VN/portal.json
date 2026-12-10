@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Đang đăng nhập…",
-      "failed": "Liên kết đăng nhập này không còn hợp lệ. Liên kết chỉ dùng được một lần và hết hạn sau 15 phút.",
-      "new_link": "Nhận liên kết mới"
+      "failed": "Liên kết này không còn hợp lệ: đã được sử dụng, một liên kết mới hơn đã được gửi, hoặc đã hết hạn sau 15 phút.",
+      "new_link": "Yêu cầu liên kết mới"
     },
     "requests": {
       "title": "Yêu cầu của bạn",
@@ -134,6 +134,7 @@
       "add_title": "Thêm liên hệ",
       "add": "Thêm liên hệ",
       "send_invite": "Gửi ngay liên kết đăng nhập qua email cho họ",
+      "not_added": "Liên hệ chưa được thêm.",
       "fields": {
         "email": "Email",
         "name": "Tên"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Liên hệ này đã bị vô hiệu hóa.",
       "EMAIL_NOT_CONFIGURED": "Email chưa được thiết lập trên phiên bản này.",
       "INVITE_TOO_SOON": "Một liên kết vừa được gửi. Hãy đợi một phút trước khi gửi liên kết khác.",
+      "INVITE_LIMIT": "Không gian làm việc này đã gửi số lời mời tối đa trong giờ này. Hãy thử lại sau.",
       "NO_BASE_URL": "Địa chỉ web của Plane chưa được cấu hình nên không thể tạo liên kết.",
       "INVALID_LOGO_URL": "Hãy dùng địa chỉ https cho logo.",
       "PROJECT_NOT_FOUND": "Dự án đó không còn trong không gian làm việc này.",
       "ALREADY_SHARED": "Bình luận này đã được chia sẻ với một khách hàng.",
       "BOT_COMMENT": "Bình luận của bot không thể chia sẻ với khách hàng.",
       "FORBIDDEN": "Bạn không có quyền thực hiện thao tác đó.",
-      "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại."
+      "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại.",
+      "too_many_requests": "Quá nhiều yêu cầu trong thời gian ngắn. Hãy đợi một phút rồi thử lại."
     },
     "attachments": {
       "title": "Tệp",
       "add": "Đính kèm tệp",
       "uploading": "Đang tải lên…",
       "failed": "Không thể đính kèm tệp.",
+      "upload_unavailable": "Hiện không thể thêm tệp. Hãy thử lại sau.",
+      "file_unavailable": "Hiện không thể tải xuống tệp này. Hãy thử lại sau.",
+      "download_failed": "Không thể tải xuống tệp.",
       "load_failed": "Không thể tải các tệp."
     }
   }

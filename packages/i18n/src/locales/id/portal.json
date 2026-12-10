@@ -28,7 +28,7 @@
     },
     "verify": {
       "signing_in": "Sedang memasukkan Anda…",
-      "failed": "Tautan masuk ini tidak berlaku lagi. Tautan hanya berlaku sekali dan kedaluwarsa setelah 15 menit.",
+      "failed": "Tautan ini sudah tidak berlaku: sudah dipakai, tautan yang lebih baru telah dikirim, atau kedaluwarsa setelah 15 menit.",
       "new_link": "Minta tautan baru"
     },
     "requests": {
@@ -134,6 +134,7 @@
       "add_title": "Tambahkan kontak",
       "add": "Tambah kontak",
       "send_invite": "Kirim tautan masuk lewat email sekarang",
+      "not_added": "Kontak tidak ditambahkan.",
       "fields": {
         "email": "Email",
         "name": "Nama"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Kontak ini dinonaktifkan.",
       "EMAIL_NOT_CONFIGURED": "Email belum disiapkan di instans ini.",
       "INVITE_TOO_SOON": "Tautan baru saja dikirim. Tunggu semenit sebelum mengirim yang lain.",
+      "INVITE_LIMIT": "Workspace ini sudah mengirim undangan sebanyak batasnya dalam jam ini. Coba lagi nanti.",
       "NO_BASE_URL": "Alamat web Plane belum dikonfigurasi, sehingga tautan tidak dapat dibuat.",
       "INVALID_LOGO_URL": "Gunakan alamat https untuk logo.",
       "PROJECT_NOT_FOUND": "Proyek itu tidak lagi ada di workspace ini.",
       "ALREADY_SHARED": "Komentar ini sudah dibagikan ke pelanggan.",
       "BOT_COMMENT": "Komentar dari bot tidak dapat dibagikan ke pelanggan.",
       "FORBIDDEN": "Anda tidak memiliki izin untuk melakukan itu.",
-      "network": "Terjadi kesalahan. Periksa koneksi Anda lalu coba lagi."
+      "network": "Terjadi kesalahan. Periksa koneksi Anda lalu coba lagi.",
+      "too_many_requests": "Terlalu banyak permintaan dalam waktu singkat. Tunggu sebentar lalu coba lagi."
     },
     "attachments": {
       "title": "File",
       "add": "Lampirkan file",
       "uploading": "Mengunggah…",
       "failed": "Tidak dapat melampirkan file.",
+      "upload_unavailable": "File tidak dapat ditambahkan sekarang. Coba lagi nanti.",
+      "file_unavailable": "File ini tidak dapat diunduh sekarang. Coba lagi nanti.",
+      "download_failed": "Gagal mengunduh file.",
       "load_failed": "Tidak dapat memuat file."
     }
   }

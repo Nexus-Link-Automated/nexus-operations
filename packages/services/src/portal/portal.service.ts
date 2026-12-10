@@ -144,6 +144,31 @@ export class PortalService extends APIService {
   }
 
   /**
+   * Check an attachment can be downloaded before the browser leaves the page for it: the API answers with a redirect
+   * to storage, or with a refusal (401 signed out, 404, 503 FILE_UNAVAILABLE when storage is down). The redirect is
+   * not followed here (the browser then opens `attachmentUrl`, which hands out a fresh link). `fetcher` is injected in
+   * tests.
+   */
+  async checkAttachment(
+    requestId: string,
+    attachmentId: string,
+    fetcher: typeof fetch = (...args) => fetch(...args)
+  ): Promise<void> {
+    let response: Response;
+    try {
+      response = await fetcher(this.attachmentUrl(requestId, attachmentId), {
+        credentials: "include",
+        redirect: "manual",
+      });
+    } catch {
+      throw new PortalServiceError(0, undefined);
+    }
+    if (response.type === "opaqueredirect" || (response.status >= 200 && response.status < 400)) return;
+    const data = await response.json().catch(() => undefined);
+    throw new PortalServiceError(response.status, data);
+  }
+
+  /**
    * Attach a file: the API checks its type and size and hands out a presigned upload, the browser sends the file
    * straight to storage, then the API is told the upload is done. `upload` is injected in tests.
    */

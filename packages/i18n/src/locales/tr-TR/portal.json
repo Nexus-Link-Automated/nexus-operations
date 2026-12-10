@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Giriş yapılıyor…",
-      "failed": "Bu giriş bağlantısı artık geçerli değil. Bağlantılar yalnızca bir kez çalışır ve 15 dakika sonra sona erer.",
-      "new_link": "Yeni bağlantı al"
+      "failed": "Bu bağlantı artık geçerli değil: zaten kullanıldı, daha yeni bir bağlantı gönderildi veya 15 dakika sonra süresi doldu.",
+      "new_link": "Yeni bağlantı iste"
     },
     "requests": {
       "title": "Talepleriniz",
@@ -134,6 +134,7 @@
       "add_title": "Kişi ekle",
       "add": "Kişi ekle",
       "send_invite": "Şimdi e-postayla giriş bağlantısı gönder",
+      "not_added": "Kişi eklenmedi.",
       "fields": {
         "email": "E-posta",
         "name": "Ad"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Bu kişi devre dışı.",
       "EMAIL_NOT_CONFIGURED": "Bu örnekte e-posta kurulu değil.",
       "INVITE_TOO_SOON": "Bir bağlantı az önce gönderildi. Başka bir tane göndermeden önce bir dakika bekleyin.",
+      "INVITE_LIMIT": "Bu çalışma alanı bu saat için gönderebileceği tüm davetleri gönderdi. Daha sonra tekrar deneyin.",
       "NO_BASE_URL": "Plane'in web adresi yapılandırılmamış, bu yüzden bağlantı oluşturulamıyor.",
       "INVALID_LOGO_URL": "Logo için bir https adresi kullanın.",
       "PROJECT_NOT_FOUND": "Bu proje artık bu çalışma alanında yok.",
       "ALREADY_SHARED": "Bu yorum zaten bir müşteriyle paylaşılıyor.",
       "BOT_COMMENT": "Botların yorumları müşteriyle paylaşılamaz.",
       "FORBIDDEN": "Bunu yapmaya izniniz yok.",
-      "network": "Bir şeyler ters gitti. Bağlantınızı kontrol edip tekrar deneyin."
+      "network": "Bir şeyler ters gitti. Bağlantınızı kontrol edip tekrar deneyin.",
+      "too_many_requests": "Kısa sürede çok fazla istek. Bir dakika bekleyip tekrar deneyin."
     },
     "attachments": {
       "title": "Dosyalar",
       "add": "Dosya ekle",
       "uploading": "Yükleniyor…",
       "failed": "Dosya eklenemedi.",
+      "upload_unavailable": "Şu anda dosya eklenemiyor. Daha sonra tekrar deneyin.",
+      "file_unavailable": "Bu dosya şu anda indirilemiyor. Daha sonra tekrar deneyin.",
+      "download_failed": "Dosya indirilemedi.",
       "load_failed": "Dosyalar yüklenemedi."
     }
   }

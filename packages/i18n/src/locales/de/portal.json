@@ -28,7 +28,7 @@
     },
     "verify": {
       "signing_in": "Sie werden angemeldet…",
-      "failed": "Dieser Anmeldelink ist nicht mehr gültig. Links sind nur einmal gültig und laufen nach 15 Minuten ab.",
+      "failed": "Dieser Link ist nicht mehr gültig: Er wurde bereits verwendet, ein neuerer Link wurde gesendet, oder er ist nach 15 Minuten abgelaufen.",
       "new_link": "Neuen Link anfordern"
     },
     "requests": {
@@ -134,6 +134,7 @@
       "add_title": "Kontakt hinzufügen",
       "add": "Kontakt hinzufügen",
       "send_invite": "Jetzt einen Anmeldelink per E-Mail senden",
+      "not_added": "Der Kontakt wurde nicht hinzugefügt.",
       "fields": {
         "email": "E-Mail",
         "name": "Name"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Dieser Kontakt ist deaktiviert.",
       "EMAIL_NOT_CONFIGURED": "E-Mail ist auf dieser Instanz nicht eingerichtet.",
       "INVITE_TOO_SOON": "Ein Link wurde gerade gesendet. Warten Sie eine Minute, bevor Sie einen weiteren senden.",
+      "INVITE_LIMIT": "Dieser Workspace hat in dieser Stunde so viele Einladungen gesendet wie möglich. Versuchen Sie es später erneut.",
       "NO_BASE_URL": "Die Webadresse von Plane ist nicht konfiguriert, daher kann kein Link erstellt werden.",
       "INVALID_LOGO_URL": "Verwenden Sie für das Logo eine https-Adresse.",
       "PROJECT_NOT_FOUND": "Dieses Projekt befindet sich nicht mehr in diesem Workspace.",
       "ALREADY_SHARED": "Dieser Kommentar ist bereits mit einem Kunden geteilt.",
       "BOT_COMMENT": "Kommentare von Bots können nicht mit einem Kunden geteilt werden.",
       "FORBIDDEN": "Dafür fehlt Ihnen die Berechtigung.",
-      "network": "Etwas ist schiefgelaufen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+      "network": "Etwas ist schiefgelaufen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "too_many_requests": "Zu viele Anfragen in kurzer Zeit. Warten Sie eine Minute und versuchen Sie es erneut."
     },
     "attachments": {
       "title": "Dateien",
       "add": "Datei anhängen",
       "uploading": "Wird hochgeladen…",
       "failed": "Die Datei konnte nicht angehängt werden.",
+      "upload_unavailable": "Dateien können gerade nicht hinzugefügt werden. Versuchen Sie es später erneut.",
+      "file_unavailable": "Diese Datei kann gerade nicht heruntergeladen werden. Versuchen Sie es später erneut.",
+      "download_failed": "Die Datei konnte nicht heruntergeladen werden.",
       "load_failed": "Die Dateien konnten nicht geladen werden."
     }
   }

@@ -92,13 +92,7 @@ function PortalFrame() {
               <span className="hidden text-body-xs-regular text-secondary sm:inline">
                 {t("portal.signed_in_as", { name: me.contact.name, customer: me.customer.name })}
               </span>
-              <Button
-                variant="secondary"
-                size="sm"
-                stretch="auto"
-                label={t("portal.sign_out")}
-                onClick={signOut}
-              />
+              <Button variant="secondary" size="sm" stretch="auto" label={t("portal.sign_out")} onClick={signOut} />
             </div>
           )}
         </div>

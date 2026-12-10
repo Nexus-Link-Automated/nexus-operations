@@ -28,7 +28,7 @@
     },
     "verify": {
       "signing_in": "Je wordt ingelogd…",
-      "failed": "Deze inloglink is niet meer geldig. Links werken één keer en verlopen na 15 minuten.",
+      "failed": "Deze link is niet meer geldig: hij is al gebruikt, er is een nieuwere link verstuurd of hij is na 15 minuten verlopen.",
       "new_link": "Nieuwe link aanvragen"
     },
     "requests": {
@@ -134,6 +134,7 @@
       "add_title": "Contactpersoon toevoegen",
       "add": "Contactpersoon toevoegen",
       "send_invite": "Nu een inloglink per e-mail sturen",
+      "not_added": "Het contact is niet toegevoegd.",
       "fields": {
         "email": "E-mail",
         "name": "Naam"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Deze contactpersoon is gedeactiveerd.",
       "EMAIL_NOT_CONFIGURED": "E-mail is niet ingesteld op deze instantie.",
       "INVITE_TOO_SOON": "Er is net een link verzonden. Wacht een minuut voordat je er nog een verzendt.",
+      "INVITE_LIMIT": "Deze werkruimte heeft dit uur het maximale aantal uitnodigingen verstuurd. Probeer het later opnieuw.",
       "NO_BASE_URL": "Het webadres van Plane is niet geconfigureerd, dus er kan geen link worden gemaakt.",
       "INVALID_LOGO_URL": "Gebruik een https-adres voor het logo.",
       "PROJECT_NOT_FOUND": "Dat project staat niet meer in deze workspace.",
       "ALREADY_SHARED": "Deze reactie is al gedeeld met een klant.",
       "BOT_COMMENT": "Reacties van bots kunnen niet met een klant worden gedeeld.",
       "FORBIDDEN": "Je hebt hier geen toestemming voor.",
-      "network": "Er is iets misgegaan. Controleer je verbinding en probeer het opnieuw."
+      "network": "Er is iets misgegaan. Controleer je verbinding en probeer het opnieuw.",
+      "too_many_requests": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw."
     },
     "attachments": {
       "title": "Bestanden",
       "add": "Bestand bijvoegen",
       "uploading": "Uploaden…",
       "failed": "Kan het bestand niet bijvoegen.",
+      "upload_unavailable": "Bestanden kunnen nu niet worden toegevoegd. Probeer het later opnieuw.",
+      "file_unavailable": "Dit bestand kan nu niet worden gedownload. Probeer het later opnieuw.",
+      "download_failed": "Het bestand kon niet worden gedownload.",
       "load_failed": "Kan de bestanden niet laden."
     }
   }

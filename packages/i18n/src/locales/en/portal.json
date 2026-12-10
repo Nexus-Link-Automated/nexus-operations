@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Signing you in…",
-      "failed": "This sign-in link is not valid any more. Links work once and expire after 15 minutes.",
-      "new_link": "Get a new link"
+      "failed": "This link is no longer valid: it was already used, a newer link was sent, or it expired after 15 minutes.",
+      "new_link": "Request a new link"
     },
     "requests": {
       "title": "Your requests",
@@ -134,6 +134,7 @@
       "add_title": "Add a contact",
       "add": "Add contact",
       "send_invite": "Email them a sign-in link now",
+      "not_added": "The contact was not added.",
       "fields": {
         "email": "Email",
         "name": "Name"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "This contact is deactivated.",
       "EMAIL_NOT_CONFIGURED": "Email isn't set up on this instance.",
       "INVITE_TOO_SOON": "A link was just sent. Wait a minute before sending another.",
+      "INVITE_LIMIT": "This workspace has sent as many invites as it can this hour. Try again later.",
       "NO_BASE_URL": "Plane's web address isn't configured, so no link can be made.",
       "INVALID_LOGO_URL": "Use an https address for the logo.",
       "PROJECT_NOT_FOUND": "That project isn't in this workspace any more.",
       "ALREADY_SHARED": "This comment is already shared with a customer.",
       "BOT_COMMENT": "Comments by bots can't be shared with a customer.",
       "FORBIDDEN": "You don't have permission to do that.",
-      "network": "Something went wrong. Check your connection and try again."
+      "network": "Something went wrong. Check your connection and try again.",
+      "too_many_requests": "Too many requests in a short time. Wait a minute and try again."
     },
     "attachments": {
       "title": "Files",
       "add": "Attach a file",
       "uploading": "Uploading…",
       "failed": "Couldn't attach the file.",
+      "upload_unavailable": "Files can't be added right now. Try again later.",
+      "file_unavailable": "This file can't be downloaded right now. Try again later.",
+      "download_failed": "Couldn't download the file.",
       "load_failed": "Couldn't load the files."
     }
   }

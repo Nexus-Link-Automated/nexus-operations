@@ -9,7 +9,7 @@ import { Link, useNavigate } from "react-router";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
-import { isSignedOut, portalRequestProblems, portalStatusKey } from "@plane/services";
+import { isSignedOut, portalErrorKey, portalRequestProblems, portalStatusKey } from "@plane/services";
 import type { TPortalRequest } from "@plane/types";
 import { renderFormattedDate } from "@plane/utils";
 // components
@@ -123,7 +123,10 @@ function NewRequest(props: { onCreated: (id: string) => void }) {
       props.onCreated(created.id);
     } catch (failure) {
       if (isSignedOut(failure)) signedOut();
-      else setError((failure as Error).message || t("portal.requests.create_failed"));
+      else {
+        const key = portalErrorKey(failure);
+        setError(key ? t(key) : (failure as Error).message || t("portal.requests.create_failed"));
+      }
       setSending(false);
     }
   };

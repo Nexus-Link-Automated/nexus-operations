@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Accesso in corso…",
-      "failed": "Questo link di accesso non è più valido. I link funzionano una sola volta e scadono dopo 15 minuti.",
-      "new_link": "Ottieni un nuovo link"
+      "failed": "Questo link non è più valido: è già stato usato, ne è stato inviato uno più recente oppure è scaduto dopo 15 minuti.",
+      "new_link": "Richiedi un nuovo link"
     },
     "requests": {
       "title": "Le tue richieste",
@@ -134,6 +134,7 @@
       "add_title": "Aggiungi un contatto",
       "add": "Aggiungi contatto",
       "send_invite": "Invia subito un link di accesso via email",
+      "not_added": "Il contatto non è stato aggiunto.",
       "fields": {
         "email": "Email",
         "name": "Nome"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Questo contatto è disattivato.",
       "EMAIL_NOT_CONFIGURED": "L'email non è configurata su questa istanza.",
       "INVITE_TOO_SOON": "Un link è stato appena inviato. Attendi un minuto prima di inviarne un altro.",
+      "INVITE_LIMIT": "Questo workspace ha inviato il numero massimo di inviti per quest'ora. Riprova più tardi.",
       "NO_BASE_URL": "L'indirizzo web di Plane non è configurato, quindi non è possibile creare alcun link.",
       "INVALID_LOGO_URL": "Usa un indirizzo https per il logo.",
       "PROJECT_NOT_FOUND": "Quel progetto non è più in questo spazio di lavoro.",
       "ALREADY_SHARED": "Questo commento è già condiviso con un cliente.",
       "BOT_COMMENT": "I commenti dei bot non possono essere condivisi con un cliente.",
       "FORBIDDEN": "Non hai il permesso di farlo.",
-      "network": "Qualcosa è andato storto. Controlla la connessione e riprova."
+      "network": "Qualcosa è andato storto. Controlla la connessione e riprova.",
+      "too_many_requests": "Troppe richieste in poco tempo. Attendi un minuto e riprova."
     },
     "attachments": {
       "title": "File",
       "add": "Allega un file",
       "uploading": "Caricamento in corso…",
       "failed": "Impossibile allegare il file.",
+      "upload_unavailable": "Al momento non è possibile aggiungere file. Riprova più tardi.",
+      "file_unavailable": "Al momento non è possibile scaricare questo file. Riprova più tardi.",
+      "download_failed": "Impossibile scaricare il file.",
       "load_failed": "Impossibile caricare i file."
     }
   }

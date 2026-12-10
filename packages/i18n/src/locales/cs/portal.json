@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Přihlašování…",
-      "failed": "Tento odkaz pro přihlášení už neplatí. Odkazy fungují jen jednou a vyprší po 15 minutách.",
-      "new_link": "Získat nový odkaz"
+      "failed": "Tento odkaz už neplatí: byl použit, byl odeslán novější odkaz, nebo po 15 minutách vypršel.",
+      "new_link": "Požádat o nový odkaz"
     },
     "requests": {
       "title": "Vaše požadavky",
@@ -134,6 +134,7 @@
       "add_title": "Přidat kontakt",
       "add": "Přidat kontakt",
       "send_invite": "Poslat mu hned e-mailem odkaz pro přihlášení",
+      "not_added": "Kontakt nebyl přidán.",
       "fields": {
         "email": "E-mail",
         "name": "Jméno"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Tento kontakt je deaktivován.",
       "EMAIL_NOT_CONFIGURED": "E-mail není na této instanci nastaven.",
       "INVITE_TOO_SOON": "Odkaz byl právě odeslán. Před odesláním dalšího počkejte minutu.",
+      "INVITE_LIMIT": "Tento pracovní prostor už tuto hodinu odeslal maximum pozvánek. Zkuste to později.",
       "NO_BASE_URL": "Webová adresa Plane není nastavena, takže nelze vytvořit odkaz.",
       "INVALID_LOGO_URL": "Pro logo použijte adresu https.",
       "PROJECT_NOT_FOUND": "Tento projekt už v tomto pracovním prostoru není.",
       "ALREADY_SHARED": "Tento komentář už je sdílen se zákazníkem.",
       "BOT_COMMENT": "Komentáře botů nelze sdílet se zákazníkem.",
       "FORBIDDEN": "K tomu nemáte oprávnění.",
-      "network": "Něco se pokazilo. Zkontrolujte připojení a zkuste to znovu."
+      "network": "Něco se pokazilo. Zkontrolujte připojení a zkuste to znovu.",
+      "too_many_requests": "Příliš mnoho požadavků v krátké době. Počkejte minutu a zkuste to znovu."
     },
     "attachments": {
       "title": "Soubory",
       "add": "Připojit soubor",
       "uploading": "Nahrávání…",
       "failed": "Soubor se nepodařilo připojit.",
+      "upload_unavailable": "Soubory teď nelze přidat. Zkuste to později.",
+      "file_unavailable": "Tento soubor teď nelze stáhnout. Zkuste to později.",
+      "download_failed": "Soubor se nepodařilo stáhnout.",
       "load_failed": "Soubory se nepodařilo načíst."
     }
   }

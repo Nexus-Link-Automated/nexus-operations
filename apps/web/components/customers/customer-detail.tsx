@@ -155,7 +155,9 @@ export const CustomerDetail = observer(function CustomerDetail(props: Props) {
         </TabsPanel>
         <TabsPanel value="requests">
           <div className="pt-4">
-            {tab === "requests" && <CustomerRequestsPortalNotice workspaceSlug={workspaceSlug} customerId={customer.id} />}
+            {tab === "requests" && (
+              <CustomerRequestsPortalNotice workspaceSlug={workspaceSlug} customerId={customer.id} />
+            )}
             <CustomerRequests workspaceSlug={workspaceSlug} customerId={customer.id} />
           </div>
         </TabsPanel>

@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "正在登录…",
-      "failed": "此登录链接已失效。链接仅可使用一次，15 分钟后失效。",
-      "new_link": "获取新链接"
+      "failed": "此链接已失效：它已被使用、已发送了更新的链接，或已在 15 分钟后过期。",
+      "new_link": "请求新链接"
     },
     "requests": {
       "title": "你的需求",
@@ -134,6 +134,7 @@
       "add_title": "添加联系人",
       "add": "添加联系人",
       "send_invite": "立即通过邮件发送登录链接",
+      "not_added": "未添加该联系人。",
       "fields": {
         "email": "邮箱",
         "name": "姓名"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "此联系人已被停用。",
       "EMAIL_NOT_CONFIGURED": "此实例未设置邮件。",
       "INVITE_TOO_SOON": "刚刚已发送链接。请等待一分钟后再发送。",
+      "INVITE_LIMIT": "此工作区本小时发送的邀请已达上限。请稍后再试。",
       "NO_BASE_URL": "未配置 Plane 的网址，因此无法生成链接。",
       "INVALID_LOGO_URL": "Logo 请使用 https 地址。",
       "PROJECT_NOT_FOUND": "该项目已不在此工作区中。",
       "ALREADY_SHARED": "此评论已与客户共享。",
       "BOT_COMMENT": "机器人发布的评论无法与客户共享。",
       "FORBIDDEN": "你没有执行此操作的权限。",
-      "network": "出了点问题。请检查网络连接后重试。"
+      "network": "出了点问题。请检查网络连接后重试。",
+      "too_many_requests": "短时间内请求过多。请稍等一分钟后重试。"
     },
     "attachments": {
       "title": "文件",
       "add": "添加附件",
       "uploading": "上传中…",
       "failed": "无法添加附件。",
+      "upload_unavailable": "目前无法添加文件。请稍后再试。",
+      "file_unavailable": "目前无法下载此文件。请稍后再试。",
+      "download_failed": "无法下载该文件。",
       "load_failed": "无法加载文件。"
     }
   }

@@ -9,6 +9,7 @@ import {
   PortalServiceError,
   consumeSignInToken,
   isSignedOut,
+  portalErrorKey,
   portalRequestProblems,
   portalStatusKey,
   toPortalError,
@@ -161,7 +162,11 @@ describe("PortalService", () => {
     await expect(portal.logout()).rejects.toMatchObject({ status: 500 });
     post.mockResolvedValueOnce({ data: {} });
     await portal.addComment("r1", "After a failed logout");
-    expect(post).toHaveBeenLastCalledWith("/api/portal/k3y/requests/r1/comments/", { body: "After a failed logout" }, {});
+    expect(post).toHaveBeenLastCalledWith(
+      "/api/portal/k3y/requests/r1/comments/",
+      { body: "After a failed logout" },
+      {}
+    );
   });
 
   it("reads requests, a request and its comments", async () => {
@@ -230,6 +235,40 @@ describe("PortalService", () => {
   });
 });
 
+describe("PortalService.checkAttachment", () => {
+  const url = "http://api/api/portal/k3y/requests/r1/attachments/a1/";
+  const answer = ({ payload, ...init }: { type?: ResponseType; status: number; payload?: unknown }) =>
+    vi.fn().mockResolvedValue({
+      type: "basic",
+      json: () => Promise.resolve(payload),
+      ...init,
+    } as unknown as Response);
+
+  it("lets the browser go when the API redirects to storage", async () => {
+    const portal = new PortalService("k3y", "http://api");
+    const fetcher = answer({ type: "opaqueredirect", status: 0 });
+    await expect(portal.checkAttachment("r1", "a1", fetcher)).resolves.toBeUndefined();
+    expect(fetcher).toHaveBeenCalledWith(url, { credentials: "include", redirect: "manual" });
+  });
+
+  it("throws the refusal: storage down, signed out, gone, offline", async () => {
+    const portal = new PortalService("k3y", "http://api");
+    await expect(
+      portal.checkAttachment("r1", "a1", answer({ status: 503, payload: { error: "later", code: "FILE_UNAVAILABLE" } }))
+    ).rejects.toMatchObject({ status: 503, code: "FILE_UNAVAILABLE" });
+    const signedOut = await portal
+      .checkAttachment("r1", "a1", answer({ status: 401, payload: { detail: "no" } }))
+      .catch((error: unknown) => error);
+    expect(isSignedOut(signedOut)).toBe(true);
+    await expect(portal.checkAttachment("r1", "a1", answer({ status: 404 }))).rejects.toMatchObject({
+      status: 404,
+    });
+    await expect(
+      portal.checkAttachment("r1", "a1", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")))
+    ).rejects.toMatchObject({ status: 0 });
+  });
+});
+
 describe("portal helpers", () => {
   it("maps statuses to i18n keys", () => {
     expect(portalStatusKey("in_progress")).toBe("portal.status.in_progress");
@@ -276,6 +315,25 @@ describe("portal helpers", () => {
       description: "too_long",
     });
     expect(portalRequestProblems("Fine", "")).toEqual({});
+  });
+
+  it("explains rate limits, storage outages and network failures in the portal's words", () => {
+    expect(portalErrorKey(new PortalServiceError(429, { code: "INVITE_LIMIT" }))).toBe(
+      "portal.errors.too_many_requests"
+    );
+    expect(portalErrorKey(new PortalServiceError(429, { detail: "Request was throttled." }))).toBe(
+      "portal.errors.too_many_requests"
+    );
+    expect(portalErrorKey(new PortalServiceError(503, { code: "UPLOAD_UNAVAILABLE" }))).toBe(
+      "portal.attachments.upload_unavailable"
+    );
+    expect(portalErrorKey(new PortalServiceError(503, { code: "FILE_UNAVAILABLE" }))).toBe(
+      "portal.attachments.file_unavailable"
+    );
+    expect(portalErrorKey(toPortalError(new Error("offline")))).toBe("portal.errors.network");
+    expect(portalErrorKey(new Error("boom"))).toBe("portal.errors.network");
+    // Anything else keeps the API's own message.
+    expect(portalErrorKey(new PortalServiceError(400, { code: "TITLE_REQUIRED" }))).toBeNull();
   });
 
   it("keeps network failures recognisable", () => {

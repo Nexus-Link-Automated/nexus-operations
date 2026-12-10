@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Logowanie…",
-      "failed": "Ten link do logowania jest już nieważny. Linki działają jednorazowo i wygasają po 15 minutach.",
-      "new_link": "Uzyskaj nowy link"
+      "failed": "Ten link jest już nieważny: został użyty, wysłano nowszy link albo wygasł po 15 minutach.",
+      "new_link": "Poproś o nowy link"
     },
     "requests": {
       "title": "Twoje prośby",
@@ -134,6 +134,7 @@
       "add_title": "Dodaj kontakt",
       "add": "Dodaj kontakt",
       "send_invite": "Wyślij mu teraz e-mailem link do logowania",
+      "not_added": "Kontakt nie został dodany.",
       "fields": {
         "email": "E-mail",
         "name": "Imię i nazwisko"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Ten kontakt jest dezaktywowany.",
       "EMAIL_NOT_CONFIGURED": "E-mail nie jest skonfigurowany w tej instancji.",
       "INVITE_TOO_SOON": "Link właśnie został wysłany. Odczekaj minutę przed wysłaniem kolejnego.",
+      "INVITE_LIMIT": "Ten obszar roboczy wysłał już maksymalną liczbę zaproszeń w tej godzinie. Spróbuj później.",
       "NO_BASE_URL": "Adres internetowy Plane nie jest skonfigurowany, więc nie można utworzyć linku.",
       "INVALID_LOGO_URL": "Użyj adresu https dla logo.",
       "PROJECT_NOT_FOUND": "Tego projektu nie ma już w tej przestrzeni roboczej.",
       "ALREADY_SHARED": "Ten komentarz jest już udostępniony klientowi.",
       "BOT_COMMENT": "Komentarzy botów nie można udostępniać klientowi.",
       "FORBIDDEN": "Nie masz uprawnień do wykonania tej czynności.",
-      "network": "Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie."
+      "network": "Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie.",
+      "too_many_requests": "Zbyt wiele żądań w krótkim czasie. Odczekaj minutę i spróbuj ponownie."
     },
     "attachments": {
       "title": "Pliki",
       "add": "Dołącz plik",
       "uploading": "Przesyłanie…",
       "failed": "Nie udało się dołączyć pliku.",
+      "upload_unavailable": "Nie można teraz dodawać plików. Spróbuj później.",
+      "file_unavailable": "Nie można teraz pobrać tego pliku. Spróbuj później.",
+      "download_failed": "Nie udało się pobrać pliku.",
       "load_failed": "Nie udało się wczytać plików."
     }
   }

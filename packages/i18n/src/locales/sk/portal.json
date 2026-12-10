@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Prihlasuje sa…",
-      "failed": "Tento odkaz na prihlásenie už neplatí. Odkazy fungujú len raz a vypršia po 15 minútach.",
-      "new_link": "Získať nový odkaz"
+      "failed": "Tento odkaz už neplatí: bol použitý, bol odoslaný novší odkaz alebo po 15 minútach vypršal.",
+      "new_link": "Požiadať o nový odkaz"
     },
     "requests": {
       "title": "Vaše požiadavky",
@@ -134,6 +134,7 @@
       "add_title": "Pridať kontakt",
       "add": "Pridať kontakt",
       "send_invite": "Poslať mu hneď e-mailom odkaz na prihlásenie",
+      "not_added": "Kontakt nebol pridaný.",
       "fields": {
         "email": "E-mail",
         "name": "Meno"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Tento kontakt je deaktivovaný.",
       "EMAIL_NOT_CONFIGURED": "E-mail nie je na tejto inštancii nastavený.",
       "INVITE_TOO_SOON": "Odkaz bol práve odoslaný. Pred odoslaním ďalšieho počkajte minútu.",
+      "INVITE_LIMIT": "Tento pracovný priestor už túto hodinu odoslal maximum pozvánok. Skúste to neskôr.",
       "NO_BASE_URL": "Webová adresa Plane nie je nastavená, takže sa nedá vytvoriť odkaz.",
       "INVALID_LOGO_URL": "Pre logo použite adresu https.",
       "PROJECT_NOT_FOUND": "Tento projekt už v tomto pracovnom priestore nie je.",
       "ALREADY_SHARED": "Tento komentár je už zdieľaný so zákazníkom.",
       "BOT_COMMENT": "Komentáre botov sa nedajú zdieľať so zákazníkom.",
       "FORBIDDEN": "Na to nemáte oprávnenie.",
-      "network": "Niečo sa pokazilo. Skontrolujte pripojenie a skúste to znova."
+      "network": "Niečo sa pokazilo. Skontrolujte pripojenie a skúste to znova.",
+      "too_many_requests": "Príliš veľa požiadaviek za krátky čas. Počkajte minútu a skúste to znova."
     },
     "attachments": {
       "title": "Súbory",
       "add": "Pripojiť súbor",
       "uploading": "Nahráva sa…",
       "failed": "Súbor sa nepodarilo pripojiť.",
+      "upload_unavailable": "Súbory teraz nie je možné pridať. Skúste to neskôr.",
+      "file_unavailable": "Tento súbor teraz nie je možné stiahnuť. Skúste to neskôr.",
+      "download_failed": "Súbor sa nepodarilo stiahnuť.",
       "load_failed": "Súbory sa nepodarilo načítať."
     }
   }

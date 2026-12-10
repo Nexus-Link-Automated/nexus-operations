@@ -28,8 +28,8 @@
     },
     "verify": {
       "signing_in": "Se face conectarea…",
-      "failed": "Acest link de conectare nu mai este valid. Linkurile funcționează o singură dată și expiră după 15 minute.",
-      "new_link": "Obține un link nou"
+      "failed": "Acest link nu mai este valid: a fost deja folosit, s-a trimis un link mai nou sau a expirat după 15 minute.",
+      "new_link": "Cere un link nou"
     },
     "requests": {
       "title": "Solicitările tale",
@@ -134,6 +134,7 @@
       "add_title": "Adaugă un contact",
       "add": "Adaugă contact",
       "send_invite": "Trimite-i acum un link de conectare prin e-mail",
+      "not_added": "Contactul nu a fost adăugat.",
       "fields": {
         "email": "E-mail",
         "name": "Nume"
@@ -190,19 +191,24 @@
       "CONTACT_INACTIVE": "Acest contact este dezactivat.",
       "EMAIL_NOT_CONFIGURED": "E-mailul nu este configurat pe această instanță.",
       "INVITE_TOO_SOON": "Un link tocmai a fost trimis. Așteaptă un minut înainte de a trimite altul.",
+      "INVITE_LIMIT": "Acest spațiu de lucru a trimis numărul maxim de invitații în această oră. Încearcă mai târziu.",
       "NO_BASE_URL": "Adresa web a Plane nu este configurată, deci nu se poate crea un link.",
       "INVALID_LOGO_URL": "Folosește o adresă https pentru logo.",
       "PROJECT_NOT_FOUND": "Proiectul respectiv nu mai este în acest spațiu de lucru.",
       "ALREADY_SHARED": "Acest comentariu este deja partajat cu un client.",
       "BOT_COMMENT": "Comentariile roboților nu pot fi partajate cu un client.",
       "FORBIDDEN": "Nu ai permisiunea să faci asta.",
-      "network": "Ceva nu a mers bine. Verifică conexiunea și încearcă din nou."
+      "network": "Ceva nu a mers bine. Verifică conexiunea și încearcă din nou.",
+      "too_many_requests": "Prea multe cereri într-un timp scurt. Așteaptă un minut și încearcă din nou."
     },
     "attachments": {
       "title": "Fișiere",
       "add": "Atașează un fișier",
       "uploading": "Se încarcă…",
       "failed": "Fișierul nu a putut fi atașat.",
+      "upload_unavailable": "Momentan nu se pot adăuga fișiere. Încearcă mai târziu.",
+      "file_unavailable": "Momentan acest fișier nu poate fi descărcat. Încearcă mai târziu.",
+      "download_failed": "Fișierul nu a putut fi descărcat.",
       "load_failed": "Fișierele nu au putut fi încărcate."
     }
   }

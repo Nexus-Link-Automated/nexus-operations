@@ -9,8 +9,17 @@ import { Link, useParams } from "react-router";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
-import { PortalServiceError, isSignedOut, portalStatusKey } from "@plane/services";
+import { PortalServiceError, isSignedOut, portalErrorKey, portalStatusKey } from "@plane/services";
 import type { TPortalAttachment, TPortalComment, TPortalRequestDetail } from "@plane/types";
+
+type TTranslate = (key: string, params?: Record<string, unknown>) => string;
+
+/** A refused write in the portal's words (rate limit, storage down, offline), else the API's message, else `fallback`. */
+const failureText = (t: TTranslate, failure: unknown, fallback: string): string => {
+  const key = portalErrorKey(failure);
+  if (key) return t(key);
+  return failure instanceof PortalServiceError && failure.message ? failure.message : t(fallback);
+};
 import { renderFormattedDate, renderFormattedTime } from "@plane/utils";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
@@ -47,10 +56,7 @@ function CommentBox(props: { requestId: string; onAdded: (comment: TPortalCommen
       setBody("");
     } catch (failure) {
       if (isSignedOut(failure)) signedOut();
-      else
-        setError(
-          failure instanceof PortalServiceError && failure.message ? failure.message : t("portal.comments.failed")
-        );
+      else setError(failureText(t, failure, "portal.comments.failed"));
     } finally {
       setSending(false);
     }
@@ -116,6 +122,17 @@ function Attachments(props: { requestId: string; canAdd: boolean }) {
       .catch((failure) => (isSignedOut(failure) ? signedOut() : setError(t("portal.attachments.load_failed"))));
   }, [service, requestId, signedOut, t]);
 
+  const download = async (attachmentId: string) => {
+    setError("");
+    try {
+      await service.checkAttachment(requestId, attachmentId);
+      window.location.assign(service.attachmentUrl(requestId, attachmentId));
+    } catch (failure) {
+      if (isSignedOut(failure)) signedOut();
+      else setError(failureText(t, failure, "portal.attachments.download_failed"));
+    }
+  };
+
   const attach = async (file: File | undefined) => {
     if (!file) return;
     setUploading(true);
@@ -125,10 +142,7 @@ function Attachments(props: { requestId: string; canAdd: boolean }) {
       setFiles((rows) => [...rows, added]);
     } catch (failure) {
       if (isSignedOut(failure)) signedOut();
-      else
-        setError(
-          failure instanceof PortalServiceError && failure.message ? failure.message : t("portal.attachments.failed")
-        );
+      else setError(failureText(t, failure, "portal.attachments.failed"));
     } finally {
       setUploading(false);
     }
@@ -145,6 +159,12 @@ function Attachments(props: { requestId: string; canAdd: boolean }) {
               <a
                 href={service.attachmentUrl(requestId, file.id)}
                 className="truncate text-accent-primary hover:underline"
+                title={file.name}
+                onClick={(event) => {
+                  // Check first, so a storage outage or an ended session shows here instead of an error page.
+                  event.preventDefault();
+                  void download(file.id);
+                }}
               >
                 {file.name}
               </a>
