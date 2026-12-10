@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.dashboards",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -501,6 +502,9 @@ FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
 
 # How long a coding job may run on a machine before it is stopped (plane.coding.dispatch).
 CODING_JOB_TIMEOUT_MINUTES = os.environ.get("CODING_JOB_TIMEOUT_MINUTES", "60")
+# How long a dashboard widget's data is cached per viewer and parameters (plane.dashboards.services); 0 turns it off.
+DASHBOARD_CACHE_SECONDS = int(os.environ.get("DASHBOARD_CACHE_SECONDS", "60"))
+
 # Limits and retention for coding jobs (plane.coding.services, .dispatch, .retention).
 CODING_MAX_ACTIVE_JOBS_PER_USER = os.environ.get("CODING_MAX_ACTIVE_JOBS_PER_USER", "10")
 CODING_JOB_STARTS_PER_HOUR = os.environ.get("CODING_JOB_STARTS_PER_HOUR", "60")
