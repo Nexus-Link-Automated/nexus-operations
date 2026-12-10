@@ -27,6 +27,8 @@ describe("parseDuration", () => {
     ["0:05", 5],
     ["  2H  ", 120],
     ["8h", 480],
+    // Minutes past the hour are added as typed, not refused.
+    ["1h 90m", 150],
   ])("reads %j as %i minutes", (input, minutes) => {
     expect(parseDuration(input)).toBe(minutes);
   });
@@ -49,6 +51,10 @@ describe("parseDuration", () => {
     "0m",
     "1h 30",
     "1d",
+    "1,5",
+    "0.001h",
+    "1e3",
+    "+1h",
   ])("refuses %j", (input) => {
     expect(parseDuration(input)).toBeNull();
   });

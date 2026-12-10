@@ -104,6 +104,11 @@ describe("CSV", () => {
     expect(csvCell("line\nbreak")).toBe('"line\nbreak"');
     expect(csvCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)");
     expect(csvCell("+1")).toBe("'+1");
+    expect(csvCell("-2+3")).toBe("'-2+3");
+    expect(csvCell("@SUM(A1)")).toBe("'@SUM(A1)");
+    expect(csvCell("\t=1")).toBe("'\t=1");
+    expect(csvCell("\r=1")).toBe('"\'\r=1"');
+    expect(csvCell('=A1&"x"')).toBe('"\'=A1&""x"""');
     expect(csvCell(42)).toBe("42");
     expect(csvCell(null)).toBe("");
   });
