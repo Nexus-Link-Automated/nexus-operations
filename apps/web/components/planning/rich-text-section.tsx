@@ -21,13 +21,20 @@ import { planningErrorMessage } from "./helpers";
 
 const workspaceService = new WorkspaceService();
 
-/** True when the HTML has no text (Plane stores an empty description as `<p></p>`). */
+/** Nodes that carry content without any text: a mention, an image. */
+const CONTENT_WITHOUT_TEXT = /<(mention-component|img|image-component)\b/i;
+
+/**
+ * True when the HTML has no content (Plane stores an empty description as `<p></p>`): no text, and no mention or
+ * image, which hold no text of their own but are still something written.
+ */
 export const isEmptyHtml = (html: string | null | undefined) =>
   !html ||
-  html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .trim() === "";
+  (!CONTENT_WITHOUT_TEXT.test(html) &&
+    html
+      .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim() === "");
 
 type Props = {
   workspaceSlug: string;

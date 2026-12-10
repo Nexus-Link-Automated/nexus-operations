@@ -123,5 +123,10 @@ describe("PlanningRichTextSection", () => {
     expect(isEmptyHtml("<p>&nbsp;</p>")).toBe(true);
     expect(isEmptyHtml(undefined)).toBe(true);
     expect(isEmptyHtml("<h3>Done</h3>")).toBe(false);
+    // A mention alone has no text, but replacing it still loses what someone wrote.
+    expect(
+      isEmptyHtml('<p><mention-component entity_identifier="u-1" entity_name="user_mention"></mention-component></p>')
+    ).toBe(false);
+    expect(isEmptyHtml('<p><img src="x.png"></p>')).toBe(false);
   });
 });
