@@ -875,10 +875,54 @@ async def scenario(c: Client) -> None:
     await s("customer_property", {"action": "get_values", "customer_id": "$customer", "property_id": "$cprop"})
     await s("customer", {"action": "manage_workitems", "customer_id": "$customer", "link_ids": "$w1"})
     await s("customer", {"action": "list_workitems", "customer_id": "$customer"})
+    # SLA policies: made before the request, so the request gets a timer.
+    sla_policy = {
+        "name": f"E2E SLA {SUFFIX}",
+        "first_response_minutes": 60,
+        "resolution_minutes": 480,
+        "use_business_hours": True,
+        "timezone": "Europe/Berlin",
+        "business_hours": [{"weekday": day, "start": "09:00", "end": "17:00"} for day in range(5)],
+        "holidays": ["2026-12-25"],
+        "pause_states": [{"name": "Waiting on customer"}],
+    }
+    await s(
+        "sla",
+        {"action": "create_policy", "policy": json.dumps(sla_policy)},
+        {"slap": "id"},
+        check=lambda d: same((d["version"], d["warning_percent"]), (1, 80), "new policy"),
+    )
+    await s(
+        "sla",
+        {
+            "action": "create_policy",
+            "policy": json.dumps({"name": "bad", "first_response_minutes": 60, "timezone": "Mars"}),
+        },
+        expect_error="INVALID_SLA_POLICY",
+        label="bad time zone",
+    )
+    await s("sla", {"action": "policies"}, check=lambda d: same(V["slap"] in [p["id"] for p in d], True, "listed"))
+    await s("sla", {"action": "get_policy", "policy_id": "$slap"})
+    await s(
+        "sla",
+        {"action": "update_policy", "policy_id": "$slap", "policy": '{"warning_percent": 70}'},
+        check=lambda d: same((d["warning_percent"], d["version"]), (70, 2), "changed"),
+    )
+    V["slap_order"] = json.dumps([V.get("slap")])
+    await s("sla", {"action": "reorder", "policy_ids": "$slap_order"})
     await s(
         "customer_request",
         {"action": "create", "customer_id": "$customer", "name": "SSO", "workitem_ids": "$w2"},
         {"creq": "id"},
+    )
+    await s("sla", {"action": "timers", "customer_request_id": "$creq"})
+    await s("sla", {"action": "item_timers", "project_id": P, "workitem_id": "$w2"})
+    await s("sla", {"action": "report"}, check=lambda d: same("open_by_status" in d, True, "report"))
+    await s(
+        "sla",
+        {"action": "timer", "timer_id": "00000000-0000-0000-0000-000000000000"},
+        expect_error="not found",
+        label="unknown timer",
     )
     await s("customer_request", {"action": "list", "customer_id": "$customer"})
     await s("customer_request", {"action": "retrieve", "customer_id": "$customer", "request_id": "$creq"})
@@ -887,6 +931,7 @@ async def scenario(c: Client) -> None:
         {"action": "update", "customer_id": "$customer", "request_id": "$creq", "link": "https://x.example"},
     )
     await s("customer_request", {"action": "delete", "customer_id": "$customer", "request_id": "$creq"})
+    await s("sla", {"action": "delete_policy", "policy_id": "$slap"})
     await s("customer", {"action": "manage_workitems", "customer_id": "$customer", "unlink_ids": "$w1"})
     await s("customer", {"action": "delete", "customer_id": "$customer"})
     await s("customer_property", {"action": "delete", "property_id": "$cprop"})

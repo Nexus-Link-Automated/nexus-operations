@@ -113,6 +113,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `release` | `list` · `retrieve` · `create` · `update` · `delete` · `get_changelog` · `update_changelog` · `list_workitems` · `manage_workitems` |
 | `release_label` | `list` · `create` · `update` · `delete` · `attach` · `detach` |
 | `release_tag` | `list` · `retrieve` · `create` · `update` · `delete` |
+| `sla` | `policies` · `get_policy` · `create_policy` · `update_policy` · `delete_policy` · `reorder` · `timers` · `timer` · `item_timers` · `report` |
 | `state` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `template` | `list` · `create` · `update` · `delete` |
 | `work_log` | `list` · `create` · `update` · `delete` |

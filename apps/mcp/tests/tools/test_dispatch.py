@@ -37,6 +37,8 @@ SAMPLES: dict[str, object] = {
     "job_action": "fix_bug",
     "agent": "codex",
     "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
+    "policy": '{"name": "Gold", "first_response_minutes": 60}',
+    "policy_ids": '["id-1", "id-2"]',
 }
 
 # Actions that require *one of* several optional parameters -- a condition the
