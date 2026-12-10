@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Se încarcă portalul…",
+    "not_found": "Acest portal nu există sau este închis.",
+    "load_failed": "Portalul nu a putut fi încărcat.",
+    "retry": "Încearcă din nou",
+    "cancel": "Anulează",
+    "sign_out": "Deconectare",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Primită",
+      "in_progress": "În lucru",
+      "done": "Finalizată",
+      "closed": "Închisă"
+    },
+    "sign_in": {
+      "title": "Conectează-te la {name}",
+      "description": "Introdu adresa ta de e-mail și îți trimitem un link de conectare.",
+      "email": "Adresă de e-mail",
+      "email_invalid": "Introdu o adresă de e-mail validă.",
+      "submit": "Trimite-mi un link de conectare",
+      "sending": "Se trimite…",
+      "sent": "Dacă această adresă este înregistrată, i-am trimis un link de conectare. Linkul funcționează o singură dată și expiră în 15 minute.",
+      "failed": "Linkul nu a putut fi trimis. Încearcă din nou.",
+      "too_many": "Prea multe încercări. Așteaptă câteva minute și încearcă din nou.",
+      "needed": "Conectează-te pentru a vedea această solicitare."
+    },
+    "verify": {
+      "signing_in": "Se face conectarea…",
+      "failed": "Acest link de conectare nu mai este valid. Linkurile funcționează o singură dată și expiră după 15 minute.",
+      "new_link": "Obține un link nou"
+    },
+    "requests": {
+      "title": "Solicitările tale",
+      "new": "Solicitare nouă",
+      "empty": "Nicio solicitare încă.",
+      "load_failed": "Solicitările tale nu au putut fi încărcate.",
+      "not_found": "Această solicitare nu există sau nu îți aparține.",
+      "more": "Arată mai multe",
+      "back": "Toate solicitările",
+      "opened_on": "Deschisă la {date}",
+      "fields": {
+        "title": "Titlu",
+        "description": "Descriere"
+      },
+      "problems": {
+        "title_required": "Dă un titlu solicitării tale.",
+        "title_too_long": "Titlul poate avea cel mult 255 de caractere.",
+        "description_too_long": "Descrierea poate avea cel mult 20.000 de caractere."
+      },
+      "submit": "Trimite solicitarea",
+      "sending": "Se trimite…",
+      "create_failed": "Solicitarea ta nu a putut fi trimisă."
+    },
+    "comments": {
+      "title": "Conversație",
+      "none": "Niciun mesaj încă.",
+      "add": "Adaugă un mesaj",
+      "placeholder": "Scrie un mesaj echipei",
+      "send": "Trimite",
+      "sending": "Se trimite…",
+      "empty_body": "Scrie mai întâi un mesaj.",
+      "failed": "Mesajul tău nu a putut fi trimis.",
+      "not_yet": "Poți scrie echipei după ce aceasta preia această solicitare.",
+      "you": "Tu",
+      "author": "Portal: {name}",
+      "customer": "Client",
+      "from_portal": "Din portal",
+      "shared": "Partajat cu clientul ({request})",
+      "visible_help": "Contactele clientului citesc acest lucru la solicitarea „{request}” din portal.",
+      "share": "Răspunde clientului: {customer}, {request}",
+      "unshare": "Nu mai partaja cu clientul",
+      "reply_to": "Răspunde clientului ({customer}: {request})",
+      "reply_to_customer": "Răspunde clientului",
+      "reply_request": "Solicitarea clientului",
+      "reply_help": "Contactele clientului vor vedea acest comentariu și vor primi un e-mail.",
+      "toasts": {
+        "shared": "Partajat cu clientul.",
+        "unshared": "Nu mai este partajat cu clientul.",
+        "failed": "Nu am putut schimba cine vede acest comentariu.",
+        "not_shared": "Comentariul a fost publicat, dar nu a putut fi partajat cu clientul."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Portal pentru clienți",
+      "enable": "Acces la portal pentru acest client",
+      "enable_help": "Contactele de mai jos se pot conecta cu un link trimis prin e-mail și pot vedea solicitările acestui client, starea lor și comentariile partajate cu ele. Tot ce se află în fila Solicitări le este vizibil.",
+      "address": "Adresa portalului:",
+      "workspace_off": "Portalul spațiului de lucru este dezactivat, deci nimeni nu se poate conecta încă.",
+      "open_settings": "Deschide setările portalului",
+      "email_off": "E-mailul nu este configurat pe această instanță, deci linkurile de conectare nu pot fi trimise.",
+      "load_failed": "Portalul acestui client nu a putut fi încărcat.",
+      "toasts": {
+        "enabled": "Portal activat pentru acest client.",
+        "disabled": "Portal dezactivat pentru acest client. Contactele sale au fost deconectate.",
+        "update_failed": "Portalul acestui client nu a putut fi modificat."
+      }
+    },
+    "contacts": {
+      "title": "Contacte",
+      "empty": "Niciun contact încă. Adaugă persoanele din acest client care ar trebui să aibă acces.",
+      "columns": {
+        "name": "Contact",
+        "status": "Stare",
+        "last_login": "Ultima conectare"
+      },
+      "active": "Activ",
+      "deactivated": "Dezactivat",
+      "never": "Niciodată",
+      "invited_on": "Invitat la {date}",
+      "invite": "Trimite link de conectare",
+      "invite_aria": "Trimite un link de conectare lui {name}",
+      "deactivate": "Dezactivează",
+      "deactivate_aria": "Dezactivează {name}",
+      "activate": "Activează",
+      "activate_aria": "Activează {name}",
+      "remove": "Elimină",
+      "removing": "Se elimină…",
+      "remove_aria": "Elimină {name}",
+      "remove_dialog": {
+        "title": "Elimini {name}?",
+        "description": "Persoana este deconectată imediat și nu se mai poate conecta. Comentariile ei rămân."
+      },
+      "add_title": "Adaugă un contact",
+      "add": "Adaugă contact",
+      "send_invite": "Trimite-i acum un link de conectare prin e-mail",
+      "fields": {
+        "email": "E-mail",
+        "name": "Nume"
+      },
+      "errors": {
+        "email_required": "Introdu o adresă de e-mail.",
+        "email_invalid": "Introdu o adresă de e-mail validă.",
+        "name_too_long": "Numele poate avea cel mult 255 de caractere."
+      },
+      "toasts": {
+        "added": "Contact adăugat.",
+        "added_invited": "Contact adăugat și link de conectare trimis.",
+        "add_failed": "Contactul nu a putut fi adăugat.",
+        "invited": "Link de conectare trimis la {email}.",
+        "invite_failed": "Linkul de conectare nu a putut fi trimis.",
+        "update_failed": "Contactul nu a putut fi modificat.",
+        "remove_failed": "Contactul nu a putut fi eliminat."
+      }
+    },
+    "settings": {
+      "title": "Portal pentru clienți",
+      "description": "Permite contactelor clienților tăi să se conecteze pentru a-și urmări solicitările, a adăuga altele noi și a vorbi cu echipa ta.",
+      "enable": "Portal pentru clienți",
+      "enable_help": "Activează portalul pentru spațiul de lucru, apoi pentru fiecare client în fila sa Portal. Dezactivarea deconectează toate contactele.",
+      "address": "Adresa portalului:",
+      "email_off": "E-mailul nu este configurat pe această instanță: contactele nu pot primi linkuri de conectare până nu este.",
+      "branding": "Branding și solicitări",
+      "fields": {
+        "display_name": "Numele portalului",
+        "display_name_placeholder": "Implicit, numele spațiului de lucru",
+        "logo_url": "Adresa logoului (https, opțional)",
+        "intake_project": "Proiect pentru solicitări noi",
+        "no_project": "Niciun proiect",
+        "intake_project_help": "O solicitare adăugată de un contact devine aici un element de lucru (în intake, dacă proiectul are unul), pentru ca echipa ta să o vadă. Fără proiect, contactele pot comenta doar după ce cineva leagă un element de lucru de solicitare."
+      },
+      "errors": {
+        "logo_https": "Folosește o adresă https."
+      },
+      "save": "Salvează",
+      "load_failed": "Setările portalului nu au putut fi încărcate.",
+      "toasts": {
+        "enabled": "Portal pentru clienți activat.",
+        "disabled": "Portal pentru clienți dezactivat. Toate contactele au fost deconectate.",
+        "saved": "Setările portalului au fost salvate.",
+        "failed": "Setările portalului nu au putut fi salvate."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Această adresă este deja contact al portalului în acest spațiu de lucru.",
+      "INVALID_EMAIL": "Introdu o adresă de e-mail validă.",
+      "PORTAL_DISABLED": "Activează mai întâi portalul spațiului de lucru.",
+      "CUSTOMER_DISABLED": "Activează mai întâi portalul pentru acest client.",
+      "CONTACT_INACTIVE": "Acest contact este dezactivat.",
+      "EMAIL_NOT_CONFIGURED": "E-mailul nu este configurat pe această instanță.",
+      "INVITE_TOO_SOON": "Un link tocmai a fost trimis. Așteaptă un minut înainte de a trimite altul.",
+      "NO_BASE_URL": "Adresa web a Plane nu este configurată, deci nu se poate crea un link.",
+      "INVALID_LOGO_URL": "Folosește o adresă https pentru logo.",
+      "PROJECT_NOT_FOUND": "Proiectul respectiv nu mai este în acest spațiu de lucru.",
+      "ALREADY_SHARED": "Acest comentariu este deja partajat cu un client.",
+      "BOT_COMMENT": "Comentariile roboților nu pot fi partajate cu un client.",
+      "FORBIDDEN": "Nu ai permisiunea să faci asta.",
+      "network": "Ceva nu a mers bine. Verifică conexiunea și încearcă din nou."
+    },
+    "attachments": {
+      "title": "Fișiere",
+      "add": "Atașează un fișier",
+      "uploading": "Se încarcă…",
+      "failed": "Fișierul nu a putut fi atașat.",
+      "load_failed": "Fișierele nu au putut fi încărcate."
+    }
+  }
+}

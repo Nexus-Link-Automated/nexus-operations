@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Loading the portal…",
+    "not_found": "This portal doesn't exist or is closed.",
+    "load_failed": "Couldn't load the portal.",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "sign_out": "Sign out",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Received",
+      "in_progress": "In progress",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "sign_in": {
+      "title": "Sign in to {name}",
+      "description": "Enter your email address and we'll send you a sign-in link.",
+      "email": "Email address",
+      "email_invalid": "Enter a valid email address.",
+      "submit": "Send me a sign-in link",
+      "sending": "Sending…",
+      "sent": "If this address is registered, we sent a sign-in link to it. The link works once and expires in 15 minutes.",
+      "failed": "Couldn't send the link. Try again.",
+      "too_many": "Too many attempts. Wait a few minutes and try again.",
+      "needed": "Sign in to see this request."
+    },
+    "verify": {
+      "signing_in": "Signing you in…",
+      "failed": "This sign-in link is not valid any more. Links work once and expire after 15 minutes.",
+      "new_link": "Get a new link"
+    },
+    "requests": {
+      "title": "Your requests",
+      "new": "New request",
+      "empty": "No requests yet.",
+      "load_failed": "Couldn't load your requests.",
+      "not_found": "This request doesn't exist or isn't yours.",
+      "more": "Show more",
+      "back": "All requests",
+      "opened_on": "Opened {date}",
+      "fields": {
+        "title": "Title",
+        "description": "Description"
+      },
+      "problems": {
+        "title_required": "Give your request a title.",
+        "title_too_long": "The title is at most 255 characters.",
+        "description_too_long": "The description is at most 20,000 characters."
+      },
+      "submit": "Send request",
+      "sending": "Sending…",
+      "create_failed": "Couldn't send your request."
+    },
+    "comments": {
+      "title": "Conversation",
+      "none": "No messages yet.",
+      "add": "Add a message",
+      "placeholder": "Write a message to the team",
+      "send": "Send",
+      "sending": "Sending…",
+      "empty_body": "Write a message first.",
+      "failed": "Couldn't send your message.",
+      "not_yet": "You can write to the team once they have picked up this request.",
+      "you": "You",
+      "author": "Portal: {name}",
+      "customer": "Customer",
+      "from_portal": "From the portal",
+      "shared": "Shared with the customer ({request})",
+      "visible_help": "The customer's contacts read this on the request \"{request}\" in the portal.",
+      "share": "Reply to customer: {customer}, {request}",
+      "unshare": "Stop sharing with the customer",
+      "reply_to": "Reply to customer ({customer}: {request})",
+      "reply_to_customer": "Reply to customer",
+      "reply_request": "Customer request",
+      "reply_help": "The customer's contacts will see this comment and get an email.",
+      "toasts": {
+        "shared": "Shared with the customer.",
+        "unshared": "No longer shared with the customer.",
+        "failed": "Couldn't change who sees this comment.",
+        "not_shared": "The comment was posted, but couldn't be shared with the customer."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Customer portal",
+      "enable": "Portal access for this customer",
+      "enable_help": "Contacts below can sign in with an emailed link and see this customer's requests, their status and the comments shared with them. Everything in the Requests tab is visible to them.",
+      "address": "Portal address:",
+      "workspace_off": "The workspace portal is off, so nobody can sign in yet.",
+      "open_settings": "Open portal settings",
+      "email_off": "Email isn't set up on this instance, so sign-in links can't be sent.",
+      "load_failed": "Couldn't load the portal for this customer.",
+      "toasts": {
+        "enabled": "Portal turned on for this customer.",
+        "disabled": "Portal turned off for this customer. Its contacts were signed out.",
+        "update_failed": "Couldn't change the portal for this customer."
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "empty": "No contacts yet. Add the people at this customer who should have access.",
+      "columns": {
+        "name": "Contact",
+        "status": "Status",
+        "last_login": "Last sign-in"
+      },
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "never": "Never",
+      "invited_on": "Invited {date}",
+      "invite": "Send sign-in link",
+      "invite_aria": "Send a sign-in link to {name}",
+      "deactivate": "Deactivate",
+      "deactivate_aria": "Deactivate {name}",
+      "activate": "Activate",
+      "activate_aria": "Activate {name}",
+      "remove": "Remove",
+      "removing": "Removing…",
+      "remove_aria": "Remove {name}",
+      "remove_dialog": {
+        "title": "Remove {name}?",
+        "description": "They are signed out at once and can't sign in again. Their comments stay."
+      },
+      "add_title": "Add a contact",
+      "add": "Add contact",
+      "send_invite": "Email them a sign-in link now",
+      "fields": {
+        "email": "Email",
+        "name": "Name"
+      },
+      "errors": {
+        "email_required": "Enter an email address.",
+        "email_invalid": "Enter a valid email address.",
+        "name_too_long": "The name is at most 255 characters."
+      },
+      "toasts": {
+        "added": "Contact added.",
+        "added_invited": "Contact added and sign-in link sent.",
+        "add_failed": "Couldn't add the contact.",
+        "invited": "Sign-in link sent to {email}.",
+        "invite_failed": "Couldn't send the sign-in link.",
+        "update_failed": "Couldn't change the contact.",
+        "remove_failed": "Couldn't remove the contact."
+      }
+    },
+    "settings": {
+      "title": "Customer portal",
+      "description": "Let your customers' contacts sign in to follow their requests, add new ones and talk to your team.",
+      "enable": "Customer portal",
+      "enable_help": "Turn the portal on for the workspace, then for each customer on its Portal tab. Turning it off signs every contact out.",
+      "address": "Portal address:",
+      "email_off": "Email isn't set up on this instance: contacts can't get sign-in links until it is.",
+      "branding": "Branding and requests",
+      "fields": {
+        "display_name": "Portal name",
+        "display_name_placeholder": "Defaults to the workspace name",
+        "logo_url": "Logo address (https, optional)",
+        "intake_project": "Project for new requests",
+        "no_project": "No project",
+        "intake_project_help": "A request a contact adds becomes a work item here (in its intake, if the project has one), so your team sees it. Without a project, contacts can only comment once someone links a work item to the request."
+      },
+      "errors": {
+        "logo_https": "Use an https address."
+      },
+      "save": "Save",
+      "load_failed": "Couldn't load the portal settings.",
+      "toasts": {
+        "enabled": "Customer portal turned on.",
+        "disabled": "Customer portal turned off. Every contact was signed out.",
+        "saved": "Portal settings saved.",
+        "failed": "Couldn't save the portal settings."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "This address is already a portal contact in this workspace.",
+      "INVALID_EMAIL": "Enter a valid email address.",
+      "PORTAL_DISABLED": "Turn the workspace portal on first.",
+      "CUSTOMER_DISABLED": "Turn the portal on for this customer first.",
+      "CONTACT_INACTIVE": "This contact is deactivated.",
+      "EMAIL_NOT_CONFIGURED": "Email isn't set up on this instance.",
+      "INVITE_TOO_SOON": "A link was just sent. Wait a minute before sending another.",
+      "NO_BASE_URL": "Plane's web address isn't configured, so no link can be made.",
+      "INVALID_LOGO_URL": "Use an https address for the logo.",
+      "PROJECT_NOT_FOUND": "That project isn't in this workspace any more.",
+      "ALREADY_SHARED": "This comment is already shared with a customer.",
+      "BOT_COMMENT": "Comments by bots can't be shared with a customer.",
+      "FORBIDDEN": "You don't have permission to do that.",
+      "network": "Something went wrong. Check your connection and try again."
+    },
+    "attachments": {
+      "title": "Files",
+      "add": "Attach a file",
+      "uploading": "Uploading…",
+      "failed": "Couldn't attach the file.",
+      "load_failed": "Couldn't load the files."
+    }
+  }
+}

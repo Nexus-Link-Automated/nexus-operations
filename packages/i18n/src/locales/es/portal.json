@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Cargando el portal…",
+    "not_found": "Este portal no existe o está cerrado.",
+    "load_failed": "No se pudo cargar el portal.",
+    "retry": "Intentar de nuevo",
+    "cancel": "Cancelar",
+    "sign_out": "Cerrar sesión",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Recibida",
+      "in_progress": "En curso",
+      "done": "Hecha",
+      "closed": "Cerrada"
+    },
+    "sign_in": {
+      "title": "Iniciar sesión en {name}",
+      "description": "Introduzca su dirección de correo electrónico y le enviaremos un enlace de acceso.",
+      "email": "Correo electrónico",
+      "email_invalid": "Introduzca una dirección de correo válida.",
+      "submit": "Enviarme un enlace de acceso",
+      "sending": "Enviando…",
+      "sent": "Si esta dirección está registrada, le hemos enviado un enlace de acceso. El enlace solo funciona una vez y caduca en 15 minutos.",
+      "failed": "No se pudo enviar el enlace. Inténtelo de nuevo.",
+      "too_many": "Demasiados intentos. Espere unos minutos e inténtelo de nuevo.",
+      "needed": "Inicie sesión para ver esta solicitud."
+    },
+    "verify": {
+      "signing_in": "Iniciando sesión…",
+      "failed": "Este enlace de acceso ya no es válido. Los enlaces solo funcionan una vez y caducan a los 15 minutos.",
+      "new_link": "Obtener un enlace nuevo"
+    },
+    "requests": {
+      "title": "Sus solicitudes",
+      "new": "Nueva solicitud",
+      "empty": "Aún no hay solicitudes.",
+      "load_failed": "No se pudieron cargar sus solicitudes.",
+      "not_found": "Esta solicitud no existe o no es suya.",
+      "more": "Mostrar más",
+      "back": "Todas las solicitudes",
+      "opened_on": "Abierta el {date}",
+      "fields": {
+        "title": "Título",
+        "description": "Descripción"
+      },
+      "problems": {
+        "title_required": "Ponga un título a su solicitud.",
+        "title_too_long": "El título puede tener como máximo 255 caracteres.",
+        "description_too_long": "La descripción puede tener como máximo 20 000 caracteres."
+      },
+      "submit": "Enviar solicitud",
+      "sending": "Enviando…",
+      "create_failed": "No se pudo enviar su solicitud."
+    },
+    "comments": {
+      "title": "Conversación",
+      "none": "Aún no hay mensajes.",
+      "add": "Añadir un mensaje",
+      "placeholder": "Escriba un mensaje al equipo",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "empty_body": "Escriba primero un mensaje.",
+      "failed": "No se pudo enviar su mensaje.",
+      "not_yet": "Podrá escribir al equipo cuando se haga cargo de esta solicitud.",
+      "you": "Usted",
+      "author": "Portal: {name}",
+      "customer": "Cliente",
+      "from_portal": "Desde el portal",
+      "shared": "Compartido con el cliente ({request})",
+      "visible_help": "Los contactos del cliente leen esto en la solicitud «{request}» del portal.",
+      "share": "Responder al cliente: {customer}, {request}",
+      "unshare": "Dejar de compartir con el cliente",
+      "reply_to": "Responder al cliente ({customer}: {request})",
+      "reply_to_customer": "Responder al cliente",
+      "reply_request": "Solicitud del cliente",
+      "reply_help": "Los contactos del cliente verán este comentario y recibirán un correo.",
+      "toasts": {
+        "shared": "Compartido con el cliente.",
+        "unshared": "Ya no se comparte con el cliente.",
+        "failed": "No se pudo cambiar quién ve este comentario.",
+        "not_shared": "El comentario se publicó, pero no se pudo compartir con el cliente."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Portal del cliente",
+      "enable": "Acceso al portal para este cliente",
+      "enable_help": "Los contactos de abajo pueden iniciar sesión con un enlace enviado por correo y ver las solicitudes de este cliente, su estado y los comentarios compartidos con ellos. Todo lo de la pestaña Solicitudes les resulta visible.",
+      "address": "Dirección del portal:",
+      "workspace_off": "El portal del espacio de trabajo está desactivado, así que nadie puede iniciar sesión todavía.",
+      "open_settings": "Abrir la configuración del portal",
+      "email_off": "El correo no está configurado en esta instancia, por lo que no se pueden enviar enlaces de acceso.",
+      "load_failed": "No se pudo cargar el portal de este cliente.",
+      "toasts": {
+        "enabled": "Portal activado para este cliente.",
+        "disabled": "Portal desactivado para este cliente. Se cerró la sesión de sus contactos.",
+        "update_failed": "No se pudo cambiar el portal de este cliente."
+      }
+    },
+    "contacts": {
+      "title": "Contactos",
+      "empty": "Aún no hay contactos. Añada a las personas de este cliente que deban tener acceso.",
+      "columns": {
+        "name": "Contacto",
+        "status": "Estado",
+        "last_login": "Último acceso"
+      },
+      "active": "Activo",
+      "deactivated": "Desactivado",
+      "never": "Nunca",
+      "invited_on": "Invitado el {date}",
+      "invite": "Enviar enlace de acceso",
+      "invite_aria": "Enviar un enlace de acceso a {name}",
+      "deactivate": "Desactivar",
+      "deactivate_aria": "Desactivar a {name}",
+      "activate": "Activar",
+      "activate_aria": "Activar a {name}",
+      "remove": "Eliminar",
+      "removing": "Eliminando…",
+      "remove_aria": "Eliminar a {name}",
+      "remove_dialog": {
+        "title": "¿Eliminar a {name}?",
+        "description": "Se cerrará su sesión de inmediato y no podrá volver a iniciarla. Sus comentarios se conservan."
+      },
+      "add_title": "Añadir un contacto",
+      "add": "Añadir contacto",
+      "send_invite": "Enviarle ahora un enlace de acceso por correo",
+      "fields": {
+        "email": "Correo electrónico",
+        "name": "Nombre"
+      },
+      "errors": {
+        "email_required": "Introduzca una dirección de correo.",
+        "email_invalid": "Introduzca una dirección de correo válida.",
+        "name_too_long": "El nombre puede tener como máximo 255 caracteres."
+      },
+      "toasts": {
+        "added": "Contacto añadido.",
+        "added_invited": "Contacto añadido y enlace de acceso enviado.",
+        "add_failed": "No se pudo añadir el contacto.",
+        "invited": "Enlace de acceso enviado a {email}.",
+        "invite_failed": "No se pudo enviar el enlace de acceso.",
+        "update_failed": "No se pudo cambiar el contacto.",
+        "remove_failed": "No se pudo eliminar el contacto."
+      }
+    },
+    "settings": {
+      "title": "Portal del cliente",
+      "description": "Permita que los contactos de sus clientes inicien sesión para seguir sus solicitudes, añadir otras nuevas y hablar con su equipo.",
+      "enable": "Portal del cliente",
+      "enable_help": "Active el portal para el espacio de trabajo y después para cada cliente en su pestaña Portal. Al desactivarlo se cierra la sesión de todos los contactos.",
+      "address": "Dirección del portal:",
+      "email_off": "El correo no está configurado en esta instancia: los contactos no podrán recibir enlaces de acceso hasta que lo esté.",
+      "branding": "Marca y solicitudes",
+      "fields": {
+        "display_name": "Nombre del portal",
+        "display_name_placeholder": "Por defecto, el nombre del espacio de trabajo",
+        "logo_url": "Dirección del logotipo (https, opcional)",
+        "intake_project": "Proyecto para nuevas solicitudes",
+        "no_project": "Sin proyecto",
+        "intake_project_help": "Una solicitud que añade un contacto se convierte aquí en un elemento de trabajo (en su intake, si el proyecto lo tiene), para que su equipo la vea. Sin proyecto, los contactos solo pueden comentar cuando alguien vincula un elemento de trabajo a la solicitud."
+      },
+      "errors": {
+        "logo_https": "Use una dirección https."
+      },
+      "save": "Guardar",
+      "load_failed": "No se pudo cargar la configuración del portal.",
+      "toasts": {
+        "enabled": "Portal del cliente activado.",
+        "disabled": "Portal del cliente desactivado. Se cerró la sesión de todos los contactos.",
+        "saved": "Configuración del portal guardada.",
+        "failed": "No se pudo guardar la configuración del portal."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Esta dirección ya es un contacto del portal en este espacio de trabajo.",
+      "INVALID_EMAIL": "Introduzca una dirección de correo válida.",
+      "PORTAL_DISABLED": "Active primero el portal del espacio de trabajo.",
+      "CUSTOMER_DISABLED": "Active primero el portal para este cliente.",
+      "CONTACT_INACTIVE": "Este contacto está desactivado.",
+      "EMAIL_NOT_CONFIGURED": "El correo no está configurado en esta instancia.",
+      "INVITE_TOO_SOON": "Se acaba de enviar un enlace. Espere un minuto antes de enviar otro.",
+      "NO_BASE_URL": "La dirección web de Plane no está configurada, por lo que no se puede crear ningún enlace.",
+      "INVALID_LOGO_URL": "Use una dirección https para el logotipo.",
+      "PROJECT_NOT_FOUND": "Ese proyecto ya no está en este espacio de trabajo.",
+      "ALREADY_SHARED": "Este comentario ya está compartido con un cliente.",
+      "BOT_COMMENT": "Los comentarios de bots no se pueden compartir con un cliente.",
+      "FORBIDDEN": "No tiene permiso para hacer eso.",
+      "network": "Algo salió mal. Compruebe su conexión e inténtelo de nuevo."
+    },
+    "attachments": {
+      "title": "Archivos",
+      "add": "Adjuntar un archivo",
+      "uploading": "Subiendo…",
+      "failed": "No se pudo adjuntar el archivo.",
+      "load_failed": "No se pudieron cargar los archivos."
+    }
+  }
+}

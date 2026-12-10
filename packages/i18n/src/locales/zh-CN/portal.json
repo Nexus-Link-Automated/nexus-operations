@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "正在加载门户…",
+    "not_found": "该门户不存在或已关闭。",
+    "load_failed": "无法加载门户。",
+    "retry": "重试",
+    "cancel": "取消",
+    "sign_out": "退出登录",
+    "signed_in_as": "{name}，{customer}",
+    "status": {
+      "received": "已收到",
+      "in_progress": "处理中",
+      "done": "已完成",
+      "closed": "已关闭"
+    },
+    "sign_in": {
+      "title": "登录 {name}",
+      "description": "输入你的邮箱地址，我们会发送登录链接给你。",
+      "email": "邮箱地址",
+      "email_invalid": "请输入有效的邮箱地址。",
+      "submit": "发送登录链接",
+      "sending": "发送中…",
+      "sent": "如果该地址已注册，我们已向其发送登录链接。链接仅可使用一次，15 分钟后失效。",
+      "failed": "无法发送链接，请重试。",
+      "too_many": "尝试次数过多，请等待几分钟后重试。",
+      "needed": "登录后才能查看此需求。"
+    },
+    "verify": {
+      "signing_in": "正在登录…",
+      "failed": "此登录链接已失效。链接仅可使用一次，15 分钟后失效。",
+      "new_link": "获取新链接"
+    },
+    "requests": {
+      "title": "你的需求",
+      "new": "新建需求",
+      "empty": "暂无需求。",
+      "load_failed": "无法加载你的需求。",
+      "not_found": "此需求不存在或不属于你。",
+      "more": "显示更多",
+      "back": "所有需求",
+      "opened_on": "创建于 {date}",
+      "fields": {
+        "title": "标题",
+        "description": "描述"
+      },
+      "problems": {
+        "title_required": "请为你的需求填写标题。",
+        "title_too_long": "标题最多 255 个字符。",
+        "description_too_long": "描述最多 20,000 个字符。"
+      },
+      "submit": "提交需求",
+      "sending": "发送中…",
+      "create_failed": "无法提交你的需求。"
+    },
+    "comments": {
+      "title": "对话",
+      "none": "暂无消息。",
+      "add": "添加消息",
+      "placeholder": "给团队写一条消息",
+      "send": "发送",
+      "sending": "发送中…",
+      "empty_body": "请先写一条消息。",
+      "failed": "无法发送你的消息。",
+      "not_yet": "团队接手此需求后，你才可以给他们留言。",
+      "you": "你",
+      "author": "门户：{name}",
+      "customer": "客户",
+      "from_portal": "来自门户",
+      "shared": "已与客户共享（{request}）",
+      "visible_help": "客户的联系人会在门户中的需求“{request}”下看到此内容。",
+      "share": "回复客户：{customer}，{request}",
+      "unshare": "停止与客户共享",
+      "reply_to": "回复客户（{customer}：{request}）",
+      "reply_to_customer": "回复客户",
+      "reply_request": "客户需求",
+      "reply_help": "客户的联系人将看到此评论并收到邮件。",
+      "toasts": {
+        "shared": "已与客户共享。",
+        "unshared": "已不再与客户共享。",
+        "failed": "无法更改此评论的可见范围。",
+        "not_shared": "评论已发布，但无法与客户共享。"
+      }
+    },
+    "customer": {
+      "tab": "门户",
+      "title": "客户门户",
+      "enable": "此客户的门户访问",
+      "enable_help": "下方的联系人可通过邮件中的链接登录，查看此客户的需求、状态以及与他们共享的评论。“需求”标签页中的所有内容对他们都可见。",
+      "address": "门户地址：",
+      "workspace_off": "工作区门户已关闭，因此暂时无人可以登录。",
+      "open_settings": "打开门户设置",
+      "email_off": "此实例未设置邮件，因此无法发送登录链接。",
+      "load_failed": "无法加载此客户的门户。",
+      "toasts": {
+        "enabled": "已为此客户开启门户。",
+        "disabled": "已为此客户关闭门户。其联系人已退出登录。",
+        "update_failed": "无法更改此客户的门户。"
+      }
+    },
+    "contacts": {
+      "title": "联系人",
+      "empty": "暂无联系人。添加此客户中需要访问权限的人员。",
+      "columns": {
+        "name": "联系人",
+        "status": "状态",
+        "last_login": "上次登录"
+      },
+      "active": "已启用",
+      "deactivated": "已停用",
+      "never": "从未",
+      "invited_on": "邀请于 {date}",
+      "invite": "发送登录链接",
+      "invite_aria": "向 {name} 发送登录链接",
+      "deactivate": "停用",
+      "deactivate_aria": "停用 {name}",
+      "activate": "启用",
+      "activate_aria": "启用 {name}",
+      "remove": "移除",
+      "removing": "移除中…",
+      "remove_aria": "移除 {name}",
+      "remove_dialog": {
+        "title": "移除 {name}？",
+        "description": "对方会立即退出登录，且无法再次登录。其评论会保留。"
+      },
+      "add_title": "添加联系人",
+      "add": "添加联系人",
+      "send_invite": "立即通过邮件发送登录链接",
+      "fields": {
+        "email": "邮箱",
+        "name": "姓名"
+      },
+      "errors": {
+        "email_required": "请输入邮箱地址。",
+        "email_invalid": "请输入有效的邮箱地址。",
+        "name_too_long": "姓名最多 255 个字符。"
+      },
+      "toasts": {
+        "added": "已添加联系人。",
+        "added_invited": "已添加联系人并发送登录链接。",
+        "add_failed": "无法添加联系人。",
+        "invited": "已向 {email} 发送登录链接。",
+        "invite_failed": "无法发送登录链接。",
+        "update_failed": "无法更改联系人。",
+        "remove_failed": "无法移除联系人。"
+      }
+    },
+    "settings": {
+      "title": "客户门户",
+      "description": "让客户的联系人登录后跟踪自己的需求、提交新需求并与你的团队沟通。",
+      "enable": "客户门户",
+      "enable_help": "先为工作区开启门户，再在每个客户的“门户”标签页中为其开启。关闭门户会使所有联系人退出登录。",
+      "address": "门户地址：",
+      "email_off": "此实例未设置邮件：设置之前，联系人无法收到登录链接。",
+      "branding": "品牌与需求",
+      "fields": {
+        "display_name": "门户名称",
+        "display_name_placeholder": "默认为工作区名称",
+        "logo_url": "Logo 地址（https，可选）",
+        "intake_project": "新需求所属项目",
+        "no_project": "无项目",
+        "intake_project_help": "联系人提交的需求会在此处变成工作项（如果项目有收集箱，则进入收集箱），这样你的团队就能看到。没有项目时，只有在有人将工作项关联到需求后，联系人才能评论。"
+      },
+      "errors": {
+        "logo_https": "请使用 https 地址。"
+      },
+      "save": "保存",
+      "load_failed": "无法加载门户设置。",
+      "toasts": {
+        "enabled": "已开启客户门户。",
+        "disabled": "已关闭客户门户。所有联系人已退出登录。",
+        "saved": "门户设置已保存。",
+        "failed": "无法保存门户设置。"
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "该地址已是此工作区的门户联系人。",
+      "INVALID_EMAIL": "请输入有效的邮箱地址。",
+      "PORTAL_DISABLED": "请先开启工作区门户。",
+      "CUSTOMER_DISABLED": "请先为此客户开启门户。",
+      "CONTACT_INACTIVE": "此联系人已被停用。",
+      "EMAIL_NOT_CONFIGURED": "此实例未设置邮件。",
+      "INVITE_TOO_SOON": "刚刚已发送链接。请等待一分钟后再发送。",
+      "NO_BASE_URL": "未配置 Plane 的网址，因此无法生成链接。",
+      "INVALID_LOGO_URL": "Logo 请使用 https 地址。",
+      "PROJECT_NOT_FOUND": "该项目已不在此工作区中。",
+      "ALREADY_SHARED": "此评论已与客户共享。",
+      "BOT_COMMENT": "机器人发布的评论无法与客户共享。",
+      "FORBIDDEN": "你没有执行此操作的权限。",
+      "network": "出了点问题。请检查网络连接后重试。"
+    },
+    "attachments": {
+      "title": "文件",
+      "add": "添加附件",
+      "uploading": "上传中…",
+      "failed": "无法添加附件。",
+      "load_failed": "无法加载文件。"
+    }
+  }
+}

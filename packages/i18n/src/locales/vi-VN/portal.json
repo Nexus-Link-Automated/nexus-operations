@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Đang tải cổng thông tin…",
+    "not_found": "Cổng thông tin này không tồn tại hoặc đã đóng.",
+    "load_failed": "Không thể tải cổng thông tin.",
+    "retry": "Thử lại",
+    "cancel": "Hủy",
+    "sign_out": "Đăng xuất",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Đã nhận",
+      "in_progress": "Đang xử lý",
+      "done": "Hoàn thành",
+      "closed": "Đã đóng"
+    },
+    "sign_in": {
+      "title": "Đăng nhập vào {name}",
+      "description": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn một liên kết đăng nhập.",
+      "email": "Địa chỉ email",
+      "email_invalid": "Nhập địa chỉ email hợp lệ.",
+      "submit": "Gửi cho tôi liên kết đăng nhập",
+      "sending": "Đang gửi…",
+      "sent": "Nếu địa chỉ này đã được đăng ký, chúng tôi đã gửi liên kết đăng nhập đến đó. Liên kết chỉ dùng được một lần và hết hạn sau 15 phút.",
+      "failed": "Không thể gửi liên kết. Hãy thử lại.",
+      "too_many": "Quá nhiều lần thử. Hãy đợi vài phút rồi thử lại.",
+      "needed": "Đăng nhập để xem yêu cầu này."
+    },
+    "verify": {
+      "signing_in": "Đang đăng nhập…",
+      "failed": "Liên kết đăng nhập này không còn hợp lệ. Liên kết chỉ dùng được một lần và hết hạn sau 15 phút.",
+      "new_link": "Nhận liên kết mới"
+    },
+    "requests": {
+      "title": "Yêu cầu của bạn",
+      "new": "Yêu cầu mới",
+      "empty": "Chưa có yêu cầu nào.",
+      "load_failed": "Không thể tải các yêu cầu của bạn.",
+      "not_found": "Yêu cầu này không tồn tại hoặc không phải của bạn.",
+      "more": "Hiển thị thêm",
+      "back": "Tất cả yêu cầu",
+      "opened_on": "Mở ngày {date}",
+      "fields": {
+        "title": "Tiêu đề",
+        "description": "Mô tả"
+      },
+      "problems": {
+        "title_required": "Hãy đặt tiêu đề cho yêu cầu của bạn.",
+        "title_too_long": "Tiêu đề tối đa 255 ký tự.",
+        "description_too_long": "Mô tả tối đa 20.000 ký tự."
+      },
+      "submit": "Gửi yêu cầu",
+      "sending": "Đang gửi…",
+      "create_failed": "Không thể gửi yêu cầu của bạn."
+    },
+    "comments": {
+      "title": "Cuộc trò chuyện",
+      "none": "Chưa có tin nhắn nào.",
+      "add": "Thêm tin nhắn",
+      "placeholder": "Viết tin nhắn cho nhóm",
+      "send": "Gửi",
+      "sending": "Đang gửi…",
+      "empty_body": "Hãy viết tin nhắn trước.",
+      "failed": "Không thể gửi tin nhắn của bạn.",
+      "not_yet": "Bạn có thể nhắn cho nhóm sau khi họ tiếp nhận yêu cầu này.",
+      "you": "Bạn",
+      "author": "Cổng thông tin: {name}",
+      "customer": "Khách hàng",
+      "from_portal": "Từ cổng thông tin",
+      "shared": "Đã chia sẻ với khách hàng ({request})",
+      "visible_help": "Các liên hệ của khách hàng đọc nội dung này ở yêu cầu \"{request}\" trên cổng thông tin.",
+      "share": "Trả lời khách hàng: {customer}, {request}",
+      "unshare": "Ngừng chia sẻ với khách hàng",
+      "reply_to": "Trả lời khách hàng ({customer}: {request})",
+      "reply_to_customer": "Trả lời khách hàng",
+      "reply_request": "Yêu cầu của khách hàng",
+      "reply_help": "Các liên hệ của khách hàng sẽ thấy bình luận này và nhận được email.",
+      "toasts": {
+        "shared": "Đã chia sẻ với khách hàng.",
+        "unshared": "Không còn chia sẻ với khách hàng.",
+        "failed": "Không thể thay đổi người xem bình luận này.",
+        "not_shared": "Bình luận đã được đăng nhưng không thể chia sẻ với khách hàng."
+      }
+    },
+    "customer": {
+      "tab": "Cổng thông tin",
+      "title": "Cổng thông tin khách hàng",
+      "enable": "Quyền truy cập cổng thông tin cho khách hàng này",
+      "enable_help": "Các liên hệ bên dưới có thể đăng nhập bằng liên kết gửi qua email và xem các yêu cầu của khách hàng này, trạng thái của chúng và các bình luận được chia sẻ với họ. Mọi thứ trong tab Yêu cầu đều hiển thị với họ.",
+      "address": "Địa chỉ cổng thông tin:",
+      "workspace_off": "Cổng thông tin của không gian làm việc đang tắt nên chưa ai có thể đăng nhập.",
+      "open_settings": "Mở cài đặt cổng thông tin",
+      "email_off": "Email chưa được thiết lập trên phiên bản này nên không thể gửi liên kết đăng nhập.",
+      "load_failed": "Không thể tải cổng thông tin của khách hàng này.",
+      "toasts": {
+        "enabled": "Đã bật cổng thông tin cho khách hàng này.",
+        "disabled": "Đã tắt cổng thông tin cho khách hàng này. Các liên hệ của họ đã bị đăng xuất.",
+        "update_failed": "Không thể thay đổi cổng thông tin của khách hàng này."
+      }
+    },
+    "contacts": {
+      "title": "Liên hệ",
+      "empty": "Chưa có liên hệ nào. Hãy thêm những người ở khách hàng này cần có quyền truy cập.",
+      "columns": {
+        "name": "Liên hệ",
+        "status": "Trạng thái",
+        "last_login": "Đăng nhập gần nhất"
+      },
+      "active": "Đang hoạt động",
+      "deactivated": "Đã vô hiệu hóa",
+      "never": "Chưa bao giờ",
+      "invited_on": "Đã mời ngày {date}",
+      "invite": "Gửi liên kết đăng nhập",
+      "invite_aria": "Gửi liên kết đăng nhập cho {name}",
+      "deactivate": "Vô hiệu hóa",
+      "deactivate_aria": "Vô hiệu hóa {name}",
+      "activate": "Kích hoạt",
+      "activate_aria": "Kích hoạt {name}",
+      "remove": "Xóa",
+      "removing": "Đang xóa…",
+      "remove_aria": "Xóa {name}",
+      "remove_dialog": {
+        "title": "Xóa {name}?",
+        "description": "Họ bị đăng xuất ngay lập tức và không thể đăng nhập lại. Bình luận của họ vẫn được giữ."
+      },
+      "add_title": "Thêm liên hệ",
+      "add": "Thêm liên hệ",
+      "send_invite": "Gửi ngay liên kết đăng nhập qua email cho họ",
+      "fields": {
+        "email": "Email",
+        "name": "Tên"
+      },
+      "errors": {
+        "email_required": "Nhập địa chỉ email.",
+        "email_invalid": "Nhập địa chỉ email hợp lệ.",
+        "name_too_long": "Tên tối đa 255 ký tự."
+      },
+      "toasts": {
+        "added": "Đã thêm liên hệ.",
+        "added_invited": "Đã thêm liên hệ và gửi liên kết đăng nhập.",
+        "add_failed": "Không thể thêm liên hệ.",
+        "invited": "Đã gửi liên kết đăng nhập đến {email}.",
+        "invite_failed": "Không thể gửi liên kết đăng nhập.",
+        "update_failed": "Không thể thay đổi liên hệ.",
+        "remove_failed": "Không thể xóa liên hệ."
+      }
+    },
+    "settings": {
+      "title": "Cổng thông tin khách hàng",
+      "description": "Cho phép các liên hệ của khách hàng đăng nhập để theo dõi yêu cầu, thêm yêu cầu mới và trao đổi với nhóm của bạn.",
+      "enable": "Cổng thông tin khách hàng",
+      "enable_help": "Bật cổng thông tin cho không gian làm việc, sau đó bật cho từng khách hàng trong tab Cổng thông tin của họ. Tắt cổng thông tin sẽ đăng xuất mọi liên hệ.",
+      "address": "Địa chỉ cổng thông tin:",
+      "email_off": "Email chưa được thiết lập trên phiên bản này: các liên hệ không thể nhận liên kết đăng nhập cho đến khi thiết lập xong.",
+      "branding": "Thương hiệu và yêu cầu",
+      "fields": {
+        "display_name": "Tên cổng thông tin",
+        "display_name_placeholder": "Mặc định là tên không gian làm việc",
+        "logo_url": "Địa chỉ logo (https, không bắt buộc)",
+        "intake_project": "Dự án cho yêu cầu mới",
+        "no_project": "Không có dự án",
+        "intake_project_help": "Yêu cầu do liên hệ thêm sẽ trở thành một mục công việc tại đây (trong intake, nếu dự án có), để nhóm của bạn nhìn thấy. Nếu không có dự án, các liên hệ chỉ có thể bình luận sau khi ai đó liên kết một mục công việc với yêu cầu."
+      },
+      "errors": {
+        "logo_https": "Hãy dùng địa chỉ https."
+      },
+      "save": "Lưu",
+      "load_failed": "Không thể tải cài đặt cổng thông tin.",
+      "toasts": {
+        "enabled": "Đã bật cổng thông tin khách hàng.",
+        "disabled": "Đã tắt cổng thông tin khách hàng. Mọi liên hệ đã bị đăng xuất.",
+        "saved": "Đã lưu cài đặt cổng thông tin.",
+        "failed": "Không thể lưu cài đặt cổng thông tin."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Địa chỉ này đã là liên hệ của cổng thông tin trong không gian làm việc này.",
+      "INVALID_EMAIL": "Nhập địa chỉ email hợp lệ.",
+      "PORTAL_DISABLED": "Hãy bật cổng thông tin của không gian làm việc trước.",
+      "CUSTOMER_DISABLED": "Hãy bật cổng thông tin cho khách hàng này trước.",
+      "CONTACT_INACTIVE": "Liên hệ này đã bị vô hiệu hóa.",
+      "EMAIL_NOT_CONFIGURED": "Email chưa được thiết lập trên phiên bản này.",
+      "INVITE_TOO_SOON": "Một liên kết vừa được gửi. Hãy đợi một phút trước khi gửi liên kết khác.",
+      "NO_BASE_URL": "Địa chỉ web của Plane chưa được cấu hình nên không thể tạo liên kết.",
+      "INVALID_LOGO_URL": "Hãy dùng địa chỉ https cho logo.",
+      "PROJECT_NOT_FOUND": "Dự án đó không còn trong không gian làm việc này.",
+      "ALREADY_SHARED": "Bình luận này đã được chia sẻ với một khách hàng.",
+      "BOT_COMMENT": "Bình luận của bot không thể chia sẻ với khách hàng.",
+      "FORBIDDEN": "Bạn không có quyền thực hiện thao tác đó.",
+      "network": "Đã xảy ra lỗi. Hãy kiểm tra kết nối và thử lại."
+    },
+    "attachments": {
+      "title": "Tệp",
+      "add": "Đính kèm tệp",
+      "uploading": "Đang tải lên…",
+      "failed": "Không thể đính kèm tệp.",
+      "load_failed": "Không thể tải các tệp."
+    }
+  }
+}

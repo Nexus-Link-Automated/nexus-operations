@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Memuat portal…",
+    "not_found": "Portal ini tidak ada atau sudah ditutup.",
+    "load_failed": "Tidak dapat memuat portal.",
+    "retry": "Coba lagi",
+    "cancel": "Batal",
+    "sign_out": "Keluar",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Diterima",
+      "in_progress": "Sedang dikerjakan",
+      "done": "Selesai",
+      "closed": "Ditutup"
+    },
+    "sign_in": {
+      "title": "Masuk ke {name}",
+      "description": "Masukkan alamat email Anda dan kami akan mengirimkan tautan masuk.",
+      "email": "Alamat email",
+      "email_invalid": "Masukkan alamat email yang valid.",
+      "submit": "Kirim tautan masuk",
+      "sending": "Mengirim…",
+      "sent": "Jika alamat ini terdaftar, kami telah mengirimkan tautan masuk ke sana. Tautan hanya berlaku sekali dan kedaluwarsa dalam 15 menit.",
+      "failed": "Tidak dapat mengirim tautan. Coba lagi.",
+      "too_many": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+      "needed": "Masuk untuk melihat permintaan ini."
+    },
+    "verify": {
+      "signing_in": "Sedang memasukkan Anda…",
+      "failed": "Tautan masuk ini tidak berlaku lagi. Tautan hanya berlaku sekali dan kedaluwarsa setelah 15 menit.",
+      "new_link": "Minta tautan baru"
+    },
+    "requests": {
+      "title": "Permintaan Anda",
+      "new": "Permintaan baru",
+      "empty": "Belum ada permintaan.",
+      "load_failed": "Tidak dapat memuat permintaan Anda.",
+      "not_found": "Permintaan ini tidak ada atau bukan milik Anda.",
+      "more": "Tampilkan lebih banyak",
+      "back": "Semua permintaan",
+      "opened_on": "Dibuka {date}",
+      "fields": {
+        "title": "Judul",
+        "description": "Deskripsi"
+      },
+      "problems": {
+        "title_required": "Beri judul pada permintaan Anda.",
+        "title_too_long": "Judul maksimal 255 karakter.",
+        "description_too_long": "Deskripsi maksimal 20.000 karakter."
+      },
+      "submit": "Kirim permintaan",
+      "sending": "Mengirim…",
+      "create_failed": "Tidak dapat mengirim permintaan Anda."
+    },
+    "comments": {
+      "title": "Percakapan",
+      "none": "Belum ada pesan.",
+      "add": "Tambahkan pesan",
+      "placeholder": "Tulis pesan untuk tim",
+      "send": "Kirim",
+      "sending": "Mengirim…",
+      "empty_body": "Tulis pesan terlebih dahulu.",
+      "failed": "Tidak dapat mengirim pesan Anda.",
+      "not_yet": "Anda dapat menulis ke tim setelah mereka menangani permintaan ini.",
+      "you": "Anda",
+      "author": "Portal: {name}",
+      "customer": "Pelanggan",
+      "from_portal": "Dari portal",
+      "shared": "Dibagikan ke pelanggan ({request})",
+      "visible_help": "Kontak pelanggan membaca ini pada permintaan \"{request}\" di portal.",
+      "share": "Balas pelanggan: {customer}, {request}",
+      "unshare": "Berhenti membagikan ke pelanggan",
+      "reply_to": "Balas pelanggan ({customer}: {request})",
+      "reply_to_customer": "Balas pelanggan",
+      "reply_request": "Permintaan pelanggan",
+      "reply_help": "Kontak pelanggan akan melihat komentar ini dan menerima email.",
+      "toasts": {
+        "shared": "Dibagikan ke pelanggan.",
+        "unshared": "Tidak lagi dibagikan ke pelanggan.",
+        "failed": "Tidak dapat mengubah siapa yang melihat komentar ini.",
+        "not_shared": "Komentar telah diposting, tetapi tidak dapat dibagikan ke pelanggan."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Portal pelanggan",
+      "enable": "Akses portal untuk pelanggan ini",
+      "enable_help": "Kontak di bawah dapat masuk dengan tautan yang dikirim lewat email dan melihat permintaan pelanggan ini, statusnya, serta komentar yang dibagikan kepada mereka. Semua yang ada di tab Permintaan terlihat oleh mereka.",
+      "address": "Alamat portal:",
+      "workspace_off": "Portal workspace nonaktif, jadi belum ada yang dapat masuk.",
+      "open_settings": "Buka pengaturan portal",
+      "email_off": "Email belum disiapkan di instans ini, jadi tautan masuk tidak dapat dikirim.",
+      "load_failed": "Tidak dapat memuat portal untuk pelanggan ini.",
+      "toasts": {
+        "enabled": "Portal diaktifkan untuk pelanggan ini.",
+        "disabled": "Portal dinonaktifkan untuk pelanggan ini. Kontaknya telah dikeluarkan.",
+        "update_failed": "Tidak dapat mengubah portal untuk pelanggan ini."
+      }
+    },
+    "contacts": {
+      "title": "Kontak",
+      "empty": "Belum ada kontak. Tambahkan orang di pelanggan ini yang perlu memiliki akses.",
+      "columns": {
+        "name": "Kontak",
+        "status": "Status",
+        "last_login": "Masuk terakhir"
+      },
+      "active": "Aktif",
+      "deactivated": "Dinonaktifkan",
+      "never": "Tidak pernah",
+      "invited_on": "Diundang {date}",
+      "invite": "Kirim tautan masuk",
+      "invite_aria": "Kirim tautan masuk ke {name}",
+      "deactivate": "Nonaktifkan",
+      "deactivate_aria": "Nonaktifkan {name}",
+      "activate": "Aktifkan",
+      "activate_aria": "Aktifkan {name}",
+      "remove": "Hapus",
+      "removing": "Menghapus…",
+      "remove_aria": "Hapus {name}",
+      "remove_dialog": {
+        "title": "Hapus {name}?",
+        "description": "Mereka langsung dikeluarkan dan tidak dapat masuk lagi. Komentar mereka tetap ada."
+      },
+      "add_title": "Tambahkan kontak",
+      "add": "Tambah kontak",
+      "send_invite": "Kirim tautan masuk lewat email sekarang",
+      "fields": {
+        "email": "Email",
+        "name": "Nama"
+      },
+      "errors": {
+        "email_required": "Masukkan alamat email.",
+        "email_invalid": "Masukkan alamat email yang valid.",
+        "name_too_long": "Nama maksimal 255 karakter."
+      },
+      "toasts": {
+        "added": "Kontak ditambahkan.",
+        "added_invited": "Kontak ditambahkan dan tautan masuk terkirim.",
+        "add_failed": "Tidak dapat menambahkan kontak.",
+        "invited": "Tautan masuk dikirim ke {email}.",
+        "invite_failed": "Tidak dapat mengirim tautan masuk.",
+        "update_failed": "Tidak dapat mengubah kontak.",
+        "remove_failed": "Tidak dapat menghapus kontak."
+      }
+    },
+    "settings": {
+      "title": "Portal pelanggan",
+      "description": "Izinkan kontak pelanggan Anda masuk untuk memantau permintaan mereka, menambahkan yang baru, dan berbicara dengan tim Anda.",
+      "enable": "Portal pelanggan",
+      "enable_help": "Aktifkan portal untuk workspace, lalu untuk setiap pelanggan di tab Portal-nya. Menonaktifkannya akan mengeluarkan semua kontak.",
+      "address": "Alamat portal:",
+      "email_off": "Email belum disiapkan di instans ini: kontak tidak dapat menerima tautan masuk sampai email disiapkan.",
+      "branding": "Branding dan permintaan",
+      "fields": {
+        "display_name": "Nama portal",
+        "display_name_placeholder": "Secara default memakai nama workspace",
+        "logo_url": "Alamat logo (https, opsional)",
+        "intake_project": "Proyek untuk permintaan baru",
+        "no_project": "Tanpa proyek",
+        "intake_project_help": "Permintaan yang ditambahkan kontak menjadi item kerja di sini (di intake, jika proyek memilikinya), sehingga tim Anda melihatnya. Tanpa proyek, kontak hanya dapat berkomentar setelah seseorang menautkan item kerja ke permintaan."
+      },
+      "errors": {
+        "logo_https": "Gunakan alamat https."
+      },
+      "save": "Simpan",
+      "load_failed": "Tidak dapat memuat pengaturan portal.",
+      "toasts": {
+        "enabled": "Portal pelanggan diaktifkan.",
+        "disabled": "Portal pelanggan dinonaktifkan. Semua kontak telah dikeluarkan.",
+        "saved": "Pengaturan portal disimpan.",
+        "failed": "Tidak dapat menyimpan pengaturan portal."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Alamat ini sudah menjadi kontak portal di workspace ini.",
+      "INVALID_EMAIL": "Masukkan alamat email yang valid.",
+      "PORTAL_DISABLED": "Aktifkan portal workspace terlebih dahulu.",
+      "CUSTOMER_DISABLED": "Aktifkan portal untuk pelanggan ini terlebih dahulu.",
+      "CONTACT_INACTIVE": "Kontak ini dinonaktifkan.",
+      "EMAIL_NOT_CONFIGURED": "Email belum disiapkan di instans ini.",
+      "INVITE_TOO_SOON": "Tautan baru saja dikirim. Tunggu semenit sebelum mengirim yang lain.",
+      "NO_BASE_URL": "Alamat web Plane belum dikonfigurasi, sehingga tautan tidak dapat dibuat.",
+      "INVALID_LOGO_URL": "Gunakan alamat https untuk logo.",
+      "PROJECT_NOT_FOUND": "Proyek itu tidak lagi ada di workspace ini.",
+      "ALREADY_SHARED": "Komentar ini sudah dibagikan ke pelanggan.",
+      "BOT_COMMENT": "Komentar dari bot tidak dapat dibagikan ke pelanggan.",
+      "FORBIDDEN": "Anda tidak memiliki izin untuk melakukan itu.",
+      "network": "Terjadi kesalahan. Periksa koneksi Anda lalu coba lagi."
+    },
+    "attachments": {
+      "title": "File",
+      "add": "Lampirkan file",
+      "uploading": "Mengunggah…",
+      "failed": "Tidak dapat melampirkan file.",
+      "load_failed": "Tidak dapat memuat file."
+    }
+  }
+}

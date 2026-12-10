@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Caricamento del portale…",
+    "not_found": "Questo portale non esiste o è chiuso.",
+    "load_failed": "Impossibile caricare il portale.",
+    "retry": "Riprova",
+    "cancel": "Annulla",
+    "sign_out": "Esci",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Ricevuta",
+      "in_progress": "In corso",
+      "done": "Completata",
+      "closed": "Chiusa"
+    },
+    "sign_in": {
+      "title": "Accedi a {name}",
+      "description": "Inserisci il tuo indirizzo email e ti invieremo un link di accesso.",
+      "email": "Indirizzo email",
+      "email_invalid": "Inserisci un indirizzo email valido.",
+      "submit": "Inviami un link di accesso",
+      "sending": "Invio in corso…",
+      "sent": "Se questo indirizzo è registrato, gli abbiamo inviato un link di accesso. Il link funziona una sola volta e scade dopo 15 minuti.",
+      "failed": "Impossibile inviare il link. Riprova.",
+      "too_many": "Troppi tentativi. Attendi qualche minuto e riprova.",
+      "needed": "Accedi per vedere questa richiesta."
+    },
+    "verify": {
+      "signing_in": "Accesso in corso…",
+      "failed": "Questo link di accesso non è più valido. I link funzionano una sola volta e scadono dopo 15 minuti.",
+      "new_link": "Ottieni un nuovo link"
+    },
+    "requests": {
+      "title": "Le tue richieste",
+      "new": "Nuova richiesta",
+      "empty": "Ancora nessuna richiesta.",
+      "load_failed": "Impossibile caricare le tue richieste.",
+      "not_found": "Questa richiesta non esiste o non è tua.",
+      "more": "Mostra altro",
+      "back": "Tutte le richieste",
+      "opened_on": "Aperta il {date}",
+      "fields": {
+        "title": "Titolo",
+        "description": "Descrizione"
+      },
+      "problems": {
+        "title_required": "Dai un titolo alla tua richiesta.",
+        "title_too_long": "Il titolo può contenere al massimo 255 caratteri.",
+        "description_too_long": "La descrizione può contenere al massimo 20.000 caratteri."
+      },
+      "submit": "Invia richiesta",
+      "sending": "Invio in corso…",
+      "create_failed": "Impossibile inviare la tua richiesta."
+    },
+    "comments": {
+      "title": "Conversazione",
+      "none": "Ancora nessun messaggio.",
+      "add": "Aggiungi un messaggio",
+      "placeholder": "Scrivi un messaggio al team",
+      "send": "Invia",
+      "sending": "Invio in corso…",
+      "empty_body": "Scrivi prima un messaggio.",
+      "failed": "Impossibile inviare il tuo messaggio.",
+      "not_yet": "Potrai scrivere al team dopo che avrà preso in carico questa richiesta.",
+      "you": "Tu",
+      "author": "Portale: {name}",
+      "customer": "Cliente",
+      "from_portal": "Dal portale",
+      "shared": "Condiviso con il cliente ({request})",
+      "visible_help": "I contatti del cliente leggono questo nella richiesta «{request}» sul portale.",
+      "share": "Rispondi al cliente: {customer}, {request}",
+      "unshare": "Smetti di condividere con il cliente",
+      "reply_to": "Rispondi al cliente ({customer}: {request})",
+      "reply_to_customer": "Rispondi al cliente",
+      "reply_request": "Richiesta del cliente",
+      "reply_help": "I contatti del cliente vedranno questo commento e riceveranno un'email.",
+      "toasts": {
+        "shared": "Condiviso con il cliente.",
+        "unshared": "Non più condiviso con il cliente.",
+        "failed": "Impossibile cambiare chi vede questo commento.",
+        "not_shared": "Il commento è stato pubblicato, ma non è stato possibile condividerlo con il cliente."
+      }
+    },
+    "customer": {
+      "tab": "Portale",
+      "title": "Portale clienti",
+      "enable": "Accesso al portale per questo cliente",
+      "enable_help": "I contatti qui sotto possono accedere con un link inviato via email e vedere le richieste di questo cliente, il loro stato e i commenti condivisi con loro. Tutto ciò che è nella scheda Richieste è visibile a loro.",
+      "address": "Indirizzo del portale:",
+      "workspace_off": "Il portale dello spazio di lavoro è disattivato, quindi per ora nessuno può accedere.",
+      "open_settings": "Apri le impostazioni del portale",
+      "email_off": "L'email non è configurata su questa istanza, quindi non è possibile inviare link di accesso.",
+      "load_failed": "Impossibile caricare il portale di questo cliente.",
+      "toasts": {
+        "enabled": "Portale attivato per questo cliente.",
+        "disabled": "Portale disattivato per questo cliente. I suoi contatti sono stati disconnessi.",
+        "update_failed": "Impossibile modificare il portale di questo cliente."
+      }
+    },
+    "contacts": {
+      "title": "Contatti",
+      "empty": "Ancora nessun contatto. Aggiungi le persone di questo cliente che devono avere accesso.",
+      "columns": {
+        "name": "Contatto",
+        "status": "Stato",
+        "last_login": "Ultimo accesso"
+      },
+      "active": "Attivo",
+      "deactivated": "Disattivato",
+      "never": "Mai",
+      "invited_on": "Invitato il {date}",
+      "invite": "Invia link di accesso",
+      "invite_aria": "Invia un link di accesso a {name}",
+      "deactivate": "Disattiva",
+      "deactivate_aria": "Disattiva {name}",
+      "activate": "Attiva",
+      "activate_aria": "Attiva {name}",
+      "remove": "Rimuovi",
+      "removing": "Rimozione in corso…",
+      "remove_aria": "Rimuovi {name}",
+      "remove_dialog": {
+        "title": "Rimuovere {name}?",
+        "description": "Verrà disconnesso subito e non potrà più accedere. I suoi commenti restano."
+      },
+      "add_title": "Aggiungi un contatto",
+      "add": "Aggiungi contatto",
+      "send_invite": "Invia subito un link di accesso via email",
+      "fields": {
+        "email": "Email",
+        "name": "Nome"
+      },
+      "errors": {
+        "email_required": "Inserisci un indirizzo email.",
+        "email_invalid": "Inserisci un indirizzo email valido.",
+        "name_too_long": "Il nome può contenere al massimo 255 caratteri."
+      },
+      "toasts": {
+        "added": "Contatto aggiunto.",
+        "added_invited": "Contatto aggiunto e link di accesso inviato.",
+        "add_failed": "Impossibile aggiungere il contatto.",
+        "invited": "Link di accesso inviato a {email}.",
+        "invite_failed": "Impossibile inviare il link di accesso.",
+        "update_failed": "Impossibile modificare il contatto.",
+        "remove_failed": "Impossibile rimuovere il contatto."
+      }
+    },
+    "settings": {
+      "title": "Portale clienti",
+      "description": "Permetti ai contatti dei tuoi clienti di accedere per seguire le loro richieste, aggiungerne di nuove e parlare con il tuo team.",
+      "enable": "Portale clienti",
+      "enable_help": "Attiva il portale per lo spazio di lavoro, poi per ogni cliente nella sua scheda Portale. Disattivandolo, tutti i contatti vengono disconnessi.",
+      "address": "Indirizzo del portale:",
+      "email_off": "L'email non è configurata su questa istanza: i contatti non possono ricevere link di accesso finché non lo è.",
+      "branding": "Personalizzazione e richieste",
+      "fields": {
+        "display_name": "Nome del portale",
+        "display_name_placeholder": "Per impostazione predefinita, il nome dello spazio di lavoro",
+        "logo_url": "Indirizzo del logo (https, facoltativo)",
+        "intake_project": "Progetto per le nuove richieste",
+        "no_project": "Nessun progetto",
+        "intake_project_help": "Una richiesta aggiunta da un contatto diventa qui un elemento di lavoro (nell'intake, se il progetto ne ha uno), così il tuo team la vede. Senza un progetto, i contatti possono commentare solo dopo che qualcuno ha collegato un elemento di lavoro alla richiesta."
+      },
+      "errors": {
+        "logo_https": "Usa un indirizzo https."
+      },
+      "save": "Salva",
+      "load_failed": "Impossibile caricare le impostazioni del portale.",
+      "toasts": {
+        "enabled": "Portale clienti attivato.",
+        "disabled": "Portale clienti disattivato. Tutti i contatti sono stati disconnessi.",
+        "saved": "Impostazioni del portale salvate.",
+        "failed": "Impossibile salvare le impostazioni del portale."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Questo indirizzo è già un contatto del portale in questo spazio di lavoro.",
+      "INVALID_EMAIL": "Inserisci un indirizzo email valido.",
+      "PORTAL_DISABLED": "Attiva prima il portale dello spazio di lavoro.",
+      "CUSTOMER_DISABLED": "Attiva prima il portale per questo cliente.",
+      "CONTACT_INACTIVE": "Questo contatto è disattivato.",
+      "EMAIL_NOT_CONFIGURED": "L'email non è configurata su questa istanza.",
+      "INVITE_TOO_SOON": "Un link è stato appena inviato. Attendi un minuto prima di inviarne un altro.",
+      "NO_BASE_URL": "L'indirizzo web di Plane non è configurato, quindi non è possibile creare alcun link.",
+      "INVALID_LOGO_URL": "Usa un indirizzo https per il logo.",
+      "PROJECT_NOT_FOUND": "Quel progetto non è più in questo spazio di lavoro.",
+      "ALREADY_SHARED": "Questo commento è già condiviso con un cliente.",
+      "BOT_COMMENT": "I commenti dei bot non possono essere condivisi con un cliente.",
+      "FORBIDDEN": "Non hai il permesso di farlo.",
+      "network": "Qualcosa è andato storto. Controlla la connessione e riprova."
+    },
+    "attachments": {
+      "title": "File",
+      "add": "Allega un file",
+      "uploading": "Caricamento in corso…",
+      "failed": "Impossibile allegare il file.",
+      "load_failed": "Impossibile caricare i file."
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "正在載入入口網站…",
+    "not_found": "此入口網站不存在或已關閉。",
+    "load_failed": "無法載入入口網站。",
+    "retry": "重試",
+    "cancel": "取消",
+    "sign_out": "登出",
+    "signed_in_as": "{name}，{customer}",
+    "status": {
+      "received": "已收到",
+      "in_progress": "處理中",
+      "done": "已完成",
+      "closed": "已關閉"
+    },
+    "sign_in": {
+      "title": "登入 {name}",
+      "description": "輸入你的電子郵件地址，我們會寄送登入連結給你。",
+      "email": "電子郵件地址",
+      "email_invalid": "請輸入有效的電子郵件地址。",
+      "submit": "寄送登入連結",
+      "sending": "傳送中…",
+      "sent": "若此地址已註冊，我們已寄出登入連結。連結僅能使用一次，15 分鐘後失效。",
+      "failed": "無法寄送連結，請再試一次。",
+      "too_many": "嘗試次數過多，請等幾分鐘後再試。",
+      "needed": "登入後才能查看此需求。"
+    },
+    "verify": {
+      "signing_in": "正在登入…",
+      "failed": "此登入連結已失效。連結僅能使用一次，15 分鐘後失效。",
+      "new_link": "取得新連結"
+    },
+    "requests": {
+      "title": "你的需求",
+      "new": "新增需求",
+      "empty": "尚無需求。",
+      "load_failed": "無法載入你的需求。",
+      "not_found": "此需求不存在或不屬於你。",
+      "more": "顯示更多",
+      "back": "所有需求",
+      "opened_on": "建立於 {date}",
+      "fields": {
+        "title": "標題",
+        "description": "描述"
+      },
+      "problems": {
+        "title_required": "請為你的需求填寫標題。",
+        "title_too_long": "標題最多 255 個字元。",
+        "description_too_long": "描述最多 20,000 個字元。"
+      },
+      "submit": "送出需求",
+      "sending": "傳送中…",
+      "create_failed": "無法送出你的需求。"
+    },
+    "comments": {
+      "title": "對話",
+      "none": "尚無訊息。",
+      "add": "新增訊息",
+      "placeholder": "寫一則訊息給團隊",
+      "send": "傳送",
+      "sending": "傳送中…",
+      "empty_body": "請先寫一則訊息。",
+      "failed": "無法傳送你的訊息。",
+      "not_yet": "團隊接手此需求後，你才能傳訊息給他們。",
+      "you": "你",
+      "author": "入口網站：{name}",
+      "customer": "客戶",
+      "from_portal": "來自入口網站",
+      "shared": "已與客戶共用（{request}）",
+      "visible_help": "客戶的聯絡人會在入口網站的需求「{request}」下看到此內容。",
+      "share": "回覆客戶：{customer}，{request}",
+      "unshare": "停止與客戶共用",
+      "reply_to": "回覆客戶（{customer}：{request}）",
+      "reply_to_customer": "回覆客戶",
+      "reply_request": "客戶需求",
+      "reply_help": "客戶的聯絡人會看到此留言並收到電子郵件。",
+      "toasts": {
+        "shared": "已與客戶共用。",
+        "unshared": "已不再與客戶共用。",
+        "failed": "無法變更此留言的可見對象。",
+        "not_shared": "留言已發佈，但無法與客戶共用。"
+      }
+    },
+    "customer": {
+      "tab": "入口網站",
+      "title": "客戶入口網站",
+      "enable": "此客戶的入口網站存取權",
+      "enable_help": "下方的聯絡人可透過電子郵件中的連結登入，查看此客戶的需求、狀態以及與他們共用的留言。「需求」分頁中的所有內容對他們都可見。",
+      "address": "入口網站網址：",
+      "workspace_off": "工作區入口網站已關閉，因此目前沒有人能登入。",
+      "open_settings": "開啟入口網站設定",
+      "email_off": "此執行個體尚未設定電子郵件，因此無法寄送登入連結。",
+      "load_failed": "無法載入此客戶的入口網站。",
+      "toasts": {
+        "enabled": "已為此客戶開啟入口網站。",
+        "disabled": "已為此客戶關閉入口網站。其聯絡人已登出。",
+        "update_failed": "無法變更此客戶的入口網站。"
+      }
+    },
+    "contacts": {
+      "title": "聯絡人",
+      "empty": "尚無聯絡人。新增此客戶中需要存取權的人員。",
+      "columns": {
+        "name": "聯絡人",
+        "status": "狀態",
+        "last_login": "上次登入"
+      },
+      "active": "已啟用",
+      "deactivated": "已停用",
+      "never": "從未",
+      "invited_on": "邀請於 {date}",
+      "invite": "寄送登入連結",
+      "invite_aria": "寄送登入連結給 {name}",
+      "deactivate": "停用",
+      "deactivate_aria": "停用 {name}",
+      "activate": "啟用",
+      "activate_aria": "啟用 {name}",
+      "remove": "移除",
+      "removing": "移除中…",
+      "remove_aria": "移除 {name}",
+      "remove_dialog": {
+        "title": "移除 {name}？",
+        "description": "對方會立即登出，且無法再次登入。其留言會保留。"
+      },
+      "add_title": "新增聯絡人",
+      "add": "新增聯絡人",
+      "send_invite": "立即透過電子郵件寄送登入連結",
+      "fields": {
+        "email": "電子郵件",
+        "name": "姓名"
+      },
+      "errors": {
+        "email_required": "請輸入電子郵件地址。",
+        "email_invalid": "請輸入有效的電子郵件地址。",
+        "name_too_long": "姓名最多 255 個字元。"
+      },
+      "toasts": {
+        "added": "已新增聯絡人。",
+        "added_invited": "已新增聯絡人並寄出登入連結。",
+        "add_failed": "無法新增聯絡人。",
+        "invited": "已將登入連結寄至 {email}。",
+        "invite_failed": "無法寄送登入連結。",
+        "update_failed": "無法變更聯絡人。",
+        "remove_failed": "無法移除聯絡人。"
+      }
+    },
+    "settings": {
+      "title": "客戶入口網站",
+      "description": "讓客戶的聯絡人登入後追蹤自己的需求、提出新需求並與你的團隊交流。",
+      "enable": "客戶入口網站",
+      "enable_help": "先為工作區開啟入口網站，再到每位客戶的「入口網站」分頁為其開啟。關閉後所有聯絡人都會登出。",
+      "address": "入口網站網址：",
+      "email_off": "此執行個體尚未設定電子郵件：設定完成前，聯絡人無法收到登入連結。",
+      "branding": "品牌與需求",
+      "fields": {
+        "display_name": "入口網站名稱",
+        "display_name_placeholder": "預設為工作區名稱",
+        "logo_url": "標誌網址（https，選填）",
+        "intake_project": "新需求所屬專案",
+        "no_project": "無專案",
+        "intake_project_help": "聯絡人提出的需求會在此成為工作事項（若專案有收件匣，則進入收件匣），讓你的團隊看得到。沒有專案時，要等有人將工作事項連結到需求後，聯絡人才能留言。"
+      },
+      "errors": {
+        "logo_https": "請使用 https 網址。"
+      },
+      "save": "儲存",
+      "load_failed": "無法載入入口網站設定。",
+      "toasts": {
+        "enabled": "已開啟客戶入口網站。",
+        "disabled": "已關閉客戶入口網站。所有聯絡人已登出。",
+        "saved": "入口網站設定已儲存。",
+        "failed": "無法儲存入口網站設定。"
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "此地址已是此工作區的入口網站聯絡人。",
+      "INVALID_EMAIL": "請輸入有效的電子郵件地址。",
+      "PORTAL_DISABLED": "請先開啟工作區入口網站。",
+      "CUSTOMER_DISABLED": "請先為此客戶開啟入口網站。",
+      "CONTACT_INACTIVE": "此聯絡人已被停用。",
+      "EMAIL_NOT_CONFIGURED": "此執行個體尚未設定電子郵件。",
+      "INVITE_TOO_SOON": "剛剛已寄出連結。請等一分鐘再寄送下一個。",
+      "NO_BASE_URL": "尚未設定 Plane 的網址，因此無法產生連結。",
+      "INVALID_LOGO_URL": "標誌請使用 https 網址。",
+      "PROJECT_NOT_FOUND": "該專案已不在此工作區中。",
+      "ALREADY_SHARED": "此留言已與客戶共用。",
+      "BOT_COMMENT": "機器人的留言無法與客戶共用。",
+      "FORBIDDEN": "你沒有執行此操作的權限。",
+      "network": "發生錯誤。請檢查網路連線後再試一次。"
+    },
+    "attachments": {
+      "title": "檔案",
+      "add": "附加檔案",
+      "uploading": "上傳中…",
+      "failed": "無法附加檔案。",
+      "load_failed": "無法載入檔案。"
+    }
+  }
+}

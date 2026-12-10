@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Wczytywanie portalu…",
+    "not_found": "Ten portal nie istnieje lub jest zamknięty.",
+    "load_failed": "Nie udało się wczytać portalu.",
+    "retry": "Spróbuj ponownie",
+    "cancel": "Anuluj",
+    "sign_out": "Wyloguj się",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Otrzymana",
+      "in_progress": "W toku",
+      "done": "Zakończona",
+      "closed": "Zamknięta"
+    },
+    "sign_in": {
+      "title": "Zaloguj się do {name}",
+      "description": "Podaj swój adres e-mail, a wyślemy Ci link do logowania.",
+      "email": "Adres e-mail",
+      "email_invalid": "Podaj prawidłowy adres e-mail.",
+      "submit": "Wyślij mi link do logowania",
+      "sending": "Wysyłanie…",
+      "sent": "Jeśli ten adres jest zarejestrowany, wysłaliśmy na niego link do logowania. Link działa jednorazowo i wygasa po 15 minutach.",
+      "failed": "Nie udało się wysłać linku. Spróbuj ponownie.",
+      "too_many": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
+      "needed": "Zaloguj się, aby zobaczyć tę prośbę."
+    },
+    "verify": {
+      "signing_in": "Logowanie…",
+      "failed": "Ten link do logowania jest już nieważny. Linki działają jednorazowo i wygasają po 15 minutach.",
+      "new_link": "Uzyskaj nowy link"
+    },
+    "requests": {
+      "title": "Twoje prośby",
+      "new": "Nowa prośba",
+      "empty": "Brak próśb.",
+      "load_failed": "Nie udało się wczytać Twoich próśb.",
+      "not_found": "Ta prośba nie istnieje lub nie należy do Ciebie.",
+      "more": "Pokaż więcej",
+      "back": "Wszystkie prośby",
+      "opened_on": "Otwarta {date}",
+      "fields": {
+        "title": "Tytuł",
+        "description": "Opis"
+      },
+      "problems": {
+        "title_required": "Nadaj swojej prośbie tytuł.",
+        "title_too_long": "Tytuł może mieć maksymalnie 255 znaków.",
+        "description_too_long": "Opis może mieć maksymalnie 20 000 znaków."
+      },
+      "submit": "Wyślij prośbę",
+      "sending": "Wysyłanie…",
+      "create_failed": "Nie udało się wysłać Twojej prośby."
+    },
+    "comments": {
+      "title": "Rozmowa",
+      "none": "Brak wiadomości.",
+      "add": "Dodaj wiadomość",
+      "placeholder": "Napisz wiadomość do zespołu",
+      "send": "Wyślij",
+      "sending": "Wysyłanie…",
+      "empty_body": "Najpierw napisz wiadomość.",
+      "failed": "Nie udało się wysłać Twojej wiadomości.",
+      "not_yet": "Możesz napisać do zespołu, gdy zajmie się tą prośbą.",
+      "you": "Ty",
+      "author": "Portal: {name}",
+      "customer": "Klient",
+      "from_portal": "Z portalu",
+      "shared": "Udostępniono klientowi ({request})",
+      "visible_help": "Kontakty klienta czytają to przy prośbie „{request}” w portalu.",
+      "share": "Odpowiedz klientowi: {customer}, {request}",
+      "unshare": "Przestań udostępniać klientowi",
+      "reply_to": "Odpowiedz klientowi ({customer}: {request})",
+      "reply_to_customer": "Odpowiedz klientowi",
+      "reply_request": "Prośba klienta",
+      "reply_help": "Kontakty klienta zobaczą ten komentarz i dostaną e-mail.",
+      "toasts": {
+        "shared": "Udostępniono klientowi.",
+        "unshared": "Komentarz nie jest już udostępniany klientowi.",
+        "failed": "Nie udało się zmienić, kto widzi ten komentarz.",
+        "not_shared": "Komentarz został dodany, ale nie udało się go udostępnić klientowi."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Portal klienta",
+      "enable": "Dostęp do portalu dla tego klienta",
+      "enable_help": "Kontakty poniżej mogą logować się linkiem przesłanym e-mailem i widzieć prośby tego klienta, ich status oraz udostępnione im komentarze. Wszystko z zakładki Prośby jest dla nich widoczne.",
+      "address": "Adres portalu:",
+      "workspace_off": "Portal przestrzeni roboczej jest wyłączony, więc nikt nie może jeszcze się zalogować.",
+      "open_settings": "Otwórz ustawienia portalu",
+      "email_off": "E-mail nie jest skonfigurowany w tej instancji, więc nie można wysyłać linków do logowania.",
+      "load_failed": "Nie udało się wczytać portalu tego klienta.",
+      "toasts": {
+        "enabled": "Portal włączony dla tego klienta.",
+        "disabled": "Portal wyłączony dla tego klienta. Jego kontakty zostały wylogowane.",
+        "update_failed": "Nie udało się zmienić portalu tego klienta."
+      }
+    },
+    "contacts": {
+      "title": "Kontakty",
+      "empty": "Brak kontaktów. Dodaj osoby z tego klienta, które powinny mieć dostęp.",
+      "columns": {
+        "name": "Kontakt",
+        "status": "Status",
+        "last_login": "Ostatnie logowanie"
+      },
+      "active": "Aktywny",
+      "deactivated": "Dezaktywowany",
+      "never": "Nigdy",
+      "invited_on": "Zaproszono {date}",
+      "invite": "Wyślij link do logowania",
+      "invite_aria": "Wyślij link do logowania do: {name}",
+      "deactivate": "Dezaktywuj",
+      "deactivate_aria": "Dezaktywuj: {name}",
+      "activate": "Aktywuj",
+      "activate_aria": "Aktywuj: {name}",
+      "remove": "Usuń",
+      "removing": "Usuwanie…",
+      "remove_aria": "Usuń: {name}",
+      "remove_dialog": {
+        "title": "Usunąć kontakt {name}?",
+        "description": "Zostanie natychmiast wylogowany i nie będzie mógł się zalogować ponownie. Jego komentarze zostają."
+      },
+      "add_title": "Dodaj kontakt",
+      "add": "Dodaj kontakt",
+      "send_invite": "Wyślij mu teraz e-mailem link do logowania",
+      "fields": {
+        "email": "E-mail",
+        "name": "Imię i nazwisko"
+      },
+      "errors": {
+        "email_required": "Podaj adres e-mail.",
+        "email_invalid": "Podaj prawidłowy adres e-mail.",
+        "name_too_long": "Imię i nazwisko może mieć maksymalnie 255 znaków."
+      },
+      "toasts": {
+        "added": "Kontakt dodany.",
+        "added_invited": "Kontakt dodany i link do logowania wysłany.",
+        "add_failed": "Nie udało się dodać kontaktu.",
+        "invited": "Link do logowania wysłany na adres {email}.",
+        "invite_failed": "Nie udało się wysłać linku do logowania.",
+        "update_failed": "Nie udało się zmienić kontaktu.",
+        "remove_failed": "Nie udało się usunąć kontaktu."
+      }
+    },
+    "settings": {
+      "title": "Portal klienta",
+      "description": "Pozwól kontaktom swoich klientów logować się, by śledzić swoje prośby, dodawać nowe i rozmawiać z Twoim zespołem.",
+      "enable": "Portal klienta",
+      "enable_help": "Włącz portal dla przestrzeni roboczej, a potem dla każdego klienta na jego zakładce Portal. Wyłączenie wylogowuje wszystkie kontakty.",
+      "address": "Adres portalu:",
+      "email_off": "E-mail nie jest skonfigurowany w tej instancji: kontakty nie dostaną linków do logowania, dopóki tego nie zrobisz.",
+      "branding": "Wygląd i prośby",
+      "fields": {
+        "display_name": "Nazwa portalu",
+        "display_name_placeholder": "Domyślnie nazwa przestrzeni roboczej",
+        "logo_url": "Adres logo (https, opcjonalnie)",
+        "intake_project": "Projekt dla nowych próśb",
+        "no_project": "Brak projektu",
+        "intake_project_help": "Prośba dodana przez kontakt staje się tutaj elementem pracy (w intake, jeśli projekt go ma), dzięki czemu Twój zespół ją widzi. Bez projektu kontakty mogą komentować dopiero wtedy, gdy ktoś powiąże element pracy z prośbą."
+      },
+      "errors": {
+        "logo_https": "Użyj adresu https."
+      },
+      "save": "Zapisz",
+      "load_failed": "Nie udało się wczytać ustawień portalu.",
+      "toasts": {
+        "enabled": "Portal klienta włączony.",
+        "disabled": "Portal klienta wyłączony. Wszystkie kontakty zostały wylogowane.",
+        "saved": "Ustawienia portalu zapisane.",
+        "failed": "Nie udało się zapisać ustawień portalu."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Ten adres jest już kontaktem portalu w tej przestrzeni roboczej.",
+      "INVALID_EMAIL": "Podaj prawidłowy adres e-mail.",
+      "PORTAL_DISABLED": "Najpierw włącz portal przestrzeni roboczej.",
+      "CUSTOMER_DISABLED": "Najpierw włącz portal dla tego klienta.",
+      "CONTACT_INACTIVE": "Ten kontakt jest dezaktywowany.",
+      "EMAIL_NOT_CONFIGURED": "E-mail nie jest skonfigurowany w tej instancji.",
+      "INVITE_TOO_SOON": "Link właśnie został wysłany. Odczekaj minutę przed wysłaniem kolejnego.",
+      "NO_BASE_URL": "Adres internetowy Plane nie jest skonfigurowany, więc nie można utworzyć linku.",
+      "INVALID_LOGO_URL": "Użyj adresu https dla logo.",
+      "PROJECT_NOT_FOUND": "Tego projektu nie ma już w tej przestrzeni roboczej.",
+      "ALREADY_SHARED": "Ten komentarz jest już udostępniony klientowi.",
+      "BOT_COMMENT": "Komentarzy botów nie można udostępniać klientowi.",
+      "FORBIDDEN": "Nie masz uprawnień do wykonania tej czynności.",
+      "network": "Coś poszło nie tak. Sprawdź połączenie i spróbuj ponownie."
+    },
+    "attachments": {
+      "title": "Pliki",
+      "add": "Dołącz plik",
+      "uploading": "Przesyłanie…",
+      "failed": "Nie udało się dołączyć pliku.",
+      "load_failed": "Nie udało się wczytać plików."
+    }
+  }
+}

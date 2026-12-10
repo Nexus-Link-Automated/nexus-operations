@@ -1,0 +1,199 @@
+{
+  "portal": {
+    "loading": "Portal yükleniyor…",
+    "not_found": "Bu portal mevcut değil veya kapatılmış.",
+    "load_failed": "Portal yüklenemedi.",
+    "retry": "Tekrar dene",
+    "cancel": "İptal",
+    "sign_out": "Çıkış yap",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Alındı",
+      "in_progress": "Devam ediyor",
+      "done": "Tamamlandı",
+      "closed": "Kapatıldı"
+    },
+    "sign_in": {
+      "title": "{name} hesabına giriş yap",
+      "description": "E-posta adresinizi girin, size bir giriş bağlantısı gönderelim.",
+      "email": "E-posta adresi",
+      "email_invalid": "Geçerli bir e-posta adresi girin.",
+      "submit": "Bana giriş bağlantısı gönder",
+      "sending": "Gönderiliyor…",
+      "sent": "Bu adres kayıtlıysa ona bir giriş bağlantısı gönderdik. Bağlantı yalnızca bir kez çalışır ve 15 dakika içinde sona erer.",
+      "failed": "Bağlantı gönderilemedi. Tekrar deneyin.",
+      "too_many": "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.",
+      "needed": "Bu talebi görmek için giriş yapın."
+    },
+    "verify": {
+      "signing_in": "Giriş yapılıyor…",
+      "failed": "Bu giriş bağlantısı artık geçerli değil. Bağlantılar yalnızca bir kez çalışır ve 15 dakika sonra sona erer.",
+      "new_link": "Yeni bağlantı al"
+    },
+    "requests": {
+      "title": "Talepleriniz",
+      "new": "Yeni talep",
+      "empty": "Henüz talep yok.",
+      "load_failed": "Talepleriniz yüklenemedi.",
+      "not_found": "Bu talep mevcut değil veya size ait değil.",
+      "more": "Daha fazla göster",
+      "back": "Tüm talepler",
+      "opened_on": "{date} tarihinde açıldı",
+      "fields": {
+        "title": "Başlık",
+        "description": "Açıklama"
+      },
+      "problems": {
+        "title_required": "Talebinize bir başlık verin.",
+        "title_too_long": "Başlık en fazla 255 karakter olabilir.",
+        "description_too_long": "Açıklama en fazla 20.000 karakter olabilir."
+      },
+      "submit": "Talebi gönder",
+      "sending": "Gönderiliyor…",
+      "create_failed": "Talebiniz gönderilemedi."
+    },
+    "comments": {
+      "title": "Konuşma",
+      "none": "Henüz mesaj yok.",
+      "add": "Mesaj ekle",
+      "placeholder": "Ekibe bir mesaj yazın",
+      "send": "Gönder",
+      "sending": "Gönderiliyor…",
+      "empty_body": "Önce bir mesaj yazın.",
+      "failed": "Mesajınız gönderilemedi.",
+      "not_yet": "Ekip bu talebi üstlendikten sonra onlara yazabilirsiniz.",
+      "you": "Siz",
+      "author": "Portal: {name}",
+      "customer": "Müşteri",
+      "from_portal": "Portaldan",
+      "shared": "Müşteriyle paylaşıldı ({request})",
+      "visible_help": "Müşterinin kişileri bunu portaldaki \"{request}\" talebinde okur.",
+      "share": "Müşteriye yanıt ver: {customer}, {request}",
+      "unshare": "Müşteriyle paylaşmayı durdur",
+      "reply_to": "Müşteriye yanıt ver ({customer}: {request})",
+      "reply_to_customer": "Müşteriye yanıt ver",
+      "reply_request": "Müşteri talebi",
+      "reply_help": "Müşterinin kişileri bu yorumu görecek ve bir e-posta alacak.",
+      "toasts": {
+        "shared": "Müşteriyle paylaşıldı.",
+        "unshared": "Artık müşteriyle paylaşılmıyor.",
+        "failed": "Bu yorumu kimin gördüğü değiştirilemedi.",
+        "not_shared": "Yorum gönderildi ancak müşteriyle paylaşılamadı."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Müşteri portalı",
+      "enable": "Bu müşteri için portal erişimi",
+      "enable_help": "Aşağıdaki kişiler e-postayla gelen bir bağlantıyla giriş yapıp bu müşterinin taleplerini, durumlarını ve kendileriyle paylaşılan yorumları görebilir. Talepler sekmesindeki her şey onlara görünür.",
+      "address": "Portal adresi:",
+      "workspace_off": "Çalışma alanı portalı kapalı, bu yüzden henüz kimse giriş yapamaz.",
+      "open_settings": "Portal ayarlarını aç",
+      "email_off": "Bu örnekte e-posta kurulu değil, bu yüzden giriş bağlantıları gönderilemez.",
+      "load_failed": "Bu müşterinin portalı yüklenemedi.",
+      "toasts": {
+        "enabled": "Bu müşteri için portal açıldı.",
+        "disabled": "Bu müşteri için portal kapatıldı. Kişilerinin oturumu kapatıldı.",
+        "update_failed": "Bu müşterinin portalı değiştirilemedi."
+      }
+    },
+    "contacts": {
+      "title": "Kişiler",
+      "empty": "Henüz kişi yok. Bu müşteriden erişimi olması gereken kişileri ekleyin.",
+      "columns": {
+        "name": "Kişi",
+        "status": "Durum",
+        "last_login": "Son giriş"
+      },
+      "active": "Etkin",
+      "deactivated": "Devre dışı",
+      "never": "Hiç",
+      "invited_on": "{date} tarihinde davet edildi",
+      "invite": "Giriş bağlantısı gönder",
+      "invite_aria": "{name} kişisine giriş bağlantısı gönder",
+      "deactivate": "Devre dışı bırak",
+      "deactivate_aria": "{name} kişisini devre dışı bırak",
+      "activate": "Etkinleştir",
+      "activate_aria": "{name} kişisini etkinleştir",
+      "remove": "Kaldır",
+      "removing": "Kaldırılıyor…",
+      "remove_aria": "{name} kişisini kaldır",
+      "remove_dialog": {
+        "title": "{name} kaldırılsın mı?",
+        "description": "Oturumu hemen kapatılır ve tekrar giriş yapamaz. Yorumları kalır."
+      },
+      "add_title": "Kişi ekle",
+      "add": "Kişi ekle",
+      "send_invite": "Şimdi e-postayla giriş bağlantısı gönder",
+      "fields": {
+        "email": "E-posta",
+        "name": "Ad"
+      },
+      "errors": {
+        "email_required": "Bir e-posta adresi girin.",
+        "email_invalid": "Geçerli bir e-posta adresi girin.",
+        "name_too_long": "Ad en fazla 255 karakter olabilir."
+      },
+      "toasts": {
+        "added": "Kişi eklendi.",
+        "added_invited": "Kişi eklendi ve giriş bağlantısı gönderildi.",
+        "add_failed": "Kişi eklenemedi.",
+        "invited": "Giriş bağlantısı {email} adresine gönderildi.",
+        "invite_failed": "Giriş bağlantısı gönderilemedi.",
+        "update_failed": "Kişi değiştirilemedi.",
+        "remove_failed": "Kişi kaldırılamadı."
+      }
+    },
+    "settings": {
+      "title": "Müşteri portalı",
+      "description": "Müşterilerinizin kişilerinin giriş yapıp taleplerini takip etmesine, yenilerini eklemesine ve ekibinizle konuşmasına izin verin.",
+      "enable": "Müşteri portalı",
+      "enable_help": "Portalı önce çalışma alanı için, sonra her müşterinin Portal sekmesinden o müşteri için açın. Kapatmak tüm kişilerin oturumunu kapatır.",
+      "address": "Portal adresi:",
+      "email_off": "Bu örnekte e-posta kurulu değil: kurulana kadar kişiler giriş bağlantısı alamaz.",
+      "branding": "Marka ve talepler",
+      "fields": {
+        "display_name": "Portal adı",
+        "display_name_placeholder": "Varsayılan olarak çalışma alanı adı",
+        "logo_url": "Logo adresi (https, isteğe bağlı)",
+        "intake_project": "Yeni talepler için proje",
+        "no_project": "Proje yok",
+        "intake_project_help": "Bir kişinin eklediği talep burada bir iş öğesi olur (projede varsa intake içinde), böylece ekibiniz görür. Proje yoksa kişiler ancak biri talebe bir iş öğesi bağladıktan sonra yorum yazabilir."
+      },
+      "errors": {
+        "logo_https": "Bir https adresi kullanın."
+      },
+      "save": "Kaydet",
+      "load_failed": "Portal ayarları yüklenemedi.",
+      "toasts": {
+        "enabled": "Müşteri portalı açıldı.",
+        "disabled": "Müşteri portalı kapatıldı. Tüm kişilerin oturumu kapatıldı.",
+        "saved": "Portal ayarları kaydedildi.",
+        "failed": "Portal ayarları kaydedilemedi."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Bu adres bu çalışma alanında zaten bir portal kişisi.",
+      "INVALID_EMAIL": "Geçerli bir e-posta adresi girin.",
+      "PORTAL_DISABLED": "Önce çalışma alanı portalını açın.",
+      "CUSTOMER_DISABLED": "Önce bu müşteri için portalı açın.",
+      "CONTACT_INACTIVE": "Bu kişi devre dışı.",
+      "EMAIL_NOT_CONFIGURED": "Bu örnekte e-posta kurulu değil.",
+      "INVITE_TOO_SOON": "Bir bağlantı az önce gönderildi. Başka bir tane göndermeden önce bir dakika bekleyin.",
+      "NO_BASE_URL": "Plane'in web adresi yapılandırılmamış, bu yüzden bağlantı oluşturulamıyor.",
+      "INVALID_LOGO_URL": "Logo için bir https adresi kullanın.",
+      "PROJECT_NOT_FOUND": "Bu proje artık bu çalışma alanında yok.",
+      "ALREADY_SHARED": "Bu yorum zaten bir müşteriyle paylaşılıyor.",
+      "BOT_COMMENT": "Botların yorumları müşteriyle paylaşılamaz.",
+      "FORBIDDEN": "Bunu yapmaya izniniz yok.",
+      "network": "Bir şeyler ters gitti. Bağlantınızı kontrol edip tekrar deneyin."
+    },
+    "attachments": {
+      "title": "Dosyalar",
+      "add": "Dosya ekle",
+      "uploading": "Yükleniyor…",
+      "failed": "Dosya eklenemedi.",
+      "load_failed": "Dosyalar yüklenemedi."
+    }
+  }
+}
