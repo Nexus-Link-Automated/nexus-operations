@@ -16,6 +16,7 @@ Answers are never cached: two people asking the same question may be allowed to 
 """
 
 import json
+import logging
 import re
 import secrets
 
@@ -24,6 +25,8 @@ from django.conf import settings
 from plane.search import config as search_config
 from plane.search import query as search_query
 from plane.search.exceptions import AskNotConfigured, ProviderFailed
+
+logger = logging.getLogger("plane.search")
 
 MIN_QUESTION_LENGTH = 3
 MAX_QUESTION_LENGTH = 500
@@ -42,6 +45,40 @@ _TASK = (
     "in at most 200 words."
 )
 _CITATION = re.compile(r"\[(\s*\d+(?:\s*,\s*\d+)*\s*)\]")
+
+
+def timeout_seconds() -> float:
+    """How long a question may wait for the provider (`SEARCH_ASK_TIMEOUT`, default 45 s): it holds a web worker."""
+    try:
+        return max(1.0, min(120.0, float(getattr(settings, "SEARCH_ASK_TIMEOUT", 45))))
+    except (TypeError, ValueError):
+        return 45.0
+
+
+def complete(task: str, prompt: str, api_key: str, model: str, provider: str) -> str | None:
+    """The provider's answer, or None. Like `get_llm_response`, but bounded by a timeout and with no retries: the
+    OpenAI client otherwise waits up to ten minutes and retries twice, inside a web request. (No token cap: the
+    o1 models refuse `max_tokens`. The prompt asks for 200 words; cost is bounded by the per-user rate limit.)
+    """
+    from openai import OpenAI
+
+    from plane.app.views.external.base import SUPPORTED_PROVIDERS
+
+    try:
+        client = OpenAI(
+            api_key=api_key,
+            base_url=SUPPORTED_PROVIDERS[provider.lower()].base_url,
+            timeout=timeout_seconds(),
+            max_retries=0,
+        )
+        completion = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": task + "\n" + prompt}],
+        )
+        return completion.choices[0].message.content
+    except Exception as exc:  # the provider's failures are the asker's 502, never a 500
+        logger.warning("search: ask failed at the provider: %s", exc.__class__.__name__)
+        return None
 
 
 def source_count() -> int:
@@ -129,12 +166,12 @@ def ask(reader, question: str, filters: search_query.Filters) -> dict:
     if not sources:
         return {"answer": NO_SOURCES, "answered": False, "citations": [], "sources": []}
 
-    from plane.app.views.external.base import get_llm_config, get_llm_response
+    from plane.app.views.external.base import get_llm_config
 
     api_key, model, provider = get_llm_config()
     _, prompt = build_prompt(question, sources)
-    text, error = get_llm_response(_TASK, prompt, api_key, model, provider)
-    if error or not text:
+    text = complete(_TASK, prompt, api_key, model, provider)
+    if not text:
         raise ProviderFailed("The AI provider did not answer. Try again in a moment.")
     answer, cited = clean_answer(text, len(sources))
     return {

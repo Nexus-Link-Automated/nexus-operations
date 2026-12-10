@@ -511,6 +511,8 @@ SEARCH_BACKFILL_BATCH_SIZE = os.environ.get("SEARCH_BACKFILL_BATCH_SIZE", "200")
 SEARCH_BACKFILL_BATCHES_PER_TASK = os.environ.get("SEARCH_BACKFILL_BATCHES_PER_TASK", "20")
 # How many results "ask" gives the AI provider as sources.
 SEARCH_ASK_SOURCES = os.environ.get("SEARCH_ASK_SOURCES", "8")
+# How long "ask" waits for the AI provider, in seconds (it holds a web worker meanwhile; no retries).
+SEARCH_ASK_TIMEOUT = os.environ.get("SEARCH_ASK_TIMEOUT", "45")
 # Optional embeddings (God mode → Search holds the endpoint, model, key, vector size and daily token limit).
 SEARCH_EMBEDDINGS_REQUESTS_PER_MINUTE = os.environ.get("SEARCH_EMBEDDINGS_REQUESTS_PER_MINUTE", "60")
 SEARCH_EMBEDDINGS_DOCS_PER_RUN = os.environ.get("SEARCH_EMBEDDINGS_DOCS_PER_RUN", "256")

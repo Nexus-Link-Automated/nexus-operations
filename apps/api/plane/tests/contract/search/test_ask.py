@@ -19,7 +19,7 @@ pytestmark = pytest.mark.django_db
 
 
 class StubModel:
-    """Stands in for `get_llm_response`; `reply` is what the model says (a function of the prompt, or text)."""
+    """Stands in for `ask.complete`; `reply` is what the model says (a function of the prompt, or text)."""
 
     def __init__(self, reply="See [1]."):
         self.reply = reply
@@ -27,7 +27,7 @@ class StubModel:
 
     def __call__(self, task, prompt, api_key, model, provider):
         self.calls.append({"task": task, "prompt": prompt})
-        return (self.reply(prompt) if callable(self.reply) else self.reply), None
+        return self.reply(prompt) if callable(self.reply) else self.reply
 
     def sources(self, call=-1):
         prompt = self.calls[call]["prompt"]
@@ -42,7 +42,7 @@ def model():
     with (
         mock.patch("plane.search.config.llm_configured", return_value=True),
         mock.patch("plane.app.views.external.base.get_llm_config", return_value=("key", "gpt-4o-mini", "openai")),
-        mock.patch("plane.app.views.external.base.get_llm_response", side_effect=stub),
+        mock.patch("plane.search.ask.complete", side_effect=stub),
     ):
         yield stub
 
@@ -173,9 +173,38 @@ def test_nothing_found_means_no_model_call(world, model):
 
 
 def test_provider_error(world, model):
-    with mock.patch("plane.app.views.external.base.get_llm_response", return_value=(None, "Rate limit exceeded")):
+    with mock.patch("plane.search.ask.complete", return_value=None):
         response = ask(world.member.session, world.workspace.slug, "zebra?")
     assert response.status_code == 502 and response.json()["code"] == "ASK_PROVIDER_ERROR"
+
+
+def test_the_provider_call_is_bounded(world, settings):
+    """A slow provider must not hold a web worker for the OpenAI client's default ten minutes and two retries."""
+    from plane.search import ask as ask_module
+
+    settings.SEARCH_ASK_TIMEOUT = "12"
+    client = mock.MagicMock()
+    client.chat.completions.create.return_value.choices = [mock.Mock(message=mock.Mock(content="An answer [1]."))]
+    with mock.patch("openai.OpenAI", return_value=client) as openai:
+        assert ask_module.complete("task", "prompt", "key", "gpt-4o-mini", "openai") == "An answer [1]."
+    assert openai.call_args.kwargs["timeout"] == 12.0
+    assert openai.call_args.kwargs["max_retries"] == 0
+    # A timeout (or any provider failure) is a refusal, never an exception.
+    client.chat.completions.create.side_effect = TimeoutError("read timed out")
+    with mock.patch("openai.OpenAI", return_value=client):
+        assert ask_module.complete("task", "prompt", "key", "gpt-4o-mini", "openai") is None
+
+
+def test_sources_are_the_live_text_never_words_taken_out(world, model):
+    """The model is given the work item as it is now: text removed since it was indexed never reaches it."""
+    item = world.items["app_admin"]
+    Issue.objects.filter(pk=item.pk).update(
+        description_html="<p>zebra crossing fixed</p>", description_stripped="zebra crossing fixed"
+    )
+    ask(world.member.session, world.workspace.slug, "zebra crossing appadmin?")
+    texts = " ".join(source["text"] for source in model.sources())
+    assert "appadmin" not in texts
+    assert "zebra crossing fixed" in texts
 
 
 @pytest.mark.parametrize("question", ["", "hi", "x" * 501])
