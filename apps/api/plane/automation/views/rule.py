@@ -8,6 +8,7 @@
 from functools import cached_property
 
 from django.conf import settings
+from django.db.models import Q
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
@@ -15,7 +16,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from plane.automation import conditions as conditions_module
 from plane.automation import engine, services
 from plane.automation.access import RuleAccess, rule_access
-from plane.automation.exceptions import AutomationError, NotFound
+from plane.automation.exceptions import AutomationError, Forbidden, NotFound
 from plane.automation.models import AutomationRule, AutomationRun, RunStatus
 from plane.automation.registry import ACTIONS, TRIGGERS
 from plane.automation.serializers import (
@@ -28,6 +29,8 @@ from plane.automation.serializers import (
     last_runs,
 )
 from plane.automation.templates import VARIABLES
+from plane.app.permissions.base import ROLE
+from plane.db.models import ProjectMember
 from plane.utils.permissions import WorkspaceUserPermission
 
 
@@ -59,6 +62,17 @@ class AutomationEndpointMixin:
 
     def issue_from(self, work_item_id):
         return self.access.visible_issue(work_item_id) if work_item_id else None
+
+    def runs_of(self, rule):
+        """The rule's runs the reader may see. A workspace rule runs on every project's work items, and its log
+        shows their changes and fields: only the runs in projects the reader is a member of (or in none)."""
+        queryset = AutomationRun.objects.filter(rule=rule)
+        if rule.project_id is None:
+            projects = ProjectMember.objects.filter(
+                member=self.request.user, workspace=self.access.workspace, is_active=True, role__gte=ROLE.MEMBER.value
+            ).values("project_id")
+            queryset = queryset.filter(Q(project__isnull=True) | Q(project_id__in=projects))
+        return queryset
 
 
 class _ManualThrottle(SimpleRateThrottle):
@@ -166,8 +180,20 @@ class AutomationDraftTestMixin(_Throttled, AutomationEndpointMixin):
 class AutomationRuleRunMixin(_Throttled, AutomationEndpointMixin):
     def post(self, request, slug, rule_id, project_id=None):
         """Run the rule now, on `work_item_id` or none: members and admins. The conditions still apply; the run goes
-        through the queue like any other (`202` with the queued run)."""
+        through the queue like any other (`202` with the queued run).
+
+        A rule that starts a coding job (on its owner's machines) or calls a webhook (sends data out) can only be run by
+        hand by those who may change it, or by its owner: a member would otherwise point it at a work item of their
+        choosing with someone else's rights."""
         rule = self.get_rule()
+        restricted = services.uses_action_flag(rule.actions, "acts_as_owner") or services.uses_action_flag(
+            rule.actions, "sensitive"
+        )
+        if restricted and rule.owner_id != request.user.id and not self.access.is_admin:
+            raise Forbidden(
+                "Only admins or the rule's owner can run a rule that starts a coding job or calls a webhook.",
+                code="RULE_RUN_NOT_ALLOWED",
+            )
         serializer = WorkItemSerializer(data=request.data or {})
         if not serializer.is_valid():
             return self.invalid(serializer.errors)
@@ -194,7 +220,7 @@ class AutomationRunListMixin(AutomationEndpointMixin):
     def get(self, request, slug, rule_id, project_id=None):
         """The rule's runs, newest first. Filter with `status` and `work_item_id`."""
         rule = self.get_rule()
-        queryset = AutomationRun.objects.filter(rule=rule)
+        queryset = self.runs_of(rule)
         value = request.GET.get("status")
         if value:
             if value not in RunStatus.values:
@@ -216,7 +242,7 @@ class AutomationRunListMixin(AutomationEndpointMixin):
 class AutomationRunDetailMixin(AutomationEndpointMixin):
     def get(self, request, slug, rule_id, run_id, project_id=None):
         rule = self.get_rule()
-        run = AutomationRun.objects.filter(rule=rule, pk=run_id).first()
+        run = self.runs_of(rule).filter(pk=run_id).first()
         if run is None:
             raise NotFound("Run not found.")
         return Response(RunDetailSerializer(run).data)

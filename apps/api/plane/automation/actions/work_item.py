@@ -133,6 +133,12 @@ def _check_members(ids, project, key="user_ids"):
         raise ConfigError({key: f"Not active members of this project: {', '.join(sorted(missing))}."})
 
 
+def _is_project_member(user, project) -> bool:
+    from plane.db.models import ProjectMember
+
+    return ProjectMember.objects.filter(project=project, member=user, is_active=True, role__gte=15).exists()
+
+
 def _state_for(config, issue):
     """The state a set_state action means on `issue`: the given one, or its project's default state of the group."""
     from plane.db.models import State
@@ -451,6 +457,10 @@ class CreateWorkItem(ActionType):
             ).first()
             if project is None:
                 raise ConfigError({"project_id": "Not a project of this workspace."})
+            # Workspace admins manage workspace rules, but only a project's members (as for project rules) may make
+            # a rule write in that project.
+            if not scope.runtime and scope.user is not None and not _is_project_member(scope.user, project):
+                raise ConfigError({"project_id": "You can only choose a project you are a member of."})
             return project
         if "project_id" in config and str(config["project_id"]) != str(scope.project.id):
             raise ConfigError({"project_id": "A project rule creates work items in its own project."})

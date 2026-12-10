@@ -24,6 +24,7 @@ text anyone in the workspace can write.
 import hashlib
 import hmac
 import json
+import time
 from urllib.parse import urlparse
 
 import requests
@@ -36,6 +37,8 @@ from plane.automation.registry import ActionType, ConfigError, register_action
 
 TIMEOUT_SECONDS = 10
 MAX_RESPONSE_LOG = 500
+# What is read of the receiver's answer: enough for the log. The rest is never downloaded.
+MAX_RESPONSE_READ = 4096
 SECRET_MIN = 16
 SECRET_MAX = 255
 
@@ -61,6 +64,22 @@ def check_url(url: str) -> None:
         )
     except ValueError:
         raise ConfigError({"url": "That address is private, internal or does not resolve."})
+
+
+def _read_start(response) -> str:
+    """The start of the answer's body, read as it streams in: at most MAX_RESPONSE_READ bytes, and no longer than
+    TIMEOUT_SECONDS in all (the timeout given to `requests` is per read, so a receiver trickling bytes could otherwise
+    hold the worker until the run's time limit)."""
+    deadline = time.monotonic() + TIMEOUT_SECONDS
+    data = b""
+    try:
+        for chunk in response.iter_content(chunk_size=1024):
+            data += chunk or b""
+            if len(data) >= MAX_RESPONSE_READ or time.monotonic() > deadline:
+                break
+    except requests.RequestException:
+        pass
+    return data[:MAX_RESPONSE_READ].decode("utf-8", errors="replace")[:MAX_RESPONSE_LOG]
 
 
 def sign(secret: str, body: bytes) -> str:
@@ -169,6 +188,7 @@ class CallWebhook(ActionType):
                 headers=headers,
                 data=body,
                 timeout=TIMEOUT_SECONDS,
+                stream=True,
             )
         except ValueError:
             raise ActionFailed("The webhook address is private, internal or does not resolve.")
@@ -177,7 +197,7 @@ class CallWebhook(ActionType):
         except requests.RequestException:
             raise RetryableActionError("Could not connect to the webhook.")
         try:
-            text = (response.text or "")[:MAX_RESPONSE_LOG]
+            text = _read_start(response)
         finally:
             response.close()
         detail = {"status_code": response.status_code, "delivery": delivery, "response": text}

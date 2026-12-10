@@ -39,6 +39,8 @@ def execute_automation_run(self, run_id):
         if self.request.retries >= self.max_retries:
             engine.fail_timed_out(run_id, "The database was unavailable; the run gave up.")
             return None
+        # Left RUNNING, the retry would take the run for a duplicate delivery and leave it to the lost-run recovery.
+        engine.release(run_id)
         raise self.retry(exc=error, countdown=30 * (2**self.request.retries))
     except SoftTimeLimitExceeded:
         engine.fail_timed_out(run_id)

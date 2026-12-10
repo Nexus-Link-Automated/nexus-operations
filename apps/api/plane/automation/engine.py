@@ -30,7 +30,7 @@ from datetime import timedelta
 
 from crum import impersonate
 from django.conf import settings
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, InterfaceError, OperationalError, transaction
 from django.db.models import F, Q
 from django.utils import timezone
 
@@ -159,8 +159,15 @@ def _depth(event: dict) -> int:
 
 
 def _over_limit(rule: AutomationRule) -> bool:
+    """Runs that did (or may still do) something count; ones whose conditions did not hold, or that were skipped, do
+    not, so a rule with narrow conditions in a busy project does not drop the events it is waiting for."""
     since = timezone.now() - timedelta(hours=1)
-    return AutomationRun.objects.filter(rule=rule, created_at__gte=since).count() >= rule.max_runs_per_hour
+    return (
+        AutomationRun.objects.filter(rule=rule, created_at__gte=since)
+        .exclude(status__in=(RunStatus.NOT_MATCHED, RunStatus.SKIPPED))
+        .count()
+        >= rule.max_runs_per_hour
+    )
 
 
 def _record(
@@ -188,7 +195,8 @@ def _record(
                 run = AutomationRun.objects.create(
                     rule=locked,
                     workspace_id=locked.workspace_id,
-                    project_id=locked.project_id,
+                    # A workspace rule's run is about the event's project: who may read it depends on it.
+                    project_id=locked.project_id or event.get("project_id"),
                     issue_id=event.get("issue_id"),
                     event_id=str(event["id"])[:128],
                     trigger_type=locked.trigger_type,
@@ -206,7 +214,7 @@ def _record(
     return run
 
 
-def consider(rule: AutomationRule, event: dict) -> AutomationRun | None:
+def consider(rule: AutomationRule, event: dict, from_automation: bool | None = None) -> AutomationRun | None:
     """The guards for one rule and one event; the queued run, a skipped one (loop protection), or None."""
     trigger = TRIGGERS.get(rule.trigger_type)
     if trigger is None or event.get("kind") not in trigger.events:
@@ -214,7 +222,9 @@ def consider(rule: AutomationRule, event: dict) -> AutomationRun | None:
     automation = event.get("automation") or {}
     if automation.get("rule_id") == str(rule.id):
         return None
-    if _from_automation(event) and not rule.run_on_automation_events:
+    if from_automation is None:
+        from_automation = _from_automation(event)
+    if from_automation and not rule.run_on_automation_events:
         return None
     if event.get("project_id") and rule.project_id and str(rule.project_id) != str(event["project_id"]):
         return None
@@ -255,9 +265,12 @@ def dispatch(event: dict) -> list[AutomationRun]:
     # Drafts, intake items and archived work items set nothing off (a work item created in intake is "created").
     if event.get("issue_id") and not Issue.issue_objects.filter(pk=event["issue_id"]).exists():
         return queued
-    for rule in rules_for(event):
+    rules = list(rules_for(event))
+    # Once per event, not per rule: whether the Automation bot made the change.
+    from_automation = _from_automation(event) if rules else False
+    for rule in rules:
         try:
-            run = consider(rule, event)
+            run = consider(rule, event, from_automation)
         except Exception as error:
             log_exception(error)
             continue
@@ -475,7 +488,13 @@ def execute(run_id) -> AutomationRun | None:
                 raise ActionFailed("This action needs a work item, and the run has none.")
             with transaction.atomic(), impersonate(ctx.bot):
                 detail = action_type.run(ctx, config) or {}
-            entry.update(status="succeeded", detail=_json_safe(detail))
+                done = {**entry, "status": "succeeded", "detail": _json_safe(detail)}
+                # Logged in the action's own transaction: a worker lost between the two would otherwise leave a done
+                # action unlogged, and the recovered run would do it again.
+                results[index] = done
+                run.action_results = [results[key] for key in sorted(results)]
+                run.save(update_fields=["action_results", "updated_at"])
+            entry = done
             ctx.outputs[index] = entry["detail"]
             _restore_issue(ctx, entry)
         except RetryableActionError as error:
@@ -491,6 +510,9 @@ def execute(run_id) -> AutomationRun | None:
         except (ActionFailed, ConfigError) as error:
             entry["error"] = _message(error)
             failed = index
+        except (OperationalError, InterfaceError):
+            # The database, not the action: nothing of this action was kept; the task tries the run again.
+            raise
         except Exception as error:  # an action's bug must not leave the run hanging
             log_exception(error)
             entry["error"] = "The action failed unexpectedly."
@@ -514,6 +536,17 @@ def _restore_issue(ctx: ActionContext, entry: dict) -> None:
     action_type = ACTIONS.get(entry.get("type"))
     if created and action_type is not None and action_type.provides_work_item and ctx.issue is None:
         ctx.issue = Issue.issue_objects.filter(pk=created).select_related("project", "workspace", "state").first()
+
+
+def release(run_id) -> None:
+    """Put a run its worker had to drop (the database blinked) back in the queue for the task's retry. Never raises:
+    if the database is still away, the lost-run recovery picks the run up later."""
+    try:
+        AutomationRun.objects.filter(pk=run_id, status=RunStatus.RUNNING).update(
+            status=RunStatus.QUEUED, updated_at=timezone.now()
+        )
+    except Exception as error:
+        log_exception(error)
 
 
 def fail_timed_out(run_id, message="The run took too long and was stopped.") -> None:

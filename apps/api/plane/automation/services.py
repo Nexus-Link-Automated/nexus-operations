@@ -156,7 +156,15 @@ def create_rule(access, data: dict, scope: RuleScopeContext) -> AutomationRule:
     return rule
 
 
+def uses_action_flag(actions, flag: str) -> bool:
+    """Whether any of `actions` is of a type with `flag` set (`sensitive`, `acts_as_owner`)."""
+    return any(
+        getattr(ACTIONS.get(action.get("type")), flag, False) for action in actions or [] if isinstance(action, dict)
+    )
+
+
 def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> AutomationRule:
+    changed = set()
     if any(key in data for key in DEFINITION_FIELDS):
         definition = check_definition(
             data.get("trigger_type", rule.trigger_type),
@@ -169,8 +177,25 @@ def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> Au
             data.get("actions", rule.actions),
             scope,
         )
+        changed = {key for key, value in definition.items() if value != getattr(rule, key)}
+        # A coding job runs as the rule's owner: whoever changes what such a rule does (checked as able to start one
+        # by `check_definition`) becomes its owner, so no admin can make a rule start jobs as another person.
+        if (
+            changed
+            and scope.user is not None
+            and rule.owner_id != scope.user.id
+            and uses_action_flag(definition["actions"], "acts_as_owner")
+        ):
+            rule.owner = scope.user
         for key, value in definition.items():
             setattr(rule, key, value)
+    if data.get("run_on_automation_events", rule.run_on_automation_events) != rule.run_on_automation_events:
+        changed.add("run_on_automation_events")
+    # An agent session may keep a rule's webhook, but not make it fire on other events: what goes out would change.
+    if scope.agent_session and changed - {"actions"} and uses_action_flag(rule.actions, "sensitive"):
+        raise Forbidden(
+            "An agent session cannot change when a rule that sends data out runs.", code="AGENT_SESSION_NOT_ALLOWED"
+        )
     for key in ("name", "description", "enabled", "run_on_automation_events", "max_runs_per_hour"):
         if key in data:
             setattr(rule, key, data[key])

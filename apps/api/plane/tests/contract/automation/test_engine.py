@@ -23,7 +23,7 @@ from plane.coding.models import CodingJob, ProjectCodingSettings
 from plane.db.models import Issue, IssueAssignee, IssueComment, IssueLabel, State
 from plane.nexus.models import Customer, CustomerRequest
 
-from .conftest import MEMBER, make_issue, make_rule, update_issue
+from .conftest import MEMBER, FakeResponse, make_issue, make_rule, update_issue
 
 SET_HIGH = [{"type": "set_priority", "config": {"priority": "high"}}]
 
@@ -515,7 +515,7 @@ class TestWebhook:
 
     def test_signed_post(self, admin, issue, project, eager):
         rule = self.rule(project, admin)
-        response = mock.Mock(status_code=200, text="ok")
+        response = FakeResponse(200, b"ok")
         with mock.patch("plane.utils.url_security.pinned_fetch", return_value=response) as fetch, eager.flow():
             run = engine.start_manual(rule, admin[0], issue)
         run.refresh_from_db()
@@ -541,8 +541,8 @@ class TestWebhook:
 
     def test_retry_skips_what_already_succeeded(self, admin, issue, project, eager):
         rule = self.rule(project, admin)
-        down = mock.Mock(status_code=503, text="busy")
-        up = mock.Mock(status_code=204, text="")
+        down = FakeResponse(503, b"busy")
+        up = FakeResponse(204)
         with mock.patch("plane.utils.url_security.pinned_fetch", side_effect=[down, up]), eager.flow():
             run = engine.start_manual(rule, admin[0], issue)
         run.refresh_from_db()
@@ -569,7 +569,7 @@ class TestWebhook:
     def test_client_error_is_not_retried(self, admin, issue, project, eager):
         rule = self.rule(project, admin)
         with (
-            mock.patch("plane.utils.url_security.pinned_fetch", return_value=mock.Mock(status_code=404, text="")),
+            mock.patch("plane.utils.url_security.pinned_fetch", return_value=FakeResponse(404)),
             eager.flow(),
         ):
             run = engine.start_manual(rule, admin[0], issue)
@@ -806,7 +806,7 @@ class TestDryRunAndHistory:
             actions=[{"type": "call_webhook", "config": {"url": "https://hooks.example.com/x", "secret": "z" * 20}}],
         )
         with (
-            mock.patch("plane.utils.url_security.pinned_fetch", return_value=mock.Mock(status_code=200, text="")),
+            mock.patch("plane.utils.url_security.pinned_fetch", return_value=FakeResponse(200)),
             eager.flow(),
         ):
             run = engine.start_manual(rule, admin[0], issue)
@@ -825,16 +825,32 @@ class TestDryRunAndHistory:
         assert listed["last_run"]["id"] == str(run.id)
 
     def test_member_cannot_see_runs_of_a_workspace_rule_items_they_cannot_see(
-        self, admin, make_user, workspace, rules_url
+        self, admin, make_user, workspace, project, issue, rules_url
     ):
-        _, client = make_user(MEMBER, workspace=workspace)
+        from plane.db.models import Project, ProjectMember
+
+        private = Project.objects.create(
+            name="Secret", identifier="SEC", workspace=workspace, created_by=admin[0], network=0
+        )
+        ProjectMember.objects.create(project=private, member=admin[0], role=20, is_active=True)
+        hidden = make_issue(private, "Acquisition talks")
+        _, outsider = make_user(MEMBER, workspace=workspace, project=project)
         rule = make_rule(
             workspace=workspace,
             owner=admin[0],
             trigger_type="manual",
             actions=[{"type": "set_priority", "config": {"priority": "low"}}],
         )
-        assert client.get(rules_url(None, f"{rule.id}/runs/")).status_code == 200
+        seen = engine.start_manual(rule, admin[0], issue)
+        unseen = engine.start_manual(rule, admin[0], hidden)
+        assert str(unseen.project_id) == str(private.id)
+        res = outsider.get(rules_url(None, f"{rule.id}/runs/"))
+        assert res.status_code == 200 and [row["id"] for row in res.data["results"]] == [str(seen.id)]
+        assert outsider.get(rules_url(None, f"{rule.id}/runs/{unseen.id}/")).status_code == 404
+        assert outsider.get(rules_url(None, f"{rule.id}/runs/{seen.id}/")).status_code == 200
+        # A member of the private project sees both.
+        res = admin[1].get(rules_url(None, f"{rule.id}/runs/"))
+        assert {row["id"] for row in res.data["results"]} == {str(seen.id), str(unseen.id)}
 
 
 @pytest.mark.contract

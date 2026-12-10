@@ -140,6 +140,9 @@ class ActionType(_Type):
     provides_work_item: ClassVar[bool] = False
     # Sends data out of the CRM; an agent session may not add one (`AGENT_SESSION_NOT_ALLOWED`).
     sensitive: ClassVar[bool] = False
+    # Acts with the rule owner's rights rather than the bot's (start_coding_job). Whoever changes what such a rule
+    # does becomes its owner, so nobody can make a rule act as someone else (`services.update_rule`).
+    acts_as_owner: ClassVar[bool] = False
 
     def run(self, ctx: ActionContext, config: dict) -> dict:
         raise NotImplementedError

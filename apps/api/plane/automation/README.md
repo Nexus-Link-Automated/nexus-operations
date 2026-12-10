@@ -49,9 +49,9 @@ Plane's own project automations (auto-archive and auto-close) are separate and u
 | `set_assignees`, `set_labels` | add / remove / set (project rules) | yes |
 | `add_comment` | a comment as the bot (plain text with variables) | yes |
 | `notify` | an automatic message in a channel, or a DM from the bot | no |
-| `start_coding_job` | a coding job requested by the rule's owner (project rules) | yes |
+| `start_coding_job` | a coding job requested by the rule's owner (project rules); whoever changes the trigger, conditions or actions of such a rule becomes its owner | yes |
 | `call_webhook` | a signed POST to a public URL | no |
-| `create_work_item` | a work item as the bot; later actions act on it when the run had none | no |
+| `create_work_item` | a work item as the bot; later actions act on it when the run had none. A workspace rule names a project the person saving it is a member of | no |
 
 Everything an action names (state, labels, people, channel, project) must be in the rule's workspace and project; it
 is checked when the rule is saved and again just before it runs.
@@ -61,17 +61,21 @@ is checked when the rule is saved and again just before it runs.
 - A rule never reacts to a change its own actions made.
 - Changes made by the Automation bot are ignored unless the rule sets `run_on_automation_events`; chains stop at
   `AUTOMATION_MAX_DEPTH` (3), logged as a skipped run.
-- `max_runs_per_hour` (60) per rule; events past it are dropped and counted (`rate_limited_count`). Runs by hand past
-  it get 429 `RULE_RATE_LIMITED`.
+- `max_runs_per_hour` (60) per rule, counting runs whose conditions held (or are still to be checked); events past it
+  are dropped and counted (`rate_limited_count`). Runs by hand past it get 429 `RULE_RATE_LIMITED`.
 - `(rule, event id)` is unique; a retried run (webhook down, database blip: up to 3 attempts with growing delays)
-  skips the actions that already succeeded. A run is stopped after 120 seconds.
-- Agent sessions cannot add or change a `call_webhook` action (`AGENT_SESSION_NOT_ALLOWED`).
+  skips the actions that already succeeded; each action's result is saved in the same transaction as its changes. A
+  run is stopped after 120 seconds. A webhook's answer is read up to 4 KB (500 characters are logged).
+- Agent sessions cannot add or change a `call_webhook` action, nor change the trigger, conditions or
+  `run_on_automation_events` of a rule that has one (`AGENT_SESSION_NOT_ALLOWED`).
 
 ## Permissions
 
 Project rules: project members see them, their runs and the types, and may test and run them by hand; project admins
 (or workspace admins who are members of the project) create, change and delete them. Workspace rules: the same with
-workspace members and workspace admins. Guests have no access.
+workspace members and workspace admins. Guests have no access. A rule that starts a coding job or calls a webhook is
+run by hand only by its owner or those who may change it (403 `RULE_RUN_NOT_ALLOWED`); dry runs stay open to members. A workspace rule's runs are listed to each reader only
+for the projects they are a member of (and the runs about no project).
 
 ## Endpoints
 

@@ -38,6 +38,7 @@ class StartCodingJob(ActionType):
         "owner and run on their machines. The project must have coding jobs set up."
     )
     needs_work_item = True
+    acts_as_owner = True
     scopes = ("project",)
     schema = {
         "type": "object",

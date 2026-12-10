@@ -211,6 +211,31 @@ def eager(django_capture_on_commit_callbacks):
         yield recorder
 
 
+class FakeResponse:
+    """What `pinned_fetch(..., stream=True)` returns to a webhook action: a status and a body read in chunks. Reading
+    the whole body at once (`.text`) fails the test."""
+
+    def __init__(self, status_code, body=b"", chunks=None):
+        self.status_code = status_code
+        self.body = body
+        self.chunks = chunks
+        self.closed = False
+
+    def iter_content(self, chunk_size=1):
+        if self.chunks is not None:
+            yield from self.chunks
+            return
+        for start in range(0, len(self.body), chunk_size):
+            yield self.body[start : start + chunk_size]
+
+    @property
+    def text(self):
+        raise AssertionError("The webhook action read the whole answer.")
+
+    def close(self):
+        self.closed = True
+
+
 def update_issue(client, issue, data, base="/api/v1"):
     """PATCH a work item through the public API, as a person would."""
     return client.patch(
