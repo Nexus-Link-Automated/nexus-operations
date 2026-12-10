@@ -31,3 +31,13 @@ class Conflict(ChatError):
     """The request is valid but the channel or message is in a state that refuses it (archived, removed, a DM)."""
 
     status_code = status.HTTP_409_CONFLICT
+
+
+class UsageCapRefused(APIException):
+    """A turn an agent DM message would start is over a monthly usage cap (`plane.usage`): 403 with
+    `{"error", "code": "USAGE_CAP_REACHED", "cap"}`, as a coding job start answers."""
+
+    status_code = status.HTTP_403_FORBIDDEN
+
+    def __init__(self, refusal):
+        super().__init__(refusal.body())

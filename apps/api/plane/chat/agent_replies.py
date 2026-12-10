@@ -40,7 +40,7 @@ message the person sends is for the agent, and its replies are streamed into the
 
 import json
 import uuid
-from datetime import timezone as dt_timezone
+from datetime import datetime, timezone as dt_timezone
 
 import requests
 from bs4 import BeautifulSoup
@@ -49,6 +49,7 @@ from django.conf import settings
 from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Q
+from django.utils import timezone
 
 from plane.app.permissions.agent_bridge import AGENT_BRIDGE_SECRET_HEADER
 from plane.app.permissions.base import ROLE
@@ -59,8 +60,11 @@ from plane.chat.models import AgentNotice, ChannelAgent, ChannelMember, Message,
 from plane.chat.models.channel import NAMED_KINDS
 from plane.chat.notifications import notify_mentions
 from plane.chat.throttles import allow
-from plane.db.models import User, WorkspaceMember
+from plane.db.models import User, Workspace, WorkspaceMember
 from plane.license.models import AgentDefinition
+from plane.usage.exceptions import UsageCapReached
+from plane.usage.models import UsageKind, UsageSource
+from plane.usage.services import check_caps, record_agent_turn
 from plane.utils.exception_logger import log_exception
 
 AGENT_MENTION = "agent_mention"
@@ -87,7 +91,7 @@ RUN_GRACE_SECONDS = 60
 # A "still working" or "asked too often" note goes in a thread at most once in this long, per agent: asking again and
 # again then neither fills the thread nor spends the agent's posting budget.
 NOTE_INTERVAL_SECONDS = 60
-_REPEATABLE_NOTES = (AgentNotice.STILL_WORKING, AgentNotice.RATE_LIMITED)
+_REPEATABLE_NOTES = (AgentNotice.STILL_WORKING, AgentNotice.RATE_LIMITED, AgentNotice.USAGE_CAP_REACHED)
 
 WORK_ITEM_UPDATES = "Work item updates"
 SOMEONE = "Someone"
@@ -104,6 +108,10 @@ NOTICE_TEXT = {
     AgentNotice.RATE_LIMITED: "I've been asked too often in a short time. Try again in a few minutes.",
     AgentNotice.STILL_WORKING: "I'm still working on the last request in this thread. Ask again once I've replied.",
     AgentNotice.STOPPED: "Stopped before I could reply.",
+    AgentNotice.USAGE_CAP_REACHED: (
+        "I can't reply: a monthly usage cap for agents is reached. It resets at the start of next month; a workspace "
+        "admin can change the caps in Workspace settings → Usage."
+    ),
 }
 # What the bridge reports, as the note to post.
 BRIDGE_ERRORS = {
@@ -111,6 +119,7 @@ BRIDGE_ERRORS = {
     "unavailable": AgentNotice.UNAVAILABLE,
     "busy": AgentNotice.UNAVAILABLE,
     "credentials": AgentNotice.CREDENTIALS,
+    "usage_cap": AgentNotice.USAGE_CAP_REACHED,
     "failed": AgentNotice.FAILED,
 }
 
@@ -390,6 +399,9 @@ def start_run(message, channel_agent):
     if not allow("agent_session", message.sender_id) or not allow("agent_channel", f"{agent.id}:{message.channel_id}"):
         _note(message, agent.id, AgentNotice.RATE_LIMITED)
         return None
+    if usage_cap_reached(message.workspace, message.sender):
+        _note(message, agent.id, AgentNotice.USAGE_CAP_REACHED)
+        return None
 
     run_id = uuid.uuid4().hex
     if not cache.add(lock, run_id, _run_ttl()):
@@ -398,7 +410,15 @@ def start_run(message, channel_agent):
     # Kept a little longer than the lock, for `expire_run` to find it.
     cache.set(
         _run_key(run_id),
-        {"message_id": str(message.id), "agent_id": str(agent.id), "lock": lock},
+        {
+            "message_id": str(message.id),
+            "agent_id": str(agent.id),
+            "lock": lock,
+            # Whose turn it is, for its usage record.
+            "workspace_id": str(message.workspace_id),
+            "member_id": str(message.sender_id),
+            "started_at": timezone.now().isoformat(),
+        },
         _run_ttl() + RUN_GRACE_SECONDS,
     )
     publish_on_commit(agent_reply_event(EventType.AGENT_RESPONDING, message, agent.id))
@@ -459,6 +479,49 @@ def respond_to_mentions(message_id, agent_ids=None):
             log_exception(error)
 
 
+def usage_cap_reached(workspace, member) -> bool:
+    """Whether a monthly usage cap stops `member` starting an agent turn (`plane.usage`). Checked at the start only."""
+    try:
+        check_caps(workspace, member, UsageKind.AGENT_TURN)
+    except UsageCapReached:
+        return True
+    return False
+
+
+# Turns that ran, even if they ended badly; a run the bridge never started (unavailable, busy, no credentials) or
+# never reported on (`expire_run`) used nothing anyone knows of.
+_RAN = ("timeout",)
+
+
+def record_run_usage(run, outcome):
+    """The usage record of an agent turn that ended, from what the bridge reported (`usage`) and how long it took.
+    Never stops the reply from being posted."""
+    if not outcome or not run.get("workspace_id") or not run.get("member_id"):
+        return
+    report = outcome.get("usage")
+    if outcome.get("status") != "ok" and not report and outcome.get("error") not in _RAN:
+        return
+    try:
+        workspace = Workspace.objects.filter(pk=run["workspace_id"]).first()
+        if workspace is None:
+            return
+        started = datetime.fromisoformat(run["started_at"]) if run.get("started_at") else None
+        duration_ms = (report or {}).get("duration_ms")
+        if duration_ms is None and started is not None:
+            duration_ms = max(0, int((timezone.now() - started).total_seconds() * 1000))
+        record_agent_turn(
+            workspace=workspace,
+            member=User.objects.filter(pk=run["member_id"]).first(),
+            agent=AgentDefinition.objects.filter(pk=run["agent_id"]).first(),
+            source=UsageSource.AGENT_DM if run.get("kind") == "dm" else UsageSource.AGENT_CHANNEL,
+            report=report,
+            duration_ms=duration_ms,
+            started_at=started,
+        )
+    except Exception as error:
+        log_exception(error)
+
+
 def _claim_run(run_id):
     """The run's record, taken so that only one caller ever finishes it; None if it is unknown or finished."""
     key = _run_key(run_id)
@@ -476,6 +539,7 @@ def finish_run(run_id, outcome):
     run = _claim_run(run_id)
     if run is None:
         return None, "unknown"
+    record_run_usage(run, outcome)
     if run.get("kind") == "dm":
         from plane.chat.agent_dm import finish_dm_run
 

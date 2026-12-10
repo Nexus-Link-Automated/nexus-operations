@@ -182,6 +182,12 @@ and removing it are an admin's too. The bot itself cannot add, approve, rename o
 
 ## Limits, audit and retention
 
+Monthly usage caps (tokens, estimated cost, coding jobs; per person and per workspace) are `plane.usage`'s: a start
+or retry over one is refused with 403 `USAGE_CAP_REACHED`, checked under a lock on the cap rows in the start's
+transaction. The machine sends what a job used with its result (`usage`, optional: `model`, `input_tokens`,
+`output_tokens`, `cached_read_tokens`, `cached_write_tokens`, `duration_ms`, `turns`); a machine that sends none
+still works, and the job's duration then comes from its own times.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `CODING_MAX_ACTIVE_JOBS_PER_USER` | 10 | jobs one person (or bot) may have queued, running or waiting in a workspace; more is 429 `JOB_LIMIT` |

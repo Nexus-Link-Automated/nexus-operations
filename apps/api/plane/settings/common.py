@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.usage",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -495,6 +496,8 @@ CELERY_IMPORTS = (
     "plane.chat.export",
     # coding jobs whose machine went quiet or ran out of time
     "plane.coding.tasks",
+    # usage: pricing records once a model gets a price
+    "plane.usage.tasks",
 )
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))

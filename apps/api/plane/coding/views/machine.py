@@ -40,6 +40,7 @@ from plane.coding.serializers import (
 )
 from plane.db.models import Workspace, WorkspaceMember
 from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL, APIToken
+from plane.usage.services import report_job_usage
 
 from .base import CodingEndpointMixin
 
@@ -326,6 +327,9 @@ class MachineJobResultEndpoint(_MachineEndpoint):
         if not serializer.is_valid():
             return self.invalid(serializer.errors)
         data = serializer.validated_data
+        if data.get("usage") is not None:
+            # Recorded even if the result is refused below (the job ended meanwhile): the tokens were spent.
+            report_job_usage(dispatch.machine_job(machine, job_id), data["usage"])
         applied = dispatch.apply_machine_result(
             machine, job_id, data["result"], data.get("changes"), changes_note=data.get("changes_note", "")
         )

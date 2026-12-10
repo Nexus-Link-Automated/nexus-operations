@@ -62,6 +62,7 @@ from plane.chat.agent_replies import (
     expire_run,
     live_channel_agent,
     may_run_agents,
+    usage_cap_reached,
 )
 from plane.chat.agents import effective_permission_level
 from plane.chat.attachments import assets
@@ -78,6 +79,7 @@ from plane.chat.models import (
 )
 from plane.chat.notifications import notify_agent_reply
 from plane.chat.throttles import allow
+from plane.db.models import User
 from plane.utils.exception_logger import log_exception
 
 # The conversation a new session is shown, besides the new messages.
@@ -347,6 +349,11 @@ def start_dm_turn(channel):
         # Left unprompted, so the next turn the person starts includes them.
         post_dm_message(channel, channel_agent, notice=AgentNotice.RATE_LIMITED)
         return None
+    person = User.objects.filter(pk=dm_person_id(channel)).first()
+    if usage_cap_reached(channel.workspace, person):
+        # Left unprompted too: once the cap allows, the next turn includes them.
+        post_dm_message(channel, channel_agent, notice=AgentNotice.USAGE_CAP_REACHED)
+        return None
 
     run_id = uuid.uuid4().hex
     if not cache.add(lock, run_id, _run_ttl()):
@@ -364,6 +371,9 @@ def start_dm_turn(channel):
             "agent_id": str(channel_agent.agent_id),
             "lock": lock,
             "started_at": timezone.now().isoformat(),
+            # Whose turn it is, for its usage record.
+            "workspace_id": str(channel.workspace_id),
+            "member_id": str(dm_person_id(channel)),
         },
         _run_ttl() + RUN_GRACE_SECONDS,
     )
