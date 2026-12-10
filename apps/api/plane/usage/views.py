@@ -19,6 +19,7 @@ The instance's price table is God mode's (`InstanceUsagePriceEndpoint`), and the
 agents page through `AgentUsageReportEndpoint`.
 """
 
+import re
 import uuid
 from functools import cached_property
 
@@ -401,11 +402,18 @@ def _price_later(model: str) -> None:
 # The agent bridge: turns in chats on the agents page.
 
 
+_REPORT_ID = re.compile(r"[A-Za-z0-9._:-]{1,64}")
+
+
 class AgentUsageReportEndpoint(_Errors, APIView):
     """Bridge-only (`AgentBridgeSecretPermission`): one turn of an agents-page chat ended. Body:
-    `{"user_id", "workspace_slug", "agent_id", "usage": {...}}` (`UsageReportSerializer`; `duration_ms` is the
-    turn's). Channel mentions and agent DMs report theirs with the reply instead. 204, or 404 for a user, workspace
-    or agent that is not (or no longer) there, which the bridge does not retry."""
+    `{"user_id", "workspace_slug", "agent_id", "report_id"?, "usage": {...}}` (`UsageReportSerializer`; `duration_ms`
+    is the turn's). Channel mentions and agent DMs report theirs with the reply instead. 204, or 404 for a user,
+    workspace or agent that is not (or no longer) there, which the bridge does not retry.
+
+    `report_id` (optional; up to 64 of `A-Z a-z 0-9 . _ : -`) names the turn: the same id again in the workspace is
+    the same turn, answered 204 without a second record, so a reporter may retry safely. Without it (older bridges)
+    every report is a new turn."""
 
     authentication_classes: list = []
     permission_classes = [AgentBridgeSecretPermission]
@@ -416,6 +424,9 @@ class AgentUsageReportEndpoint(_Errors, APIView):
         report = UsageReportSerializer(data=data.get("usage") or {})
         if not report.is_valid():
             return self.invalid({"usage": report.errors})
+        report_id = data.get("report_id")
+        if report_id is not None and not (isinstance(report_id, str) and _REPORT_ID.fullmatch(report_id)):
+            return self.invalid({"report_id": ["Up to 64 letters, digits, '.', '_', ':' or '-'."]})
         member = User.objects.filter(pk=_uuid(data.get("user_id")), is_active=True).first()
         workspace = Workspace.objects.filter(slug=str(data.get("workspace_slug") or "")).first()
         agent = AgentDefinition.objects.filter(pk=_uuid(data.get("agent_id"))).first()
@@ -426,14 +437,24 @@ class AgentUsageReportEndpoint(_Errors, APIView):
             or not WorkspaceMember.objects.filter(workspace=workspace, member=member, is_active=True).exists()
         ):
             raise NotFound("No such member, workspace or agent.")
-        services.record_agent_turn(
-            workspace=workspace,
-            member=member,
-            agent=agent,
-            source=UsageSource.AGENTS_PAGE,
-            report=report.validated_data,
-            duration_ms=report.validated_data.get("duration_ms"),
-        )
+        if report_id and UsageRecord.objects.filter(workspace=workspace, report_id=report_id).exists():
+            # Reported already: the same turn.
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        try:
+            with transaction.atomic():
+                services.record_agent_turn(
+                    workspace=workspace,
+                    member=member,
+                    agent=agent,
+                    source=UsageSource.AGENTS_PAGE,
+                    report=report.validated_data,
+                    duration_ms=report.validated_data.get("duration_ms"),
+                    report_id=report_id,
+                )
+        except IntegrityError:
+            # The same report, sent twice at once: the other one recorded it.
+            if not report_id:
+                raise
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

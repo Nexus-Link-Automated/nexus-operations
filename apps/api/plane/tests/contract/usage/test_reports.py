@@ -331,6 +331,36 @@ class TestAgentsPageReports:
         body = self.body(member[0], workspace, agent, input_tokens=-5)
         assert bridge.post(AGENT_USAGE, body, format="json").status_code == 400
 
+    def test_a_report_sent_again_with_its_id_records_the_turn_once(self, bridge, member, workspace, agent):
+        body = {**self.body(member[0], workspace, agent), "report_id": "turn-1:abc"}
+        for _ in range(3):
+            assert bridge.post(AGENT_USAGE, body, format="json").status_code == 204
+        assert UsageRecord.objects.filter(report_id="turn-1:abc").count() == 1
+        # Another turn, and a turn without an id (an older bridge), are each their own record.
+        assert bridge.post(AGENT_USAGE, {**body, "report_id": "turn-2"}, format="json").status_code == 204
+        plain = self.body(member[0], workspace, agent)
+        assert bridge.post(AGENT_USAGE, plain, format="json").status_code == 204
+        assert bridge.post(AGENT_USAGE, plain, format="json").status_code == 204
+        assert UsageRecord.objects.count() == 4
+
+    def test_the_same_report_id_in_another_workspace_is_another_turn(
+        self, bridge, member, workspace, other_workspace, agent
+    ):
+        from plane.db.models import WorkspaceMember
+
+        other = other_workspace["workspace"]
+        WorkspaceMember.objects.create(workspace=other, member=member[0], role=15)
+        for slug in (workspace.slug, other.slug):
+            body = {**self.body(member[0], workspace, agent), "workspace_slug": slug, "report_id": "same"}
+            assert bridge.post(AGENT_USAGE, body, format="json").status_code == 204
+        assert UsageRecord.objects.filter(report_id="same").count() == 2
+
+    @pytest.mark.parametrize("report_id", ["", "x" * 65, "has space", 12, ["a"], "émoji"])
+    def test_a_bad_report_id_is_400(self, bridge, member, workspace, agent, report_id):
+        body = {**self.body(member[0], workspace, agent), "report_id": report_id}
+        assert bridge.post(AGENT_USAGE, body, format="json").status_code == 400
+        assert not UsageRecord.objects.exists()
+
 
 @pytest.fixture
 def outsider_user(db):

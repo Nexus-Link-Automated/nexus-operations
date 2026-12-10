@@ -194,8 +194,10 @@ def record_agent_turn(
     report: dict | None,
     duration_ms: int | None,
     started_at: datetime | None = None,
+    report_id: str | None = None,
 ) -> UsageRecord:
-    """One agent turn, when it ended. `agent` is the `AgentDefinition` (or None when it is gone)."""
+    """One agent turn, when it ended. `agent` is the `AgentDefinition` (or None when it is gone). `report_id`, when
+    the reporter sends one, makes the record unique in the workspace (`usage_record_one_per_report`)."""
     now = timezone.now()
     started = started_at or (now - timedelta(milliseconds=duration_ms or 0))
     record = UsageRecord(
@@ -210,6 +212,7 @@ def record_agent_turn(
         finished_at=now,
         duration_ms=duration_ms,
         turns=1,
+        report_id=report_id or None,
     )
     apply_report(record, report)
     if record.turns == 0:

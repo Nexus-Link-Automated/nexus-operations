@@ -69,6 +69,9 @@ class UsageRecord(BaseModel):
     # When it started: the month it counts in (in the workspace's time zone).
     started_at = models.DateTimeField()
     finished_at = models.DateTimeField(null=True, blank=True)
+    # The reporter's id for this turn (the agent bridge's agents-page reports): a report sent again with the same id
+    # is the same turn and records nothing more. Null for coding jobs (their 1:1 job is the key) and older bridges.
+    report_id = models.CharField(max_length=64, null=True, blank=True)
 
     class Meta:
         db_table = "usage_records"
@@ -77,6 +80,13 @@ class UsageRecord(BaseModel):
             models.Index(fields=["workspace", "started_at"], name="usage_record_ws_started"),
             models.Index(fields=["workspace", "member", "started_at"], name="usage_record_ws_member"),
             models.Index(fields=["model"], name="usage_record_model", condition=Q(cost_usd__isnull=True)),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "report_id"],
+                condition=Q(report_id__isnull=False),
+                name="usage_record_one_per_report",
+            )
         ]
 
     @property
