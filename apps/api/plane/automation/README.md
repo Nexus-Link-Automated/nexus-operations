@@ -39,6 +39,13 @@ Plane's own project automations (auto-archive and auto-close) are separate and u
 | `customer_request_created` | a customer request is created (workspace rules) | – |
 | `schedule` | at the times a cron expression names, in a time zone | `cron`, `timezone` (default UTC) |
 | `manual` | someone runs it by hand, on a work item they choose | – |
+| `github_pr_merged` | a pull request a coding job opened was merged (after the CRM moved the item) | – |
+| `github_checks_failed` | CI failed on the latest commit of such a pull request | – |
+| `github_review_changes_requested` | a reviewer with write access asked for changes on one | – |
+| `github_issue_opened` | issue sync made a GitHub issue an intake item (project rules; no work item) | – |
+
+The `github_*` triggers come from the GitHub App's webhook (`plane.coding.linkback`); their events carry a `github`
+object (`repo`, `number`, `url`, `title`, `actor`, `checks`), shown to templates as `{{github.url}}` and the like.
 
 ## Actions
 

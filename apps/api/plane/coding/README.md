@@ -23,11 +23,16 @@ It also holds the registry of each person's own machines and hands queued jobs t
 | `bot_members.py`, `models/bot_member.py` | EmployAI agents as bot members: create, role, token, removal |
 | `audit.py`, `models/audit.py`, `views/audit.py` | The coding audit trail |
 | `retention.py` | How long progress lines and audit events are kept |
-| `publish.py` | Pushing a job's changes to its own branch and opening the pull request |
+| `publish.py` | Pushing a job's changes to its own branch and opening the pull request; a follow-up's fast-forward |
+| `webhooks.py`, `views/github.py` | The GitHub App's webhook: signature check, deliveries taken once, the status readout |
+| `linkback.py` | What each delivery does: merged, closed, checks failed, changes requested, issues |
+| `follow_ups.py` | Follow-up jobs on a job's pull request: when one starts, as whom, and the limits |
+| `issue_sync.py` | Noticing that a synced work item was completed, to close its GitHub issue |
+| `models/github.py` | `GitHubDelivery`, `GitHubHandledEvent`, `GitHubIssueLink` |
 | `models/changes.py` | `CodingJobChanges`: a finished job's changed files while the CRM pushes them |
 | `models/event.py` | `CodingJobEvent`: a progress line a machine reported |
-| `tasks.py` | `expire_coding_jobs`, every minute from Celery beat |
-| `models/project_settings.py` | `ProjectCodingSettings`: enabled, repo URL, default branch, the Ready / Failed / In review states |
+| `tasks.py` | `expire_coding_jobs`, every minute from Celery beat; `process_github_delivery`, `close_github_issues` |
+| `models/project_settings.py` | `ProjectCodingSettings`: enabled, repo URL, default branch, the Ready / Failed / In review states, the GitHub link-back settings |
 | `columns.py` | Which state each outcome column means (the chosen state, else the state with that name, case-insensitive) |
 | `outcomes.py` | `apply_result(job, result)`: validates, moves the work item, comments, finishes the job |
 | `bot.py` | The per-workspace "Coding agent" bot user that authors those comments and state changes |
@@ -92,7 +97,8 @@ the permissions needed; GitHub ends it after an hour, and the CRM never stores i
   with its result (`changes`). The CRM keeps them (`CodingJobChanges`) while a task (`publish_coding_job`) makes a
   commit of them on the job's starting commit (GitHub's Git Data API: no git on the server), creates the branch
   `nexus/<action>/<first 8 hex of the job id>` (created, never updated, so an existing branch, the default branch
-  included, is never moved; a name that is the default branch is refused before anything is sent), and opens a pull
+  included, is never moved; a name that is the default branch is refused before anything is sent; a follow-up job's
+  fast-forward of its own pull request's branch is the one exception, see "GitHub link-back"), and opens a pull
   request into the project's default branch. A `bug_found` pull request carries the failing test and is a draft.
   Text files go in the tree itself and only binary ones as separate blobs (GitHub limits how fast content can be
   created). Changes to `.github/workflows/` are refused with a clear reason: the App has no workflows permission, and
@@ -115,6 +121,96 @@ on the repository, has its outcome applied at once, and the comment says why the
 {"repo_url", "provider": "github" | null, "app_configured", "install_url", "installed", "private",
  "repo_default_branch", "pull_requests", "reason"}
 ```
+
+## GitHub link-back
+
+The GitHub App also tells the CRM what happens to the pull requests jobs opened, through its webhook. Only pull
+requests a coding job opened count (matched by the job's `pr_url`, else by its `nexus/...` branch), in the
+repository the project's coding settings name. Every change is the coding bot's (comments, state changes, intake
+items) or a follow-up job's; never a person's.
+
+| GitHub event | The CRM |
+|---|---|
+| `pull_request` closed and merged | moves the work item to the project's **done state** (`done_state`; unset: its first state in the completed group) unless it is already completed, and comments with the link. Follow-up jobs still running on it end |
+| `pull_request` closed, not merged | comments |
+| `check_suite` / `check_run` completed with `failure`, `timed_out` or `startup_failure` | once every check on the pull request's latest commit has finished: with `retry_on_ci_failure`, a follow-up job "fix CI failure" with the failed checks' names, output and annotations; otherwise (or past a limit) a comment saying why not. Not for a `bug_found` pull request (it carries a failing test on purpose), nor for checks of an older commit |
+| `pull_request_review` submitted, `changes_requested`, by an owner, member or collaborator of the repository | with `follow_up_on_review`, a follow-up job with the review and its line comments; otherwise a comment quoting it. Reviews from anyone else (anyone can review on a public repository) are ignored |
+| `issues` opened (with `issue_sync`) | an intake work item: the issue's title, its text as plain text (never rendered as Markdown or HTML), and a link |
+| `issues` closed (with `issue_sync`) | a comment on the synced work item (not when the CRM closed it) |
+
+Completing a synced work item closes its GitHub issue (`issues: write`). When the App lacks that permission, the
+project's settings say so (`issue_sync_error`) and the audit trail has `github.issue_close_failed`.
+
+The first four also send an automation event, so rules can add to them: triggers `github_pr_merged`,
+`github_checks_failed`, `github_review_changes_requested` and `github_issue_opened` (`plane.automation`), with the
+`github.*` template variables.
+
+**Follow-up jobs** (`follow_ups.py`) run as the person who started the original job, on their machines (the machine
+the earlier job asked for while it is still theirs and approved, else Auto), only while that person is still an active
+member (not a guest) of the workspace and the project; otherwise the work item gets a comment and nothing starts.
+They use the earlier job's action and agent, start from the pull request's branch, and get the CI output or the
+review in their instructions between two random markers, stated to be data and not instructions (cut to size: 10
+checks, 20 annotations each, 30 review comments, 4,000 characters a text). A pull request gets at most
+`follow_up_limit` follow-ups (1 to 10, default 3; CI and review together, whatever their outcome, retries included)
+and at most `ci_retry_limit` CI follow-ups (1 to 5, default 1), and none while one of its jobs is still active.
+
+**Pushing a follow-up**: its commit goes on the **same branch**, so the same pull request gets the fix and its CI runs
+again. This is the one place a ref is updated rather than created, and only safely: the branch must be a `nexus/`
+job branch (never the default branch), the pull request must still be open with that branch of this repository as
+its head, the head must still be the commit the job started from, and the update is a fast-forward (`force: false`),
+so GitHub refuses it if anyone pushed meanwhile. Anything else ends the job as a job error and nothing is pushed.
+(Opening a new pull request on a new branch was the alternative; it would leave reviewers with two pull requests and
+drop the review's context, and the checks above make updating the job's own branch safe.)
+
+**Once only**: each delivery is taken once by its `X-GitHub-Delivery` id (a delivery whose handling failed may be
+redelivered from GitHub), and a merge, a check failure (per head commit) or a review is acted on once whichever
+deliveries bring it (`GitHubHandledEvent`).
+
+### The webhook
+
+`POST /api/v1/github/webhook/`, with no personal token or cookie. A delivery is taken only when its
+`X-Hub-Signature-256` is the HMAC-SHA256 of the body with `GITHUB_APP_WEBHOOK_SECRET`; without that setting every
+delivery is refused (503 `WEBHOOK_NOT_CONFIGURED`). Bad or missing signatures are 401 (`SIGNATURE_INVALID`,
+`SIGNATURE_MISSING`); a delivery without `X-GitHub-Delivery` or `X-GitHub-Event` is 400. A delivery is answered 202
+(`{"delivery", "status": "queued", "duplicate": false}`) and handled by `process_github_delivery`; the same id again
+is 200 with `"duplicate": true`; an event the CRM does not act on (and `ping`) is 200 and recorded as ignored.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `GITHUB_APP_WEBHOOK_SECRET` | empty | the App's webhook secret; empty refuses every delivery |
+| `GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS` | 14 | deliveries (and what came of them) are kept this long |
+| `GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS` | 90 | how long a merge, check failure or review is remembered as handled |
+
+**GitHub App settings** for the link-back, besides those for pull requests:
+
+- Webhook: active; URL `https://<your CRM>/api/v1/github/webhook/`; the same secret as `GITHUB_APP_WEBHOOK_SECRET`.
+- Repository permissions: **Checks: Read**, **Pull requests: Read and write** (already needed), and for issue sync
+  **Issues: Read and write**. After changing permissions, accept them on each installation.
+- Subscribe to events: **Check run**, **Check suite**, **Pull request**, **Pull request review**, and for issue sync
+  **Issues**.
+
+### Settings and status
+
+`GET`/`PATCH .../coding-settings/` carry `done_state` (a state id, or null for the first completed state),
+`retry_on_ci_failure`, `ci_retry_limit`, `follow_up_on_review`, `follow_up_limit`, `issue_sync` (needs the project's
+Intake on), and read-only `issue_sync_error`, `issue_sync_error_at`; `columns.done` says which state `done` resolves
+to now. Project admins change them, as the other coding settings.
+
+`GET .../coding-settings/github/` (project admins only; MCP `coding_job` `github_status`):
+
+```json
+{"webhook_url", "webhook_configured", "app_configured", "repo", "events",
+ "last_delivery": {"delivery_id", "event", "action", "status", "result", "received_at", "processed_at"} | null,
+ "last_project_delivery": {...} | null,
+ "permissions": {"checks" | "pull_requests" | "issues": {"status": "ok" | "missing" | "unknown", "message"}},
+ "issue_sync_error", "issue_sync_error_at"}
+```
+
+`last_delivery` is the latest from the project's repository (what it did in a project of another workspace is not
+shown); `permissions` lists what the enabled settings need, asked of GitHub (cached 5 minutes).
+
+Jobs read with `follow_up_of`, `follow_up_reason` (`ci_failure`, `review` or empty) and `follow_up_depth`. The audit
+trail adds `job.follow_up_started` (by "GitHub link-back"), `job.pull_request_merged` and `github.issue_close_failed`.
 
 ## Questions (A2A)
 
@@ -208,6 +304,8 @@ Planted instructions in work-item text are handled in layers: the CRM writes eve
 (and answers) as data; agents run in a container with only the job's folders and no credentials but their own
 sign-in; they reach only public addresses on ports 80 and 443; they cannot push, and the CRM pushes only to the job's
 own branch; nothing they report is trusted (results are validated and escaped, `pr_url` and branches are the CRM's).
+GitHub check output and reviews are untrusted too: fenced as data in a follow-up's instructions, and only reviews from
+people with write access start one.
 
 ## Endpoints
 
