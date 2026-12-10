@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "嵌入（可选）",
         "description": "兼容 OpenAI 的嵌入端点。需要数据库中安装 pgvector 扩展。",
+        "data_notice": "开启嵌入后，本实例所有工作区中每个工作项、评论和页面的文本（标题、描述、评论和页面内容）以及用户搜索的词语都会发送到此端点。消息不会被发送。请只使用你信任能处理这些数据的端点。",
         "enabled": "使用嵌入",
         "base_url": "基础 URL",
         "base_url_hint": "端点为 <基础 URL>/embeddings，例如 https://api.openai.com/v1",

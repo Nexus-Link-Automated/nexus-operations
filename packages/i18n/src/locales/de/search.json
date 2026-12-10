@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embeddings (optional)",
         "description": "Ein OpenAI-kompatibler Embeddings-Endpunkt. Erfordert die pgvector-Erweiterung in der Datenbank.",
+        "data_notice": "Wenn Embeddings aktiviert sind, wird der Text jedes Arbeitselements, Kommentars und jeder Seite in allen Workspaces dieser Instanz (Titel, Beschreibungen, Kommentare und Seiteninhalte) an diesen Endpunkt gesendet, ebenso die Suchbegriffe. Nachrichten werden nicht gesendet. Verwenden Sie nur einen Endpunkt, dem Sie diese Daten anvertrauen.",
         "enabled": "Embeddings verwenden",
         "base_url": "Basis-URL",
         "base_url_hint": "Der Endpunkt ist <Basis-URL>/embeddings, z. B. https://api.openai.com/v1",

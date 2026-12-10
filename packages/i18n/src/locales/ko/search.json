@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "임베딩(선택 사항)",
         "description": "OpenAI 호환 임베딩 엔드포인트입니다. 데이터베이스에 pgvector 확장이 필요합니다.",
+        "data_notice": "임베딩을 켜면 이 인스턴스의 모든 워크스페이스에 있는 작업 항목, 댓글, 페이지의 텍스트(제목, 설명, 댓글, 페이지 내용)와 사람들이 검색한 단어가 이 엔드포인트로 전송됩니다. 메시지는 전송되지 않습니다. 이 데이터를 맡길 수 있는 엔드포인트만 사용하세요.",
         "enabled": "임베딩 사용",
         "base_url": "기본 URL",
         "base_url_hint": "엔드포인트는 <기본 URL>/embeddings입니다. 예: https://api.openai.com/v1",

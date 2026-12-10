@@ -100,6 +100,13 @@ describe("InstanceSearchPage", () => {
     );
   });
 
+  it("says, before embeddings are turned on, that the instance's content goes to the endpoint", async () => {
+    renderPage();
+    const notice = await screen.findByTestId("search-embeddings-data-notice");
+    expect(notice.textContent).toBe("workspace_search.admin.embeddings.data_notice");
+    expect(notice.getAttribute("role")).toBe("note");
+  });
+
   it("starts a backfill and says when one is already running", async () => {
     service.startBackfill.mockResolvedValueOnce({}).mockRejectedValueOnce({ code: "BACKFILL_RUNNING" });
     renderPage();

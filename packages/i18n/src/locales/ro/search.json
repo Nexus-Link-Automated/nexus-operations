@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embedding-uri (opțional)",
         "description": "Un endpoint de embedding-uri compatibil cu OpenAI. Necesită extensia pgvector în baza de date.",
+        "data_notice": "Activarea embedding-urilor trimite către acest endpoint textul fiecărui element de lucru, comentariu și pagină din toate spațiile de lucru ale acestei instanțe (titluri, descrieri, comentarii și conținutul paginilor), precum și cuvintele căutate. Mesajele nu sunt trimise. Folosiți doar un endpoint căruia îi încredințați aceste date.",
         "enabled": "Folosește embedding-uri",
         "base_url": "URL de bază",
         "base_url_hint": "Endpointul este <URL de bază>/embeddings, de ex. https://api.openai.com/v1",

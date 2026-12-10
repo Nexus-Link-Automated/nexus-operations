@@ -89,6 +89,14 @@ export function SearchEmbeddingsForm({ settings, onSave, onPrepare }: Props) {
         </h3>
         <p className="text-body-xs-regular text-secondary">{t("workspace_search.admin.embeddings.description")}</p>
       </div>
+      {/* Turning this on sends the instance's content to a third party: say so before the switch, not after. */}
+      <p
+        role="note"
+        data-testid="search-embeddings-data-notice"
+        className="max-w-3xl rounded-md border border-warning-subtle bg-warning-subtle px-3 py-2 text-body-xs-medium text-warning-primary"
+      >
+        {t("workspace_search.admin.embeddings.data_notice")}
+      </p>
       <p data-testid="search-vectors-reason" className="text-body-xs-regular text-secondary">
         {t(`workspace_search.admin.embeddings.reasons.${reason}`)}
       </p>

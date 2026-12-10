@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embedding (tùy chọn)",
         "description": "Một endpoint embedding tương thích OpenAI. Cần tiện ích mở rộng pgvector trong cơ sở dữ liệu.",
+        "data_notice": "Bật embeddings sẽ gửi văn bản của mọi mục công việc, bình luận và trang trong mọi không gian làm việc trên phiên bản này (tiêu đề, mô tả, bình luận và nội dung trang) đến endpoint này, cùng với các từ mọi người tìm kiếm. Tin nhắn không được gửi. Chỉ dùng endpoint mà bạn tin tưởng giao dữ liệu đó.",
         "enabled": "Dùng embedding",
         "base_url": "URL cơ sở",
         "base_url_hint": "Endpoint là <URL cơ sở>/embeddings, ví dụ https://api.openai.com/v1",

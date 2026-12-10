@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embedding’ler (isteğe bağlı)",
         "description": "OpenAI uyumlu bir embedding uç noktası. Veritabanında pgvector eklentisi gerekir.",
+        "data_notice": "Embedding'leri açmak, bu örnekteki tüm çalışma alanlarındaki her iş öğesinin, yorumun ve sayfanın metnini (başlıklar, açıklamalar, yorumlar ve sayfa içeriği) ve aranan kelimeleri bu uç noktaya gönderir. Mesajlar gönderilmez. Yalnızca bu verileri emanet ettiğiniz bir uç nokta kullanın.",
         "enabled": "Embedding kullan",
         "base_url": "Temel URL",
         "base_url_hint": "Uç nokta <temel URL>/embeddings biçimindedir, ör. https://api.openai.com/v1",

@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embeddings (facultatif)",
         "description": "Un point de terminaison d'embeddings compatible OpenAI. Nécessite l'extension pgvector dans la base de données.",
+        "data_notice": "Activer les embeddings envoie à ce point de terminaison le texte de chaque élément de travail, commentaire et page de tous les espaces de travail de cette instance (titres, descriptions, commentaires et contenu des pages), ainsi que les mots recherchés. Les messages ne sont pas envoyés. N'utilisez qu'un point de terminaison auquel vous confiez ces données.",
         "enabled": "Utiliser les embeddings",
         "base_url": "URL de base",
         "base_url_hint": "Le point de terminaison est <URL de base>/embeddings, par ex. https://api.openai.com/v1",

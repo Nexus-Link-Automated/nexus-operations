@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embeddingy (voliteľné)",
         "description": "Endpoint embeddingov kompatibilný s OpenAI. Vyžaduje rozšírenie pgvector v databáze.",
+        "data_notice": "Zapnutím embeddingov sa na tento endpoint odošle text každej pracovnej položky, komentára a stránky vo všetkých pracovných priestoroch tejto inštancie (názvy, popisy, komentáre a obsah stránok), ako aj slová, ktoré ľudia hľadajú. Správy sa neodosielajú. Používajte len endpoint, ktorému tieto údaje zveríte.",
         "enabled": "Používať embeddingy",
         "base_url": "Základná URL",
         "base_url_hint": "Endpoint je <základná URL>/embeddings, napr. https://api.openai.com/v1",

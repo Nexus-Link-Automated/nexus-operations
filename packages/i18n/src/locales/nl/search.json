@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embeddings (optioneel)",
         "description": "Een OpenAI-compatibel embeddings-endpoint. Vereist de pgvector-extensie in de database.",
+        "data_notice": "Als je embeddings inschakelt, wordt de tekst van elk werkitem, elke opmerking en elke pagina in alle werkruimtes van deze instantie (titels, beschrijvingen, opmerkingen en pagina-inhoud) naar dit endpoint gestuurd, net als de zoekwoorden. Berichten worden niet verstuurd. Gebruik alleen een endpoint dat je deze gegevens toevertrouwt.",
         "enabled": "Embeddings gebruiken",
         "base_url": "Basis-URL",
         "base_url_hint": "Het endpoint is <basis-URL>/embeddings, bijv. https://api.openai.com/v1",

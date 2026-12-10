@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embedding (opsional)",
         "description": "Endpoint embedding yang kompatibel dengan OpenAI. Memerlukan ekstensi pgvector di database.",
+        "data_notice": "Mengaktifkan embeddings akan mengirim teks setiap item kerja, komentar, dan halaman di semua workspace pada instance ini (judul, deskripsi, komentar, dan isi halaman) ke endpoint ini, beserta kata-kata yang dicari orang. Pesan tidak dikirim. Gunakan hanya endpoint yang Anda percayai dengan data tersebut.",
         "enabled": "Gunakan embedding",
         "base_url": "URL dasar",
         "base_url_hint": "Endpoint-nya adalah <URL dasar>/embeddings, mis. https://api.openai.com/v1",

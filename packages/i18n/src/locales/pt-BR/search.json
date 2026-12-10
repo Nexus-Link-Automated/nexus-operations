@@ -109,6 +109,7 @@
       "embeddings": {
         "title": "Embeddings (opcional)",
         "description": "Um endpoint de embeddings compatível com OpenAI. Requer a extensão pgvector no banco de dados.",
+        "data_notice": "Ativar os embeddings envia para este endpoint o texto de cada item de trabalho, comentário e página de todos os espaços de trabalho desta instância (títulos, descrições, comentários e conteúdo das páginas), além das palavras pesquisadas. As mensagens não são enviadas. Use apenas um endpoint ao qual você confiaria esses dados.",
         "enabled": "Usar embeddings",
         "base_url": "URL base",
         "base_url_hint": "O endpoint é <URL base>/embeddings, p. ex. https://api.openai.com/v1",
