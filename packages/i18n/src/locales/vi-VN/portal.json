@@ -6,6 +6,7 @@
     "retry": "Thử lại",
     "cancel": "Hủy",
     "sign_out": "Đăng xuất",
+    "sign_out_failed": "Không thể đăng xuất. Hãy kiểm tra kết nối và thử lại.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Đã nhận",
@@ -70,6 +71,12 @@
       "visible_help": "Các liên hệ của khách hàng đọc nội dung này ở yêu cầu \"{request}\" trên cổng thông tin.",
       "share": "Trả lời khách hàng: {customer}, {request}",
       "unshare": "Ngừng chia sẻ với khách hàng",
+      "share_dialog": {
+        "title": "Chia sẻ bình luận này với {customer}?",
+        "content": "Các liên hệ sẽ đọc nó trong yêu cầu \"{request}\" trên cổng thông tin và nhận email. Các chỉnh sửa sau này của bình luận cũng hiển thị ở đó.",
+        "confirm": "Chia sẻ với khách hàng",
+        "confirming": "Đang chia sẻ…"
+      },
       "reply_to": "Trả lời khách hàng ({customer}: {request})",
       "reply_to_customer": "Trả lời khách hàng",
       "reply_request": "Yêu cầu của khách hàng",
@@ -86,11 +93,13 @@
       "title": "Cổng thông tin khách hàng",
       "enable": "Quyền truy cập cổng thông tin cho khách hàng này",
       "enable_help": "Các liên hệ bên dưới có thể đăng nhập bằng liên kết gửi qua email và xem các yêu cầu của khách hàng này, trạng thái của chúng và các bình luận được chia sẻ với họ. Mọi thứ trong tab Yêu cầu đều hiển thị với họ.",
+      "requests_visible": "Cổng thông tin của khách hàng này đang bật: các liên hệ có thể đọc mọi yêu cầu ở đây, kèm tiêu đề, mô tả và trạng thái.",
       "address": "Địa chỉ cổng thông tin:",
       "workspace_off": "Cổng thông tin của không gian làm việc đang tắt nên chưa ai có thể đăng nhập.",
       "open_settings": "Mở cài đặt cổng thông tin",
       "email_off": "Email chưa được thiết lập trên phiên bản này nên không thể gửi liên kết đăng nhập.",
       "load_failed": "Không thể tải cổng thông tin của khách hàng này.",
+      "loading": "Đang tải cổng thông tin của khách hàng…",
       "toasts": {
         "enabled": "Đã bật cổng thông tin cho khách hàng này.",
         "disabled": "Đã tắt cổng thông tin cho khách hàng này. Các liên hệ của họ đã bị đăng xuất.",
@@ -165,6 +174,7 @@
       },
       "save": "Lưu",
       "load_failed": "Không thể tải cài đặt cổng thông tin.",
+      "loading": "Đang tải cài đặt cổng thông tin…",
       "toasts": {
         "enabled": "Đã bật cổng thông tin khách hàng.",
         "disabled": "Đã tắt cổng thông tin khách hàng. Mọi liên hệ đã bị đăng xuất.",

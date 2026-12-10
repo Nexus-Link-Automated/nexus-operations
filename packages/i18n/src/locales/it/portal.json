@@ -6,6 +6,7 @@
     "retry": "Riprova",
     "cancel": "Annulla",
     "sign_out": "Esci",
+    "sign_out_failed": "Impossibile disconnetterti. Controlla la connessione e riprova.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Ricevuta",
@@ -70,6 +71,12 @@
       "visible_help": "I contatti del cliente leggono questo nella richiesta «{request}» sul portale.",
       "share": "Rispondi al cliente: {customer}, {request}",
       "unshare": "Smetti di condividere con il cliente",
+      "share_dialog": {
+        "title": "Condividere questo commento con {customer}?",
+        "content": "I suoi contatti lo leggeranno nella richiesta «{request}» nel portale e riceveranno un'email. Anche le modifiche successive al commento saranno visibili lì.",
+        "confirm": "Condividi con il cliente",
+        "confirming": "Condivisione…"
+      },
       "reply_to": "Rispondi al cliente ({customer}: {request})",
       "reply_to_customer": "Rispondi al cliente",
       "reply_request": "Richiesta del cliente",
@@ -86,11 +93,13 @@
       "title": "Portale clienti",
       "enable": "Accesso al portale per questo cliente",
       "enable_help": "I contatti qui sotto possono accedere con un link inviato via email e vedere le richieste di questo cliente, il loro stato e i commenti condivisi con loro. Tutto ciò che è nella scheda Richieste è visibile a loro.",
+      "requests_visible": "Il portale di questo cliente è attivo: i suoi contatti possono leggere ogni richiesta elencata qui, con titolo, descrizione e stato.",
       "address": "Indirizzo del portale:",
       "workspace_off": "Il portale dello spazio di lavoro è disattivato, quindi per ora nessuno può accedere.",
       "open_settings": "Apri le impostazioni del portale",
       "email_off": "L'email non è configurata su questa istanza, quindi non è possibile inviare link di accesso.",
       "load_failed": "Impossibile caricare il portale di questo cliente.",
+      "loading": "Caricamento del portale del cliente…",
       "toasts": {
         "enabled": "Portale attivato per questo cliente.",
         "disabled": "Portale disattivato per questo cliente. I suoi contatti sono stati disconnessi.",
@@ -165,6 +174,7 @@
       },
       "save": "Salva",
       "load_failed": "Impossibile caricare le impostazioni del portale.",
+      "loading": "Caricamento delle impostazioni del portale…",
       "toasts": {
         "enabled": "Portale clienti attivato.",
         "disabled": "Portale clienti disattivato. Tutti i contatti sono stati disconnessi.",

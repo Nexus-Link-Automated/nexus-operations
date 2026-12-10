@@ -6,6 +6,7 @@
     "retry": "Opnieuw proberen",
     "cancel": "Annuleren",
     "sign_out": "Uitloggen",
+    "sign_out_failed": "Afmelden is mislukt. Controleer je verbinding en probeer het opnieuw.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Ontvangen",
@@ -70,6 +71,12 @@
       "visible_help": "De contactpersonen van de klant lezen dit bij het verzoek \"{request}\" in het portaal.",
       "share": "Reageren naar klant: {customer}, {request}",
       "unshare": "Niet meer delen met de klant",
+      "share_dialog": {
+        "title": "Deze opmerking delen met {customer}?",
+        "content": "De contactpersonen lezen haar bij de aanvraag ‘{request}’ in het portaal en krijgen een e-mail. Latere wijzigingen aan de opmerking zijn daar ook zichtbaar.",
+        "confirm": "Delen met de klant",
+        "confirming": "Delen…"
+      },
       "reply_to": "Reageren naar klant ({customer}: {request})",
       "reply_to_customer": "Reageren naar klant",
       "reply_request": "Verzoek van klant",
@@ -86,11 +93,13 @@
       "title": "Klantenportaal",
       "enable": "Portaaltoegang voor deze klant",
       "enable_help": "De contactpersonen hieronder kunnen inloggen met een link per e-mail en de verzoeken van deze klant, hun status en de met hen gedeelde reacties zien. Alles op het tabblad Verzoeken is voor hen zichtbaar.",
+      "requests_visible": "Het portaal van deze klant staat aan: de contactpersonen kunnen elke aanvraag hier lezen, met titel, beschrijving en status.",
       "address": "Portaaladres:",
       "workspace_off": "Het workspaceportaal staat uit, dus niemand kan nog inloggen.",
       "open_settings": "Portaalinstellingen openen",
       "email_off": "E-mail is niet ingesteld op deze instantie, dus er kunnen geen inloglinks worden verzonden.",
       "load_failed": "Kan het portaal voor deze klant niet laden.",
+      "loading": "Portaal van de klant laden…",
       "toasts": {
         "enabled": "Portaal ingeschakeld voor deze klant.",
         "disabled": "Portaal uitgeschakeld voor deze klant. De contactpersonen zijn uitgelogd.",
@@ -165,6 +174,7 @@
       },
       "save": "Opslaan",
       "load_failed": "Kan de portaalinstellingen niet laden.",
+      "loading": "Portaalinstellingen laden…",
       "toasts": {
         "enabled": "Klantenportaal ingeschakeld.",
         "disabled": "Klantenportaal uitgeschakeld. Alle contactpersonen zijn uitgelogd.",

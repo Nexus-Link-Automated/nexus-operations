@@ -6,6 +6,7 @@
     "retry": "重试",
     "cancel": "取消",
     "sign_out": "退出登录",
+    "sign_out_failed": "无法退出登录。请检查网络连接后重试。",
     "signed_in_as": "{name}，{customer}",
     "status": {
       "received": "已收到",
@@ -70,6 +71,12 @@
       "visible_help": "客户的联系人会在门户中的需求“{request}”下看到此内容。",
       "share": "回复客户：{customer}，{request}",
       "unshare": "停止与客户共享",
+      "share_dialog": {
+        "title": "要与 {customer} 共享此评论吗？",
+        "content": "其联系人将在门户的请求“{request}”中看到它并收到邮件。之后对评论的修改也会显示在那里。",
+        "confirm": "与客户共享",
+        "confirming": "正在共享…"
+      },
       "reply_to": "回复客户（{customer}：{request}）",
       "reply_to_customer": "回复客户",
       "reply_request": "客户需求",
@@ -86,11 +93,13 @@
       "title": "客户门户",
       "enable": "此客户的门户访问",
       "enable_help": "下方的联系人可通过邮件中的链接登录，查看此客户的需求、状态以及与他们共享的评论。“需求”标签页中的所有内容对他们都可见。",
+      "requests_visible": "此客户的门户已开启：其联系人可以查看此处列出的每个请求，包括标题、描述和状态。",
       "address": "门户地址：",
       "workspace_off": "工作区门户已关闭，因此暂时无人可以登录。",
       "open_settings": "打开门户设置",
       "email_off": "此实例未设置邮件，因此无法发送登录链接。",
       "load_failed": "无法加载此客户的门户。",
+      "loading": "正在加载客户门户…",
       "toasts": {
         "enabled": "已为此客户开启门户。",
         "disabled": "已为此客户关闭门户。其联系人已退出登录。",
@@ -165,6 +174,7 @@
       },
       "save": "保存",
       "load_failed": "无法加载门户设置。",
+      "loading": "正在加载门户设置…",
       "toasts": {
         "enabled": "已开启客户门户。",
         "disabled": "已关闭客户门户。所有联系人已退出登录。",

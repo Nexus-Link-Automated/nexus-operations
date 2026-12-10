@@ -6,6 +6,7 @@
     "retry": "Réessayer",
     "cancel": "Annuler",
     "sign_out": "Se déconnecter",
+    "sign_out_failed": "Impossible de vous déconnecter. Vérifiez votre connexion et réessayez.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Reçue",
@@ -70,6 +71,12 @@
       "visible_help": "Les contacts du client lisent ceci dans la demande « {request} » du portail.",
       "share": "Répondre au client : {customer}, {request}",
       "unshare": "Arrêter de partager avec le client",
+      "share_dialog": {
+        "title": "Partager ce commentaire avec {customer} ?",
+        "content": "Ses contacts le liront sur la demande « {request} » dans le portail et recevront un e-mail. Les modifications ultérieures du commentaire y apparaîtront aussi.",
+        "confirm": "Partager avec le client",
+        "confirming": "Partage…"
+      },
       "reply_to": "Répondre au client ({customer} : {request})",
       "reply_to_customer": "Répondre au client",
       "reply_request": "Demande du client",
@@ -86,11 +93,13 @@
       "title": "Portail client",
       "enable": "Accès au portail pour ce client",
       "enable_help": "Les contacts ci-dessous peuvent se connecter avec un lien envoyé par e-mail et voir les demandes de ce client, leur statut et les commentaires partagés avec eux. Tout ce qui figure dans l’onglet Demandes leur est visible.",
+      "requests_visible": "Le portail de ce client est activé : ses contacts peuvent lire chaque demande listée ici, avec son titre, sa description et son statut.",
       "address": "Adresse du portail :",
       "workspace_off": "Le portail de l’espace de travail est désactivé, personne ne peut donc encore se connecter.",
       "open_settings": "Ouvrir les paramètres du portail",
       "email_off": "L’e-mail n’est pas configuré sur cette instance, les liens de connexion ne peuvent donc pas être envoyés.",
       "load_failed": "Impossible de charger le portail de ce client.",
+      "loading": "Chargement du portail du client…",
       "toasts": {
         "enabled": "Portail activé pour ce client.",
         "disabled": "Portail désactivé pour ce client. Ses contacts ont été déconnectés.",
@@ -165,6 +174,7 @@
       },
       "save": "Enregistrer",
       "load_failed": "Impossible de charger les paramètres du portail.",
+      "loading": "Chargement des paramètres du portail…",
       "toasts": {
         "enabled": "Portail client activé.",
         "disabled": "Portail client désactivé. Tous les contacts ont été déconnectés.",

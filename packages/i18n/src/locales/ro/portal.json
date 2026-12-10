@@ -6,6 +6,7 @@
     "retry": "Încearcă din nou",
     "cancel": "Anulează",
     "sign_out": "Deconectare",
+    "sign_out_failed": "Nu te-am putut deconecta. Verifică conexiunea și încearcă din nou.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Primită",
@@ -70,6 +71,12 @@
       "visible_help": "Contactele clientului citesc acest lucru la solicitarea „{request}” din portal.",
       "share": "Răspunde clientului: {customer}, {request}",
       "unshare": "Nu mai partaja cu clientul",
+      "share_dialog": {
+        "title": "Partajezi acest comentariu cu {customer}?",
+        "content": "Contactele lui îl vor citi la solicitarea „{request}” din portal și vor primi un e-mail. Modificările ulterioare ale comentariului apar și acolo.",
+        "confirm": "Partajează cu clientul",
+        "confirming": "Se partajează…"
+      },
       "reply_to": "Răspunde clientului ({customer}: {request})",
       "reply_to_customer": "Răspunde clientului",
       "reply_request": "Solicitarea clientului",
@@ -86,11 +93,13 @@
       "title": "Portal pentru clienți",
       "enable": "Acces la portal pentru acest client",
       "enable_help": "Contactele de mai jos se pot conecta cu un link trimis prin e-mail și pot vedea solicitările acestui client, starea lor și comentariile partajate cu ele. Tot ce se află în fila Solicitări le este vizibil.",
+      "requests_visible": "Portalul acestui client este activ: contactele lui pot citi fiecare solicitare de aici, cu titlul, descrierea și starea ei.",
       "address": "Adresa portalului:",
       "workspace_off": "Portalul spațiului de lucru este dezactivat, deci nimeni nu se poate conecta încă.",
       "open_settings": "Deschide setările portalului",
       "email_off": "E-mailul nu este configurat pe această instanță, deci linkurile de conectare nu pot fi trimise.",
       "load_failed": "Portalul acestui client nu a putut fi încărcat.",
+      "loading": "Se încarcă portalul clientului…",
       "toasts": {
         "enabled": "Portal activat pentru acest client.",
         "disabled": "Portal dezactivat pentru acest client. Contactele sale au fost deconectate.",
@@ -165,6 +174,7 @@
       },
       "save": "Salvează",
       "load_failed": "Setările portalului nu au putut fi încărcate.",
+      "loading": "Se încarcă setările portalului…",
       "toasts": {
         "enabled": "Portal pentru clienți activat.",
         "disabled": "Portal pentru clienți dezactivat. Toate contactele au fost deconectate.",

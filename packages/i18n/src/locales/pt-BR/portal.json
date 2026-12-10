@@ -6,6 +6,7 @@
     "retry": "Tentar novamente",
     "cancel": "Cancelar",
     "sign_out": "Sair",
+    "sign_out_failed": "Não foi possível sair. Verifique sua conexão e tente novamente.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Recebida",
@@ -70,6 +71,12 @@
       "visible_help": "Os contatos do cliente leem isto na solicitação \"{request}\" no portal.",
       "share": "Responder ao cliente: {customer}, {request}",
       "unshare": "Parar de compartilhar com o cliente",
+      "share_dialog": {
+        "title": "Compartilhar este comentário com {customer}?",
+        "content": "Os contatos vão lê-lo na solicitação \"{request}\" no portal e receber um e-mail. Edições posteriores do comentário também aparecem lá.",
+        "confirm": "Compartilhar com o cliente",
+        "confirming": "Compartilhando…"
+      },
       "reply_to": "Responder ao cliente ({customer}: {request})",
       "reply_to_customer": "Responder ao cliente",
       "reply_request": "Solicitação do cliente",
@@ -86,11 +93,13 @@
       "title": "Portal do cliente",
       "enable": "Acesso ao portal para este cliente",
       "enable_help": "Os contatos abaixo podem entrar com um link enviado por e-mail e ver as solicitações deste cliente, o status delas e os comentários compartilhados com eles. Tudo na aba Solicitações fica visível para eles.",
+      "requests_visible": "O portal deste cliente está ativado: os contatos podem ler cada solicitação listada aqui, com título, descrição e status.",
       "address": "Endereço do portal:",
       "workspace_off": "O portal do workspace está desativado, então ninguém consegue entrar ainda.",
       "open_settings": "Abrir configurações do portal",
       "email_off": "O e-mail não está configurado nesta instância, então não é possível enviar links de acesso.",
       "load_failed": "Não foi possível carregar o portal deste cliente.",
+      "loading": "Carregando o portal do cliente…",
       "toasts": {
         "enabled": "Portal ativado para este cliente.",
         "disabled": "Portal desativado para este cliente. Os contatos dele foram desconectados.",
@@ -165,6 +174,7 @@
       },
       "save": "Salvar",
       "load_failed": "Não foi possível carregar as configurações do portal.",
+      "loading": "Carregando as configurações do portal…",
       "toasts": {
         "enabled": "Portal do cliente ativado.",
         "disabled": "Portal do cliente desativado. Todos os contatos foram desconectados.",

@@ -6,6 +6,7 @@
     "retry": "Try again",
     "cancel": "Cancel",
     "sign_out": "Sign out",
+    "sign_out_failed": "Couldn't sign you out. Check your connection and try again.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Received",
@@ -70,6 +71,12 @@
       "visible_help": "The customer's contacts read this on the request \"{request}\" in the portal.",
       "share": "Reply to customer: {customer}, {request}",
       "unshare": "Stop sharing with the customer",
+      "share_dialog": {
+        "title": "Share this comment with {customer}?",
+        "content": "Its contacts will read it on the request \"{request}\" in the portal and get an email. Later edits to the comment show there too.",
+        "confirm": "Share with the customer",
+        "confirming": "Sharing…"
+      },
       "reply_to": "Reply to customer ({customer}: {request})",
       "reply_to_customer": "Reply to customer",
       "reply_request": "Customer request",
@@ -86,11 +93,13 @@
       "title": "Customer portal",
       "enable": "Portal access for this customer",
       "enable_help": "Contacts below can sign in with an emailed link and see this customer's requests, their status and the comments shared with them. Everything in the Requests tab is visible to them.",
+      "requests_visible": "This customer's portal is on: its contacts can read every request listed here, with its title, description and status.",
       "address": "Portal address:",
       "workspace_off": "The workspace portal is off, so nobody can sign in yet.",
       "open_settings": "Open portal settings",
       "email_off": "Email isn't set up on this instance, so sign-in links can't be sent.",
       "load_failed": "Couldn't load the portal for this customer.",
+      "loading": "Loading the customer's portal…",
       "toasts": {
         "enabled": "Portal turned on for this customer.",
         "disabled": "Portal turned off for this customer. Its contacts were signed out.",
@@ -165,6 +174,7 @@
       },
       "save": "Save",
       "load_failed": "Couldn't load the portal settings.",
+      "loading": "Loading the portal settings…",
       "toasts": {
         "enabled": "Customer portal turned on.",
         "disabled": "Customer portal turned off. Every contact was signed out.",

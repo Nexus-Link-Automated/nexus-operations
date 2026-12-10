@@ -64,4 +64,35 @@ describe("PortalStore", () => {
     await expect(store.shareComment("acme", "p1", "w1", "k1", "r1")).rejects.toThrow("403");
     expect(store.workItemPortal.w1.comments).toEqual([]);
   });
+
+  it("sends nothing until a pending share is confirmed, and keeps it pending when refused", async () => {
+    const service = fakeService();
+    const store = new PortalStore(service);
+    await store.fetchWorkItemPortal("acme", "p1", "w1");
+    const share = {
+      workspaceSlug: "acme",
+      projectId: "p1",
+      workItemId: "w1",
+      commentId: "k1",
+      customerRequestId: "r1",
+      requestName: "Export fails",
+      customerName: "Acme",
+    };
+    store.askToShare(share);
+    expect(store.pendingShare).toEqual(share);
+    store.cancelShare();
+    expect(store.pendingShare).toBeNull();
+    expect(service.shareComment).not.toHaveBeenCalled();
+
+    service.shareComment.mockRejectedValueOnce(new Error("403"));
+    store.askToShare(share);
+    await expect(store.confirmShare()).rejects.toThrow("403");
+    expect(store.pendingShare).toEqual(share);
+    expect(store.commentShare("w1", "k1")).toBeUndefined();
+
+    await store.confirmShare();
+    expect(service.shareComment).toHaveBeenLastCalledWith("acme", "p1", "w1", "k1", "r1");
+    expect(store.pendingShare).toBeNull();
+    expect(store.commentShare("w1", "k1")?.source).toBe("staff");
+  });
 });

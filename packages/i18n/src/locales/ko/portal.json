@@ -6,6 +6,7 @@
     "retry": "다시 시도",
     "cancel": "취소",
     "sign_out": "로그아웃",
+    "sign_out_failed": "로그아웃하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "접수됨",
@@ -70,6 +71,12 @@
       "visible_help": "고객의 담당자는 포털의 \"{request}\" 요청에서 이 내용을 볼 수 있습니다.",
       "share": "고객에게 답장: {customer}, {request}",
       "unshare": "고객과 공유 중지",
+      "share_dialog": {
+        "title": "이 댓글을 {customer}와(과) 공유할까요?",
+        "content": "연락처가 포털의 요청 \"{request}\"에서 이 댓글을 읽고 이메일을 받습니다. 나중에 댓글을 수정한 내용도 그곳에 표시됩니다.",
+        "confirm": "고객과 공유",
+        "confirming": "공유 중…"
+      },
       "reply_to": "고객에게 답장({customer}: {request})",
       "reply_to_customer": "고객에게 답장",
       "reply_request": "고객 요청",
@@ -86,11 +93,13 @@
       "title": "고객 포털",
       "enable": "이 고객의 포털 접근",
       "enable_help": "아래 담당자는 이메일로 받은 링크로 로그인하여 이 고객의 요청, 요청 상태, 공유된 댓글을 볼 수 있습니다. 요청 탭의 모든 내용이 그들에게 표시됩니다.",
+      "requests_visible": "이 고객의 포털이 켜져 있습니다. 연락처는 여기에 나열된 모든 요청의 제목, 설명, 상태를 볼 수 있습니다.",
       "address": "포털 주소:",
       "workspace_off": "워크스페이스 포털이 꺼져 있어 아직 아무도 로그인할 수 없습니다.",
       "open_settings": "포털 설정 열기",
       "email_off": "이 인스턴스에 이메일이 설정되어 있지 않아 로그인 링크를 보낼 수 없습니다.",
       "load_failed": "이 고객의 포털을 불러오지 못했습니다.",
+      "loading": "고객 포털을 불러오는 중…",
       "toasts": {
         "enabled": "이 고객의 포털을 켰습니다.",
         "disabled": "이 고객의 포털을 껐습니다. 담당자는 로그아웃되었습니다.",
@@ -165,6 +174,7 @@
       },
       "save": "저장",
       "load_failed": "포털 설정을 불러오지 못했습니다.",
+      "loading": "포털 설정을 불러오는 중…",
       "toasts": {
         "enabled": "고객 포털을 켰습니다.",
         "disabled": "고객 포털을 껐습니다. 모든 담당자가 로그아웃되었습니다.",

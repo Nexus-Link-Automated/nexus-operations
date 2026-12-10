@@ -4,10 +4,11 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
 import { GlobeOutline } from "@makeplane/propel/icons";
+import { ConfirmDialog } from "@plane/blocks/dialog";
 import { setToast } from "@plane/blocks/toast";
 import type { TContextMenuItem } from "@plane/blocks/context-menu";
 import { useTranslation } from "@plane/i18n";
@@ -44,9 +45,12 @@ export const CommentPortalBadge = observer(function CommentPortalBadge(props: { 
     share.source === "portal"
       ? t("portal.comments.from_portal")
       : t("portal.comments.shared", { request: share.customer_request_name });
+  // A comment staff shared stands out (warning tone): customers read it. One a contact wrote is marked as theirs.
+  const tone =
+    share.source === "portal" ? "bg-accent-subtle text-accent-primary" : "bg-warning-subtle text-warning-primary";
   return (
     <span
-      className="ml-1.5 inline-flex items-center gap-1 rounded-sm bg-layer-2 px-1.5 py-0.5 text-caption-sm-medium text-secondary"
+      className={`ml-1.5 inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-caption-sm-medium ${tone}`}
       title={t("portal.comments.visible_help", { request: share.customer_request_name })}
     >
       <GlobeOutline className="size-3" aria-hidden />
@@ -57,7 +61,7 @@ export const CommentPortalBadge = observer(function CommentPortalBadge(props: { 
 
 /** The comment menu's "Reply to customer: <request>" (one item per portal request) or "Stop sharing". */
 export const usePortalCommentMenuItems = (comment: TIssueComment, t: TTranslate): TContextMenuItem[] => {
-  const { workItemPortal, shareComment, unshareComment } = usePortal();
+  const { workItemPortal, askToShare, unshareComment } = usePortal();
   const { data: currentUser } = useUser();
   const portal = workItemPortal[comment.issue];
   const workspaceSlug = comment.workspace_detail?.slug;
@@ -86,29 +90,79 @@ export const usePortalCommentMenuItems = (comment: TIssueComment, t: TTranslate)
   }
   // Someone else's comment: only project admins may share it, and the API says so if not; offer it to its author.
   if (currentUser?.id !== comment.actor) return [];
+  // Written as internal: sharing it is confirmed first (PortalShareConfirm), never done on one click.
   return portal.requests.map((request) => ({
     key: `portal_share_${request.id}`,
     title: t("portal.comments.share", { request: request.name, customer: request.customer_name }),
     icon: GlobeOutline,
     action: () =>
-      void run(
-        shareComment(workspaceSlug, comment.project, comment.issue, comment.id, request.id),
-        "portal.comments.toasts.shared"
-      ),
+      askToShare({
+        workspaceSlug,
+        projectId: comment.project,
+        workItemId: comment.issue,
+        commentId: comment.id,
+        customerRequestId: request.id,
+        requestName: request.name,
+        customerName: request.customer_name,
+      }),
   }));
 };
+
+/** Asks before an existing (internal) comment is shared with a customer: its contacts read it and get an email. */
+export const PortalShareConfirm = observer(function PortalShareConfirm(props: { workItemId: string }) {
+  const { t } = useTranslation();
+  const { pendingShare: pending, cancelShare, confirmShare } = usePortal();
+  const [sharing, setSharing] = useState(false);
+  // One dialog per open work item screen; each answers for its own work item only.
+  const pendingShare = pending?.workItemId === props.workItemId ? pending : null;
+  return (
+    <ConfirmDialog
+      isOpen={!!pendingShare}
+      variant="warning"
+      title={t("portal.comments.share_dialog.title", { customer: pendingShare?.customerName ?? "" })}
+      content={t("portal.comments.share_dialog.content", { request: pendingShare?.requestName ?? "" })}
+      isSubmitting={sharing}
+      primaryButtonText={{
+        default: t("portal.comments.share_dialog.confirm"),
+        loading: t("portal.comments.share_dialog.confirming"),
+      }}
+      secondaryButtonText={t("portal.cancel")}
+      handleClose={() => {
+        if (!sharing) cancelShare();
+      }}
+      handleSubmit={async () => {
+        setSharing(true);
+        try {
+          await confirmShare();
+          setToast({ type: "success", title: t("portal.comments.toasts.shared") });
+        } catch (error) {
+          setToast({ type: "error", title: t("portal.comments.toasts.failed"), message: portalErrorMessage(t, error) });
+        } finally {
+          setSharing(false);
+        }
+      }}
+    />
+  );
+});
 
 /** Under the comment box: send the next comment to the customer as well ("Reply to customer"). */
 export const ReplyToCustomerControl = observer(function ReplyToCustomerControl(props: { workItemId: string }) {
   const { workItemId } = props;
   const { t } = useTranslation();
   const { workItemPortal, replyTarget, setReplyTarget } = usePortal();
+  // The choice never outlives the comment box: leaving the work item (or the comments tab) makes the next comment
+  // internal again.
+  useEffect(() => () => setReplyTarget(workItemId, null), [workItemId, setReplyTarget]);
   const portal = workItemPortal[workItemId];
   if (!portal?.can_reply || portal.requests.length === 0) return null;
   const target = replyTarget[workItemId] ?? null;
   const single = portal.requests.length === 1 ? portal.requests[0] : null;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2 text-body-xs-regular text-secondary">
+    <div
+      className={`mt-2 flex flex-wrap items-center gap-2 text-body-xs-regular text-secondary ${
+        target ? "rounded-md bg-warning-subtle px-2 py-1.5" : ""
+      }`}
+    >
       <label className="flex items-center gap-2">
         <input
           type="checkbox"
@@ -133,7 +187,7 @@ export const ReplyToCustomerControl = observer(function ReplyToCustomerControl(p
           ))}
         </select>
       )}
-      {target && <span className="text-tertiary">{t("portal.comments.reply_help")}</span>}
+      {target && <span className="text-warning-primary">{t("portal.comments.reply_help")}</span>}
     </div>
   );
 });

@@ -6,6 +6,7 @@
     "retry": "Skúsiť znova",
     "cancel": "Zrušiť",
     "sign_out": "Odhlásiť sa",
+    "sign_out_failed": "Odhlásenie zlyhalo. Skontrolujte pripojenie a skúste to znova.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Prijaté",
@@ -70,6 +71,12 @@
       "visible_help": "Kontakty zákazníka to čítajú pri požiadavke „{request}“ na portáli.",
       "share": "Odpovedať zákazníkovi: {customer}, {request}",
       "unshare": "Prestať zdieľať so zákazníkom",
+      "share_dialog": {
+        "title": "Zdieľať tento komentár so zákazníkom {customer}?",
+        "content": "Jeho kontakty si ho prečítajú pri požiadavke „{request}“ v portáli a dostanú e-mail. Neskoršie úpravy komentára sa tam tiež zobrazia.",
+        "confirm": "Zdieľať so zákazníkom",
+        "confirming": "Zdieľanie…"
+      },
       "reply_to": "Odpovedať zákazníkovi ({customer}: {request})",
       "reply_to_customer": "Odpovedať zákazníkovi",
       "reply_request": "Požiadavka zákazníka",
@@ -86,11 +93,13 @@
       "title": "Zákaznícky portál",
       "enable": "Prístup na portál pre tohto zákazníka",
       "enable_help": "Kontakty nižšie sa môžu prihlásiť odkazom zaslaným e-mailom a vidieť požiadavky tohto zákazníka, ich stav a komentáre, ktoré s nimi boli zdieľané. Všetko na karte Požiadavky je pre nich viditeľné.",
+      "requests_visible": "Portál tohto zákazníka je zapnutý: jeho kontakty vidia každú tu uvedenú požiadavku vrátane názvu, popisu a stavu.",
       "address": "Adresa portálu:",
       "workspace_off": "Portál pracovného priestoru je vypnutý, takže sa zatiaľ nikto nemôže prihlásiť.",
       "open_settings": "Otvoriť nastavenia portálu",
       "email_off": "E-mail nie je na tejto inštancii nastavený, takže sa nedajú odosielať odkazy na prihlásenie.",
       "load_failed": "Portál tohto zákazníka sa nepodarilo načítať.",
+      "loading": "Načítava sa portál zákazníka…",
       "toasts": {
         "enabled": "Portál bol pre tohto zákazníka zapnutý.",
         "disabled": "Portál bol pre tohto zákazníka vypnutý. Jeho kontakty boli odhlásené.",
@@ -165,6 +174,7 @@
       },
       "save": "Uložiť",
       "load_failed": "Nastavenia portálu sa nepodarilo načítať.",
+      "loading": "Načítavajú sa nastavenia portálu…",
       "toasts": {
         "enabled": "Zákaznícky portál bol zapnutý.",
         "disabled": "Zákaznícky portál bol vypnutý. Všetky kontakty boli odhlásené.",

@@ -8,6 +8,17 @@ import { action, makeObservable, observable, runInAction } from "mobx";
 import { PortalAdminService } from "@plane/services";
 import type { TWorkItemPortal, TWorkItemPortalComment } from "@plane/types";
 
+/** A "Reply to customer" on an existing comment, waiting for the user to confirm it. */
+export type TPendingPortalShare = {
+  workspaceSlug: string;
+  projectId: string;
+  workItemId: string;
+  commentId: string;
+  customerRequestId: string;
+  requestName: string;
+  customerName: string;
+};
+
 /** The REST calls the store makes. `PortalAdminService` in the app; a fake in tests. */
 export type TPortalStoreService = Pick<PortalAdminService, "workItemPortal" | "shareComment" | "unshareComment">;
 
@@ -16,6 +27,12 @@ export interface IPortalStore {
   workItemPortal: Record<string, TWorkItemPortal>;
   /** The request a new comment on a work item will be shared with ("Reply to customer"), by work item id. */
   replyTarget: Record<string, string | null>;
+  /** An existing comment about to be shared: nothing is sent until `confirmShare`. */
+  pendingShare: TPendingPortalShare | null;
+  askToShare: (share: TPendingPortalShare) => void;
+  cancelShare: () => void;
+  /** Share the pending comment; it stays pending (dialog open) if that fails. */
+  confirmShare: () => Promise<void>;
   fetchWorkItemPortal: (workspaceSlug: string, projectId: string, workItemId: string) => Promise<TWorkItemPortal>;
   commentShare: (workItemId: string, commentId: string) => TWorkItemPortalComment | undefined;
   setReplyTarget: (workItemId: string, customerRequestId: string | null) => void;
@@ -36,11 +53,15 @@ export interface IPortalStore {
 export class PortalStore implements IPortalStore {
   workItemPortal: Record<string, TWorkItemPortal> = {};
   replyTarget: Record<string, string | null> = {};
+  pendingShare: TPendingPortalShare | null = null;
 
   constructor(private readonly service: TPortalStoreService = new PortalAdminService()) {
     makeObservable(this, {
       workItemPortal: observable,
       replyTarget: observable,
+      pendingShare: observable.ref,
+      askToShare: action,
+      cancelShare: action,
       fetchWorkItemPortal: action,
       setReplyTarget: action,
       shareComment: action,
@@ -56,6 +77,29 @@ export class PortalStore implements IPortalStore {
       if (target && !data.requests.some((request) => request.id === target)) this.replyTarget[workItemId] = null;
     });
     return data;
+  };
+
+  askToShare = (share: TPendingPortalShare) => {
+    this.pendingShare = share;
+  };
+
+  cancelShare = () => {
+    this.pendingShare = null;
+  };
+
+  confirmShare = async () => {
+    const share = this.pendingShare;
+    if (!share) return;
+    await this.shareComment(
+      share.workspaceSlug,
+      share.projectId,
+      share.workItemId,
+      share.commentId,
+      share.customerRequestId
+    );
+    runInAction(() => {
+      if (this.pendingShare === share) this.pendingShare = null;
+    });
   };
 
   commentShare = (workItemId: string, commentId: string) =>

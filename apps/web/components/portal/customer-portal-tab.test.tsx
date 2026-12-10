@@ -96,6 +96,15 @@ describe("CustomerPortalTab", () => {
     expect(row("Contact ada").getByText("portal.contacts.active")).toBeTruthy();
   });
 
+  it("says it is loading until both answers are in", async () => {
+    let finish: (value: unknown) => void = () => undefined;
+    setup({ customerPortal: vi.fn().mockReturnValue(new Promise((resolve) => (finish = resolve))) });
+    expect(screen.getByRole("status").textContent).toBe("portal.customer.loading");
+    finish(portal());
+    await screen.findByText("Contact ada");
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
   it("shows the empty state", async () => {
     setup({ customerPortal: vi.fn().mockResolvedValue(portal({ contacts: [] })) });
     expect(await screen.findByText("portal.contacts.empty")).toBeTruthy();

@@ -6,6 +6,7 @@
     "retry": "Spróbuj ponownie",
     "cancel": "Anuluj",
     "sign_out": "Wyloguj się",
+    "sign_out_failed": "Nie udało się wylogować. Sprawdź połączenie i spróbuj ponownie.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Otrzymana",
@@ -70,6 +71,12 @@
       "visible_help": "Kontakty klienta czytają to przy prośbie „{request}” w portalu.",
       "share": "Odpowiedz klientowi: {customer}, {request}",
       "unshare": "Przestań udostępniać klientowi",
+      "share_dialog": {
+        "title": "Udostępnić ten komentarz klientowi {customer}?",
+        "content": "Jego kontakty przeczytają go przy zgłoszeniu „{request}” w portalu i dostaną e-mail. Późniejsze zmiany komentarza też będą tam widoczne.",
+        "confirm": "Udostępnij klientowi",
+        "confirming": "Udostępnianie…"
+      },
       "reply_to": "Odpowiedz klientowi ({customer}: {request})",
       "reply_to_customer": "Odpowiedz klientowi",
       "reply_request": "Prośba klienta",
@@ -86,11 +93,13 @@
       "title": "Portal klienta",
       "enable": "Dostęp do portalu dla tego klienta",
       "enable_help": "Kontakty poniżej mogą logować się linkiem przesłanym e-mailem i widzieć prośby tego klienta, ich status oraz udostępnione im komentarze. Wszystko z zakładki Prośby jest dla nich widoczne.",
+      "requests_visible": "Portal tego klienta jest włączony: jego kontakty widzą każde zgłoszenie z tej listy, z tytułem, opisem i statusem.",
       "address": "Adres portalu:",
       "workspace_off": "Portal przestrzeni roboczej jest wyłączony, więc nikt nie może jeszcze się zalogować.",
       "open_settings": "Otwórz ustawienia portalu",
       "email_off": "E-mail nie jest skonfigurowany w tej instancji, więc nie można wysyłać linków do logowania.",
       "load_failed": "Nie udało się wczytać portalu tego klienta.",
+      "loading": "Wczytywanie portalu klienta…",
       "toasts": {
         "enabled": "Portal włączony dla tego klienta.",
         "disabled": "Portal wyłączony dla tego klienta. Jego kontakty zostały wylogowane.",
@@ -165,6 +174,7 @@
       },
       "save": "Zapisz",
       "load_failed": "Nie udało się wczytać ustawień portalu.",
+      "loading": "Wczytywanie ustawień portalu…",
       "toasts": {
         "enabled": "Portal klienta włączony.",
         "disabled": "Portal klienta wyłączony. Wszystkie kontakty zostały wylogowane.",

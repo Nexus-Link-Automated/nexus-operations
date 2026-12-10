@@ -6,6 +6,7 @@
     "retry": "Coba lagi",
     "cancel": "Batal",
     "sign_out": "Keluar",
+    "sign_out_failed": "Gagal keluar. Periksa koneksi Anda dan coba lagi.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Diterima",
@@ -70,6 +71,12 @@
       "visible_help": "Kontak pelanggan membaca ini pada permintaan \"{request}\" di portal.",
       "share": "Balas pelanggan: {customer}, {request}",
       "unshare": "Berhenti membagikan ke pelanggan",
+      "share_dialog": {
+        "title": "Bagikan komentar ini dengan {customer}?",
+        "content": "Kontaknya akan membacanya pada permintaan \"{request}\" di portal dan menerima email. Perubahan komentar berikutnya juga tampil di sana.",
+        "confirm": "Bagikan dengan pelanggan",
+        "confirming": "Membagikan…"
+      },
       "reply_to": "Balas pelanggan ({customer}: {request})",
       "reply_to_customer": "Balas pelanggan",
       "reply_request": "Permintaan pelanggan",
@@ -86,11 +93,13 @@
       "title": "Portal pelanggan",
       "enable": "Akses portal untuk pelanggan ini",
       "enable_help": "Kontak di bawah dapat masuk dengan tautan yang dikirim lewat email dan melihat permintaan pelanggan ini, statusnya, serta komentar yang dibagikan kepada mereka. Semua yang ada di tab Permintaan terlihat oleh mereka.",
+      "requests_visible": "Portal pelanggan ini aktif: kontaknya dapat membaca setiap permintaan di sini, beserta judul, deskripsi, dan statusnya.",
       "address": "Alamat portal:",
       "workspace_off": "Portal workspace nonaktif, jadi belum ada yang dapat masuk.",
       "open_settings": "Buka pengaturan portal",
       "email_off": "Email belum disiapkan di instans ini, jadi tautan masuk tidak dapat dikirim.",
       "load_failed": "Tidak dapat memuat portal untuk pelanggan ini.",
+      "loading": "Memuat portal pelanggan…",
       "toasts": {
         "enabled": "Portal diaktifkan untuk pelanggan ini.",
         "disabled": "Portal dinonaktifkan untuk pelanggan ini. Kontaknya telah dikeluarkan.",
@@ -165,6 +174,7 @@
       },
       "save": "Simpan",
       "load_failed": "Tidak dapat memuat pengaturan portal.",
+      "loading": "Memuat pengaturan portal…",
       "toasts": {
         "enabled": "Portal pelanggan diaktifkan.",
         "disabled": "Portal pelanggan dinonaktifkan. Semua kontak telah dikeluarkan.",

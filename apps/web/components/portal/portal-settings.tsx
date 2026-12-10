@@ -81,7 +81,12 @@ export const PortalSettingsForm = observer(function PortalSettingsForm(props: Pr
         <Button variant="secondary" size="sm" stretch="auto" label={t("portal.retry")} onClick={load} />
       </div>
     );
-  if (!settings) return null;
+  if (!settings)
+    return (
+      <p role="status" aria-busy="true" className="text-body-xs-regular text-tertiary">
+        {t("portal.settings.loading")}
+      </p>
+    );
 
   const projects = (workspaceProjectIds ?? [])
     .map((id) => getProjectById(id))

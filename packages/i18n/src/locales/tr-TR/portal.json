@@ -6,6 +6,7 @@
     "retry": "Tekrar dene",
     "cancel": "İptal",
     "sign_out": "Çıkış yap",
+    "sign_out_failed": "Çıkış yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     "signed_in_as": "{name}, {customer}",
     "status": {
       "received": "Alındı",
@@ -70,6 +71,12 @@
       "visible_help": "Müşterinin kişileri bunu portaldaki \"{request}\" talebinde okur.",
       "share": "Müşteriye yanıt ver: {customer}, {request}",
       "unshare": "Müşteriyle paylaşmayı durdur",
+      "share_dialog": {
+        "title": "Bu yorum {customer} ile paylaşılsın mı?",
+        "content": "Kişileri bunu portaldaki \"{request}\" talebinde okuyacak ve e-posta alacak. Yorumda sonradan yapılan düzenlemeler de orada görünür.",
+        "confirm": "Müşteriyle paylaş",
+        "confirming": "Paylaşılıyor…"
+      },
       "reply_to": "Müşteriye yanıt ver ({customer}: {request})",
       "reply_to_customer": "Müşteriye yanıt ver",
       "reply_request": "Müşteri talebi",
@@ -86,11 +93,13 @@
       "title": "Müşteri portalı",
       "enable": "Bu müşteri için portal erişimi",
       "enable_help": "Aşağıdaki kişiler e-postayla gelen bir bağlantıyla giriş yapıp bu müşterinin taleplerini, durumlarını ve kendileriyle paylaşılan yorumları görebilir. Talepler sekmesindeki her şey onlara görünür.",
+      "requests_visible": "Bu müşterinin portalı açık: kişileri burada listelenen her talebi başlığı, açıklaması ve durumuyla okuyabilir.",
       "address": "Portal adresi:",
       "workspace_off": "Çalışma alanı portalı kapalı, bu yüzden henüz kimse giriş yapamaz.",
       "open_settings": "Portal ayarlarını aç",
       "email_off": "Bu örnekte e-posta kurulu değil, bu yüzden giriş bağlantıları gönderilemez.",
       "load_failed": "Bu müşterinin portalı yüklenemedi.",
+      "loading": "Müşterinin portalı yükleniyor…",
       "toasts": {
         "enabled": "Bu müşteri için portal açıldı.",
         "disabled": "Bu müşteri için portal kapatıldı. Kişilerinin oturumu kapatıldı.",
@@ -165,6 +174,7 @@
       },
       "save": "Kaydet",
       "load_failed": "Portal ayarları yüklenemedi.",
+      "loading": "Portal ayarları yükleniyor…",
       "toasts": {
         "enabled": "Müşteri portalı açıldı.",
         "disabled": "Müşteri portalı kapatıldı. Tüm kişilerin oturumu kapatıldı.",

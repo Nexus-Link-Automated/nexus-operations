@@ -4,8 +4,9 @@
  * See the LICENSE file for details.
  */
 
-import { fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { PortalServiceError } from "@plane/services";
 import type { TIssueComment, TWorkItemPortal } from "@plane/types";
 import { PortalStore } from "@/store/portal.store";
 
@@ -31,6 +32,7 @@ vi.mock("@/hooks/store/user", () => ({
 // oxlint-disable-next-line import/first -- the module under test must load after the mocks
 import {
   CommentPortalBadge,
+  PortalShareConfirm,
   ReplyToCustomerControl,
   usePortalCommentMenuItems,
   useWorkItemPortal,
@@ -122,17 +124,61 @@ describe("work item portal", () => {
     expect(screen.queryByText(/portal.comments/)).toBeNull();
   });
 
-  it("offers the author 'Reply to customer' for each portal request, and shares", async () => {
-    const { service } = storeWith(portal());
+  it("offers the author 'Reply to customer' for each portal request, and shares only once confirmed", async () => {
+    const { service, store } = storeWith(portal());
+    render(<PortalShareConfirm workItemId="w1" />);
     const { result } = renderHook(() => usePortalCommentMenuItems(comment(), t));
     expect(result.current.map((item) => item.title)).toEqual([
       'portal.comments.share {"request":"Export fails","customer":"Acme"}',
     ]);
-    result.current[0].action();
+    // The menu item only asks: an internal comment is never shared on one click.
+    act(() => result.current[0].action());
+    expect(service.shareComment).not.toHaveBeenCalled();
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog.textContent).toContain('portal.comments.share_dialog.title {"customer":"Acme"}');
+    expect(dialog.textContent).toContain('portal.comments.share_dialog.content {"request":"Export fails"}');
+
+    // Cancel sends nothing.
+    fireEvent.click(screen.getByRole("button", { name: "portal.cancel" }));
+    await waitFor(() => expect(store.pendingShare).toBeNull());
+    expect(service.shareComment).not.toHaveBeenCalled();
+
+    act(() => result.current[0].action());
+    fireEvent.click(await screen.findByRole("button", { name: "portal.comments.share_dialog.confirm" }));
     await waitFor(() => expect(service.shareComment).toHaveBeenCalledWith("acme", "p1", "w1", "k1", "r1"));
     await waitFor(() =>
       expect(mocks.setToast).toHaveBeenCalledWith(expect.objectContaining({ title: "portal.comments.toasts.shared" }))
     );
+    expect(store.pendingShare).toBeNull();
+    expect(store.commentShare("w1", "k1")?.source).toBe("staff");
+  });
+
+  it("keeps the dialog open and says why when the share is refused, and ignores other work items' shares", async () => {
+    const { service, store } = storeWith(portal());
+    service.shareComment.mockRejectedValueOnce(new PortalServiceError(403, { error: "no", code: "FORBIDDEN" }));
+    render(<PortalShareConfirm workItemId="w1" />);
+    act(() =>
+      store.askToShare({
+        workspaceSlug: "acme",
+        projectId: "p1",
+        workItemId: "other",
+        commentId: "k9",
+        customerRequestId: "r1",
+        requestName: "Export fails",
+        customerName: "Acme",
+      })
+    );
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    const { result } = renderHook(() => usePortalCommentMenuItems(comment(), t));
+    act(() => result.current[0].action());
+    fireEvent.click(await screen.findByRole("button", { name: "portal.comments.share_dialog.confirm" }));
+    await waitFor(() =>
+      expect(mocks.setToast).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "error", message: "portal.errors.FORBIDDEN" })
+      )
+    );
+    expect(store.pendingShare?.commentId).toBe("k1");
+    expect(store.commentShare("w1", "k1")).toBeUndefined();
   });
 
   it("offers nothing on someone else's, a bot's, or without the reply right", () => {
@@ -177,6 +223,19 @@ describe("work item portal", () => {
     expect(store.replyTarget.w1).toBe("r1");
     fireEvent.click(box);
     expect(store.replyTarget.w1).toBeNull();
+  });
+
+  it("starts internal, and forgets the choice when the comment box goes away", () => {
+    const { store } = storeWith(portal());
+    const { unmount } = render(<ReplyToCustomerControl workItemId="w1" />);
+    const box = screen.getByRole("checkbox");
+    expect((box as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(box);
+    expect(store.replyTarget.w1).toBe("r1");
+    unmount();
+    expect(store.replyTarget.w1).toBeNull();
+    render(<ReplyToCustomerControl workItemId="w1" />);
+    expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
   });
 
   it("asks which request when there are several, and hides without the reply right", () => {

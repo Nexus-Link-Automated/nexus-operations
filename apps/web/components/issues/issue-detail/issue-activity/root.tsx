@@ -18,7 +18,7 @@ import { setToast } from "@plane/blocks/toast";
 import type { TFileSignedURLResponse, TIssueComment } from "@plane/types";
 // components
 import { CommentCreate } from "@/components/comments/comment-create";
-import { ReplyToCustomerControl, useWorkItemPortal } from "@/components/portal/work-item-portal";
+import { PortalShareConfirm, ReplyToCustomerControl, useWorkItemPortal } from "@/components/portal/work-item-portal";
 // hooks
 import { usePortal } from "@/hooks/store/use-portal";
 import { useProject } from "@/hooks/store/use-project";
@@ -198,6 +198,8 @@ export const IssueActivity = observer(function IssueActivity(props: TIssueActivi
           </div>
         </div>
       </div>
+      {/* "Reply to customer" on an existing comment (comment menu) is confirmed here first. */}
+      {workItemPortal?.can_reply && <PortalShareConfirm workItemId={issueId} />}
     </div>
   );
 });

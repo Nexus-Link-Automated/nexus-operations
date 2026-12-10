@@ -125,7 +125,12 @@ export function CustomerPortalTab(props: Props) {
         <Button variant="secondary" size="sm" stretch="auto" label={t("portal.retry")} onClick={load} />
       </div>
     );
-  if (!portal || !settings) return null;
+  if (!portal || !settings)
+    return (
+      <p role="status" aria-busy="true" className="text-body-xs-regular text-tertiary">
+        {t("portal.customer.loading")}
+      </p>
+    );
 
   const columns: DataTableColumn<TPortalContact>[] = [
     {

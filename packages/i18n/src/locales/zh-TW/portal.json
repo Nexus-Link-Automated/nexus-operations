@@ -6,6 +6,7 @@
     "retry": "重試",
     "cancel": "取消",
     "sign_out": "登出",
+    "sign_out_failed": "無法登出。請檢查網路連線後再試一次。",
     "signed_in_as": "{name}，{customer}",
     "status": {
       "received": "已收到",
@@ -70,6 +71,12 @@
       "visible_help": "客戶的聯絡人會在入口網站的需求「{request}」下看到此內容。",
       "share": "回覆客戶：{customer}，{request}",
       "unshare": "停止與客戶共用",
+      "share_dialog": {
+        "title": "要與 {customer} 分享此留言嗎？",
+        "content": "其聯絡人將在入口網站的請求「{request}」中看到它並收到電子郵件。之後對留言的修改也會顯示在那裡。",
+        "confirm": "與客戶分享",
+        "confirming": "分享中…"
+      },
       "reply_to": "回覆客戶（{customer}：{request}）",
       "reply_to_customer": "回覆客戶",
       "reply_request": "客戶需求",
@@ -86,11 +93,13 @@
       "title": "客戶入口網站",
       "enable": "此客戶的入口網站存取權",
       "enable_help": "下方的聯絡人可透過電子郵件中的連結登入，查看此客戶的需求、狀態以及與他們共用的留言。「需求」分頁中的所有內容對他們都可見。",
+      "requests_visible": "此客戶的入口網站已開啟：其聯絡人可以查看此處列出的每個請求，包括標題、描述和狀態。",
       "address": "入口網站網址：",
       "workspace_off": "工作區入口網站已關閉，因此目前沒有人能登入。",
       "open_settings": "開啟入口網站設定",
       "email_off": "此執行個體尚未設定電子郵件，因此無法寄送登入連結。",
       "load_failed": "無法載入此客戶的入口網站。",
+      "loading": "正在載入客戶入口網站…",
       "toasts": {
         "enabled": "已為此客戶開啟入口網站。",
         "disabled": "已為此客戶關閉入口網站。其聯絡人已登出。",
@@ -165,6 +174,7 @@
       },
       "save": "儲存",
       "load_failed": "無法載入入口網站設定。",
+      "loading": "正在載入入口網站設定…",
       "toasts": {
         "enabled": "已開啟客戶入口網站。",
         "disabled": "已關閉客戶入口網站。所有聯絡人已登出。",

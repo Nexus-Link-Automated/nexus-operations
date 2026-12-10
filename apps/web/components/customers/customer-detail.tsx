@@ -19,6 +19,7 @@ import { CustomerServiceError } from "@plane/services";
 import { useCustomer } from "@/hooks/store/use-customer";
 // components
 import { CustomerPortalTab } from "@/components/portal/customer-portal-tab";
+import { CustomerRequestsPortalNotice } from "@/components/portal/customer-requests-notice";
 // local imports
 import { CustomerFormDialog } from "./customer-form-dialog";
 import { CustomerOverview } from "./customer-overview";
@@ -154,6 +155,7 @@ export const CustomerDetail = observer(function CustomerDetail(props: Props) {
         </TabsPanel>
         <TabsPanel value="requests">
           <div className="pt-4">
+            {tab === "requests" && <CustomerRequestsPortalNotice workspaceSlug={workspaceSlug} customerId={customer.id} />}
             <CustomerRequests workspaceSlug={workspaceSlug} customerId={customer.id} />
           </div>
         </TabsPanel>
