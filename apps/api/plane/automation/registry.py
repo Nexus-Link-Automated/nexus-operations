@@ -61,7 +61,8 @@ class RuleScopeContext:
     workspace: Any
     project: Any = None
     user: Any = None
-    # True when saving through an agent session token; such callers may not add `sensitive` actions.
+    # True when saving through an agent session token; such callers may not add `sensitive` or `agent_session_locked`
+    # actions.
     agent_session: bool = False
     # The previous version of the rule's actions, so write-only secrets can be kept on update.
     previous_actions: list = field(default_factory=list)
@@ -145,6 +146,15 @@ class ActionType(_Type):
     # Acts with the rule owner's rights rather than the bot's (start_coding_job). Whoever changes what such a rule
     # does becomes its owner, so nobody can make a rule act as someone else (`services.update_rule`).
     acts_as_owner: ClassVar[bool] = False
+    # Leaves work going later, unattended, with the owner's rights (run_agent_task). An agent session may not add or
+    # change one, nor change when a rule that has one runs, nor switch such a rule on (`AGENT_SESSION_NOT_ALLOWED`):
+    # otherwise an agent could leave behind an agent that keeps working as its person. `sensitive` actions are locked
+    # the same way (`locked_for_agent_sessions`).
+    agent_session_locked: ClassVar[bool] = False
+
+    @classmethod
+    def locked_for_agent_sessions(cls) -> bool:
+        return cls.sensitive or cls.agent_session_locked
 
     def needs_work_item_for(self, config: Any) -> bool:
         """Whether the action, set up as `config`, acts on the run's work item."""
@@ -178,6 +188,7 @@ class ActionType(_Type):
             "provides_work_item": cls.provides_work_item,
             "sensitive": cls.sensitive,
             "acts_as_owner": cls.acts_as_owner,
+            "agent_session_locked": cls.locked_for_agent_sessions(),
         }
 
 

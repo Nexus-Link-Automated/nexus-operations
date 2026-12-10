@@ -15,8 +15,11 @@ saving it) and again when it runs and when the answer comes back.
 
 Not `sensitive`: every target is inside the workspace, posted as the Automation bot where the owner may read anyway.
 The agent's tools are the owner's own Plane tools, at most "ask for writes" with every write refused, and its AI
-provider is the one the instance admin set up for every agent. An agent session adding this action can make nothing
-reach further than that session already does.
+provider is the one the instance admin set up for every agent.
+
+But `agent_session_locked`: an agent session (an in-app agent working with its person's token) may not add or change
+this action, change when a rule that has one runs, or switch such a rule on. Otherwise an agent could leave behind an
+agent that keeps working, unattended, with its person's rights, long after the session that set it up has ended.
 """
 
 from plane.automation import agent_task
@@ -34,10 +37,12 @@ class RunAgentTask(ActionType):
         "An agent (agent_id, from `agents`) works on prompt ({{variables}} allowed) with the rule owner's rights, "
         "unattended, for up to max_minutes (default 10, at most 60). permission_level: read_only, or ask_writes "
         "(every write it tries is refused and listed under its answer as a proposed change). output: channel "
-        "(channel_id, one the owner is in), owner_dm, or work_item_comment. The run waits for the answer."
+        "(channel_id, one the owner is in; only the project's members read it there), owner_dm, or work_item_comment. "
+        "The run waits for the answer. Agent sessions cannot add or change it, nor change when its rule runs."
     )
     acts_as_owner = True
     sensitive = False
+    agent_session_locked = True
     needs_work_item_when = {"output": AgentTaskOutput.WORK_ITEM_COMMENT.value}
     schema = {
         "type": "object",
@@ -103,7 +108,7 @@ class RunAgentTask(ActionType):
         budget = agent_task.check_agent_budget(owner, ctx.workspace)
         if budget:
             raise ActionFailed(f"{budget} (AGENT_BUDGET_EXCEEDED)")
-        busy = agent_task.concurrency_refusal(ctx.rule)
+        busy = agent_task.concurrency_refusal(ctx.rule, ctx.run)
         if busy == "rule":
             raise ActionFailed("This rule's previous agent task is still running.")
         if busy == "workspace":

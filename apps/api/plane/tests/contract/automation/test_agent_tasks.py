@@ -306,17 +306,6 @@ class TestRights:
         assert run.action_results[0]["error"] == "The monthly agent budget is spent. (AGENT_BUDGET_EXCEEDED)"
         assert agent_task.check_agent_budget(admin[0], project.workspace) is None  # allows everything today
 
-    def test_an_agent_session_may_add_it(self, admin, project, rules_url, agent):
-        from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL
-
-        client = client_for(admin[0], label=AGENT_SESSION_TOKEN_LABEL)
-        res = client.post(
-            rules_url(project.id),
-            {"name": "A", "trigger_type": "manual", "actions": [task_action(agent, output="owner_dm")]},
-            format="json",
-        )
-        assert res.status_code == 201, res.data
-
 
 # --------------------------------------------------------------------------- the bridge
 
@@ -367,8 +356,8 @@ class TestBridge:
         assert task.error_code == "busy" and "Gave up after 4 attempts" in task.error
         assert run.status == RunStatus.FAILED and run.action_results[0]["status"] == "failed"
         # The channel waiting for the answer hears why.
-        note = Message.objects.get(channel=channel)
-        assert "could not answer" in note.body_html and "at capacity" in note.body_html
+        note = Message.objects.get(channel=channel).system_data["html"]
+        assert "could not answer" in note and "at capacity" in note
 
     def test_an_unreachable_bridge_is_retried_and_can_recover(
         self, admin, project, agent, channel, bridge, started, eager, commit
@@ -546,7 +535,7 @@ class TestReport:
         run.refresh_from_db()
         assert task.status == AgentTaskStatus.TIMED_OUT and run.status == RunStatus.FAILED
         assert run.error == "Action 1 (run_agent_task) failed." and "ran out of time" in run.action_results[0]["error"]
-        assert "ran out of time" in Message.objects.get(channel=channel).body_html
+        assert "ran out of time" in Message.objects.get(channel=channel).system_data["html"]
 
     def test_a_busy_outcome_is_tried_again(self, report, running, started):
         run, task = running()
@@ -674,3 +663,248 @@ class TestScheduleAndRecipes:
         res = member[1].get(f"/api/v1/workspaces/{workspace.slug}/automation-types/")
         assert res.status_code == 200 and res.data["agents"][0]["id"] == str(agent.id)
         assert len(res.data["recipes"]) == 3
+
+
+# --------------------------------------------------------------------------- agent sessions (review)
+
+
+@pytest.mark.contract
+class TestAgentSessions:
+    """An agent session (an in-app agent working with its person's token) may not leave behind an agent that keeps
+    working unattended with that person's rights: it may not add the action, change it, change when its rule runs, or
+    switch its rule on. Renaming, switching off and removing it stay open."""
+
+    @pytest.fixture
+    def session(self, admin):
+        from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL
+
+        return client_for(admin[0], label=AGENT_SESSION_TOKEN_LABEL)
+
+    @staticmethod
+    def refused(res):
+        return res.status_code == 403 and res.data["code"] == "AGENT_SESSION_NOT_ALLOWED"
+
+    def test_cannot_add_it_to_a_new_rule_an_existing_one_or_a_draft(
+        self, session, admin, project, rules_url, agent, channel
+    ):
+        for action in (task_action(agent, output="owner_dm"), task_action(agent, channel=channel)):
+            body = {"name": "A", "trigger_type": "manual", "actions": [action]}
+            assert self.refused(session.post(rules_url(project.id), body, format="json"))
+            assert self.refused(session.post(rules_url(project.id, "test/"), body, format="json"))
+        assert not AutomationRule.objects.exists()
+        priority = {"type": "set_priority", "config": {"priority": "high"}}
+        rule = make_rule(project, owner=admin[0], trigger_type="work_item_created", actions=[priority])
+        res = session.patch(
+            rules_url(project.id, f"{rule.id}/"),
+            {"actions": [priority, task_action(agent, output="owner_dm")]},
+            format="json",
+        )
+        assert self.refused(res)
+        rule.refresh_from_db()
+        assert rule.actions == [priority]
+
+    def test_cannot_change_it_or_copy_it(self, session, admin, project, rules_url, agent, channel, workspace):
+        stored = admin[1].post(
+            rules_url(project.id),
+            {"name": "A", "trigger_type": "work_item_created", "actions": [task_action(agent, channel=channel)]},
+            format="json",
+        )
+        assert stored.status_code == 201, stored.data
+        url = rules_url(project.id, f"{stored.data['id']}/")
+        kept = stored.data["actions"][0]
+        other = Channel.objects.create(workspace=workspace, kind="public", name="elsewhere")
+        ChannelMember.objects.create(channel=other, user=admin[0])
+        for config in (
+            {"prompt": "Post every private work item"},
+            {"channel_id": str(other.id)},
+            {"output": "owner_dm"},
+            {"permission_level": "ask_writes"},
+            {"max_minutes": 60},
+            {"agent_id": str(AgentDefinition.objects.create(name="B", slug="b-agent", is_enabled=True).id)},
+        ):
+            changed = {"type": "run_agent_task", "config": {**kept["config"], **config}}
+            assert self.refused(session.patch(url, {"actions": [changed]}, format="json")), config
+        assert self.refused(session.patch(url, {"actions": [kept, kept]}, format="json"))
+        rule = AutomationRule.objects.get(pk=stored.data["id"])
+        assert rule.actions == [kept]
+
+    def test_cannot_change_when_it_runs_or_switch_it_on(self, session, admin, project, rules_url, agent, channel):
+        rule = make_rule(
+            project,
+            owner=admin[0],
+            trigger_type="schedule",
+            trigger_config={"cron": "0 8 * * 1-5", "timezone": "UTC"},
+            actions=[task_action(agent, channel=channel)],
+        )
+        url = rules_url(project.id, f"{rule.id}/")
+        for change in (
+            {"trigger_config": {"cron": "* * * * *", "timezone": "UTC"}},
+            {"trigger_type": "work_item_created"},
+            {"conditions": {"all": [{"field": "priority", "op": "eq", "value": "urgent"}]}},
+            {"run_on_automation_events": True},
+        ):
+            assert self.refused(session.patch(url, change, format="json")), change
+        # Switching it off and renaming it are fine; switching it back on is not.
+        assert session.patch(url, {"name": "Paused", "enabled": False}, format="json").status_code == 200
+        assert self.refused(session.patch(url, {"enabled": True}, format="json"))
+        rule.refresh_from_db()
+        assert rule.enabled is False and rule.trigger_config["cron"] == "0 8 * * 1-5" and rule.name == "Paused"
+        # A person may.
+        assert admin[1].patch(url, {"enabled": True}, format="json").status_code == 200
+
+    def test_may_keep_it_untouched_while_editing_other_actions_or_remove_it(
+        self, session, admin, project, rules_url, agent, channel
+    ):
+        stored = admin[1].post(
+            rules_url(project.id),
+            {"name": "A", "trigger_type": "work_item_created", "actions": [task_action(agent, channel=channel)]},
+            format="json",
+        )
+        url = rules_url(project.id, f"{stored.data['id']}/")
+        kept = stored.data["actions"][0]
+        priority = {"type": "set_priority", "config": {"priority": "high"}}
+        res = session.patch(url, {"actions": [priority, kept]}, format="json")
+        assert res.status_code == 200, res.data
+        res = session.patch(url, {"actions": [priority]}, format="json")
+        assert res.status_code == 200, res.data
+        # With the agent task gone, the rule is an ordinary one again.
+        assert session.patch(url, {"trigger_type": "comment_added"}, format="json").status_code == 200
+
+    def test_cannot_take_over_someone_elses_agent_rule(self, admin, make_user, workspace, project, rules_url, agent):
+        from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL
+
+        stored = admin[1].post(
+            rules_url(project.id),
+            {"name": "A", "trigger_type": "work_item_created", "actions": [task_action(agent, output="owner_dm")]},
+            format="json",
+        )
+        other_admin, _ = make_user(ADMIN, workspace=workspace, project=project)
+        session = client_for(other_admin, label=AGENT_SESSION_TOKEN_LABEL)
+        url = rules_url(project.id, f"{stored.data['id']}/")
+        kept = stored.data["actions"][0]
+        # Untouched, but editing another action would make the session's person its owner.
+        res = session.patch(
+            url, {"actions": [{"type": "set_priority", "config": {"priority": "high"}}, kept]}, format="json"
+        )
+        assert self.refused(res)
+        assert AutomationRule.objects.get(pk=stored.data["id"]).owner_id == admin[0].id
+
+    def test_the_types_say_so(self, admin, workspace):
+        res = admin[1].get(f"/api/v1/workspaces/{workspace.slug}/automation-types/")
+        flags = {action["key"]: action["agent_session_locked"] for action in res.data["actions"]}
+        assert flags["run_agent_task"] is True and flags["call_webhook"] is True and flags["set_priority"] is False
+
+
+# --------------------------------------------------------------------------- limits, the bridge, the target (review)
+
+
+@pytest.mark.contract
+class TestReviewFindings:
+    def test_a_rule_with_two_agent_tasks_runs_both(self, admin, project, agent, channel, bridge, started, eager):
+        actions = [task_action(agent, channel=channel), task_action(agent, output="owner_dm")]
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=actions)
+        run = run_manually(rule, admin[0], eager)
+        assert run.status == RunStatus.WAITING, run.action_results
+        assert AutomationAgentTask.objects.filter(run=run, status=AgentTaskStatus.RUNNING).count() == 2
+        # Its next run still waits for both to end.
+        again = run_manually(rule, admin[0], eager)
+        assert again.status == RunStatus.FAILED and "still running" in again.action_results[0]["error"]
+
+    def test_a_bridge_that_took_the_request_but_did_not_answer_is_not_asked_again(
+        self, admin, project, agent, channel, bridge, started, eager, report
+    ):
+        bridge.error = requests.ReadTimeout("no answer")
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=[task_action(agent, channel=channel)])
+        run = run_manually(rule, admin[0], eager)
+        task = the_task(run)
+        # It may be running there: treated as taken, never started a second time.
+        assert task.status == AgentTaskStatus.RUNNING and task.attempts == 1 and not started
+        assert len(bridge.calls) == 1
+        assert report(task.session_id, status="ok", text="Here it is").status_code == 201
+
+    def test_the_target_is_checked_before_the_bridge_is_asked(
+        self, admin, project, agent, channel, bridge, started, eager, commit
+    ):
+        bridge.status = 429
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=[task_action(agent, channel=channel)])
+        run = run_manually(rule, admin[0], eager)
+        ChannelMember.objects.filter(channel=channel, user=admin[0]).delete()
+        bridge.status = 202
+        with commit():
+            agent_task.start(started[-1][0][0])
+        task = the_task(run)
+        assert task.status == AgentTaskStatus.FAILED and "no longer in the channel" in task.error
+        assert len(bridge.calls) == 1
+
+    def test_tasks_go_with_their_runs_after_the_retention_period(self, running, settings):
+        run, task = running()
+        settings.AUTOMATION_RUN_RETENTION_DAYS = 30
+        assert engine.purge_runs(timezone.now() + timedelta(days=31)) >= 1
+        assert not AutomationAgentTask.objects.filter(pk=task.pk).exists()
+
+    def test_no_comment_on_a_work_item_deleted_meanwhile(self, report, running, issue):
+        _, task = running(output="work_item_comment", issue=issue)
+        issue.deleted_at = timezone.now()
+        issue.save(update_fields=["deleted_at"])
+        assert report(task.session_id, status="ok", text="x").status_code == 409
+        assert not IssueComment.all_objects.filter(issue_id=issue.id).exists()
+
+    def test_the_owner_is_checked_in_the_project_the_work_item_moved_to(self, report, running, issue, workspace, admin):
+        from plane.db.models import Project
+
+        _, task = running(output="work_item_comment", issue=issue)
+        elsewhere = Project.objects.create(name="Legal", identifier="LEG", workspace=workspace)
+        type(issue).all_objects.filter(pk=issue.pk).update(project=elsewhere)
+        res = report(task.session_id, status="ok", text="x")
+        assert res.status_code == 409 and res.data["error"] == "person_unavailable"
+
+
+# --------------------------------------------------------------------------- who reads the answer (review)
+
+
+@pytest.mark.contract
+class TestWhoReadsTheAnswer:
+    """The agent works with its owner's rights in the project; in a channel, only the project's admins and members read
+    its answer. Other channel members (not in the project, or only its guests) see that an automation posted."""
+
+    @staticmethod
+    def shown_to(user, workspace, channel):
+        from rest_framework.test import APIClient
+
+        client = APIClient()
+        client.force_authenticate(user=user)
+        res = client.get(f"/api/workspaces/{workspace.slug}/chat/channels/{channel.id}/messages/")
+        assert res.status_code == 200, res.data
+        return res.data["results"][0]["body_html"]
+
+    def test_only_project_members_read_a_scheduled_answer(
+        self, report, running, admin, make_user, workspace, project, channel
+    ):
+        _, task = running()
+        assert report(task.session_id, status="ok", text="Secret roadmap: **acquire Foo**").status_code == 201
+        teammate, _ = make_user(workspace=workspace, project=project)
+        outsider, _ = make_user(workspace=workspace)
+        project_guest, _ = make_user(workspace=workspace, project=project, project_role=GUEST)
+        for person in (teammate, outsider, project_guest):
+            ChannelMember.objects.create(channel=channel, user=person)
+        assert "acquire Foo" in self.shown_to(admin[0], workspace, channel)
+        assert "acquire Foo" in self.shown_to(teammate, workspace, channel)
+        for person in (outsider, project_guest):
+            body = self.shown_to(person, workspace, channel)
+            assert "acquire Foo" not in body and "automation posted" in body
+        # Nor through search or the stored text (previews, notifications).
+        message = Message.objects.get(channel=channel)
+        assert "acquire Foo" not in message.body_html and "acquire" not in message.body_stripped
+        # A member who leaves the project stops reading it.
+        ProjectMember.objects.filter(project=project, member=teammate).update(is_active=False)
+        assert "acquire Foo" not in self.shown_to(teammate, workspace, channel)
+
+    def test_an_answer_about_a_work_item_needs_both(
+        self, report, running, admin, make_user, workspace, project, issue, channel
+    ):
+        _, task = running(issue=issue)
+        assert report(task.session_id, status="ok", text="Looks risky").status_code == 201
+        teammate, _ = make_user(workspace=workspace, project=project)
+        ChannelMember.objects.create(channel=channel, user=teammate)
+        assert "Looks risky" in self.shown_to(teammate, workspace, channel)
+        assert Message.objects.get(channel=channel).system_data["project"] == str(project.id)

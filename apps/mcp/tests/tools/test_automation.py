@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from plane.errors.errors import HttpError
 
 ACTIONS = '[{"type": "set_priority", "config": {"priority": "high"}}]'
@@ -188,6 +190,43 @@ def test_agent_session_refusal_reads_clearly(registered, spy):
     spy.returns["automations.create"] = HttpError("HTTP 403", 403, body)
     result = call(registered, action="create", name="x", trigger_type="manual", actions=ACTIONS)
     assert result.endswith("(AGENT_SESSION_NOT_ALLOWED)")
+
+
+AGENT_TASK = (
+    '[{"type": "run_agent_task", "config": {"agent_id": "a", "prompt": "Summarise", '
+    '"permission_level": "read_only", "output": "owner_dm"}}]'
+)
+
+
+@pytest.mark.parametrize(
+    "action, method, kwargs, error",
+    [
+        (
+            "create",
+            "automations.create",
+            {"name": "x", "trigger_type": "schedule", "actions": AGENT_TASK},
+            "An agent session cannot add or change a 'run_agent_task' action.",
+        ),
+        (
+            "update",
+            "automations.update",
+            {"rule_id": "r", "trigger_config": '{"cron": "* * * * *"}'},
+            "An agent session cannot change when a rule that sends data out or runs an agent runs.",
+        ),
+        (
+            "enable",
+            "automations.update",
+            {"rule_id": "r"},
+            "An agent session cannot switch on a rule that runs an agent.",
+        ),
+    ],
+)
+def test_an_agent_session_cannot_set_up_an_agent_task(registered, spy, action, method, kwargs, error):
+    """Through an agent session, the API refuses to let an agent leave an agent behind; the tool says why."""
+    spy.returns[method] = HttpError("HTTP 403", 403, {"error": error, "code": "AGENT_SESSION_NOT_ALLOWED"})
+    result = call(registered, action=action, project_id="p", **kwargs)
+    assert result == f"Error: {error} (AGENT_SESSION_NOT_ALLOWED)"
+    assert spy.recorder.only().method == method
 
 
 def test_a_run_reserved_to_the_owner_reads_clearly(registered, spy):

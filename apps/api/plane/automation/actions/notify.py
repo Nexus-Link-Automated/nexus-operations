@@ -23,6 +23,7 @@ from plane.automation.templates import MAX_TEMPLATE, render, to_html
 from plane.automation.triggers import UUID
 
 GENERIC = "<p>An automation posted about a work item.</p>"
+GENERIC_PROJECT = "<p>An automation posted about a project you are not a member of.</p>"
 
 
 def _channel(channel_id, workspace):
@@ -72,34 +73,75 @@ def bot_dm(workspace, bot, user):
         return Channel.objects.get(workspace=workspace, dm_key=dm_key)
 
 
-def body_for_reader(message, visible_keys) -> str:
-    """An automation's message as one reader sees it: the text only for those who can see its work item."""
+def body_for_reader(message, visible_keys, readable_projects=None) -> str:
+    """An automation's message as one reader sees it: the text only for those who can see its work item, and, for a
+    message kept to a project's members (an agent's answer), only for those members (`readable_projects`, from
+    `projects_readable_in`; None counts as none)."""
     data = message.system_data if isinstance(message.system_data, dict) else {}
     text = data.get("html") if isinstance(data.get("html"), str) else None
     if text is None:
+        return message.body_html
+    if data.get("project") and data["project"] not in (readable_projects or ()):
         return message.body_html
     if not data.get("issue") or data["issue"] in visible_keys:
         return text
     return message.body_html
 
 
-def post_message(channel, rule, run_id, issue, text: str, signature: str = ""):
+def projects_readable_in(messages, user) -> set[str]:
+    """The projects, among those `messages` are kept to (`post_message(project_id=...)`), whose answers `user` may
+    read: an active admin or member of the project (not a guest), in one query."""
+    from plane.chat.models import MessageSystemEvent
+    from plane.db.models import ProjectMember
+
+    wanted = {
+        message.system_data.get("project")
+        for message in messages
+        if message.system_event == MessageSystemEvent.AUTOMATION
+        and isinstance(message.system_data, dict)
+        and message.system_data.get("project")
+    }
+    if not wanted or user is None or not getattr(user, "is_authenticated", False):
+        return set()
+    return {
+        str(project_id)
+        for project_id in ProjectMember.objects.filter(
+            project_id__in=wanted,
+            member=user,
+            is_active=True,
+            role__gte=15,
+            deleted_at__isnull=True,
+            project__deleted_at__isnull=True,
+        ).values_list("project_id", flat=True)
+    }
+
+
+def post_message(channel, rule, run_id, issue, text: str, signature: str = "", project_id=None):
     """An automatic message from `rule` in `channel`; `text` is safe HTML. With a work item, the text is shown only to
-    readers who can see it (`body_for_reader`). `signature` names who wrote it (an agent), after the rule's name."""
+    readers who can see it (`body_for_reader`). With `project_id`, only to the project's admins and members as well:
+    an agent's answer, worked out with its owner's rights in that project. `signature` names who wrote it (an agent),
+    after the rule's name."""
     from plane.chat.events import EventType, message_event, publish_on_commit
     from plane.chat.models import Message, MessageReference, MessageSystemEvent
 
     by = f" · {html.escape(signature)}" if signature else ""
     rule_line = f"<p><em>Automation: {html.escape(rule.name)}{by}</em></p>"
+    if issue is not None:
+        shown_to_all = GENERIC
+    elif project_id is not None:
+        shown_to_all = GENERIC_PROJECT
+    else:
+        shown_to_all = text
     message = Message.objects.create(
         channel=channel,
         system_event=MessageSystemEvent.AUTOMATION,
-        body_html=GENERIC if issue is not None else text,
+        body_html=shown_to_all,
         system_data={
             "rule": str(rule.id),
             "rule_name": rule.name,
             "run": str(run_id) if run_id else None,
             "issue": str(issue.id) if issue is not None else None,
+            "project": str(project_id) if project_id is not None else None,
             "html": text + rule_line,
         },
     )

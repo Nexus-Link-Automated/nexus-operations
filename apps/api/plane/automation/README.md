@@ -80,12 +80,25 @@ Config: `agent_id` (an enabled agent; the types list them under `agents`), `prom
 - **Levels.** Nobody can answer a permission prompt in an unattended session, so both levels run at the bridge's
   `ask_writes`: reads run, and every write is refused. `read_only` tells the agent not to try. `ask_writes` asks it to
   try the changes it would make, and the answer lists each refused one as a proposed change. Never `yolo`.
-- **Not sensitive.** Every target is inside the workspace, posted as the Automation bot where the owner can read
-  anyway. An agent session may add this action: it cannot make anything reach further than the session itself does.
-- **Limits.** `AUTOMATION_AGENT_TASKS_PER_RULE` (1) running at once per rule: past that the run fails.
+- **Who reads the answer.** The agent reads with its owner's rights, so the answer may hold anything the owner can
+  read in the project. In a channel it is kept to the project's admins and members (`post_message(project_id=...)`,
+  and, with a work item, to those who can see it as well); other channel members, the project's guests among them,
+  see only that an automation posted. A workspace rule without a work item has no project to keep it to: everyone
+  in the channel reads it. A comment is read by everyone who can see the work item, guests who can see it included.
+  The answer is Markdown made safe (`plane.chat.markdown`): no raw HTML and no images, links only to http(s) and
+  mailto addresses.
+- **Not sensitive, but locked for agent sessions** (`agent_session_locked`). Every target is inside the workspace,
+  posted as the Automation bot. But an agent session may not add or change this action, change the trigger,
+  conditions or `run_on_automation_events` of a rule that has one, or switch such a rule on
+  (`AGENT_SESSION_NOT_ALLOWED`): an agent could otherwise leave behind an agent that keeps working, unattended, with
+  its person's rights. Renaming it, switching it off and removing the action stay open.
+- **Limits.** `AUTOMATION_AGENT_TASKS_PER_RULE` (1) runs with agent tasks going at once per rule (a rule's own run
+  may have several): past that the run fails.
   `AUTOMATION_AGENT_TASKS_PER_WORKSPACE` (3) per workspace: past that the run is retried like a webhook that is down.
   A busy or unreachable bridge (429, 5xx, no connection, or a session it could not open) is tried 4 times, 30 s,
-  1 min and 2 min apart. A session the bridge never reports on times out `max_minutes` + 2 min after it started.
+  1 min and 2 min apart. A request the bridge took but did not answer in time is not sent again (it may be running,
+  and a second session would cost twice and drop the first answer): the bridge's report settles it, or it times out.
+  A session the bridge never reports on times out `max_minutes` + 2 min after it started.
   `agent_task.check_agent_budget(owner, workspace)` is the hook for usage caps (it allows everything for now).
 - **Run log.** The action's `detail` shows the session id, its state, attempts, the number of refused tool calls and
   a link to the answer (`output_ref.url`). The answer itself is never logged: every project member reads the run log,
@@ -111,8 +124,9 @@ only the user can choose (the agent and the channel):
 - `(rule, event id)` is unique; a retried run (webhook down, database blip: up to 3 attempts with growing delays)
   skips the actions that already succeeded; each action's result is saved in the same transaction as its changes. A
   run is stopped after 120 seconds. A webhook's answer is read up to 4 KB (500 characters are logged).
-- Agent sessions cannot add or change a `call_webhook` action, nor change the trigger, conditions or
-  `run_on_automation_events` of a rule that has one (`AGENT_SESSION_NOT_ALLOWED`).
+- Agent sessions cannot add or change a `call_webhook` or `run_agent_task` action, nor change the trigger,
+  conditions or `run_on_automation_events` of a rule that has one, nor switch on a rule with a `run_agent_task`
+  (`AGENT_SESSION_NOT_ALLOWED`; `agent_session_locked` in the types).
 
 ## Permissions
 

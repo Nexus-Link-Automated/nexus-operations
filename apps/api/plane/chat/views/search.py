@@ -36,6 +36,8 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
             # Only punctuation, say: nothing to look for, so nothing matches.
             return Response({"results": [], "has_more": False})
 
+        from plane.automation.actions.notify import projects_readable_in
+
         user = request.user
         matches = search_messages(user, slug, self.role, query_text)
         if "channel" in data:
@@ -64,6 +66,7 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
             "references": references_for([message.id for message in messages], user),
             "attachments": attachments_for(messages, user),
             "agents": agents_by_slug(message.sender_agent for message in messages),
+            "automation_projects": projects_readable_in(messages, user),
         }
         return Response(
             {
