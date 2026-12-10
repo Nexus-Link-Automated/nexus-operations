@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from plane.errors.errors import HttpError
 
 ACTIONS = '[{"type": "set_priority", "config": {"priority": "high"}}]'
