@@ -43,6 +43,10 @@ _NAMES = {
 }
 
 
+# Parameters a saved layout holds as plain text.
+_TEXT = ("range", "date_from", "date_to", "group_by")
+
+
 def monday(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
@@ -130,15 +134,20 @@ def parse_params(widget, raw: dict, tz, *, strict: bool) -> tuple[Params | None,
     if not isinstance(raw, dict):
         return None, {"params": ["Must be an object."]}
     if strict:
-        for name in raw:
+        for name, value in raw.items():
             if name not in accepted:
                 errors[name] = [f"The {widget.key} widget does not take this parameter."]
+            elif name in _TEXT and value is not None and not isinstance(value, str):
+                # A saved layout holds plain values; a list or an object here is refused, not stored.
+                errors[name] = ["Must be text."]
+        if errors:
+            return None, errors
     values: dict = {}
 
     if DATE_RANGE in widget.params:
         today = today_in(tz)
         preset = _one(raw.get("range")) or DEFAULT_RANGE
-        if preset not in RANGES:
+        if not isinstance(preset, str) or preset not in RANGES:
             errors["range"] = [f"Must be one of {', '.join(RANGES)}."]
             preset = DEFAULT_RANGE
         date_to, date_from = today, monday(today) - timedelta(weeks=RANGES[preset] - 1)
@@ -179,7 +188,7 @@ def parse_params(widget, raw: dict, tz, *, strict: bool) -> tuple[Params | None,
 
     if GROUP_BY in widget.params:
         value = _one(raw.get("group_by")) or widget.group_by[0]
-        if value not in widget.group_by:
+        if not isinstance(value, str) or value not in widget.group_by:
             errors["group_by"] = [f"Must be one of {', '.join(widget.group_by)}."]
         else:
             values["group_by"] = value

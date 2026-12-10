@@ -217,11 +217,11 @@ def logs(world):
     return {"a": a_item, "b": b_item}
 
 
-def test_time_logged_by_member_for_an_admin_of_both_projects(world, logs):
+def test_time_logged_by_member_for_a_member_of_both_projects(world, logs):
     data = compute(world, world.owner, "time_logged", **YEAR_END)
     assert data["categories"] == WEEKS
     assert by_label(data["series"]) == {"Ben": [0, 120, 0], "Mia": [30, 45, 0], "Olive": [60, 0, 0]}
-    assert data["summary"] == {"total_minutes": 255, "includes_others": True, "day_field": "created_at"}
+    assert data["summary"] == {"total_minutes": 255, "day_field": "created_at"}
 
 
 def test_time_logged_by_project(world, logs):

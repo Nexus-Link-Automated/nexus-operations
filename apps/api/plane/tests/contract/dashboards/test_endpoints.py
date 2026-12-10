@@ -289,6 +289,13 @@ def test_layouts_are_per_person_and_per_workspace(world, url, other_workspace):
         ([{"id": "a", "widget": "throughput"}, {"id": "a", "widget": "cycle_time"}], "widgets[1].id"),
         ([{"widget": "throughput"}] * 25, "widgets"),
         (["throughput"], "widgets[0]"),
+        # Lists or objects where text belongs were a 500 (unhashable) or stored as given.
+        ([{"widget": ["throughput"]}], "widgets[0].widget"),
+        ([{"widget": {"key": "throughput"}}], "widgets[0].widget"),
+        ([{"widget": "throughput", "params": {"range": {"weeks": 4}}}], "widgets[0].params.range"),
+        ([{"widget": "throughput", "params": {"range": ["4w"]}}], "widgets[0].params.range"),
+        ([{"widget": "throughput", "params": {"group_by": ["project"]}}], "widgets[0].params.group_by"),
+        ([{"widget": "throughput", "params": {"date_from": ["2026-01-01"]}}], "widgets[0].params.date_from"),
     ],
 )
 def test_an_invalid_layout_is_400_and_nothing_is_saved(world, url, api_key_client, widgets, field):

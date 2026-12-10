@@ -20,20 +20,16 @@ LOG_DAY = "created_at"
 
 
 def time_logged(scope: ViewerScope, params: Params) -> dict:
-    """Minutes logged per week, by member or project. Only logs on work items the viewer may see; other people's
-    logs only in projects where the viewer is an admin (see plane.dashboards.scope)."""
+    """Minutes logged per week, by member or project: everyone's time on the work items the viewer may see, the same
+    rule as the project time report (see plane.dashboards.scope)."""
     start, end = params.window(scope.tz)
     weeks = params.weeks()
-    logs = (
-        WorkItemWorkLog.objects.filter(
-            workspace_id=scope.workspace_id,
-            issue__deleted_at__isnull=True,
-            issue__is_draft=False,
-            **{f"{LOG_DAY}__gte": start, f"{LOG_DAY}__lt": end},
-        )
-        .filter(scope.issue_q("issue__"))
-        .filter(scope.time_log_q())
-    )
+    logs = WorkItemWorkLog.objects.filter(
+        workspace_id=scope.workspace_id,
+        issue__deleted_at__isnull=True,
+        issue__is_draft=False,
+        **{f"{LOG_DAY}__gte": start, f"{LOG_DAY}__lt": end},
+    ).filter(scope.issue_q("issue__"))
     if params.group_by == "member":
         dim = "logged_by_id"
         rows = list(
@@ -45,7 +41,8 @@ def time_logged(scope: ViewerScope, params: Params) -> dict:
         names = {row[dim]: row["logged_by__display_name"] or "" for row in rows}
         label = names.get
     else:
-        dim = "project_id"
+        # The work item's project (a log keeps the project it was written in if the item moves).
+        dim = "issue__project_id"
         rows = logs.annotate(week=week_of(LOG_DAY, scope)).values("week", dim).annotate(n=Sum("duration")).order_by()
         label = scope.project_label
     series = weekly_series(weeks, rows, dim, label)
@@ -55,8 +52,6 @@ def time_logged(scope: ViewerScope, params: Params) -> dict:
         "series": series,
         "summary": {
             "total_minutes": total,
-            # Whether anyone else's time can be in the numbers: the viewer is an admin of a project in scope.
-            "includes_others": bool(scope.admin),
             "day_field": LOG_DAY,
         },
     }
@@ -65,7 +60,7 @@ def time_logged(scope: ViewerScope, params: Params) -> dict:
 TIME_LOGGED = Widget(
     key="time_logged",
     title="Time logged",
-    description="Minutes logged per week. Members see their own time; project admins see everyone's in their projects.",
+    description="Minutes logged per week by everyone, on the work items you can see in your projects.",
     params=(DATE_RANGE, PROJECTS, GROUP_BY),
     group_by=("member", "project"),
     compute=time_logged,

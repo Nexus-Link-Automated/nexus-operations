@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""Each widget counts only what the viewer may see: their projects, a restricted guest's own work items, and other
-people's time only where they are an admin. A workspace admin gets no project they are not a member of."""
+"""Each widget counts only what the viewer may see: their projects and a restricted guest's own work items. Time logs
+follow their work item, as in the project time report: every project member counts everyone's time in the project. A
+workspace admin gets no project they are not a member of."""
 
 from datetime import timedelta
 
@@ -85,8 +86,14 @@ def test_a_restricted_guest_counts_only_the_work_items_they_created(world, data)
     assert compute(world, user, "work_aging")["summary"]["open"] == 1
     assert compute(world, user, "coding_activity", **RANGE)["summary"]["jobs"] == 1
     assert compute(world, user, "customer_health")["rows"][0]["items_done"] == 1
-    # Their own time on their own item only.
+    # Only the time on the item they created (here only theirs); not the owner's or Mia's on the owner's item.
     assert labels(compute(world, user, "time_logged", **RANGE)) == {"Gus": [0, 40, 0]}
+
+
+def test_a_restricted_guest_counts_everyones_time_on_the_items_they_created(world, data):
+    # As in the project time report: a restricted guest sees all the time logged on the items they created.
+    world.log(data[("ALP", "Gus")], 7, world.owner, WHEN)
+    assert labels(compute(world, world.guest_a, "time_logged", **RANGE)) == {"Gus": [0, 40, 0], "Olive": [0, 7, 0]}
 
 
 def test_a_guest_of_a_project_that_lets_guests_see_everything_counts_everything(world, data):
@@ -94,14 +101,22 @@ def test_a_guest_of_a_project_that_lets_guests_see_everything_counts_everything(
     world.a.save()
     user = world.guest_a
     assert labels(compute(world, user, "throughput", **RANGE)) == {"Alpha": [0, 2, 0]}
-    # Still only their own time: guests are never admins.
-    assert labels(compute(world, user, "time_logged", **RANGE)) == {"Gus": [0, 40, 0]}
+    # Everyone's time in A, as the project time report shows them.
+    assert labels(compute(world, user, "time_logged", **RANGE)) == {
+        "Olive": [0, 10, 0],
+        "Mia": [0, 20, 0],
+        "Gus": [0, 40, 0],
+    }
 
 
-def test_a_member_sees_only_their_own_time(world, data):
-    assert labels(compute(world, world.member_a, "time_logged", **RANGE)) == {"Mia": [0, 20, 0]}
-    summary = compute(world, world.member_a, "time_logged", **RANGE)["summary"]
-    assert summary["includes_others"] is False
+def test_a_member_sees_everyones_time_in_their_projects(world, data):
+    # The same rule as the project time report (worklog-report): any project member sees the project's time.
+    assert labels(compute(world, world.member_a, "time_logged", **RANGE)) == {
+        "Olive": [0, 10, 0],
+        "Mia": [0, 20, 0],
+        "Gus": [0, 40, 0],
+    }
+    assert labels(compute(world, world.member_b, "time_logged", **RANGE)) == {"Ben": [0, 80, 0]}
 
 
 def test_a_project_admin_sees_everyones_time_in_their_projects(world, data):
@@ -113,14 +128,14 @@ def test_a_project_admin_sees_everyones_time_in_their_projects(world, data):
     }
 
 
-def test_a_project_admin_sees_others_time_only_in_the_project_they_administer(world, data):
-    # member_a becomes admin of A, and joins B as a plain member.
+def test_the_project_role_does_not_change_whose_time_counts(world, data):
+    # member_a is admin of A and a plain member of B: everyone's time in both.
     ProjectMember.objects.filter(project=world.a, member=world.member_a).update(role=20)
     ProjectMember.objects.create(project=world.b, member=world.member_a, role=15, is_active=True)
     world.log(data[("BET", "Olive")], 5, world.member_a, WHEN)
     assert labels(compute(world, world.member_a, "time_logged", group_by="project", **RANGE)) == {
         "Alpha": [0, 70, 0],
-        "Beta": [0, 5, 0],
+        "Beta": [0, 85, 0],
     }
 
 

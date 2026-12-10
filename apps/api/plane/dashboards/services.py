@@ -145,7 +145,8 @@ def validate_layout(scope: ViewerScope, items) -> tuple[list, dict]:
             errors[f"{where}.id"] = ["Each widget in a layout needs its own id."]
             continue
         seen.add(item_id)
-        widget = WIDGETS.get(item.get("widget"))
+        key = item.get("widget")
+        widget = WIDGETS.get(key) if isinstance(key, str) else None
         if widget is None or not widget.allowed_for(scope):
             errors[f"{where}.widget"] = [f"Must be one of {', '.join(w.key for w in visible_widgets(scope))}."]
             continue

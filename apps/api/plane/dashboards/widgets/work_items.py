@@ -73,11 +73,18 @@ def throughput(scope: ViewerScope, params: Params) -> dict:
 
 
 def _first_start(scope: ViewerScope):
-    """When the work item first moved into a started state, from its activity (indexed by work item)."""
+    """When the work item first moved into a started state, from its activity (indexed by work item). Any project's
+    started states count, so a work item moved between projects keeps its start. A start recorded after the
+    completion (a state written without the model's save) is not the start of the completed work, so it is left out
+    rather than giving a negative cycle time."""
     started_states = State.all_state_objects.filter(workspace_id=scope.workspace_id, group="started").values("id")
     return Subquery(
         IssueActivity.objects.filter(
-            issue_id=OuterRef("pk"), field="state", new_identifier__in=started_states, deleted_at__isnull=True
+            issue_id=OuterRef("pk"),
+            field="state",
+            new_identifier__in=started_states,
+            deleted_at__isnull=True,
+            created_at__lte=OuterRef("completed_at"),
         )
         .order_by()
         .values("issue_id")

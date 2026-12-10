@@ -11,8 +11,8 @@ The rule, the same for every widget (see README.md):
 - In a project where the viewer is a guest and the project has not turned on `guest_view_all_features`, only work
   items the viewer created count (Plane's "restricted guest" rule); everything hanging off a work item (time logs,
   coding jobs, customer links) follows its work item.
-- Other people's time logs count only in projects where the viewer is an admin: a project admin, or a workspace
-  admin who is a member of the project (Plane's `is_project_or_workspace_admin`). Elsewhere, the viewer's own only.
+- Time logs follow their work item, as in the project time report (`worklog-report`): every member of a project
+  counts everyone's time in it, and a restricted guest the time anyone logged on the work items they created.
 
 Built with one query per request; widgets then filter by project id, so no aggregation joins the members table
 (a join there would multiply rows).
@@ -42,8 +42,6 @@ class ViewerScope:
     full: frozenset = field(default_factory=frozenset)
     # Projects where only the work items the viewer created count.
     restricted: frozenset = field(default_factory=frozenset)
-    # Projects where the viewer may see everyone's time logs.
-    admin: frozenset = field(default_factory=frozenset)
     # Project id -> {"name", "identifier"}, for labels.
     projects: dict = field(default_factory=dict, compare=False, hash=False)
 
@@ -75,7 +73,6 @@ class ViewerScope:
             workspace_role=self.workspace_role,
             full=self.full & wanted,
             restricted=self.restricted & wanted,
-            admin=self.admin & wanted,
             projects={pk: value for pk, value in self.projects.items() if pk in wanted},
         )
 
@@ -96,13 +93,6 @@ class ViewerScope:
             q |= part
         return q
 
-    def time_log_q(self) -> Q:
-        """Time logs this viewer may count, on top of `issue_q("issue__")`: everyone's where admin, else their own."""
-        q = Q(logged_by_id=self.user_id)
-        if self.admin:
-            q |= Q(project_id__in=list(self.admin))
-        return q
-
     def project_label(self, project_id) -> str:
         project = self.projects.get(project_id)
         return project["name"] if project else ""
@@ -116,7 +106,6 @@ class ViewerScope:
             str(self.workspace_role),
             ",".join(sorted(map(str, self.full))),
             ",".join(sorted(map(str, self.restricted))),
-            ",".join(sorted(map(str, self.admin))),
         ]
         return hashlib.sha256("|".join(parts).encode()).hexdigest()[:24]
 
@@ -135,15 +124,13 @@ def viewer_scope(user, workspace: Workspace) -> ViewerScope:
         project__archived_at__isnull=True,
         project__deleted_at__isnull=True,
     ).values_list("project_id", "role", "project__guest_view_all_features", "project__name", "project__identifier")
-    full, restricted, admin, projects = set(), set(), set(), {}
+    full, restricted, projects = set(), set(), {}
     for project_id, role, guest_view_all, name, identifier in memberships:
         projects[project_id] = {"name": name, "identifier": identifier}
         if role == ROLE.GUEST.value and not guest_view_all:
             restricted.add(project_id)
         else:
             full.add(project_id)
-        if role == ROLE.ADMIN.value or workspace_role == ROLE.ADMIN.value:
-            admin.add(project_id)
     return ViewerScope(
         user_id=user.id,
         workspace_id=workspace.id,
@@ -152,6 +139,5 @@ def viewer_scope(user, workspace: Workspace) -> ViewerScope:
         workspace_role=workspace_role,
         full=frozenset(full),
         restricted=frozenset(restricted),
-        admin=frozenset(admin),
         projects=projects,
     )

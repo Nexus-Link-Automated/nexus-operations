@@ -62,8 +62,9 @@ customers. Inside it, the same rule holds for every widget (`scope.py`):
 - **Restricted guests**: in a project where the viewer is a guest and the project does not let guests see all work
   items (`guest_view_all_features`), only the work items the viewer created count. Time logs, coding jobs and customer
   links follow their work item.
-- **Time logged**: other people's time counts only in projects where the viewer is an admin (a project admin, or a
-  workspace admin who is a member of the project). Everywhere else, only their own.
+- **Time logged** follows its work item, the same rule as the project time report (`worklog-report`): every member
+  of a project counts everyone's time in it, and a restricted guest the time anyone logged on the work items they
+  created. The same time is never shown on one screen and hidden on the other.
 - **Customers** belong to the workspace and every member sees them on the Customers screens, so the customer list and
   request counts are not filtered by project; the linked work item counts are.
 - A `project_ids` filter can only narrow this: ids the viewer cannot see drop out.
