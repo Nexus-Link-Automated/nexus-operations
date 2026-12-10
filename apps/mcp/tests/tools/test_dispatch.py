@@ -32,7 +32,7 @@ SAMPLES: dict[str, object] = {
     "network": 2,
     "timezone": "UTC",
     "workitem_identifier": "ENG-42",
-    "kind": "workitem",
+    "kind": {"template": "workitem", "intake_channel": "webhook"},
     "template_data": '{"name": "Spec"}',
     "job_action": "fix_bug",
     "agent": "codex",
@@ -71,6 +71,7 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     # An update has to carry a setting to change.
     ("coding_job", "settings_update"): {"enabled": True},
     ("bot_member", "update"): {"name": "Renamed"},
+    ("intake_channel", "update"): {"name": "Renamed"},
 }
 
 # Actions whose guard clause legitimately answers without calling the SDK.

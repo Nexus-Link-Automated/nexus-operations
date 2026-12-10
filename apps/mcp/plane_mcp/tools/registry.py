@@ -28,6 +28,7 @@ from plane_mcp.tools import (
     get_pql_reference,
     initiative,
     intake,
+    intake_channel,
     label,
     member,
     milestone,
@@ -86,6 +87,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    intake_channel,
 )
 
 
