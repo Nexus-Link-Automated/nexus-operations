@@ -76,10 +76,11 @@ function CommentBox(props: { requestId: string; onAdded: (comment: TPortalCommen
         value={body}
         maxLength={20000}
         aria-invalid={!!error}
+        aria-describedby={error ? "portal-comment-error" : undefined}
         onChange={(event) => setBody(event.target.value)}
       />
       {error && (
-        <p role="alert" className="text-body-xs-regular text-danger-primary">
+        <p id="portal-comment-error" role="alert" className="text-body-xs-regular text-danger-primary">
           {error}
         </p>
       )}
@@ -155,7 +156,7 @@ function Attachments(props: { requestId: string; canAdd: boolean }) {
         </ul>
       )}
       {canAdd && (
-        <label className="flex w-fit cursor-pointer items-center gap-2 text-body-xs-medium text-accent-primary">
+        <label className="flex w-fit cursor-pointer items-center gap-2 rounded-sm text-body-xs-medium text-accent-primary focus-within:ring-2 focus-within:ring-accent-strong">
           <input
             type="file"
             className="sr-only"

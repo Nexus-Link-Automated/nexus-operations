@@ -40,6 +40,20 @@ export const tokenFromHash = (hash: string): string | null => {
   return token && /^[\w-]{10,128}$/.test(token) ? token : null;
 };
 
+/**
+ * Take a sign-in link's token from the address bar and wipe it, on the link's landing page only (`.../verify`). The
+ * fragment is replaced in the current history entry (keeping the router's state), so neither the address bar, the
+ * back button nor a bookmark keeps the token. Returns null when there is none (or it is malformed).
+ */
+export const consumeSignInToken = (
+  win: { location: Pick<Location, "hash" | "pathname" | "search">; history: Pick<History, "state" | "replaceState"> }
+): string | null => {
+  const { hash, pathname, search } = win.location;
+  if (!/\/verify\/?$/.test(pathname) || !hash) return null;
+  win.history.replaceState(win.history.state, "", `${pathname}${search}`);
+  return tokenFromHash(hash);
+};
+
 /** What to show a signed-out visitor after a failed call: the session ended (sign in again) or something else. */
 export const isSignedOut = (error: unknown): boolean => error instanceof PortalServiceError && error.status === 401;
 

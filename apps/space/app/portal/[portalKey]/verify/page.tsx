@@ -8,27 +8,27 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 // plane imports
 import { useTranslation } from "@plane/i18n";
-import { tokenFromHash } from "@plane/services";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { usePortalContext } from "@/components/portal/portal-context";
 
 /**
  * Where a sign-in link lands. The token is in the fragment, so it never reaches a server log; it is traded for the
- * session with a POST, so a mail scanner that opens the link doesn't use it up. Then the fragment is cleared.
+ * session with a POST, so a mail scanner that opens the link doesn't use it up. The portal clears the fragment from the
+ * address bar as soon as it mounts (see PortalProvider).
  */
 function PortalVerifyPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { portalKey, service, refresh } = usePortalContext();
+  const { portalKey, service, refresh, takeLinkToken } = usePortalContext();
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    const token = tokenFromHash(window.location.hash);
-    window.history.replaceState(null, "", window.location.pathname);
+    // Read (and wiped from the address bar) by the portal as soon as it mounted.
+    const token = takeLinkToken();
     if (!token) {
       setFailed(true);
       return;
@@ -40,7 +40,7 @@ function PortalVerifyPage() {
         return navigate(`/portal/${portalKey}`, { replace: true });
       })
       .catch(() => setFailed(true));
-  }, [service, refresh, navigate, portalKey]);
+  }, [service, refresh, navigate, portalKey, takeLinkToken]);
 
   if (failed)
     return (

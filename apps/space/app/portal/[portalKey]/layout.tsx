@@ -4,17 +4,46 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect, useState } from "react";
 import { Link, Outlet, useParams } from "react-router";
 // plane imports
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
+import { isSignedOut } from "@plane/services";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
 import { PortalProvider, usePortalContext } from "@/components/portal/portal-context";
 
+/**
+ * The portal is the customer's page, not Plane's: no "Plane Publish" title or description. Its addresses (portal key,
+ * request ids) are not sent to other sites in a Referer: storage downloads and the logo get none.
+ */
+export const meta = () => [
+  { title: "Customer portal" },
+  { name: "robots", content: "noindex, nofollow" },
+  { name: "referrer", content: "same-origin" },
+];
+
 function PortalFrame() {
   const { t } = useTranslation();
   const { portalKey, branding, session, me, service, refresh, signedOut } = usePortalContext();
+  const [signOutFailed, setSignOutFailed] = useState(false);
+
+  useEffect(() => {
+    if (branding?.name) document.title = branding.name;
+  }, [branding?.name]);
+
+  const signOut = () => {
+    setSignOutFailed(false);
+    service
+      .logout()
+      .then(signedOut)
+      .catch((error) => {
+        // Already signed out: fine. Anything else: the session may still be valid, so don't pretend it ended.
+        if (isSignedOut(error)) signedOut();
+        else setSignOutFailed(true);
+      });
+  };
 
   if (session === "loading")
     return (
@@ -68,16 +97,16 @@ function PortalFrame() {
                 size="sm"
                 stretch="auto"
                 label={t("portal.sign_out")}
-                onClick={() => {
-                  service
-                    .logout()
-                    .catch(() => undefined)
-                    .finally(signedOut);
-                }}
+                onClick={signOut}
               />
             </div>
           )}
         </div>
+        {signOutFailed && (
+          <p role="alert" className="mx-auto max-w-3xl px-4 pb-3 text-body-xs-regular text-danger-primary">
+            {t("portal.sign_out_failed")}
+          </p>
+        )}
       </header>
       <main className="mx-auto max-w-3xl px-4 py-6">
         <Outlet />

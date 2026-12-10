@@ -7,6 +7,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   PortalServiceError,
+  consumeSignInToken,
   isSignedOut,
   portalRequestProblems,
   portalStatusKey,
@@ -151,6 +152,18 @@ describe("PortalService", () => {
     expect(post).toHaveBeenLastCalledWith(`${base}requests/r2/comments/`, { body: "After logout" }, {});
   });
 
+  it("forgets the CSRF token even when the sign-out call fails, and says it failed", async () => {
+    const portal = new PortalService("k3y", "http://api");
+    const { get, post } = spied(portal);
+    get.mockResolvedValueOnce({ data: { csrf_token: "c1" } });
+    await portal.me();
+    post.mockRejectedValueOnce({ response: { status: 500, data: {} } });
+    await expect(portal.logout()).rejects.toMatchObject({ status: 500 });
+    post.mockResolvedValueOnce({ data: {} });
+    await portal.addComment("r1", "After a failed logout");
+    expect(post).toHaveBeenLastCalledWith("/api/portal/k3y/requests/r1/comments/", { body: "After a failed logout" }, {});
+  });
+
   it("reads requests, a request and its comments", async () => {
     const portal = new PortalService("key", "http://api");
     const { get } = spied(portal);
@@ -230,6 +243,30 @@ describe("portal helpers", () => {
     expect(tokenFromHash("#token=short")).toBeNull();
     expect(tokenFromHash("#token=<script>alert(1)</script>")).toBeNull();
     expect(tokenFromHash("")).toBeNull();
+  });
+
+  it("takes the sign-in token from the landing page's fragment and wipes it from the address bar", () => {
+    const win = (pathname: string, hash: string) => ({
+      location: { pathname, hash, search: "" },
+      history: { state: { key: "k", idx: 3 }, replaceState: vi.fn() },
+    });
+    const landing = win("/spaces/portal/k3y/verify", "#token=abcDEF_123-xyz");
+    expect(consumeSignInToken(landing)).toBe("abcDEF_123-xyz");
+    // Same entry, the router's state kept, no fragment left.
+    expect(landing.history.replaceState).toHaveBeenCalledWith({ key: "k", idx: 3 }, "", "/spaces/portal/k3y/verify");
+
+    // A malformed token is wiped too, and nothing is returned.
+    const junk = win("/portal/k3y/verify/", "#token=<script>");
+    expect(consumeSignInToken(junk)).toBeNull();
+    expect(junk.history.replaceState).toHaveBeenCalledWith({ key: "k", idx: 3 }, "", "/portal/k3y/verify/");
+
+    // Other pages and fragment-less visits are left alone.
+    const other = win("/portal/k3y/requests/r1", "#token=abcDEF_123-xyz");
+    expect(consumeSignInToken(other)).toBeNull();
+    expect(other.history.replaceState).not.toHaveBeenCalled();
+    const bare = win("/portal/k3y/verify", "");
+    expect(consumeSignInToken(bare)).toBeNull();
+    expect(bare.history.replaceState).not.toHaveBeenCalled();
   });
 
   it("checks a new request before sending it", () => {

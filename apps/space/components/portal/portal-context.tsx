@@ -4,10 +4,10 @@
  * See the LICENSE file for details.
  */
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 // plane imports
-import { PortalService, isSignedOut } from "@plane/services";
+import { PortalService, consumeSignInToken, isSignedOut } from "@plane/services";
 import type { TPortalBranding, TPortalMe } from "@plane/types";
 
 export type TPortalSession = "loading" | "signed_in" | "signed_out" | "missing" | "failed";
@@ -22,6 +22,8 @@ type TPortalContext = {
   refresh: () => Promise<void>;
   /** The session ended (sign-out, or a 401 from any call). */
   signedOut: () => void;
+  /** The sign-in link's token, once: it was wiped from the address bar as soon as the portal mounted. */
+  takeLinkToken: () => string | null;
 };
 
 const PortalContext = createContext<TPortalContext | undefined>(undefined);
@@ -36,6 +38,21 @@ export function PortalProvider(props: { portalKey: string; children: ReactNode }
   const [branding, setBranding] = useState<TPortalBranding | null>(null);
   const [session, setSession] = useState<TPortalSession>("loading");
   const [me, setMe] = useState<TPortalMe | null>(null);
+  const linkToken = useRef<string | null>(null);
+
+  // A sign-in link lands on .../verify#token=...: take the token and clear it from the address bar before anything
+  // else loads, so it doesn't linger in the history even when the portal can't be loaded.
+  useEffect(() => {
+    // (Kept if this runs twice, as in development: the second run finds the fragment already gone.)
+    const token = consumeSignInToken(window);
+    if (token) linkToken.current = token;
+  }, []);
+
+  const takeLinkToken = useCallback(() => {
+    const token = linkToken.current;
+    linkToken.current = null;
+    return token;
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -63,8 +80,8 @@ export function PortalProvider(props: { portalKey: string; children: ReactNode }
   }, [refresh]);
 
   const value = useMemo(
-    () => ({ portalKey, service, branding, session, me, refresh, signedOut }),
-    [portalKey, service, branding, session, me, refresh, signedOut]
+    () => ({ portalKey, service, branding, session, me, refresh, signedOut, takeLinkToken }),
+    [portalKey, service, branding, session, me, refresh, signedOut, takeLinkToken]
   );
   return <PortalContext.Provider value={value}>{children}</PortalContext.Provider>;
 }

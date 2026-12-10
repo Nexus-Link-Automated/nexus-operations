@@ -78,11 +78,16 @@ export class PortalService extends APIService {
       });
   }
 
+  /** End the session. The CSRF token is forgotten whatever the answer; a failure is still thrown, so the page can say
+   * the sign-out didn't go through (the cookie may still be valid). */
   async logout(): Promise<void> {
-    await this.post(this.path("auth/logout/"), {}).catch((error) => {
+    try {
+      await this.post(this.path("auth/logout/"), {});
+    } catch (error) {
       throw toPortalError(error);
-    });
-    this.csrfToken = null;
+    } finally {
+      this.csrfToken = null;
+    }
   }
 
   async requests(offset = 0): Promise<TPortalRequestPage> {

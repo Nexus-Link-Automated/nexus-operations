@@ -94,6 +94,7 @@ export type TPortalErrorCode =
   | "NO_WORK_ITEM"
   | "TITLE_REQUIRED"
   | "TITLE_TOO_LONG"
+  | "INVALID_DESCRIPTION"
   | "BODY_REQUIRED"
   | "BODY_TOO_LONG";
 

@@ -68,11 +68,12 @@ function SignIn() {
               className={fieldClass}
               value={email}
               aria-invalid={!!error}
+              aria-describedby={error ? "portal-email-error" : undefined}
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
           {error && (
-            <p role="alert" className="text-body-xs-regular text-danger-primary">
+            <p id="portal-email-error" role="alert" className="text-body-xs-regular text-danger-primary">
               {error}
             </p>
           )}
@@ -143,12 +144,14 @@ function NewRequest(props: { onCreated: (id: string) => void }) {
           className={fieldClass}
           maxLength={255}
           value={title}
+          required
           aria-invalid={!!problems.title}
+          aria-describedby={problems.title ? "portal-request-title-error" : undefined}
           onChange={(event) => setTitle(event.target.value)}
         />
       </label>
       {problems.title && (
-        <p role="alert" className="text-body-xs-regular text-danger-primary">
+        <p id="portal-request-title-error" role="alert" className="text-body-xs-regular text-danger-primary">
           {t(`portal.requests.problems.title_${problems.title}`)}
         </p>
       )}
@@ -160,11 +163,12 @@ function NewRequest(props: { onCreated: (id: string) => void }) {
           className={fieldClass}
           value={description}
           aria-invalid={!!problems.description}
+          aria-describedby={problems.description ? "portal-request-description-error" : undefined}
           onChange={(event) => setDescription(event.target.value)}
         />
       </label>
       {problems.description && (
-        <p role="alert" className="text-body-xs-regular text-danger-primary">
+        <p id="portal-request-description-error" role="alert" className="text-body-xs-regular text-danger-primary">
           {t("portal.requests.problems.description_too_long")}
         </p>
       )}
