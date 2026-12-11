@@ -28,8 +28,10 @@ from plane_mcp.toolkit.spec import action_names
 # Raised from 73_500 for time reports: work_log mine/report with logged_on, date_from, date_to, member_id and
 # include_entries, and project_id on collection search_pages (~0.3k after trimming the descriptions).
 # Raised from 73_500 for the message tool (Nexus Messages, 20 actions, ~2.7k): the one tool bot members chat through.
-# December wave merges: re-measured after each merge and set to measured + ~1% (78_853 after #134).
-LISTING_BUDGET_CHARS = 79_700
+# Raised from 73_500 for the automation tool (rules, runs, dry runs: ~2.1k with eleven actions kept terse), and from
+# 75_600 for its dry run of an unsaved rule (the web builder's "Test"), which the API has and MCP lacked.
+# December wave merges: re-measured after each merge and set to measured + ~1% (81_261 after #135).
+LISTING_BUDGET_CHARS = 82_100
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape
@@ -83,6 +85,7 @@ CATALOGUE = [
     "coding_machine",
     "bot_member",
     "message",
+    "automation",
 ]
 
 

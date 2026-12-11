@@ -36,6 +36,7 @@ SAMPLES: dict[str, object] = {
     "template_data": '{"name": "Spec"}',
     "job_action": "fix_bug",
     "agent": "codex",
+    "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
 }
 
 # Actions that require *one of* several optional parameters -- a condition the
@@ -75,6 +76,9 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     ("customer", "update_contact"): {"name": "Renamed"},
     ("message", "update_channel"): {"name": "Renamed"},
     ("message", "set_role"): {"role": "admin"},
+    ("automation", "update"): {"name": "Renamed"},
+    # A dry run of a saved rule; without one it needs the definition to test.
+    ("automation", "test"): {"rule_id": "r"},
 }
 
 # Actions whose guard clause legitimately answers without calling the SDK.

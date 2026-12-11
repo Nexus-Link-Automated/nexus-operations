@@ -32,6 +32,9 @@ urlpatterns = [
     # Customer portal settings, contacts and "Reply to customer", for staff.
     path("api/v1/", include("plane.portal.urls.api")),
     path("api/", include("plane.portal.urls.app")),
+    # Automation rules: the public API (above) and the web app's routes (below).
+    path("api/v1/", include("plane.automation.urls.api")),
+    path("api/", include("plane.automation.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     # ...and on the public API, for bot members and scripts.
