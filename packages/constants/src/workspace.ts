@@ -251,6 +251,14 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS: Record<string, IWorkspac
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
     highlight: (pathname: string) => /\/agents(\/|$)/.test(pathname),
   },
+  // Each member's own time and the project time reports (plane.nexus work logs); every role has their own time.
+  time_tracking: {
+    key: "time_tracking",
+    labelTranslationKey: "time_logs.title",
+    href: `/time/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
   inbox: {
     key: "inbox",
     labelTranslationKey: "notification.label",
@@ -315,6 +323,7 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarN
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["home"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["messages"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["agents"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["time_tracking"],
 ];
 
 export const WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarNavigationItem[] = [

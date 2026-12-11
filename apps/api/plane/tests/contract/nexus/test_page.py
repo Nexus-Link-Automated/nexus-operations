@@ -151,11 +151,17 @@ class TestProjectPages:
         assert client.put(project_url(f"pages/{pid}/"), {"color": "#000"}, format="json").status_code == 200
         assert bytes(Page.objects.get(pk=pid).description_binary) == b"\x01\x02live"
 
-    def test_collection_is_refused_for_project_pages(self, client, project_url):
+    def test_project_page_can_be_created_in_a_collection(self, client, guest_client, project_url, ws_url):
         res = client.post(
             project_url("pages/"), {"name": "x", "description_html": "", "collection_id": str(uuid4())}, format="json"
         )
-        assert res.status_code == 400
+        assert res.status_code == 404
+        cid = client.post(ws_url("collections/"), {"name": "Specs"}, format="json").data["id"]
+        page = _create(client, project_url("pages/"), collection_id=cid)
+        assert page["collection_id"] == cid and page["page_collection_id"]
+        # Guests write no pages at all.
+        res = guest_client.post(project_url("pages/"), {"name": "x", "description_html": "", "collection_id": cid})
+        assert res.status_code == 403
 
     def test_private_page_and_guest_visibility(self, client, member_client, guest_client, project_url):
         private = _create(client, project_url("pages/"), access=1)
@@ -368,6 +374,9 @@ class TestWorkItemPages:
         page = _create(client, project_url("pages/"))
         url = project_url(f"work-items/{issue.id}/pages/")
         assert guest_client.post(url, {"page_id": page["id"]}, format="json").status_code == 403
+        # A guest who may only see their own work items does not see this one, nor its links.
+        assert guest_client.get(url).status_code == 404
+        Project.objects.filter(pk=issue.project_id).update(guest_view_all_features=True)
         assert guest_client.get(url).status_code == 200
         assert outsider_client.get(url).status_code == 403
         other = Project.objects.create(name="Other", identifier="OT", workspace=workspace)

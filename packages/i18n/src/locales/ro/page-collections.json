@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Colecție",
+      "all": "Toate colecțiile",
+      "empty": "Nicio pagină din această filă nu este în această colecție."
+    },
+    "privacy": {
+      "public": "Publică",
+      "private": "Privată"
+    },
+    "access": {
+      "view": "Poate vizualiza",
+      "comment": "Poate comenta",
+      "edit": "Poate edita"
+    },
+    "picker": {
+      "none": "Fără colecție",
+      "aria": "Colecție: {name}. Schimb-o",
+      "remove": "Elimină din colecție",
+      "moved": "Pagina a fost mutată în {name}",
+      "removed": "Pagina a fost eliminată din colecție",
+      "failed": "Colecția paginii nu a putut fi schimbată"
+    },
+    "manage": {
+      "open": "Colecții",
+      "title": "Colecții",
+      "create_title": "Colecție nouă",
+      "name": "Nume",
+      "name_placeholder": "Specificații, runbook-uri, note de ședință…",
+      "name_required": "Dă un nume colecției.",
+      "privacy": "Confidențialitate",
+      "privacy_hint": "Confidențialitatea se stabilește o singură dată, la crearea colecției. O colecție privată este vizibilă doar membrilor ei. Paginile de proiect din ea păstrează accesul proiectului lor.",
+      "create": "Creează",
+      "created": "Colecția {name} a fost creată",
+      "create_failed": "Colecția nu a putut fi creată",
+      "renamed": "Colecția a fost redenumită în {name}",
+      "rename_failed": "Colecția nu a putut fi redenumită",
+      "deleted": "Colecția {name} a fost ștearsă",
+      "delete_failed": "Colecția nu a putut fi ștearsă",
+      "empty": "Încă nu există colecții. Creează una pentru a grupa pagini.",
+      "list": "Colecții",
+      "page_count": "{count, plural, one {# pagină în acest proiect} few {# pagini în acest proiect} other {# de pagini în acest proiect}}",
+      "members_aria": "Membrii {name}",
+      "rename_aria": "Redenumește {name}",
+      "delete_aria": "Șterge {name}",
+      "back": "Înapoi"
+    },
+    "delete": {
+      "description": "Ștergi colecția {name}? Paginile ei sunt păstrate; sunt doar scoase din ea.",
+      "archive_pages": "Arhivează și paginile ei",
+      "private_note": "Paginile spațiului de lucru dintr-o colecție privată sunt arhivate oricum, ca să nu devină vizibile pentru toți.",
+      "confirm": "Șterge colecția"
+    },
+    "members": {
+      "title": "Membrii {name}",
+      "public_hint": "Oricine din spațiul de lucru poate edita o colecție publică, cu excepția cazului în care un membru de aici are un nivel mai mic.",
+      "private_hint": "Doar acești membri văd această colecție privată.",
+      "load_failed": "Membrii nu au putut fi încărcați.",
+      "owner": "(proprietar)",
+      "unknown": "Fost membru",
+      "access_aria": "Nivelul de acces al lui {name}",
+      "remove_aria": "Elimină pe {name}",
+      "add_title": "Adaugă un membru",
+      "member": "Membru",
+      "pick": "Alege un membru",
+      "access": "Acces",
+      "add": "Adaugă",
+      "add_failed": "Membrul nu a putut fi adăugat",
+      "update_failed": "Nivelul de acces nu a putut fi schimbat",
+      "remove_failed": "Membrul nu a putut fi eliminat"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Pentru a adăuga o pagină de proiect într-o colecție trebuie să fii membru al proiectului.",
+      "ALREADY_MEMBER": "Această persoană este deja membru al colecției.",
+      "PAGE_IN_OTHER_COLLECTION": "Această pagină este deja în altă colecție.",
+      "forbidden": "Nu ai permisiunea să modifici această colecție.",
+      "generic": "Ceva n-a mers bine. Încearcă din nou."
+    }
+  },
+  "work_item_pages": {
+    "title": "Pagini",
+    "add": "Leagă o pagină",
+    "empty": "Nicio pagină legată.",
+    "load_failed": "Paginile legate nu au putut fi încărcate.",
+    "search_placeholder": "Caută în paginile acestui proiect",
+    "results": "Pagini",
+    "no_results": "Nicio pagină de legat.",
+    "linked": "{name} a fost legată",
+    "unlinked": "{name} a fost dezlegată",
+    "link_failed": "Pagina nu a putut fi legată",
+    "unlink_failed": "Pagina nu a putut fi dezlegată",
+    "unlink_aria": "Dezleagă {name}",
+    "workspace_page": "Pagină a spațiului de lucru"
+  }
+}

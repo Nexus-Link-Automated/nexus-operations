@@ -1,6 +1,6 @@
 # The tool surface
 
-**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 242 actions in total.
+**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 244 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -114,7 +114,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `release_tag` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `state` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `template` | `list` · `create` · `update` · `delete` |
-| `work_log` | `list` · `create` · `update` · `delete` |
+| `work_log` | `list` · `create` · `update` · `delete` · `mine` · `report` |
 | `workitem` | `list` · `list_archived` · `retrieve` · `retrieve_by_identifier` · `search` · `count` · `create` · `update` · `delete` · `archive` · `manage_assignee` · `manage_label` |
 | `workitem_activity` | `list` · `retrieve` |
 | `workitem_attachment` | `list` · `read` · `download_url` · `upload_from_url` · `delete` |

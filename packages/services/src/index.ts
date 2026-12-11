@@ -25,3 +25,5 @@ export * from "./issue";
 export * from "./helpers";
 export * from "./work-item-schema";
 export * from "./release";
+export * from "./page-collection";
+export * from "./time-tracking";
