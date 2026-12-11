@@ -107,7 +107,8 @@ Config: `agent_id` (an enabled agent; the types list them under `agents`), `prom
   1 min and 2 min apart. A request the bridge took but did not answer in time is not sent again (it may be running,
   and a second session would cost twice and drop the first answer): the bridge's report settles it, or it times out.
   A session the bridge never reports on times out `max_minutes` + 2 min after it started.
-  `agent_task.check_agent_budget(owner, workspace)` is the hook for usage caps (it allows everything for now).
+  `agent_task.check_agent_budget(owner, workspace)` applies the monthly usage caps (`plane.usage.services.cap_refusal`),
+  and each session's report is recorded as the owner's agent turn (`agent_task.record_session_usage`).
 - **Run log.** The action's `detail` shows the session id, its state, attempts, the number of refused tool calls and
   a link to the answer (`output_ref.url`). The answer itself is never logged: every project member reads the run log,
   and the answer may have gone to the owner's DM. A failure is also noted where the answer would have gone.
