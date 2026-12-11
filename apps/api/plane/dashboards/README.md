@@ -34,7 +34,7 @@ The MCP tool `dashboard` has the same five actions (`widgets`, `data`, `layout`,
 | `throughput` | Work items completed per ISO week (by `completed_at`) | range, projects, group by project or priority |
 | `cycle_time` | Median and 85th percentile days from the first move into a started state (from the activity log) to completion; also the lead time (created to completed) and how many never passed through a started state | range, projects, group by project or priority |
 | `work_aging` | Open work items (backlog, unstarted, started) by age since creation: 0-7, 7-30, 30-90, 90+ days | projects, group by state group, project or priority |
-| `time_logged` | Minutes logged per week (by the day the log was written, until work logs have a "day worked" field) | range, projects, group by member or project |
+| `time_logged` | Minutes logged per week, by the day the work was done (`logged_on`) | range, projects, group by member or project |
 | `customer_health` | Per customer: open (not archived) requests, the oldest one's age, linked work items open vs done; the top N by open requests | projects (for linked items), limit 1-50 |
 | `coding_activity` | Coding jobs per week (by when they were requested), success rate (fixed, test written, test passed or bug found, over finished and cancelled jobs), median run time, by agent | range, projects, group by status, agent, action or outcome |
 

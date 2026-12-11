@@ -298,12 +298,14 @@ describe("WorkspaceDashboardRoot", () => {
           unit: "minutes",
           params: { group_by: "member" },
           series: [{ key: null, label: "", values: [90, 0, 45] }],
-          summary: { total_minutes: 135, day_field: "created_at" },
+          summary: { total_minutes: 135, day_field: "logged_on" },
         })
       ),
     });
     expect(await screen.findByText("2h 15m")).toBeTruthy();
     expect(screen.getByText(/workspace_dashboard.summary.includes_others/)).toBeTruthy();
+    // Counted by the day worked (logged_on): no "by the day each log was written" note.
+    expect(screen.queryByText(/day_field_note/)).toBeNull();
     const table = screen.getByRole("table");
     expect(within(table).getByText("workspace_dashboard.unknown_member")).toBeTruthy();
     expect(within(table).getByText("1h 30m")).toBeTruthy();

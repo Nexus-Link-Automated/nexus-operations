@@ -5,7 +5,7 @@
 """Every widget's numbers against hand-computed fixtures: weeks across a year end, the workspace's time zone, the
 edges of the range, and empty data."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 from django.utils import timezone
@@ -221,7 +221,7 @@ def test_time_logged_by_member_for_a_member_of_both_projects(world, logs):
     data = compute(world, world.owner, "time_logged", **YEAR_END)
     assert data["categories"] == WEEKS
     assert by_label(data["series"]) == {"Ben": [0, 120, 0], "Mia": [30, 45, 0], "Olive": [60, 0, 0]}
-    assert data["summary"] == {"total_minutes": 255, "day_field": "created_at"}
+    assert data["summary"] == {"total_minutes": 255, "day_field": "logged_on"}
 
 
 def test_time_logged_by_project(world, logs):
@@ -229,12 +229,24 @@ def test_time_logged_by_project(world, logs):
     assert by_label(data["series"]) == {"Alpha": [90, 45, 0], "Beta": [0, 120, 0]}
 
 
-def test_time_logged_follows_the_workspace_time_zone(world, logs):
+def test_time_logged_counts_on_the_day_worked_not_the_day_written(world):
+    """`logged_on` is the day the work was done: a log written later (or earlier) counts in that day's week, and a
+    log for a day outside the range is left out wherever it was written."""
+    item = world.item(world.a, "doing")
+    world.log(item, 25, world.member_a, at("2027-01-05T09:00"), day=date(2026, 12, 23))  # written in week 3
+    world.log(item, 35, world.member_a, at("2026-12-23T09:00"), day=date(2027, 1, 12))  # a day after the range
+    data = compute(world, world.owner, "time_logged", **YEAR_END)
+    assert by_label(data["series"]) == {"Mia": [25, 0, 0]}
+    assert data["summary"]["total_minutes"] == 25
+
+
+def test_time_logged_days_do_not_move_with_the_time_zone(world, logs):
+    """A day worked is a date, not an instant: the workspace's time zone does not move it to another week."""
     world.workspace.timezone = "Asia/Tokyo"
     world.workspace.save()
     data = compute(world, world.owner, "time_logged", **YEAR_END)
-    # 2027-01-03T23:00Z is Monday 2027-01-04 in Tokyo.
-    assert by_label(data["series"])["Mia"] == [30, 0, 45]
+    # 2027-01-03 is a Sunday: the week of 2026-12-28, in any time zone.
+    assert by_label(data["series"])["Mia"] == [30, 45, 0]
 
 
 def test_time_logged_with_no_logs(world):

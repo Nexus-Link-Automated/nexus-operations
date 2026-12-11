@@ -138,9 +138,15 @@ class World:
         )
         IssueActivity.objects.filter(pk=activity.pk).update(created_at=when)
 
-    def log(self, issue, minutes, who, when):
+    def log(self, issue, minutes, who, when, day=None):
+        """A work log written at `when` for the work of `day` (`logged_on`; by default the UTC date of `when`)."""
         log = WorkItemWorkLog.objects.create(
-            issue=issue, project=issue.project, workspace=issue.workspace, duration=minutes, logged_by=who
+            issue=issue,
+            project=issue.project,
+            workspace=issue.workspace,
+            duration=minutes,
+            logged_by=who,
+            logged_on=day or when.date(),
         )
         WorkItemWorkLog.objects.filter(pk=log.pk).update(created_at=when)
         return log
