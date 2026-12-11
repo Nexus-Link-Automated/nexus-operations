@@ -37,7 +37,7 @@ from plane.chat.serializers import (
     MessageWorkItemSerializer,
     MessageWriteSerializer,
 )
-from plane.chat.views.base import ChatBaseEndpoint, annotate_messages
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint, annotate_messages
 from plane.db.models import IssueLink
 from plane.usage.exceptions import UsageCapReached
 from plane.usage.models import UsageKind
@@ -64,11 +64,14 @@ def require_agent_turn_allowed(channel, user):
 
 
 def _serialized(messages, user, many):
+    from plane.automation.actions.notify import projects_readable_in
+
     ids = [message.id for message in messages]
     context = {
         "references": references_for(ids, user),
         "attachments": attachments_for(messages, user),
         "agents": agents_by_slug(message.sender_agent for message in messages),
+        "automation_projects": projects_readable_in(messages, user),
     }
     return MessageSerializer(messages if many else messages[0], many=many, context=context).data
 
@@ -82,7 +85,7 @@ def _payload(message_id, user):
     return _serialized([annotate_messages(Message.objects.filter(pk=message_id)).get()], user, many=False)
 
 
-class MessageEndpoint(ChatBaseEndpoint):
+class MessageMixin:
     rate_limits = {"POST": "send"}
 
     def get(self, request, slug, channel_id):
@@ -134,7 +137,7 @@ class MessageEndpoint(ChatBaseEndpoint):
         return Response(_payload(message.id, request.user), status=status.HTTP_201_CREATED)
 
 
-class MessageDetailEndpoint(ChatBaseEndpoint):
+class MessageDetailMixin:
     rate_limits = {"PATCH": "edit", "DELETE": "edit"}
 
     def _message(self, channel, message_id, lock=False):
@@ -203,7 +206,7 @@ class MessageDetailEndpoint(ChatBaseEndpoint):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class MessageReplyEndpoint(ChatBaseEndpoint):
+class MessageReplyMixin:
     def get(self, request, slug, channel_id, message_id):
         """A page of a thread's replies, with the same cursors as the channel's messages."""
         channel = self.get_channel(channel_id)
@@ -276,3 +279,27 @@ class MessageWorkItemEndpoint(ChatBaseEndpoint):
             },
             status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
+
+
+class MessageEndpoint(MessageMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageAPIEndpoint(MessageMixin, ChatPublicEndpoint):
+    pass
+
+
+class MessageDetailEndpoint(MessageDetailMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageDetailAPIEndpoint(MessageDetailMixin, ChatPublicEndpoint):
+    pass
+
+
+class MessageReplyEndpoint(MessageReplyMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageReplyAPIEndpoint(MessageReplyMixin, ChatPublicEndpoint):
+    pass

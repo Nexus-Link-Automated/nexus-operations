@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Zeit",
+    "retry": "Erneut versuchen",
+    "unknown_member": "Ehemaliges Mitglied",
+    "tabs": {
+      "mine": "Meine Zeit",
+      "report": "Projektbericht"
+    },
+    "panel": {
+      "title": "Zeit",
+      "log_time": "Zeit erfassen",
+      "total": "{logged} erfasst",
+      "total_of_estimate": "{logged} erfasst, {estimate} geschätzt",
+      "over_estimate": "({over} darüber)",
+      "entries": "Zeiteinträge",
+      "empty": "Noch keine Zeit erfasst.",
+      "load_failed": "Die Zeiteinträge konnten nicht geladen werden.",
+      "logged": "Zeit erfasst",
+      "updated": "Zeiteintrag aktualisiert",
+      "deleted": "Zeiteintrag gelöscht",
+      "save_failed": "Der Zeiteintrag konnte nicht gespeichert werden",
+      "delete_failed": "Der Zeiteintrag konnte nicht gelöscht werden",
+      "edit_aria": "Eintrag über {duration} bearbeiten",
+      "delete_aria": "Eintrag über {duration} löschen"
+    },
+    "form": {
+      "create_title": "Zeit erfassen",
+      "edit_title": "Zeiteintrag bearbeiten",
+      "duration": "Aufgewendete Zeit",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Zum Beispiel 1h 30m, 90m, 1.5h oder 1:30",
+      "duration_invalid": "Geben Sie eine Zeit wie 1h 30m, 90m oder 1.5h ein.",
+      "day": "Datum",
+      "day_required": "Wählen Sie den Tag, an dem die Arbeit erledigt wurde.",
+      "day_future": "Das Datum darf nicht in der Zukunft liegen.",
+      "note": "Notiz",
+      "note_placeholder": "Woran haben Sie gearbeitet?",
+      "log": "Zeit erfassen",
+      "save": "Speichern"
+    },
+    "delete_dialog": {
+      "title": "Diesen Zeiteintrag löschen?",
+      "description": "Der Eintrag über {duration} wird aus dem Arbeitselement und aus allen Berichten entfernt.",
+      "confirm": "Löschen",
+      "confirming": "Wird gelöscht"
+    },
+    "range": {
+      "label": "Zeitraum",
+      "this_week": "Diese Woche",
+      "last_week": "Letzte Woche",
+      "last_7_days": "Letzte 7 Tage",
+      "this_month": "Dieser Monat",
+      "last_month": "Letzter Monat",
+      "custom": "Benutzerdefiniert",
+      "from": "Von",
+      "to": "Bis",
+      "incomplete": "Wählen Sie beide Daten aus.",
+      "reversed": "Das Startdatum liegt nach dem Enddatum.",
+      "too_long": "Wählen Sie einen Zeitraum von höchstens einem Jahr."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Sie haben in diesem Zeitraum keine Zeit erfasst.",
+      "load_failed": "Ihre Zeit konnte nicht geladen werden.",
+      "truncated": "Die neuesten {shown} von {total} Einträgen werden angezeigt. Die Summen berücksichtigen alle."
+    },
+    "report": {
+      "project": "Projekt",
+      "no_projects": "Treten Sie einem Projekt bei, um seinen Zeitbericht zu sehen.",
+      "total": "{logged} erfasst in {count, plural, one {# Eintrag} other {# Einträgen}}",
+      "empty": "In diesem Projekt wurde in diesem Zeitraum keine Zeit erfasst.",
+      "load_failed": "Der Zeitbericht konnte nicht geladen werden.",
+      "by_member": "Nach Mitglied",
+      "by_work_item": "Nach Arbeitselement",
+      "member": "Mitglied",
+      "members": "Wer",
+      "work_item": "Arbeitselement",
+      "entries": "Einträge",
+      "time": "Zeit",
+      "share": "Anteil",
+      "export": "CSV exportieren",
+      "export_failed": "Der Zeitbericht konnte nicht exportiert werden",
+      "export_truncated": "Die CSV enthält die neuesten {shown} von {total} Einträgen. Wählen Sie für den Rest einen kürzeren Zeitraum."
+    },
+    "errors": {
+      "forbidden": "Sie haben keine Berechtigung, dies in diesem Projekt zu tun.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    }
+  }
+}

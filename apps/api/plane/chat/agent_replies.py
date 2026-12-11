@@ -34,6 +34,9 @@ saying why (`Message.agent_notice`), so a mention never goes unanswered without 
 
 While the agent works, `agent.responding` and then `agent.responded` events tell the channel's readers.
 
+Automation rules' agent tasks (`plane.automation.agent_task`) start their sessions through the same bridge route and
+report through the same endpoint: `finish_run` hands them a run it doesn't know.
+
 Agent DMs (`plane.chat.agent_dm`) share the runs, the internal endpoint and the notes, but not the rest: there every
 message the person sends is for the agent, and its replies are streamed into the DM.
 """
@@ -533,7 +536,11 @@ def finish_run(run_id, outcome):
     """
     run = _claim_run(run_id)
     if run is None:
-        return None, "unknown"
+        # Not a mention or a DM turn: perhaps the session of an automation rule's agent task, which keeps its runs in
+        # the database (`plane.automation.agent_task`).
+        from plane.automation.agent_task import finish_agent_session
+
+        return finish_agent_session(run_id, outcome)
     record_run_usage(run, outcome)
     if run.get("kind") == "dm":
         from plane.chat.agent_dm import finish_dm_run

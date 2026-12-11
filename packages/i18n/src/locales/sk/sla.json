@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Zásady SLA",
+      "title": "Zásady SLA",
+      "description": "Ako rýchlo sa na požiadavky zákazníkov odpovedá a ako rýchlo sa riešia. Každá požiadavka dostane časovač z prvej zodpovedajúcej zásady.",
+      "tab_policies": "Zásady",
+      "tab_report": "Prehľad"
+    },
+    "metric": {
+      "first_response": "Prvá odpoveď",
+      "resolution": "Vyriešenie"
+    },
+    "status": {
+      "none": "Nemeria sa",
+      "running": "Beží",
+      "warning": "Čoskoro termín",
+      "paused": "Pozastavené",
+      "met": "Splnené",
+      "breached": "Porušené"
+    },
+    "filter": {
+      "open": "Otvorené",
+      "closed": "Vyriešené",
+      "running": "Beží",
+      "warning": "Čoskoro termín",
+      "paused": "Pozastavené",
+      "breached": "Porušené",
+      "met": "Splnené"
+    },
+    "clock": {
+      "left": "Zostáva {time}",
+      "paused_left": "Pozastavené · zostáva {time}",
+      "paused_overdue": "Pozastavené · po termíne o {time}",
+      "overdue": "Po termíne o {time}",
+      "due": "Termín {time}",
+      "business_time": "Časy v pracovnom čase zásady"
+    },
+    "priority": {
+      "urgent": "Naliehavá",
+      "high": "Vysoká",
+      "medium": "Stredná",
+      "low": "Nízka",
+      "none": "Bez priority"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Nezačaté",
+      "started": "Začaté",
+      "triage": "Triedenie"
+    },
+    "weekday": {
+      "0": "Pondelok",
+      "1": "Utorok",
+      "2": "Streda",
+      "3": "Štvrtok",
+      "4": "Piatok",
+      "5": "Sobota",
+      "6": "Nedeľa"
+    },
+    "no_policy": "Bez zásady",
+    "reopened": "{count, plural, one {raz znovu otvorené} few {# krát znovu otvorené} many {# krát znovu otvorené} other {# krát znovu otvorené}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Zásady",
+      "description": "Skúšajú sa zhora: na požiadavku sa použije prvá zapnutá zásada, ktorej podmienky platia.",
+      "new_policy": "Nová zásada",
+      "loading": "Načítavajú sa zásady…",
+      "empty_title": "Zatiaľ žiadne zásady SLA",
+      "empty_admin": "Pridajte zásadu na meranie času požiadaviek zákazníkov.",
+      "empty_member": "Zásady môže pridať správca pracovného priestoru.",
+      "every_request": "Každá požiadavka",
+      "projects": "{count, plural, one {# projekt} few {# projekty} many {# projektov} other {# projektov}}",
+      "customers": "{count, plural, one {# zákazník} few {# zákazníci} many {# zákazníkov} other {# zákazníkov}}",
+      "business_hours": "Pracovný čas ({timezone})",
+      "always": "24/7",
+      "off": "Vypnuté",
+      "move_up": "Nahor",
+      "move_down": "Nadol",
+      "edit": "Upraviť",
+      "delete": "Odstrániť",
+      "enabled": "Zásada {name} zapnutá"
+    },
+    "delete_dialog": {
+      "title": "Odstrániť {name}?",
+      "description": "Otvorené požiadavky prejdú na ďalšiu zodpovedajúcu zásadu. Vyriešené si ponechajú svoj výsledok.",
+      "confirm": "Odstrániť zásadu"
+    },
+    "form": {
+      "new_title": "Nová zásada SLA",
+      "edit_title": "Upraviť zásadu SLA",
+      "description": "Ciele sa počítajú v pracovnom čase zásady. Zmena zásady prepočíta časovače otvorených požiadaviek.",
+      "name": "Názov",
+      "name_required": "Pomenujte zásadu.",
+      "policy_description": "Popis",
+      "targets": "Ciele",
+      "hours": "Hodiny",
+      "minutes": "Minúty",
+      "target_required": "Zadajte cieľ prvej odpovede, vyriešenia alebo oboch.",
+      "warning_percent": "Upozorniť pri (% cieľa)",
+      "match": "Platí pre",
+      "match_hint": "Nechajte všetko prázdne, aby platila pre každú požiadavku. Priorita a projekt sú z prepojenej pracovnej položky.",
+      "priorities": "Priority",
+      "projects": "Projekty",
+      "nothing_to_pick": "Nie je z čoho vybrať.",
+      "customer_ids": "ID zákazníkov",
+      "customer_ids_hint": "ID oddeľte čiarkami.",
+      "customer_properties": "Vlastnosti zákazníka",
+      "property_id": "ID vlastnosti",
+      "property_values": "Hodnoty (oddelené čiarkou)",
+      "add_property": "Pridať podmienku vlastnosti",
+      "remove": "Odobrať",
+      "open_time": "Pracovný čas",
+      "use_business_hours": "Počítať len pracovný čas",
+      "always_open": "Počíta sa 24/7.",
+      "timezone": "Časové pásmo",
+      "business_hours": "Pracovný čas",
+      "weekday": "Deň",
+      "start": "Od",
+      "end": "Do",
+      "end_hint": "HH:MM, do 24:00",
+      "add_hours": "Pridať hodiny",
+      "holidays": "Sviatky",
+      "holiday": "Dátum",
+      "add_holiday": "Pridať sviatok",
+      "pause_states": "Pozastaviť v stavoch",
+      "pause_hint": "Oba časovače stoja, kým je pracovná položka v jednom z týchto stavov (podľa názvu, v ľubovoľnom projekte).",
+      "state_name": "Názov stavu",
+      "state_group": "Skupina",
+      "any_group": "Ľubovoľná skupina",
+      "state_by_id": "Stav {id}",
+      "add_pause_state": "Pridať stav",
+      "escalation": "Eskalácia",
+      "escalation_hint": "Bez pravidiel automatizácie: príspevok do kanála a upozornenie riešiteľom. Pravidlá so spúšťačmi SLA dokážu viac.",
+      "channel": "Písať do kanála",
+      "no_channel": "Žiadny kanál",
+      "current_channel": "Predtým zvolený kanál",
+      "notify_assignees": "Upozorniť riešiteľov",
+      "on_warning": "Pri upozorneniach",
+      "on_breach": "Pri porušeniach",
+      "save": "Uložiť",
+      "create": "Vytvoriť zásadu"
+    },
+    "report": {
+      "title": "Prehľad SLA",
+      "description": "Otvorené časovače teraz a výsledky požiadaviek začatých v období.",
+      "from": "Od",
+      "to": "Do",
+      "export": "Exportovať CSV",
+      "open_now": "Teraz otvorené",
+      "breach_rate_period": "Miera porušení v období",
+      "by_policy": "Zásada",
+      "by_customer": "Zákazník",
+      "by_month": "Mesiac",
+      "total": "Spolu",
+      "open": "Otvorené",
+      "breach_rate": "Miera porušení",
+      "no_rows": "V tomto období nič.",
+      "timers": "Časovače",
+      "status_filter": "Stav",
+      "no_timers": "Žiadne časovače s týmto stavom.",
+      "more": "Načítať ďalšie"
+    },
+    "toasts": {
+      "created": "Zásada vytvorená",
+      "updated": "Zásada uložená",
+      "deleted": "Zásada odstránená",
+      "delete_failed": "Zásadu sa nepodarilo odstrániť",
+      "reorder_failed": "Poradie sa nepodarilo uložiť",
+      "save_failed": "Zásadu sa nepodarilo uložiť"
+    },
+    "errors": {
+      "invalid": "Niektoré polia nie sú platné.",
+      "forbidden": "K tomuto nemáte prístup.",
+      "generic": "Niečo sa pokazilo. Skúste to znova."
+    }
+  }
+}

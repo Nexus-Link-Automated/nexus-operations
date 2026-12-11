@@ -196,6 +196,11 @@ export const CodingJobsPanel = observer(function CodingJobsPanel({ workspaceSlug
                     {calculateTimeAgo(job.created_at)}
                   </time>
                 </span>
+                {job.follow_up_reason && (
+                  <span className="text-caption-sm-regular text-tertiary" data-testid="coding-job-follow-up">
+                    {t(`coding_jobs.follow_up.${job.follow_up_reason}`)}
+                  </span>
+                )}
                 {job.status === "queued" && (
                   <span className="text-caption-sm-regular text-tertiary">
                     {t("coding_jobs.panel.waiting_for_machine")}

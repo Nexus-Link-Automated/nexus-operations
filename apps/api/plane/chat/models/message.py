@@ -69,6 +69,7 @@ class MessageSystemEvent(models.TextChoices):
 
     WORK_ITEM_STATE = "work_item_state", "Work item state changes"
     CODING_QUESTION = "coding_question", "A coding job's question"
+    AUTOMATION = "automation", "An automation rule's message"
 
 
 class AgentNotice(models.TextChoices):

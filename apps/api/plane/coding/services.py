@@ -4,6 +4,8 @@
 
 """Starting, cancelling and retrying coding jobs. The views check who may; these enforce the job's own rules."""
 
+from dataclasses import dataclass
+
 from django.conf import settings
 from django.db import IntegrityError, transaction
 
@@ -56,8 +58,30 @@ def _active_conflict(issue, action) -> Conflict | None:
     )
 
 
-def start_job(issue, action: str, agent: str, user, retry_of: CodingJob | None = None, machine_id=None) -> CodingJob:
-    """`machine_id` is one of the requester's approved machines, or None for Auto."""
+@dataclass
+class FollowUp:
+    """What makes a job a follow-up (`plane.coding.follow_ups`): the job whose pull request it works on, why, what
+    GitHub said, and how many follow-ups the pull request has had with it."""
+
+    parent: CodingJob
+    reason: str
+    context: dict
+    depth: int
+
+
+def start_job(
+    issue,
+    action: str,
+    agent: str,
+    user,
+    retry_of: CodingJob | None = None,
+    machine_id=None,
+    follow_up: FollowUp | None = None,
+    audit_actor_name: str = "",
+) -> CodingJob:
+    """`machine_id` is one of the requester's approved machines, or None for Auto. A `follow_up` job works on its
+    parent's pull request and branch. `audit_actor_name` names who started it when that was not `user` (the CRM, for
+    a follow-up started from GitHub)."""
     require_configured(issue.project)
     # Not on drafts, archived work items or ones still waiting in intake: an outcome would move them.
     if not Issue.issue_objects.filter(pk=issue.pk).exists():
@@ -84,8 +108,25 @@ def start_job(issue, action: str, agent: str, user, retry_of: CodingJob | None =
             # Over a monthly cap: refused (USAGE_CAP_REACHED). The cap rows stay locked until this commits, with the
             # job's usage record made, so two starts at the cap cannot both pass.
             check_caps(issue.workspace, user, UsageKind.CODING_JOB, lock=True)
+            extra = {}
+            if follow_up is not None:
+                extra = {
+                    "follow_up_of": follow_up.parent,
+                    "follow_up_reason": follow_up.reason,
+                    "follow_up_context": follow_up.context,
+                    "follow_up_depth": follow_up.depth,
+                    # The pull request and branch it works on; publishing fast-forwards that branch.
+                    "pr_url": follow_up.parent.pr_url,
+                    "pr_branch": follow_up.parent.pr_branch,
+                }
             job = CodingJob.objects.create(
-                issue=issue, action=action, agent=agent, requested_by=user, retry_of=retry_of, machine=machine
+                issue=issue,
+                action=action,
+                agent=agent,
+                requested_by=user,
+                retry_of=retry_of,
+                machine=machine,
+                **extra,
             )
             start_job_record(job, user)
             # So the outcome comment reaches the person who asked for the job.
@@ -94,19 +135,27 @@ def start_job(issue, action: str, agent: str, user, retry_of: CodingJob | None =
                 subscriber=user,
                 defaults={"project_id": issue.project_id, "workspace_id": issue.workspace_id},
             )
-            record(
-                issue.workspace_id,
-                "job.retried" if retry_of else "job.started",
-                "job",
-                job.id,
-                actor=user,
-                project_id=issue.project_id,
-                work_item=str(issue.id),
-                job_action=action,
-                agent=agent,
-                machine=str(machine.id) if machine else "auto",
-                retry_of=str(retry_of.id) if retry_of else None,
-            )
+            audit = {
+                "project_id": issue.project_id,
+                "work_item": str(issue.id),
+                "job_action": action,
+                "agent": agent,
+                "machine": str(machine.id) if machine else "auto",
+                "retry_of": str(retry_of.id) if retry_of else None,
+            }
+            if follow_up is not None:
+                audit.update(
+                    follow_up_of=str(follow_up.parent.id),
+                    follow_up_reason=follow_up.reason,
+                    pr_url=follow_up.parent.pr_url,
+                    requested_by=str(user.id),
+                )
+            if audit_actor_name:
+                audit["actor_name"] = audit_actor_name
+            else:
+                audit["actor"] = user
+            name = "job.retried" if retry_of else ("job.follow_up_started" if follow_up else "job.started")
+            record(issue.workspace_id, name, "job", job.id, **audit)
             return job
     except IntegrityError:
         # Another request started one between the check and the insert (coding_job_one_active_per_action), or
@@ -160,4 +209,21 @@ def retry_job(job: CodingJob, user, agent: str | None = None, machine_id=_SAME_M
                 .values_list("pk", flat=True)
                 .first()
             )
-    return start_job(job.issue, job.action, agent or job.agent, user, retry_of=job, machine_id=machine_id)
+    follow_up = None
+    if job.is_follow_up and job.follow_up_of_id:
+        # A retried follow-up is a follow-up too: it works on the same pull request and branch.
+        follow_up = FollowUp(
+            parent=job.follow_up_of,
+            reason=job.follow_up_reason,
+            context=job.follow_up_context,
+            depth=job.follow_up_depth,
+        )
+    return start_job(
+        job.issue,
+        job.action,
+        agent or job.agent,
+        user,
+        retry_of=job,
+        machine_id=machine_id,
+        follow_up=follow_up,
+    )

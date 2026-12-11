@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Clienți",
+    "add": "Adaugă client",
+    "search_placeholder": "Caută după nume, email, site web sau domeniu de activitate",
+    "load_failed": "Clienții nu au putut fi încărcați.",
+    "retry": "Încearcă din nou",
+    "sort": {
+      "label": "Sortează clienții",
+      "newest": "Cele mai noi întâi",
+      "oldest": "Cele mai vechi întâi",
+      "name_asc": "Nume (A-Z)",
+      "name_desc": "Nume (Z-A)",
+      "updated": "Actualizate recent",
+      "requests": "Cele mai multe solicitări",
+      "employees": "Cei mai mulți angajați"
+    },
+    "filter": {
+      "property": "Filtrează după proprietate",
+      "value": "Valoare",
+      "clear": "Șterge filtrele"
+    },
+    "columns": {
+      "name": "Nume",
+      "stage": "Etapă",
+      "contract_status": "Contract",
+      "domain": "Domeniu",
+      "employees": "Angajați",
+      "requests": "Solicitări",
+      "updated": "Actualizat"
+    },
+    "fields": {
+      "name": "Nume",
+      "email": "Email",
+      "website_url": "Site web",
+      "domain": "Domeniu de activitate",
+      "employees": "Angajați",
+      "stage": "Etapă",
+      "contract_status": "Stare contract",
+      "revenue": "Venit anual",
+      "description": "Descriere"
+    },
+    "stage": {
+      "lead": "Lead",
+      "sales_qualified_lead": "Lead calificat pentru vânzări",
+      "contract_negotiation": "Negociere contract",
+      "closed_won": "Închis câștigat",
+      "closed_lost": "Închis pierdut"
+    },
+    "contract_status": {
+      "active": "Activ",
+      "pre_contract": "Precontract",
+      "signed": "Semnat",
+      "inactive": "Inactiv"
+    },
+    "empty": {
+      "title": "Încă nu există clienți",
+      "description": "Adaugă companiile cu care lucrezi pentru a urmări ce solicită și activitățile pe care le faci pentru ele.",
+      "no_match": "Niciun client nu corespunde acestei căutări sau acestui filtru."
+    },
+    "pagination": {
+      "summary": "{from}-{to} din {total}"
+    },
+    "form": {
+      "create_title": "Adaugă un client",
+      "edit_title": "Editează {name}",
+      "create": "Adaugă client",
+      "creating": "Se adaugă...",
+      "save": "Salvează",
+      "saving": "Se salvează...",
+      "custom_properties": "Proprietăți personalizate",
+      "validation": {
+        "name_required": "Dă un nume clientului.",
+        "email_invalid": "Introdu o adresă de email validă.",
+        "url_invalid": "Introdu o adresă web validă.",
+        "employees_invalid": "Introdu un număr întreg de angajați.",
+        "number_invalid": "{name} trebuie să fie un număr.",
+        "required": "{name} este obligatoriu."
+      }
+    },
+    "value": {
+      "yes": "Da",
+      "no": "Nu",
+      "not_set": "Nesetat",
+      "select": "Selectează",
+      "comma_separated": "Separă mai multe valori prin virgule.",
+      "unsupported": "Se setează prin API sau de un agent."
+    },
+    "toasts": {
+      "created": "Client adăugat",
+      "create_failed": "Clientul nu a putut fi adăugat",
+      "updated": "Client salvat",
+      "update_failed": "Clientul nu a putut fi salvat",
+      "values_failed": "Clientul a fost salvat, dar proprietățile lui personalizate nu",
+      "deleted": "Client șters",
+      "delete_failed": "Clientul nu a putut fi șters"
+    },
+    "delete_dialog": {
+      "title": "Ștergi {name}?",
+      "description": "Solicitările, valorile proprietăților personalizate și legăturile cu activitățile sunt șterse și ele. Activitățile rămân.",
+      "confirm": "Șterge",
+      "confirming": "Se șterge..."
+    },
+    "detail": {
+      "back": "Toți clienții",
+      "edit": "Editează",
+      "delete": "Șterge",
+      "not_found": "Acest client nu există sau a fost șters.",
+      "tabs": {
+        "overview": "Prezentare generală",
+        "requests": "Solicitări",
+        "work_items": "Activități"
+      },
+      "overview": {
+        "details": "Detalii",
+        "added": "Adăugat",
+        "custom_properties": "Proprietăți personalizate",
+        "no_properties": "Încă nu există proprietăți personalizate.",
+        "manage_properties": "Gestionează proprietățile"
+      }
+    },
+    "requests": {
+      "add": "Adaugă solicitare",
+      "empty": "Încă nu există solicitări de la acest client.",
+      "load_failed": "Solicitările nu au putut fi încărcate.",
+      "added": "Adăugată {time}",
+      "linked_items": "Activități",
+      "no_items": "Încă nu există activități.",
+      "actions": {
+        "convert": "Creează activitate",
+        "link_items": "Leagă activități",
+        "edit": "Editează",
+        "delete": "Șterge"
+      },
+      "form": {
+        "create_title": "Adaugă o solicitare",
+        "edit_title": "Editează {name}",
+        "name": "Solicitare",
+        "name_placeholder": "Ce a cerut clientul",
+        "name_required": "Dă un nume solicitării.",
+        "link": "Link",
+        "description": "Detalii"
+      },
+      "convert_dialog": {
+        "title": "Creează o activitate din „{name}”",
+        "description": "Activitatea este legată de client prin această solicitare.",
+        "project": "Proiect",
+        "project_placeholder": "Alege un proiect",
+        "project_required": "Alege proiectul în care se creează activitatea.",
+        "no_projects": "Nu ești membru al niciunui proiect în care poți adăuga activități.",
+        "name": "Titlul activității",
+        "create": "Creează activitate",
+        "creating": "Se creează..."
+      },
+      "toasts": {
+        "created": "Solicitare adăugată",
+        "create_failed": "Solicitarea nu a putut fi adăugată",
+        "updated": "Solicitare salvată",
+        "update_failed": "Solicitarea nu a putut fi salvată",
+        "deleted": "Solicitare ștearsă",
+        "delete_failed": "Solicitarea nu a putut fi ștearsă",
+        "converted": "Activitatea {id} a fost creată",
+        "convert_failed": "Activitatea nu a putut fi creată",
+        "linked": "Activitățile au fost legate de solicitare",
+        "link_failed": "Activitățile nu au putut fi legate",
+        "unlinked": "Activitatea a fost dezlegată de solicitare",
+        "unlink_failed": "Activitatea nu a putut fi dezlegată"
+      },
+      "delete_dialog": {
+        "title": "Ștergi solicitarea „{name}”?",
+        "description": "Activitățile legate prin ea sunt dezlegate de client, dar nu sunt șterse.",
+        "confirm": "Șterge",
+        "confirming": "Se șterge..."
+      }
+    },
+    "work_items": {
+      "empty": "Încă nu există activități legate de acest client.",
+      "load_failed": "Activitățile legate nu au putut fi încărcate.",
+      "link": "Leagă activități",
+      "unlink": "Dezleagă",
+      "unlinking": "Se dezleagă...",
+      "unlink_aria": "Dezleagă {id}",
+      "columns": {
+        "name": "Activitate",
+        "state": "Stare",
+        "priority": "Prioritate"
+      },
+      "unlink_dialog": {
+        "title": "Dezlegi {id}?",
+        "description": "Activitatea este dezlegată de client și de toate solicitările lui. Activitatea rămâne."
+      },
+      "toasts": {
+        "linked": "Activități legate",
+        "link_failed": "Activitățile nu au putut fi legate",
+        "unlinked": "Activitate dezlegată",
+        "unlink_failed": "Activitatea nu a putut fi dezlegată"
+      }
+    },
+    "properties": {
+      "title": "Proprietăți client",
+      "description": "Câmpuri personalizate pe care le are fiecare client, cum ar fi planul, nivelul sau managerul de cont.",
+      "add": "Adaugă proprietate",
+      "empty": "Încă nu există proprietăți de client.",
+      "load_failed": "Proprietățile de client nu au putut fi încărcate.",
+      "options_count": "{count, plural, one{# opțiune} few{# opțiuni} other{# de opțiuni}}",
+      "columns": {
+        "name": "Proprietate",
+        "type": "Tip",
+        "required": "Obligatoriu",
+        "multi": "Mai multe valori",
+        "status": "Stare"
+      },
+      "status": {
+        "active": "Afișată",
+        "inactive": "Ascunsă"
+      },
+      "actions": {
+        "edit": "Editează",
+        "delete": "Șterge"
+      },
+      "type": {
+        "TEXT": "Text",
+        "DECIMAL": "Număr",
+        "BOOLEAN": "Da sau nu",
+        "DATETIME": "Dată",
+        "OPTION": "Opțiuni",
+        "RELATION": "Relație",
+        "URL": "Adresă web",
+        "EMAIL": "Email",
+        "FILE": "Fișier"
+      },
+      "relation_type": {
+        "USER": "Membru al spațiului de lucru",
+        "ISSUE": "Activitate"
+      },
+      "form": {
+        "create_title": "Adaugă o proprietate de client",
+        "edit_title": "Editează {name}",
+        "display_name": "Nume",
+        "display_name_placeholder": "De exemplu: Plan",
+        "name_required": "Dă un nume proprietății.",
+        "description": "Descriere",
+        "type": "Tip",
+        "type_locked": "Tipul nu poate fi schimbat după crearea proprietății.",
+        "relation_type": "Se referă la",
+        "options": "Opțiuni",
+        "option_label": "Opțiunea {number}",
+        "option_placeholder": "Numele opțiunii",
+        "add_option": "Adaugă opțiune",
+        "remove_option": "Elimină opțiunea {name}",
+        "options_required": "Adaugă cel puțin o opțiune.",
+        "duplicate_option": "Două opțiuni au același nume.",
+        "required": "Obligatoriu",
+        "multi": "Permite mai multe valori",
+        "active": "Afișată la clienți",
+        "active_hint": "O proprietate ascunsă își păstrează valorile, dar nu este afișată și nu poate fi editată."
+      },
+      "option_dialog": {
+        "title": "Elimini opțiunea {name}?",
+        "description": "Clienții care au ales „{name}” pierd această valoare. Acțiunea nu poate fi anulată.",
+        "confirm": "Elimină opțiunea"
+      },
+      "toasts": {
+        "created": "Proprietate adăugată",
+        "create_failed": "Proprietatea nu a putut fi adăugată",
+        "updated": "Proprietate salvată",
+        "update_failed": "Proprietatea nu a putut fi salvată",
+        "deleted": "Proprietate ștearsă",
+        "delete_failed": "Proprietatea nu a putut fi ștearsă",
+        "option_removed": "Opțiune eliminată",
+        "option_remove_failed": "Opțiunea nu a putut fi eliminată"
+      },
+      "delete_dialog": {
+        "title": "Ștergi proprietatea {name}?",
+        "description": "Valoarea ei este ștearsă și la fiecare client. Acțiunea nu poate fi anulată.",
+        "confirm": "Șterge",
+        "confirming": "Se șterge..."
+      }
+    },
+    "panel": {
+      "title": "Clienți",
+      "add": "Leagă client",
+      "empty": "Niciun client legat.",
+      "load_failed": "Clienții nu au putut fi încărcați.",
+      "search_placeholder": "Caută clienți",
+      "results": "Clienți de legat",
+      "no_results": "Nu s-au găsit clienți.",
+      "unlink_aria": "Dezleagă {name}",
+      "linked": "Legat de {name}",
+      "link_failed": "Clientul nu a putut fi legat",
+      "unlinked": "Dezlegat de {name}",
+      "unlink_failed": "Clientul nu a putut fi dezlegat"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Există deja un client cu acest nume.",
+      "PROPERTY_NAME_EXISTS": "Există deja o proprietate de client cu acest nume.",
+      "PROJECT_FORBIDDEN": "Doar membrii acelui proiect pot crea activități în el.",
+      "PROJECT_NOT_FOUND": "Acel proiect nu există sau a fost arhivat.",
+      "LINK_NOT_FOUND": "Acea activitate nu este legată de client.",
+      "forbidden": "Nu ai permisiunea să faci asta.",
+      "generic": "Ceva nu a funcționat. Încearcă din nou."
+    }
+  }
+}

@@ -58,6 +58,7 @@ __all__ = [
     "OUTCOME_COLUMN",
     "Applied",
     "apply_result",
+    "bot_update",
     "reported_part",
     "validate_result",
 ]
@@ -229,6 +230,13 @@ def build_comment(job: CodingJob, data: dict, column: Column | None, state, move
             f"requested by {html.escape(user_name(job.requested_by))}."
         )
     ]
+    if job.is_follow_up:
+        parts.append(
+            _p(
+                f"Follow-up job ({html.escape(job.get_follow_up_reason_display().lower())}) on the pull request an "
+                "earlier job opened; its changes go on the same branch."
+            )
+        )
     where = html.escape(_where(column, state, moved, archived))
     outcome = data["outcome"]
     if outcome == JobOutcome.FIXED:
@@ -478,8 +486,10 @@ def apply_result(
 
             job.outcome = outcome
             job.result = data
-            job.pr_url = data.get("pr_url", "")
-            job.pr_branch = data.get("pr_branch", "")
+            # A follow-up job keeps the pull request it worked on, whatever its outcome: the link-back finds the
+            # pull request's chain of jobs by it, and counts its follow-ups against the project's limits.
+            job.pr_url = data.get("pr_url", "") or (job.pr_url if job.is_follow_up else "")
+            job.pr_branch = data.get("pr_branch", "") or (job.pr_branch if job.is_follow_up else "")
             job.error_reason = data["reason"] if outcome == JobOutcome.JOB_ERROR else ""
             job.status = status
             job.finished_at = timezone.now()
@@ -503,3 +513,25 @@ def apply_result(
         for queue in queued:
             transaction.on_commit(queue)
     return Applied(job, changed=True)
+
+
+def bot_update(issue: Issue, *, state=None, comment_html: str = ""):
+    """Move a work item and/or comment on it as the workspace's coding bot, exactly as an outcome does (public-API
+    serializers, activity and webhooks after commit). For the GitHub link-back (`plane.coding.linkback`). Returns
+    `(comment or None, moved)`."""
+    with transaction.atomic():
+        issue = Issue.all_objects.select_for_update().select_related("workspace").get(pk=issue.pk)
+        workspace = issue.workspace
+        bot = coding_bot(workspace)
+        queued = []
+        comment = None
+        moved = state is not None and issue.state_id != state.id
+        with impersonate(bot):
+            if moved:
+                queued.append(_move(issue, state, bot, workspace.slug))
+            if comment_html:
+                comment, queue_comment = _comment(issue, comment_html, bot, workspace.slug)
+                queued.append(queue_comment)
+        for queue in queued:
+            transaction.on_commit(queue)
+    return comment, moved

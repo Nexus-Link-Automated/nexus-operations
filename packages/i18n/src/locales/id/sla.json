@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Kebijakan SLA",
+      "title": "Kebijakan SLA",
+      "description": "Seberapa cepat permintaan pelanggan dijawab dan diselesaikan. Setiap permintaan mendapat timer dari kebijakan pertama yang cocok.",
+      "tab_policies": "Kebijakan",
+      "tab_report": "Laporan"
+    },
+    "metric": {
+      "first_response": "Respons pertama",
+      "resolution": "Penyelesaian"
+    },
+    "status": {
+      "none": "Tidak diukur",
+      "running": "Berjalan",
+      "warning": "Segera jatuh tempo",
+      "paused": "Dijeda",
+      "met": "Terpenuhi",
+      "breached": "Dilanggar"
+    },
+    "filter": {
+      "open": "Terbuka",
+      "closed": "Selesai",
+      "running": "Berjalan",
+      "warning": "Segera jatuh tempo",
+      "paused": "Dijeda",
+      "breached": "Dilanggar",
+      "met": "Terpenuhi"
+    },
+    "clock": {
+      "left": "Sisa {time}",
+      "paused_left": "Dijeda · sisa {time}",
+      "paused_overdue": "Dijeda · terlambat {time}",
+      "overdue": "Terlambat {time}",
+      "due": "Jatuh tempo {time}",
+      "business_time": "Waktu dalam jam kerja kebijakan"
+    },
+    "priority": {
+      "urgent": "Mendesak",
+      "high": "Tinggi",
+      "medium": "Sedang",
+      "low": "Rendah",
+      "none": "Tanpa prioritas"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Belum dimulai",
+      "started": "Dimulai",
+      "triage": "Triase"
+    },
+    "weekday": {
+      "0": "Senin",
+      "1": "Selasa",
+      "2": "Rabu",
+      "3": "Kamis",
+      "4": "Jumat",
+      "5": "Sabtu",
+      "6": "Minggu"
+    },
+    "no_policy": "Tanpa kebijakan",
+    "reopened": "{count, plural, other {dibuka ulang # kali}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Kebijakan",
+      "description": "Dicoba dari atas: kebijakan aktif pertama yang syaratnya terpenuhi berlaku untuk permintaan.",
+      "new_policy": "Kebijakan baru",
+      "loading": "Memuat kebijakan…",
+      "empty_title": "Belum ada kebijakan SLA",
+      "empty_admin": "Tambahkan kebijakan untuk mengukur waktu permintaan pelanggan.",
+      "empty_member": "Admin ruang kerja dapat menambahkan kebijakan.",
+      "every_request": "Setiap permintaan",
+      "projects": "{count, plural, other {# proyek}}",
+      "customers": "{count, plural, other {# pelanggan}}",
+      "business_hours": "Jam kerja ({timezone})",
+      "always": "24/7",
+      "off": "Mati",
+      "move_up": "Naikkan",
+      "move_down": "Turunkan",
+      "edit": "Ubah",
+      "delete": "Hapus",
+      "enabled": "Kebijakan {name} aktif"
+    },
+    "delete_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Permintaan terbuka pindah ke kebijakan berikutnya yang cocok. Permintaan yang selesai tetap dengan hasilnya.",
+      "confirm": "Hapus kebijakan"
+    },
+    "form": {
+      "new_title": "Kebijakan SLA baru",
+      "edit_title": "Ubah kebijakan SLA",
+      "description": "Target dihitung dalam waktu kerja kebijakan. Mengubah kebijakan menghitung ulang timer permintaan terbuka.",
+      "name": "Nama",
+      "name_required": "Beri nama kebijakan.",
+      "policy_description": "Deskripsi",
+      "targets": "Target",
+      "hours": "Jam",
+      "minutes": "Menit",
+      "target_required": "Isi target respons pertama, penyelesaian, atau keduanya.",
+      "warning_percent": "Peringatkan pada (% dari target)",
+      "match": "Berlaku untuk",
+      "match_hint": "Biarkan semua kosong agar berlaku untuk setiap permintaan. Prioritas dan proyek diambil dari item kerja yang ditautkan.",
+      "priorities": "Prioritas",
+      "projects": "Proyek",
+      "nothing_to_pick": "Tidak ada pilihan.",
+      "customer_ids": "ID pelanggan",
+      "customer_ids_hint": "Pisahkan ID dengan koma.",
+      "customer_properties": "Properti pelanggan",
+      "property_id": "ID properti",
+      "property_values": "Nilai (dipisah koma)",
+      "add_property": "Tambah syarat properti",
+      "remove": "Hapus",
+      "open_time": "Waktu kerja",
+      "use_business_hours": "Hitung jam kerja saja",
+      "always_open": "Dihitung 24/7.",
+      "timezone": "Zona waktu",
+      "business_hours": "Jam kerja",
+      "weekday": "Hari",
+      "start": "Dari",
+      "end": "Sampai",
+      "end_hint": "JJ:MM, hingga 24:00",
+      "add_hours": "Tambah jam",
+      "holidays": "Hari libur",
+      "holiday": "Tanggal",
+      "add_holiday": "Tambah hari libur",
+      "pause_states": "Jeda pada status",
+      "pause_hint": "Kedua timer berhenti selama item kerja berada di salah satu status ini (berdasarkan nama, di proyek mana pun).",
+      "state_name": "Nama status",
+      "state_group": "Grup",
+      "any_group": "Grup apa pun",
+      "state_by_id": "Status {id}",
+      "add_pause_state": "Tambah status",
+      "escalation": "Eskalasi",
+      "escalation_hint": "Tanpa aturan otomasi: kirim ke kanal dan beri tahu penerima tugas. Aturan dengan pemicu SLA bisa melakukan lebih banyak.",
+      "channel": "Kirim ke kanal",
+      "no_channel": "Tanpa kanal",
+      "current_channel": "Kanal yang dipilih sebelumnya",
+      "notify_assignees": "Beri tahu penerima tugas",
+      "on_warning": "Saat peringatan",
+      "on_breach": "Saat pelanggaran",
+      "save": "Simpan",
+      "create": "Buat kebijakan"
+    },
+    "report": {
+      "title": "Laporan SLA",
+      "description": "Timer yang terbuka sekarang, dan hasil permintaan yang dimulai dalam periode.",
+      "from": "Dari",
+      "to": "Sampai",
+      "export": "Ekspor CSV",
+      "open_now": "Terbuka sekarang",
+      "breach_rate_period": "Tingkat pelanggaran dalam periode",
+      "by_policy": "Kebijakan",
+      "by_customer": "Pelanggan",
+      "by_month": "Bulan",
+      "total": "Total",
+      "open": "Terbuka",
+      "breach_rate": "Tingkat pelanggaran",
+      "no_rows": "Tidak ada apa pun di periode ini.",
+      "timers": "Timer",
+      "status_filter": "Status",
+      "no_timers": "Tidak ada timer dengan status ini.",
+      "more": "Muat lebih banyak"
+    },
+    "toasts": {
+      "created": "Kebijakan dibuat",
+      "updated": "Kebijakan disimpan",
+      "deleted": "Kebijakan dihapus",
+      "delete_failed": "Kebijakan tidak dapat dihapus",
+      "reorder_failed": "Urutan tidak dapat disimpan",
+      "save_failed": "Kebijakan tidak dapat disimpan"
+    },
+    "errors": {
+      "invalid": "Beberapa kolom tidak valid.",
+      "forbidden": "Anda tidak memiliki akses ke ini.",
+      "generic": "Terjadi kesalahan. Coba lagi."
+    }
+  }
+}

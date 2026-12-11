@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Collection",
+      "all": "All collections",
+      "empty": "No pages in this tab are filed in this collection."
+    },
+    "privacy": {
+      "public": "Public",
+      "private": "Private"
+    },
+    "access": {
+      "view": "Can view",
+      "comment": "Can comment",
+      "edit": "Can edit"
+    },
+    "picker": {
+      "none": "No collection",
+      "aria": "Collection: {name}. Change it",
+      "remove": "Remove from collection",
+      "moved": "Page moved to {name}",
+      "removed": "Page removed from its collection",
+      "failed": "Could not change the page's collection"
+    },
+    "manage": {
+      "open": "Collections",
+      "title": "Collections",
+      "create_title": "New collection",
+      "name": "Name",
+      "name_placeholder": "Specs, runbooks, meeting notes…",
+      "name_required": "Give the collection a name.",
+      "privacy": "Privacy",
+      "privacy_hint": "Privacy is set once, when the collection is made. A private collection is seen only by its members. Project pages filed in it keep their project's access.",
+      "create": "Create",
+      "created": "Collection {name} created",
+      "create_failed": "Could not create the collection",
+      "renamed": "Collection renamed to {name}",
+      "rename_failed": "Could not rename the collection",
+      "deleted": "Collection {name} deleted",
+      "delete_failed": "Could not delete the collection",
+      "empty": "No collections yet. Create one to group pages.",
+      "list": "Collections",
+      "page_count": "{count, plural, one {# page in this project} other {# pages in this project}}",
+      "members_aria": "Members of {name}",
+      "rename_aria": "Rename {name}",
+      "delete_aria": "Delete {name}",
+      "back": "Back"
+    },
+    "delete": {
+      "description": "Delete the collection {name}? Its pages are kept; they are only taken out of it.",
+      "archive_pages": "Also archive its pages",
+      "private_note": "Workspace pages in a private collection are archived anyway, so they do not become visible to everyone.",
+      "confirm": "Delete collection"
+    },
+    "members": {
+      "title": "Members of {name}",
+      "public_hint": "Everyone in the workspace can edit a public collection unless a member here has a lower level.",
+      "private_hint": "Only these members see this private collection.",
+      "load_failed": "Could not load the members.",
+      "owner": "(owner)",
+      "unknown": "Former member",
+      "access_aria": "Access level of {name}",
+      "remove_aria": "Remove {name}",
+      "add_title": "Add a member",
+      "member": "Member",
+      "pick": "Pick a member",
+      "access": "Access",
+      "add": "Add",
+      "add_failed": "Could not add the member",
+      "update_failed": "Could not change the access level",
+      "remove_failed": "Could not remove the member"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Filing a project page needs a member role in its project.",
+      "ALREADY_MEMBER": "That person is already a member of this collection.",
+      "PAGE_IN_OTHER_COLLECTION": "That page is already in another collection.",
+      "forbidden": "You do not have permission to change this collection.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "work_item_pages": {
+    "title": "Pages",
+    "add": "Link page",
+    "empty": "No pages linked.",
+    "load_failed": "Could not load the linked pages.",
+    "search_placeholder": "Search this project's pages",
+    "results": "Pages",
+    "no_results": "No pages to link.",
+    "linked": "Linked {name}",
+    "unlinked": "Unlinked {name}",
+    "link_failed": "Could not link the page",
+    "unlink_failed": "Could not unlink the page",
+    "unlink_aria": "Unlink {name}",
+    "workspace_page": "Workspace page"
+  }
+}

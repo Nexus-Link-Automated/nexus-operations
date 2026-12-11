@@ -19,6 +19,9 @@ export type TWorkspaceSettingsTabs =
   | "ai-providers"
   | "coding-machines"
   | "bot-members"
+  | "customer-properties"
+  | "customer-portal"
+  | "sla-policies"
   | "usage";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
@@ -39,6 +42,9 @@ export type TProjectSettingsTabs =
   | "states"
   | "labels"
   | "estimates"
+  | "work_item_types"
+  | "work_item_templates"
+  | "relation_types"
   | "automations"
   | "coding_jobs";
 export type TProjectSettingsItem = {

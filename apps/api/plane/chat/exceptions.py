@@ -11,8 +11,9 @@ from rest_framework.exceptions import APIException
 class ChatError(APIException):
     status_code = status.HTTP_400_BAD_REQUEST
 
-    def __init__(self, message):
-        super().__init__({"error": message})
+    def __init__(self, message, code=None):
+        # `code` names a refusal a client is expected to act on, as `plane.coding` does.
+        super().__init__({"error": message, **({"code": code} if code else {})})
 
 
 class BadRequest(ChatError):

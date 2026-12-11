@@ -180,12 +180,14 @@ class TestCollectionPages:
         assert client.get(ws_url(f"pages/{loose['id']}/")).data["collection_id"] is None
         assert client.delete(ws_url(f"collections/{cid}/pages/{added[0]['id']}/")).status_code == 404
 
-    def test_only_visible_workspace_pages_can_be_added(self, client, member_client, ws_url, project_url):
+    def test_only_visible_pages_can_be_added(self, client, member_client, ws_url, project_url):
         cid = _collection(client, ws_url)["id"]
-        project_page = client.post(project_url("pages/"), {"name": "P", "description_html": ""}, format="json").data
+        private_project_page = client.post(
+            project_url("pages/"), {"name": "P", "description_html": "", "access": 1}, format="json"
+        ).data
         private = _page(client, ws_url, access=1)
         url = ws_url(f"collections/{cid}/pages/")
-        assert client.post(url, {"page_ids": [project_page["id"]]}, format="json").status_code == 404
+        assert member_client.post(url, {"page_ids": [private_project_page["id"]]}, format="json").status_code == 404
         assert member_client.post(url, {"page_ids": [private["id"]]}, format="json").status_code == 404
 
 

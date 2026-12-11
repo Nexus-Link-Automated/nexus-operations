@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CodingJobServiceError } from "@plane/services";
 import { CodingJobStore } from "@/store/coding-job.store";
 import type { TRole } from "./test-utils";
-import { fakeCodingService, makeRepository, makeSettings, permissionsFor } from "./test-utils";
+import { fakeCodingService, makeGitHubStatus, makeRepository, makeSettings, permissionsFor } from "./test-utils";
 
 const mocks = vi.hoisted(() => ({
   store: undefined as unknown,
@@ -139,7 +139,12 @@ describe("CodingJobsSettings", () => {
       .mockResolvedValueOnce(makeSettings())
       .mockResolvedValue(
         makeSettings({
-          columns: { ready: null, failed: { id: "s-failed", name: "Failed", chosen: false }, in_review: null },
+          columns: {
+            ready: null,
+            failed: { id: "s-failed", name: "Failed", chosen: false },
+            in_review: null,
+            done: null,
+          },
         })
       );
     await setup({
@@ -176,6 +181,7 @@ describe("CodingJobsSettings", () => {
             ready: { id: "s-ready", name: "Ready", chosen: false },
             failed: { id: "s-failed", name: "Failed", chosen: true },
             in_review: { id: "s-review", name: "In review", chosen: false },
+            done: null,
           },
         })
       ),
@@ -201,6 +207,7 @@ describe("CodingJobsSettings", () => {
             ready: null,
             failed: { id: "s-x", name: "Failed", chosen: false },
             in_review: null,
+            done: null,
           },
         })
       ),
@@ -277,6 +284,95 @@ describe("CodingJobsSettings", () => {
       await setup({ getRepository: vi.fn().mockReturnValue(new Promise(() => undefined)) });
       expect(status().getByText("coding_jobs.repository.checking")).toBeTruthy();
       expect(repoInput().disabled).toBe(false);
+    });
+  });
+
+  describe("GitHub link-back", () => {
+    it("saves the link-back settings that changed", async () => {
+      const service = await setup({
+        updateSettings: vi.fn().mockResolvedValue(makeSettings({ retry_on_ci_failure: true })),
+      });
+      const section = within(screen.getByTestId("coding-link-back-settings"));
+      expect(section.getByText('coding_jobs.link_back.done_first {"state":"Done"}')).toBeTruthy();
+      // The limits show only once a follow-up is turned on.
+      expect(section.queryByText("coding_jobs.link_back.ci_retry_limit")).toBeNull();
+      fireEvent.click(section.getByRole("switch", { name: "coding_jobs.link_back.retry_on_ci_failure" }));
+      expect(section.getByText("coding_jobs.link_back.ci_retry_limit")).toBeTruthy();
+      expect(section.getByText("coding_jobs.link_back.follow_up_limit")).toBeTruthy();
+      fireEvent.click(saveButton()!);
+      await waitFor(() =>
+        expect(service.updateSettings).toHaveBeenCalledWith("acme", "p1", { retry_on_ci_failure: true })
+      );
+    });
+
+    it("shows what issue sync could not do", async () => {
+      await setup({
+        getSettings: vi
+          .fn()
+          .mockResolvedValue(makeSettings({ issue_sync: true, issue_sync_error: "The App cannot close issues." })),
+      });
+      expect(
+        screen.getByText('coding_jobs.link_back.issue_sync_error {"error":"The App cannot close issues."}')
+      ).toBeTruthy();
+    });
+
+    it("shows the API's refusal to turn on issue sync without intake", async () => {
+      await setup({
+        updateSettings: vi.fn().mockRejectedValue(
+          new CodingJobServiceError(400, {
+            error: "The request is not valid.",
+            errors: { issue_sync: ["Turn on Intake for this project first."] },
+          })
+        ),
+      });
+      fireEvent.click(screen.getByRole("switch", { name: "coding_jobs.link_back.issue_sync" }));
+      fireEvent.click(saveButton()!);
+      expect(await screen.findByText("Turn on Intake for this project first.")).toBeTruthy();
+    });
+
+    it("shows project admins the webhook status and missing App permissions", async () => {
+      const service = await setup({
+        getGitHubStatus: vi.fn().mockResolvedValue(
+          makeGitHubStatus({
+            last_delivery: {
+              delivery_id: "d1",
+              event: "pull_request",
+              action: "closed",
+              status: "processed",
+              result: "A pull request was merged: the work item was moved.",
+              received_at: "2026-12-10T10:00:00Z",
+              processed_at: "2026-12-10T10:00:01Z",
+            },
+            permissions: { issues: { status: "missing", message: "not granted" } },
+          })
+        ),
+      });
+      const status = within(await screen.findByTestId("coding-github-status"));
+      await waitFor(() => expect(status.getByText(/A pull request was merged/)).toBeTruthy());
+      expect(status.getByText("https://crm.example.com/api/v1/github/webhook/")).toBeTruthy();
+      expect(status.getByText(/coding_jobs.github_status.permission_missing .*Issues: Read and write/)).toBeTruthy();
+      expect(status.getByText("coding_jobs.github_status.none")).toBeTruthy();
+      expect(service.getGitHubStatus).toHaveBeenCalledWith("acme", "p1");
+    });
+
+    it("says when the webhook is not set up, and when the status cannot load", async () => {
+      await setup({ getGitHubStatus: vi.fn().mockResolvedValue(makeGitHubStatus({ webhook_configured: false })) });
+      expect(await screen.findByText("coding_jobs.github_status.not_configured")).toBeTruthy();
+    });
+
+    it("shows a load failure in the status box only", async () => {
+      await setup({ getGitHubStatus: vi.fn().mockRejectedValue(new CodingJobServiceError(500, {})) });
+      expect(await screen.findByText("coding_jobs.github_status.load_failed")).toBeTruthy();
+      expect(repoInput()).toBeTruthy();
+    });
+
+    it("does not ask members for the webhook status", async () => {
+      mocks.role = "member";
+      const service = await setup();
+      expect(screen.queryByTestId("coding-github-status")).toBeNull();
+      expect(service.getGitHubStatus).not.toHaveBeenCalled();
+      const sync = screen.getByRole("switch", { name: "coding_jobs.link_back.issue_sync" });
+      expect(sync.hasAttribute("disabled") || sync.getAttribute("aria-disabled") === "true").toBe(true);
     });
   });
 });

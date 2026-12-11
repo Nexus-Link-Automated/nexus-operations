@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA policies",
+      "title": "SLA policies",
+      "description": "How fast customer requests are answered and resolved. Each request gets a timer from the first policy that matches it.",
+      "tab_policies": "Policies",
+      "tab_report": "Report"
+    },
+    "metric": {
+      "first_response": "First response",
+      "resolution": "Resolution"
+    },
+    "status": {
+      "none": "Not measured",
+      "running": "Running",
+      "warning": "Due soon",
+      "paused": "Paused",
+      "met": "Met",
+      "breached": "Breached"
+    },
+    "filter": {
+      "open": "Open",
+      "closed": "Resolved",
+      "running": "Running",
+      "warning": "Due soon",
+      "paused": "Paused",
+      "breached": "Breached",
+      "met": "Met"
+    },
+    "clock": {
+      "left": "{time} left",
+      "paused_left": "Paused · {time} left",
+      "paused_overdue": "Paused · overdue {time}",
+      "overdue": "Overdue {time}",
+      "due": "Due {time}",
+      "business_time": "Times are business hours of the policy"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "none": "No priority"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Unstarted",
+      "started": "Started",
+      "triage": "Triage"
+    },
+    "weekday": {
+      "0": "Monday",
+      "1": "Tuesday",
+      "2": "Wednesday",
+      "3": "Thursday",
+      "4": "Friday",
+      "5": "Saturday",
+      "6": "Sunday"
+    },
+    "no_policy": "No policy",
+    "reopened": "{count, plural, one {reopened once} other {reopened # times}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Policies",
+      "description": "Tried from the top: the first enabled policy whose conditions hold applies to a request.",
+      "new_policy": "New policy",
+      "loading": "Loading policies…",
+      "empty_title": "No SLA policies yet",
+      "empty_admin": "Add a policy to start timing customer requests.",
+      "empty_member": "A workspace admin can add policies.",
+      "every_request": "Every request",
+      "projects": "{count, plural, one {# project} other {# projects}}",
+      "customers": "{count, plural, one {# customer} other {# customers}}",
+      "business_hours": "Business hours ({timezone})",
+      "always": "24/7",
+      "off": "Off",
+      "move_up": "Move up",
+      "move_down": "Move down",
+      "edit": "Edit",
+      "delete": "Delete",
+      "enabled": "Policy {name} on"
+    },
+    "delete_dialog": {
+      "title": "Delete {name}?",
+      "description": "Open requests move to the next matching policy. Resolved requests keep their result.",
+      "confirm": "Delete policy"
+    },
+    "form": {
+      "new_title": "New SLA policy",
+      "edit_title": "Edit SLA policy",
+      "description": "Targets are counted in the policy's open time. Changing a policy recomputes the open requests' timers.",
+      "name": "Name",
+      "name_required": "Give the policy a name.",
+      "policy_description": "Description",
+      "targets": "Targets",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "target_required": "Give a first response target, a resolution target, or both.",
+      "warning_percent": "Warn at (% of the target)",
+      "match": "Applies to",
+      "match_hint": "Leave everything empty to apply to every request. Priority and project are the linked work item's.",
+      "priorities": "Priorities",
+      "projects": "Projects",
+      "nothing_to_pick": "Nothing to choose from.",
+      "customer_ids": "Customer ids",
+      "customer_ids_hint": "Separate ids with commas.",
+      "customer_properties": "Customer properties",
+      "property_id": "Property id",
+      "property_values": "Values (comma-separated)",
+      "add_property": "Add a property condition",
+      "remove": "Remove",
+      "open_time": "Open time",
+      "use_business_hours": "Count business hours only",
+      "always_open": "Counted 24/7.",
+      "timezone": "Time zone",
+      "business_hours": "Business hours",
+      "weekday": "Day",
+      "start": "From",
+      "end": "To",
+      "end_hint": "HH:MM, up to 24:00",
+      "add_hours": "Add hours",
+      "holidays": "Holidays",
+      "holiday": "Date",
+      "add_holiday": "Add a holiday",
+      "pause_states": "Pause in states",
+      "pause_hint": "Both clocks stop while the work item is in one of these states (by name, in any project).",
+      "state_name": "State name",
+      "state_group": "Group",
+      "any_group": "Any group",
+      "state_by_id": "State {id}",
+      "add_pause_state": "Add a state",
+      "escalation": "Escalation",
+      "escalation_hint": "Without automation rules: post in a channel and notify the assignees. Rules with the SLA triggers can do more.",
+      "channel": "Post in channel",
+      "no_channel": "No channel",
+      "current_channel": "The channel chosen before",
+      "notify_assignees": "Notify the assignees",
+      "on_warning": "On warnings",
+      "on_breach": "On breaches",
+      "save": "Save",
+      "create": "Create policy"
+    },
+    "report": {
+      "title": "SLA report",
+      "description": "Open timers now, and how the requests started in the period did.",
+      "from": "From",
+      "to": "To",
+      "export": "Export CSV",
+      "open_now": "Open now",
+      "breach_rate_period": "Breach rate in the period",
+      "by_policy": "Policy",
+      "by_customer": "Customer",
+      "by_month": "Month",
+      "total": "Total",
+      "open": "Open",
+      "breach_rate": "Breach rate",
+      "no_rows": "Nothing in this period.",
+      "timers": "Timers",
+      "status_filter": "Status",
+      "no_timers": "No timers with this status.",
+      "more": "Load more"
+    },
+    "toasts": {
+      "created": "Policy created",
+      "updated": "Policy saved",
+      "deleted": "Policy deleted",
+      "delete_failed": "The policy could not be deleted",
+      "reorder_failed": "The order could not be saved",
+      "save_failed": "The policy could not be saved"
+    },
+    "errors": {
+      "invalid": "Some fields are not valid.",
+      "forbidden": "You don't have access to this.",
+      "generic": "Something went wrong. Try again."
+    }
+  }
+}

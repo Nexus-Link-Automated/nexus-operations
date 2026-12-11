@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Tijd",
+    "retry": "Opnieuw proberen",
+    "unknown_member": "Voormalig lid",
+    "tabs": {
+      "mine": "Mijn tijd",
+      "report": "Projectrapport"
+    },
+    "panel": {
+      "title": "Tijd",
+      "log_time": "Tijd registreren",
+      "total": "{logged} geregistreerd",
+      "total_of_estimate": "{logged} geregistreerd van {estimate} ingeschat",
+      "over_estimate": "({over} te veel)",
+      "entries": "Tijdregistraties",
+      "empty": "Nog geen tijd geregistreerd.",
+      "load_failed": "Kan de tijdregistraties niet laden.",
+      "logged": "Tijd geregistreerd",
+      "updated": "Tijdregistratie bijgewerkt",
+      "deleted": "Tijdregistratie verwijderd",
+      "save_failed": "Kan de tijdregistratie niet opslaan",
+      "delete_failed": "Kan de tijdregistratie niet verwijderen",
+      "edit_aria": "De registratie van {duration} bewerken",
+      "delete_aria": "De registratie van {duration} verwijderen"
+    },
+    "form": {
+      "create_title": "Tijd registreren",
+      "edit_title": "Tijdregistratie bewerken",
+      "duration": "Bestede tijd",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Bijvoorbeeld 1h 30m, 90m, 1.5h of 1:30",
+      "duration_invalid": "Voer een tijd in zoals 1h 30m, 90m of 1.5h.",
+      "day": "Datum",
+      "day_required": "Kies de dag waarop het werk is gedaan.",
+      "day_future": "De datum mag niet in de toekomst liggen.",
+      "note": "Notitie",
+      "note_placeholder": "Waar heb je aan gewerkt?",
+      "log": "Tijd registreren",
+      "save": "Opslaan"
+    },
+    "delete_dialog": {
+      "title": "Deze tijdregistratie verwijderen?",
+      "description": "De registratie van {duration} wordt verwijderd uit het werkitem en uit alle rapporten.",
+      "confirm": "Verwijderen",
+      "confirming": "Verwijderen…"
+    },
+    "range": {
+      "label": "Periode",
+      "this_week": "Deze week",
+      "last_week": "Vorige week",
+      "last_7_days": "Afgelopen 7 dagen",
+      "this_month": "Deze maand",
+      "last_month": "Vorige maand",
+      "custom": "Aangepast",
+      "from": "Van",
+      "to": "Tot",
+      "incomplete": "Kies beide datums.",
+      "reversed": "De begindatum ligt na de einddatum.",
+      "too_long": "Kies een periode van maximaal een jaar."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Je hebt in deze periode geen tijd geregistreerd.",
+      "load_failed": "Kan je tijd niet laden.",
+      "truncated": "De nieuwste {shown} van {total} registraties worden getoond. De totalen tellen ze allemaal mee."
+    },
+    "report": {
+      "project": "Project",
+      "no_projects": "Word lid van een project om het tijdrapport te zien.",
+      "total": "{logged} geregistreerd in {count, plural, one {# registratie} other {# registraties}}",
+      "empty": "Er is in deze periode geen tijd geregistreerd in dit project.",
+      "load_failed": "Kan het tijdrapport niet laden.",
+      "by_member": "Per lid",
+      "by_work_item": "Per werkitem",
+      "member": "Lid",
+      "members": "Wie",
+      "work_item": "Werkitem",
+      "entries": "Registraties",
+      "time": "Tijd",
+      "share": "Aandeel",
+      "export": "CSV exporteren",
+      "export_failed": "Kan het tijdrapport niet exporteren",
+      "export_truncated": "De CSV bevat de nieuwste {shown} van {total} registraties. Kies een kortere periode voor de rest."
+    },
+    "errors": {
+      "forbidden": "Je hebt geen toestemming om dat in dit project te doen.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw."
+    }
+  }
+}

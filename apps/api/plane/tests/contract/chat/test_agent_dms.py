@@ -989,6 +989,26 @@ class TestUsage:
         assert res.data["cap"]["scope"] == "workspace"
         assert not Message.objects.filter(channel=dm).exists()
 
+    def test_sending_over_a_cap_through_the_public_api_is_refused_too(self, dm, member, workspace, capped):
+        """/api/v1/.../chat/ mounts the same MessageMixin.post, where the cap check sits: a token's DM send is capped
+        too."""
+        from rest_framework.test import APIClient
+
+        from plane.db.models.api import APIToken
+
+        token = APIToken.objects.create(user=member.user, label="test", token=f"tok-{uuid4().hex}")
+        client = APIClient()
+        client.credentials(HTTP_X_API_KEY=token.token)
+        cache.delete_pattern("api_key:*")
+        res = client.post(
+            f"/api/v1/workspaces/{workspace.slug}/chat/channels/{dm.id}/messages/",
+            {"body_html": "<p>hi</p>"},
+            format="json",
+        )
+        assert res.status_code == 403, res.data
+        assert res.data["code"] == "USAGE_CAP_REACHED"
+        assert not Message.objects.filter(channel=dm).exists()
+
     def test_a_turn_over_a_cap_gets_a_note_and_its_messages_wait(self, dm, say, bridge, capped):
         message = say()
         respond_in_agent_dm(str(message.id))

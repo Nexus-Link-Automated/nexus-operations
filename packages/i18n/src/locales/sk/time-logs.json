@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Čas",
+    "retry": "Skúsiť znova",
+    "unknown_member": "Bývalý člen",
+    "tabs": {
+      "mine": "Môj čas",
+      "report": "Prehľad projektu"
+    },
+    "panel": {
+      "title": "Čas",
+      "log_time": "Zaznamenať čas",
+      "total": "Zaznamenané {logged}",
+      "total_of_estimate": "Zaznamenané {logged} z odhadovaných {estimate}",
+      "over_estimate": "({over} nad odhad)",
+      "entries": "Záznamy času",
+      "empty": "Zatiaľ nie je zaznamenaný žiadny čas.",
+      "load_failed": "Záznamy času sa nepodarilo načítať.",
+      "logged": "Čas zaznamenaný",
+      "updated": "Záznam času aktualizovaný",
+      "deleted": "Záznam času odstránený",
+      "save_failed": "Záznam času sa nepodarilo uložiť",
+      "delete_failed": "Záznam času sa nepodarilo odstrániť",
+      "edit_aria": "Upraviť záznam {duration}",
+      "delete_aria": "Odstrániť záznam {duration}"
+    },
+    "form": {
+      "create_title": "Zaznamenať čas",
+      "edit_title": "Upraviť záznam času",
+      "duration": "Strávený čas",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Napríklad 1h 30m, 90m, 1.5h alebo 1:30",
+      "duration_invalid": "Zadajte čas, napríklad 1h 30m, 90m alebo 1.5h.",
+      "day": "Dátum",
+      "day_required": "Vyberte deň, keď bola práca vykonaná.",
+      "day_future": "Dátum nemôže byť v budúcnosti.",
+      "note": "Poznámka",
+      "note_placeholder": "Na čom ste pracovali?",
+      "log": "Zaznamenať čas",
+      "save": "Uložiť"
+    },
+    "delete_dialog": {
+      "title": "Odstrániť tento záznam času?",
+      "description": "Záznam {duration} sa odstráni z pracovnej položky aj zo všetkých prehľadov.",
+      "confirm": "Odstrániť",
+      "confirming": "Odstraňuje sa"
+    },
+    "range": {
+      "label": "Obdobie",
+      "this_week": "Tento týždeň",
+      "last_week": "Minulý týždeň",
+      "last_7_days": "Posledných 7 dní",
+      "this_month": "Tento mesiac",
+      "last_month": "Minulý mesiac",
+      "custom": "Vlastné",
+      "from": "Od",
+      "to": "Do",
+      "incomplete": "Vyberte oba dátumy.",
+      "reversed": "Dátum začiatku je po dátume konca.",
+      "too_long": "Vyberte obdobie najviac jedného roka."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "V tomto období ste nezaznamenali žiadny čas.",
+      "load_failed": "Váš čas sa nepodarilo načítať.",
+      "truncated": "Zobrazuje sa najnovších {shown} z {total} záznamov. Súčty zahŕňajú všetky."
+    },
+    "report": {
+      "project": "Projekt",
+      "no_projects": "Pripojte sa k projektu, aby ste videli jeho prehľad času.",
+      "total": "Zaznamenané {logged} v {count, plural, one {# zázname} few {# záznamoch} many {# záznamu} other {# záznamoch}}",
+      "empty": "V tomto projekte nebol v tomto období zaznamenaný žiadny čas.",
+      "load_failed": "Prehľad času sa nepodarilo načítať.",
+      "by_member": "Podľa člena",
+      "by_work_item": "Podľa pracovnej položky",
+      "member": "Člen",
+      "members": "Kto",
+      "work_item": "Pracovná položka",
+      "entries": "Záznamy",
+      "time": "Čas",
+      "share": "Podiel",
+      "export": "Exportovať CSV",
+      "export_failed": "Prehľad času sa nepodarilo exportovať",
+      "export_truncated": "CSV obsahuje najnovších {shown} z {total} záznamov. Pre zvyšok vyberte kratšie obdobie."
+    },
+    "errors": {
+      "forbidden": "Nemáte oprávnenie urobiť to v tomto projekte.",
+      "generic": "Niečo sa pokazilo. Skúste to znova."
+    }
+  }
+}

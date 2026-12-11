@@ -56,7 +56,7 @@ from plane.utils.permissions import (
 )
 
 from .base import NexusAPIView
-from .work_item import BUILTIN_RELATION_DEFINITIONS
+from .work_item import BUILTIN_RELATION_DEFINITIONS, _IssueScoped
 
 WORKSPACE_MANAGED = "workspace_managed"
 TEXT_FORMATS = ("single-line", "multi-line", "readonly")
@@ -885,12 +885,13 @@ def _value_detail(prop, row) -> dict:
     }
 
 
-class WorkItemPropertyValueEndpoint(_ProjectView):
+class WorkItemPropertyValueEndpoint(_IssueScoped, _ProjectView):
     """One property's value(s) on one work item. A multi-value property reads and writes a list."""
 
     def _target(self, slug, project_id, issue_id, property_id):
         self.get_project()
-        issue = get_object_or_404(Issue, workspace__slug=slug, project_id=project_id, pk=issue_id)
+        # Hidden, like the work item itself, from a guest who may only see their own work items.
+        issue = self.get_issue(self.request, slug, project_id, issue_id)
         prop = get_object_or_404(WorkItemProperty, workspace__slug=slug, pk=property_id)
         return issue, prop, WorkItemPropertyValue.objects.filter(issue=issue, property=prop).order_by("created_at")
 
@@ -964,6 +965,21 @@ class WorkItemPropertyValueEndpoint(_ProjectView):
         _, _, rows = self._target(slug, project_id, issue_id, property_id)
         rows.delete(soft=False)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class WorkItemPropertyValueListEndpoint(_IssueScoped, _ProjectView):
+    """Every property value on one work item, one row per stored value (a multi-value property has
+    several), ordered as the properties are. Saves the web app a request per property."""
+
+    def get(self, request, slug, project_id, issue_id):
+        self.get_project()
+        issue = self.get_issue(request, slug, project_id, issue_id)
+        rows = (
+            WorkItemPropertyValue.objects.filter(issue=issue, property__deleted_at__isnull=True)
+            .select_related("property")
+            .order_by("property__sort_order", "property__created_at", "created_at")
+        )
+        return Response([_value_detail(row.property, row) for row in rows])
 
 
 # --------------------------------------------------------------------------- templates

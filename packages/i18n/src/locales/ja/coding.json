@@ -157,6 +157,50 @@
       "ready_public": "オン。CRM はこのパブリックリポジトリでプルリクエストを作成できます。",
       "off": "オフ。CRM はまだこのリポジトリでプルリクエストを作成できません。",
       "install": "GitHub App をインストール"
+    },
+    "follow_up": {
+      "ci_failure": "フォローアップ: CI の失敗を修正",
+      "review": "フォローアップ: レビューに対応"
+    },
+    "link_back": {
+      "title": "GitHub からの連携",
+      "description": "コーディングジョブが作成したプルリクエストについて GitHub から通知があったときに CRM が行う処理です。変更はすべて Coding agent ボットが行います。",
+      "done_state": "完了列",
+      "done_state_hint": "プルリクエストがマージされたときに作業項目を移動する先です。",
+      "done_default": "最初の完了状態",
+      "done_first": "現在: {state}（最初の完了状態）",
+      "done_none": "現在: このプロジェクトには完了状態がないため、マージされた作業項目は現在の場所に留まります。",
+      "retry_on_ci_failure": "失敗したチェックを修正",
+      "retry_on_ci_failure_description": "ジョブのプルリクエストで CI が失敗すると、元のジョブを開始した人のマシンで、同じプルリクエスト上でそれを修正するフォローアップジョブを開始します。",
+      "ci_retry_limit": "プルリクエストごとの CI 再試行回数",
+      "follow_up_on_review": "レビューにフォローアップ",
+      "follow_up_on_review_description": "書き込み権限を持つ人がジョブのプルリクエストに変更をリクエストすると、そのレビューを使ってフォローアップジョブを開始します。",
+      "follow_up_limit": "プルリクエストごとのフォローアップジョブ数",
+      "follow_up_limit_hint": "CI とレビューのフォローアップの合計です。それを超えると人が引き継ぎます。",
+      "issue_sync": "GitHub Issue を同期",
+      "issue_sync_description": "リポジトリで作成された Issue は受付に届き、作業項目を完了すると Issue がクローズされます。受付をオンにする必要があります。",
+      "issue_sync_error": "Issue の同期: {error}"
+    },
+    "github_status": {
+      "title": "GitHub Webhook",
+      "loading": "Webhook の状態を読み込んでいます...",
+      "load_failed": "Webhook の状態を読み込めませんでした。",
+      "refresh": "更新",
+      "not_configured": "未設定: インスタンス管理者が GitHub App の Webhook シークレットを CRM に設定する必要があります。",
+      "url": "Webhook URL:",
+      "events": "イベント: {events}",
+      "last_delivery": "リポジトリからの最新の配信",
+      "last_project_delivery": "このプロジェクトに作用した最新の配信",
+      "none": "まだありません。",
+      "delivery": "{event}（{time}）: {status}。{result}",
+      "delivery_status": {
+        "queued": "キュー待ち",
+        "processed": "処理済み",
+        "ignored": "無視",
+        "failed": "失敗"
+      },
+      "permission_missing": "GitHub App にこのリポジトリの {permission} 権限がありません。App の設定で追加し、インストール側で承認してください。",
+      "permission_unknown": "GitHub App の {permission} 権限を確認できませんでした: {reason}"
     }
   },
   "coding_machines": {

@@ -95,8 +95,8 @@ export type TChatWorkItemLink = {
   reply: TChatMessage | null;
 };
 
-/** What an automatic message announces. */
-export type TChatSystemEvent = "work_item_state";
+/** What an automatic message announces: the project feed's state changes, or an automation rule's message. */
+export type TChatSystemEvent = "work_item_state" | "automation";
 
 /** An agent from the registry, as a message from it shows it. */
 export type TChatAgentDetails = {
