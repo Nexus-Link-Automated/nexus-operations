@@ -908,3 +908,53 @@ class TestWhoReadsTheAnswer:
         ChannelMember.objects.create(channel=channel, user=teammate)
         assert "Looks risky" in self.shown_to(teammate, workspace, channel)
         assert Message.objects.get(channel=channel).system_data["project"] == str(project.id)
+
+    def test_the_public_api_shows_it_to_the_same_readers(
+        self, report, running, admin, make_user, workspace, project, channel
+    ):
+        """/api/v1/.../chat/ (personal access tokens) mounts the same views: its message list, a message, a thread's
+        replies and search pass the readable projects too, so project members read the answer and others don't."""
+        from rest_framework.test import APIClient
+
+        from plane.db.models.api import APIToken
+
+        _, task = running()
+        assert report(task.session_id, status="ok", text="Secret roadmap: **acquire Foo**").status_code == 201
+        answer = Message.objects.get(channel=channel)
+        teammate, _ = make_user(workspace=workspace, project=project)
+        outsider, _ = make_user(workspace=workspace)
+        for person in (teammate, outsider):
+            ChannelMember.objects.create(channel=channel, user=person)
+
+        def token_client(user):
+            token = APIToken.objects.create(user=user, label="test", token=f"tok-{uuid4().hex}")
+            client = APIClient()
+            client.credentials(HTTP_X_API_KEY=token.token)
+            return client
+
+        base = f"/api/v1/workspaces/{workspace.slug}/chat/"
+        messages = f"{base}channels/{channel.id}/messages/"
+
+        def bodies(client):
+            listed = client.get(messages)
+            detail = client.get(f"{messages}{answer.id}/")
+            found = client.get(f"{base}search/", {"q": "automation"})
+            for res in (listed, detail, found):
+                assert res.status_code == 200, res.data
+            hits = [hit["message"] for hit in found.data["results"] if str(hit["message"]["id"]) == str(answer.id)]
+            assert len(hits) == 1
+            return [listed.data["results"][0]["body_html"], detail.data["body_html"], hits[0]["body_html"]]
+
+        def reply_body(client):
+            res = client.get(f"{messages}{parent.id}/replies/")
+            assert res.status_code == 200, res.data
+            return res.data["results"][0]["body_html"]
+
+        reader, other = token_client(teammate), token_client(outsider)
+        assert all("acquire Foo" in body for body in bodies(reader))
+        assert all("acquire Foo" not in body and "automation posted" in body for body in bodies(other))
+        # The same answer in a thread: the replies page passes them as well.
+        parent = Message.objects.create(channel=channel, sender=admin[0], body_html="<p>Roadmap?</p>")
+        Message.objects.filter(pk=answer.pk).update(parent=parent)
+        assert "acquire Foo" in reply_body(reader)
+        assert "acquire Foo" not in reply_body(other)
