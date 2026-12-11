@@ -40,6 +40,9 @@ export type TProjectSettingsTabs =
   | "states"
   | "labels"
   | "estimates"
+  | "work_item_types"
+  | "work_item_templates"
+  | "relation_types"
   | "automations"
   | "coding_jobs";
 export type TProjectSettingsItem = {

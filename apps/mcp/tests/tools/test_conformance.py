@@ -23,8 +23,8 @@ from plane_mcp.toolkit.spec import action_names
 # customer list's workitem_id / property_filter (~0.45k, kept terse).
 # Raised from 74_000 for the customer portal: six portal/contact actions on the existing customer tool instead of a
 # new tool (~1.07k, the tool count stays put).
-# December wave merges: re-measured after each merge and set to measured + ~1% (75_006 after #146).
-LISTING_BUDGET_CHARS = 75_800
+# December wave merges: re-measured after each merge and set to measured + ~1% (75_197 after #133).
+LISTING_BUDGET_CHARS = 76_000
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape

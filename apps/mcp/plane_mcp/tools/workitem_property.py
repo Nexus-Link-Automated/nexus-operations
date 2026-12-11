@@ -129,6 +129,7 @@ ACTIONS = (
     ),
     Action("delete_option", ("property_id", "option_id"), ("project_id",), destructive=True),
     Action("get_value", ("project_id", "workitem_id", "property_id"), read=True),
+    Action("list_values", ("project_id", "workitem_id"), read=True, note="one row per stored value"),
     Action(
         "set_value",
         ("project_id", "workitem_id", "property_id"),
@@ -180,6 +181,13 @@ LEGACY = {
     "set_work_item_property_value": "set_value",
     "delete_work_item_property_value": "delete_value",
 }
+
+
+def _all_values(client: Any, workspace_slug: str, project_id: str, work_item_id: str) -> Any:
+    """Every property value on one work item. plane-sdk has no call for it; its values resource reaches the route."""
+    return client.work_item_properties.values._get(
+        f"{workspace_slug}/projects/{project_id}/work-items/{work_item_id}/work-item-property-values"
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -345,6 +353,7 @@ def register(mcp: FastMCP) -> None:
             "update_option",
             "delete_option",
             "get_value",
+            "list_values",
             "set_value",
             "delete_value",
         ],
@@ -381,6 +390,7 @@ def register(mcp: FastMCP) -> None:
         | list[str]
         | WorkItemPropertyValueDetail
         | list[WorkItemPropertyValueDetail]
+        | list[dict[str, Any]]
         | dict[str, Any]
         | str
         | None
@@ -395,6 +405,11 @@ def register(mcp: FastMCP) -> None:
         properties = client.work_item_properties
         workspace_properties = client.workspace_work_item_properties
         scope = _scope_of(client, project_id, workitem_type_id)
+
+        if action == "list_values":
+            if error := needs(action, project_id=project_id, workitem_id=workitem_id):
+                return error
+            return _all_values(client, workspace_slug, project_id, workitem_id)
 
         if action.endswith("_value"):
             if error := needs(action, project_id=project_id, workitem_id=workitem_id, property_id=property_id):

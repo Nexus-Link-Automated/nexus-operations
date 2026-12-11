@@ -22,6 +22,8 @@ import { WorkspaceRootStore } from "@/store/workspace";
 import type { ITimelineStore } from "./timeline/timeline.store";
 import { TimeLineStore } from "./timeline/timeline.store";
 // stores
+import type { IWorkItemSchemaStore } from "./work-item-schema.store";
+import { WorkItemSchemaStore } from "./work-item-schema.store";
 import type { IAgentChatStore } from "./agent-chat.store";
 import { AgentChatStore } from "./agent-chat.store";
 import type { IChatStore } from "./chat.store";
@@ -117,6 +119,7 @@ export class CoreRootStore {
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
   timelineStore: ITimelineStore;
+  workItemSchema: IWorkItemSchemaStore;
   agentChat: IAgentChatStore;
   chat: IChatStore;
   codingJob: ICodingJobStore;
@@ -156,6 +159,7 @@ export class CoreRootStore {
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
     this.timelineStore = new TimeLineStore(this);
+    this.workItemSchema = new WorkItemSchemaStore();
     this.agentChat = new AgentChatStore();
     this.chat = new ChatStore();
     this.codingJob = new CodingJobStore();
@@ -197,6 +201,7 @@ export class CoreRootStore {
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
     this.timelineStore = new TimeLineStore(this);
+    this.workItemSchema = new WorkItemSchemaStore();
     // Close the open agent chat (and its socket) before dropping the store.
     this.agentChat.closeChat();
     this.agentChat = new AgentChatStore();

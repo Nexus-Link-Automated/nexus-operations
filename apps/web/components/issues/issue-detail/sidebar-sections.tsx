@@ -25,6 +25,7 @@ import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/prop
 import { WorkItemCustomersPanel } from "@/components/customers/work-item-customers-panel";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
+import { WorkItemPropertiesPanel } from "@/components/work-item-schema/work-item-properties-panel";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -145,6 +146,14 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             </SidebarPropertyListItem>
           )}
         </IssueDetailSidebarGroup>
+
+        <WorkItemPropertiesPanel
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          updateIssue={issueOperations.update}
+          disabled={disabled}
+        />
 
         {hasProjectStructureProperties && (
           <>
