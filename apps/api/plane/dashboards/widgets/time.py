@@ -6,34 +6,40 @@
 
 from __future__ import annotations
 
-from django.db.models import Sum
+from django.db.models import DateField, Sum
+from django.db.models.functions import TruncWeek
 
 from plane.dashboards.params import DATE_RANGE, GROUP_BY, PROJECTS, Params
 from plane.dashboards.scope import ViewerScope
 from plane.nexus.models import WorkItemWorkLog
 
-from .base import Widget, iso_weeks, week_of, weekly_series
+from .base import Widget, iso_weeks, weekly_series
 
-# The day a log counts on. WorkItemWorkLog has no "day worked" field yet, so it is the day the log was written.
-# When the work log gains `logged_on` (the day the work was done), switch this to it.
-LOG_DAY = "created_at"
+# The day a log counts on: the day the work was done (`logged_on`, a date the person picks), as in the project time
+# report and "My time", not the day the log was written.
+LOG_DAY = "logged_on"
+
+
+def _week() -> TruncWeek:
+    """The Monday of the ISO week the log's day falls in. A date has no time zone, so none is applied."""
+    return TruncWeek(LOG_DAY, output_field=DateField())
 
 
 def time_logged(scope: ViewerScope, params: Params) -> dict:
     """Minutes logged per week, by member or project: everyone's time on the work items the viewer may see, the same
     rule as the project time report (see plane.dashboards.scope)."""
-    start, end = params.window(scope.tz)
     weeks = params.weeks()
     logs = WorkItemWorkLog.objects.filter(
         workspace_id=scope.workspace_id,
         issue__deleted_at__isnull=True,
         issue__is_draft=False,
-        **{f"{LOG_DAY}__gte": start, f"{LOG_DAY}__lt": end},
+        # Days, both ends included: the range's dates are the workspace's days, and so are the logs'.
+        **{f"{LOG_DAY}__gte": params.date_from, f"{LOG_DAY}__lte": params.date_to},
     ).filter(scope.issue_q("issue__"))
     if params.group_by == "member":
         dim = "logged_by_id"
         rows = list(
-            logs.annotate(week=week_of(LOG_DAY, scope))
+            logs.annotate(week=_week())
             .values("week", dim, "logged_by__display_name")
             .annotate(n=Sum("duration"))
             .order_by()
@@ -43,7 +49,7 @@ def time_logged(scope: ViewerScope, params: Params) -> dict:
     else:
         # The work item's project (a log keeps the project it was written in if the item moves).
         dim = "issue__project_id"
-        rows = logs.annotate(week=week_of(LOG_DAY, scope)).values("week", dim).annotate(n=Sum("duration")).order_by()
+        rows = logs.annotate(week=_week()).values("week", dim).annotate(n=Sum("duration")).order_by()
         label = scope.project_label
     series = weekly_series(weeks, rows, dim, label)
     total = sum(sum(s["values"]) for s in series)

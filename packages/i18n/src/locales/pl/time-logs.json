@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Czas",
+    "retry": "Spróbuj ponownie",
+    "unknown_member": "Były członek",
+    "tabs": {
+      "mine": "Mój czas",
+      "report": "Raport projektu"
+    },
+    "panel": {
+      "title": "Czas",
+      "log_time": "Zarejestruj czas",
+      "total": "Zarejestrowano {logged}",
+      "total_of_estimate": "Zarejestrowano {logged} z szacowanych {estimate}",
+      "over_estimate": "({over} ponad szacowanie)",
+      "entries": "Wpisy czasu",
+      "empty": "Nie zarejestrowano jeszcze czasu.",
+      "load_failed": "Nie udało się wczytać wpisów czasu.",
+      "logged": "Czas zarejestrowany",
+      "updated": "Wpis czasu zaktualizowany",
+      "deleted": "Wpis czasu usunięty",
+      "save_failed": "Nie udało się zapisać wpisu czasu",
+      "delete_failed": "Nie udało się usunąć wpisu czasu",
+      "edit_aria": "Edytuj wpis {duration}",
+      "delete_aria": "Usuń wpis {duration}"
+    },
+    "form": {
+      "create_title": "Zarejestruj czas",
+      "edit_title": "Edytuj wpis czasu",
+      "duration": "Poświęcony czas",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Na przykład 1h 30m, 90m, 1.5h lub 1:30",
+      "duration_invalid": "Wpisz czas, np. 1h 30m, 90m lub 1.5h.",
+      "day": "Data",
+      "day_required": "Wybierz dzień, w którym wykonano pracę.",
+      "day_future": "Data nie może być w przyszłości.",
+      "note": "Notatka",
+      "note_placeholder": "Nad czym pracowałeś?",
+      "log": "Zarejestruj czas",
+      "save": "Zapisz"
+    },
+    "delete_dialog": {
+      "title": "Usunąć ten wpis czasu?",
+      "description": "Wpis {duration} zostanie usunięty z elementu pracy i ze wszystkich raportów.",
+      "confirm": "Usuń",
+      "confirming": "Usuwanie"
+    },
+    "range": {
+      "label": "Okres",
+      "this_week": "Ten tydzień",
+      "last_week": "Poprzedni tydzień",
+      "last_7_days": "Ostatnie 7 dni",
+      "this_month": "Ten miesiąc",
+      "last_month": "Poprzedni miesiąc",
+      "custom": "Niestandardowy",
+      "from": "Od",
+      "to": "Do",
+      "incomplete": "Wybierz obie daty.",
+      "reversed": "Data początkowa jest późniejsza niż końcowa.",
+      "too_long": "Wybierz okres nie dłuższy niż rok."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Nie zarejestrowałeś czasu w tym okresie.",
+      "load_failed": "Nie udało się wczytać Twojego czasu.",
+      "truncated": "Wyświetlono najnowsze {shown} z {total} wpisów. Sumy obejmują wszystkie."
+    },
+    "report": {
+      "project": "Projekt",
+      "no_projects": "Dołącz do projektu, aby zobaczyć jego raport czasu.",
+      "total": "Zarejestrowano {logged} w {count, plural, one {# wpisie} few {# wpisach} many {# wpisach} other {# wpisu}}",
+      "empty": "W tym projekcie nie zarejestrowano czasu w tym okresie.",
+      "load_failed": "Nie udało się wczytać raportu czasu.",
+      "by_member": "Według członka",
+      "by_work_item": "Według elementu pracy",
+      "member": "Członek",
+      "members": "Kto",
+      "work_item": "Element pracy",
+      "entries": "Wpisy",
+      "time": "Czas",
+      "share": "Udział",
+      "export": "Eksportuj CSV",
+      "export_failed": "Nie udało się wyeksportować raportu czasu",
+      "export_truncated": "Plik CSV zawiera najnowsze {shown} z {total} wpisów. Wybierz krótszy okres, aby uzyskać resztę."
+    },
+    "errors": {
+      "forbidden": "Nie masz uprawnień do wykonania tej czynności w tym projekcie.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  }
+}

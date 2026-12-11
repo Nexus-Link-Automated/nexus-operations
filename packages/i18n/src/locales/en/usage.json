@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Usage",
+      "title": "Usage",
+      "description": "What coding jobs and agents used in this workspace: tokens, estimated cost and time, by month and per person, agent, project or model. Set monthly caps below."
+    },
+    "profile_tab": "Usage",
+    "chart": {
+      "title": "By month",
+      "tokens": "Tokens"
+    },
+    "breakdown": "Breakdown",
+    "period": "{from} to {to} ({timezone})",
+    "range": {
+      "label": "Period",
+      "1": "This month",
+      "3": "Last 3 months",
+      "6": "Last 6 months",
+      "12": "Last 12 months"
+    },
+    "group_by": {
+      "label": "Group by",
+      "member": "Person or bot",
+      "agent": "Agent",
+      "project": "Project",
+      "model": "Model",
+      "month": "Month"
+    },
+    "columns": {
+      "runs": "Runs",
+      "runs_hint": "{coding_jobs} coding jobs, {agent_turns} agent turns",
+      "tokens": "Tokens",
+      "tokens_hint": "{input} in ({cached} cached), {output} out",
+      "cost": "Est. cost",
+      "duration": "Time"
+    },
+    "totals": {
+      "coding_jobs": "Coding jobs",
+      "agent_turns": "Agent turns",
+      "tokens": "Tokens",
+      "cost": "Estimated cost",
+      "duration": "Time"
+    },
+    "measure": {
+      "tokens": "Tokens",
+      "cost_usd": "Estimated cost",
+      "coding_jobs": "Coding jobs"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# run has} other {# runs have}} no token counts: tokens not reported by this agent. Only the time is known.",
+      "unpriced": "{count, plural, one {# run has} other {# runs have}} tokens but no price for its model, so the cost shows – until an instance admin sets one in God mode → Usage prices."
+    },
+    "not_reported": "Tokens not reported by this agent",
+    "unknown": "Unknown",
+    "bot": "Bot",
+    "empty": "No usage in this period.",
+    "load_failed": "Couldn't load usage. Try again later.",
+    "caps": {
+      "title": "Monthly caps",
+      "description": "Starting a coding job or an agent turn over a cap is refused until the month ends (in the workspace's time zone). Caps are checked at the start, never mid-run. Bots count against their own caps.",
+      "empty": "No caps: coding jobs and agents can be used without a monthly limit.",
+      "applies_to": "Applies to",
+      "scope": {
+        "workspace": "Whole workspace",
+        "everyone": "Each member (default)"
+      },
+      "max_tokens": "Max tokens a month",
+      "max_cost_usd": "Max estimated cost a month (USD)",
+      "max_coding_jobs": "Max coding jobs a month",
+      "no_limit": "No limit",
+      "cost_hint": "Only usage whose model has a price counts.",
+      "limit_tokens": "{value} tokens",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} coding jobs",
+      "save": "Save cap",
+      "saved": "Cap saved",
+      "save_failed": "Couldn't save the cap",
+      "remove": "Remove",
+      "removed": "Cap removed",
+      "remove_failed": "Couldn't remove the cap",
+      "invalid_number": "Enter a whole number, or leave it empty for no limit.",
+      "invalid_cost": "Enter an amount like 25 or 12.50, or leave it empty for no limit.",
+      "need_one": "Set at least one limit."
+    },
+    "my": {
+      "title": "My usage",
+      "description": "What your coding jobs and agent chats used in this workspace. Only you and workspace admins can see it.",
+      "caps_title": "Your caps this month",
+      "no_caps": "No caps apply to you.",
+      "yours": "Yours",
+      "used_of": "{used} of {limit}",
+      "reached": "Cap reached",
+      "resets": "Resets {date}"
+    },
+    "job": {
+      "label": "Usage",
+      "summary": "{tokens} tokens · {cost} · {duration}",
+      "not_reported": "tokens not reported by this agent · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Usage prices",
+      "description": "What each model costs, in US dollars per million tokens. Usage is priced with these to estimate cost; a model without a price shows no cost. Nothing is filled in for you: set the prices your provider charges.",
+      "add": "Add price",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_title": "Delete this price?",
+      "delete_description": "Usage already priced with it keeps its cost. New usage of {model} gets no cost until it has a price again.",
+      "empty": "No prices yet, so usage shows no cost.",
+      "model": "Model",
+      "model_hint": "The model id exactly as agents report it, e.g. claude-opus-5-5.",
+      "input": "Input",
+      "cached_input": "Cached input",
+      "cached_input_hint": "Empty: cache reads cost the input price.",
+      "output": "Output",
+      "per_million": "per 1M tokens",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Price saved",
+      "save_failed": "Couldn't save the price",
+      "deleted": "Price deleted",
+      "delete_failed": "Couldn't delete the price",
+      "seen_title": "Models agents reported",
+      "seen_description": "Models in usage records. Usage of a model without a price has no cost until you add one; adding it prices that usage too.",
+      "seen_unpriced": "{count, plural, one {# record} other {# records}} without a cost",
+      "set_price": "Set price",
+      "load_failed": "Couldn't load the prices.",
+      "invalid": "Enter a price like 3 or 0.75."
+    }
+  }
+}

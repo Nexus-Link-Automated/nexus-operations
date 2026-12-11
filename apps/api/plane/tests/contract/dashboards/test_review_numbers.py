@@ -282,7 +282,7 @@ def test_time_logged_follows_the_project_time_report_rule(d):
         log = WorkItemWorkLog.objects.create(
             issue=issue, project=issue.project, workspace=d.ws, duration=minutes, logged_by=who
         )
-        WorkItemWorkLog.objects.filter(pk=log.pk).update(created_at=when)
+        WorkItemWorkLog.objects.filter(pk=log.pk).update(created_at=when, logged_on=when.date())
 
     def total(user, **extra):
         return d.compute("time_logged", user=user, **RANGE, **extra)["summary"]["total_minutes"]
@@ -336,7 +336,9 @@ def test_time_of_a_moved_work_item_counts_under_its_project_now(d):
     (the project the viewer is shown), not to a project they may not be in."""
     item = d.issue(d.q, "started")
     log = WorkItemWorkLog.objects.create(issue=item, project=d.q, workspace=d.ws, duration=25, logged_by=d.owner)
-    WorkItemWorkLog.objects.filter(pk=log.pk).update(created_at=utc("2026-12-29T00:00"))
+    WorkItemWorkLog.objects.filter(pk=log.pk).update(
+        created_at=utc("2026-12-29T00:00"), logged_on=utc("2026-12-29T00:00").date()
+    )
     Issue.all_objects.filter(pk=item.pk).update(project=d.p, state=d.states[d.p.id]["started"])
     member = d.person("Mo", 15, {d.p: 15})
     assert series(d.compute("time_logged", user=member, group_by="project", **RANGE)) == {"Pine": [0, 25, 0]}

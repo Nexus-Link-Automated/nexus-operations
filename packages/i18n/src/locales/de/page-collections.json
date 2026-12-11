@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Sammlung",
+      "all": "Alle Sammlungen",
+      "empty": "Keine Seiten in diesem Tab sind dieser Sammlung zugeordnet."
+    },
+    "privacy": {
+      "public": "Öffentlich",
+      "private": "Privat"
+    },
+    "access": {
+      "view": "Kann ansehen",
+      "comment": "Kann kommentieren",
+      "edit": "Kann bearbeiten"
+    },
+    "picker": {
+      "none": "Keine Sammlung",
+      "aria": "Sammlung: {name}. Ändern",
+      "remove": "Aus Sammlung entfernen",
+      "moved": "Seite nach {name} verschoben",
+      "removed": "Seite aus ihrer Sammlung entfernt",
+      "failed": "Die Sammlung der Seite konnte nicht geändert werden"
+    },
+    "manage": {
+      "open": "Sammlungen",
+      "title": "Sammlungen",
+      "create_title": "Neue Sammlung",
+      "name": "Name",
+      "name_placeholder": "Spezifikationen, Runbooks, Besprechungsnotizen…",
+      "name_required": "Geben Sie der Sammlung einen Namen.",
+      "privacy": "Sichtbarkeit",
+      "privacy_hint": "Die Sichtbarkeit wird einmalig beim Erstellen der Sammlung festgelegt. Eine private Sammlung sehen nur ihre Mitglieder. Darin abgelegte Projektseiten behalten den Zugriff ihres Projekts.",
+      "create": "Erstellen",
+      "created": "Sammlung {name} erstellt",
+      "create_failed": "Die Sammlung konnte nicht erstellt werden",
+      "renamed": "Sammlung in {name} umbenannt",
+      "rename_failed": "Die Sammlung konnte nicht umbenannt werden",
+      "deleted": "Sammlung {name} gelöscht",
+      "delete_failed": "Die Sammlung konnte nicht gelöscht werden",
+      "empty": "Noch keine Sammlungen. Erstellen Sie eine, um Seiten zu gruppieren.",
+      "list": "Sammlungen",
+      "page_count": "{count, plural, one {# Seite in diesem Projekt} other {# Seiten in diesem Projekt}}",
+      "members_aria": "Mitglieder von {name}",
+      "rename_aria": "{name} umbenennen",
+      "delete_aria": "{name} löschen",
+      "back": "Zurück"
+    },
+    "delete": {
+      "description": "Die Sammlung {name} löschen? Ihre Seiten bleiben erhalten; sie werden nur aus der Sammlung entfernt.",
+      "archive_pages": "Ihre Seiten ebenfalls archivieren",
+      "private_note": "Arbeitsbereichsseiten in einer privaten Sammlung werden in jedem Fall archiviert, damit sie nicht für alle sichtbar werden.",
+      "confirm": "Sammlung löschen"
+    },
+    "members": {
+      "title": "Mitglieder von {name}",
+      "public_hint": "Alle im Arbeitsbereich können eine öffentliche Sammlung bearbeiten, sofern ein Mitglied hier keine niedrigere Stufe hat.",
+      "private_hint": "Nur diese Mitglieder sehen diese private Sammlung.",
+      "load_failed": "Die Mitglieder konnten nicht geladen werden.",
+      "owner": "(Eigentümer)",
+      "unknown": "Ehemaliges Mitglied",
+      "access_aria": "Zugriffsstufe von {name}",
+      "remove_aria": "{name} entfernen",
+      "add_title": "Mitglied hinzufügen",
+      "member": "Mitglied",
+      "pick": "Mitglied auswählen",
+      "access": "Zugriff",
+      "add": "Hinzufügen",
+      "add_failed": "Das Mitglied konnte nicht hinzugefügt werden",
+      "update_failed": "Die Zugriffsstufe konnte nicht geändert werden",
+      "remove_failed": "Das Mitglied konnte nicht entfernt werden"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Zum Ablegen einer Projektseite ist eine Mitgliedsrolle in ihrem Projekt erforderlich.",
+      "ALREADY_MEMBER": "Diese Person ist bereits Mitglied dieser Sammlung.",
+      "PAGE_IN_OTHER_COLLECTION": "Diese Seite befindet sich bereits in einer anderen Sammlung.",
+      "forbidden": "Sie haben keine Berechtigung, diese Sammlung zu ändern.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    }
+  },
+  "work_item_pages": {
+    "title": "Seiten",
+    "add": "Seite verknüpfen",
+    "empty": "Keine Seiten verknüpft.",
+    "load_failed": "Die verknüpften Seiten konnten nicht geladen werden.",
+    "search_placeholder": "Seiten dieses Projekts durchsuchen",
+    "results": "Seiten",
+    "no_results": "Keine Seiten zum Verknüpfen.",
+    "linked": "{name} verknüpft",
+    "unlinked": "Verknüpfung mit {name} aufgehoben",
+    "link_failed": "Die Seite konnte nicht verknüpft werden",
+    "unlink_failed": "Die Verknüpfung der Seite konnte nicht aufgehoben werden",
+    "unlink_aria": "Verknüpfung mit {name} aufheben",
+    "workspace_page": "Arbeitsbereichsseite"
+  }
+}

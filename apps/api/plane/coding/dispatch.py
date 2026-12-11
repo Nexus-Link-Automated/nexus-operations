@@ -161,12 +161,14 @@ def _order(job: CodingJob) -> dict:
     coding_settings = ProjectCodingSettings.objects.get(project_id=job.project_id)
     issue = job.issue
     timeout = max(60, int((job.deadline_at - job.started_at).total_seconds())) if job.deadline_at else None
+    # A follow-up job starts from its pull request's branch, which the CRM then fast-forwards (`publish`).
+    branch = job.pr_branch if job.is_follow_up and job.pr_branch else coding_settings.default_branch
     return {
         "id": str(job.id),
         "action": job.action,
         "agent": job.agent,
         "repo_url": coding_settings.repo_url,
-        "branch": coding_settings.default_branch,
+        "branch": branch,
         "work_item": {
             "id": str(issue.id),
             "identifier": f"{issue.project.identifier}-{issue.sequence_id}",
@@ -174,7 +176,7 @@ def _order(job: CodingJob) -> dict:
             "url": f"{base_host(request=None, is_app=True).rstrip('/')}/{job.workspace.slug}/browse/"
             f"{issue.project.identifier}-{issue.sequence_id}/",
         },
-        "instructions": build_instructions(job, coding_settings.default_branch),
+        "instructions": build_instructions(job, branch),
         "timeout_seconds": timeout or int(job_timeout().total_seconds()),
     }
 
@@ -310,7 +312,7 @@ def end_queued_for(machine: CodingMachine, reason: str) -> int:
     return len(jobs)
 
 
-def _machine_job(machine: CodingMachine, job_id) -> CodingJob:
+def machine_job(machine: CodingMachine, job_id) -> CodingJob:
     job = CodingJob.all_objects.filter(pk=job_id, ran_on=machine).first()
     if job is None:
         raise NotFound("No such job on this machine.", code="JOB_NOT_FOUND")
@@ -362,7 +364,7 @@ def apply_machine_result(
     (`plane.coding.publish`, in a task); until then the job stays running. Without changes, or when the project
     cannot have pull requests, the outcome is applied now, and its comment says why there is no pull request.
     """
-    job = _machine_job(machine, job_id)
+    job = machine_job(machine, job_id)
     if isinstance(result, dict):
         crm_only = [key for key in CRM_FIELDS if key in result]
         if crm_only:

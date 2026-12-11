@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Politici SLA",
+      "title": "Politici SLA",
+      "description": "Cât de repede primesc răspuns și se rezolvă cererile clienților. Fiecare cerere primește un cronometru de la prima politică potrivită.",
+      "tab_policies": "Politici",
+      "tab_report": "Raport"
+    },
+    "metric": {
+      "first_response": "Primul răspuns",
+      "resolution": "Rezolvare"
+    },
+    "status": {
+      "none": "Nemăsurat",
+      "running": "În curs",
+      "warning": "Scadent curând",
+      "paused": "În pauză",
+      "met": "Respectat",
+      "breached": "Încălcat"
+    },
+    "filter": {
+      "open": "Deschise",
+      "closed": "Rezolvate",
+      "running": "În curs",
+      "warning": "Scadent curând",
+      "paused": "În pauză",
+      "breached": "Încălcat",
+      "met": "Respectat"
+    },
+    "clock": {
+      "left": "Mai sunt {time}",
+      "paused_left": "În pauză · mai sunt {time}",
+      "paused_overdue": "În pauză · întârziat cu {time}",
+      "overdue": "Întârziat cu {time}",
+      "due": "Scadent {time}",
+      "business_time": "Timpi în programul de lucru al politicii"
+    },
+    "priority": {
+      "urgent": "Urgentă",
+      "high": "Ridicată",
+      "medium": "Medie",
+      "low": "Scăzută",
+      "none": "Fără prioritate"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Neîncepute",
+      "started": "Începute",
+      "triage": "Triere"
+    },
+    "weekday": {
+      "0": "Luni",
+      "1": "Marți",
+      "2": "Miercuri",
+      "3": "Joi",
+      "4": "Vineri",
+      "5": "Sâmbătă",
+      "6": "Duminică"
+    },
+    "no_policy": "Fără politică",
+    "reopened": "{count, plural, one {redeschis o dată} few {redeschis de # ori} other {redeschis de # ori}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Politici",
+      "description": "Încercate de sus în jos: unei cereri i se aplică prima politică activă ale cărei condiții sunt îndeplinite.",
+      "new_policy": "Politică nouă",
+      "loading": "Se încarcă politicile…",
+      "empty_title": "Încă nu există politici SLA",
+      "empty_admin": "Adăugați o politică pentru a cronometra cererile clienților.",
+      "empty_member": "Un administrator al spațiului de lucru poate adăuga politici.",
+      "every_request": "Fiecare cerere",
+      "projects": "{count, plural, one {# proiect} few {# proiecte} other {# de proiecte}}",
+      "customers": "{count, plural, one {# client} few {# clienți} other {# de clienți}}",
+      "business_hours": "Program de lucru ({timezone})",
+      "always": "24/7",
+      "off": "Dezactivată",
+      "move_up": "Mută în sus",
+      "move_down": "Mută în jos",
+      "edit": "Editează",
+      "delete": "Șterge",
+      "enabled": "Politica {name} activă"
+    },
+    "delete_dialog": {
+      "title": "Ștergeți {name}?",
+      "description": "Cererile deschise trec la următoarea politică potrivită. Cele rezolvate își păstrează rezultatul.",
+      "confirm": "Șterge politica"
+    },
+    "form": {
+      "new_title": "Politică SLA nouă",
+      "edit_title": "Editează politica SLA",
+      "description": "Țintele se numără în timpul de lucru al politicii. Modificarea unei politici recalculează cronometrele cererilor deschise.",
+      "name": "Nume",
+      "name_required": "Dați un nume politicii.",
+      "policy_description": "Descriere",
+      "targets": "Ținte",
+      "hours": "Ore",
+      "minutes": "Minute",
+      "target_required": "Indicați o țintă pentru primul răspuns, pentru rezolvare sau ambele.",
+      "warning_percent": "Avertizează la (% din țintă)",
+      "match": "Se aplică pentru",
+      "match_hint": "Lăsați totul gol pentru a se aplica fiecărei cereri. Prioritatea și proiectul sunt ale elementului de lucru legat.",
+      "priorities": "Priorități",
+      "projects": "Proiecte",
+      "nothing_to_pick": "Nimic de ales.",
+      "customer_ids": "ID-uri clienți",
+      "customer_ids_hint": "Separați ID-urile cu virgule.",
+      "customer_properties": "Proprietăți client",
+      "property_id": "ID proprietate",
+      "property_values": "Valori (separate prin virgulă)",
+      "add_property": "Adaugă o condiție de proprietate",
+      "remove": "Elimină",
+      "open_time": "Timp de lucru",
+      "use_business_hours": "Numără doar programul de lucru",
+      "always_open": "Se numără 24/7.",
+      "timezone": "Fus orar",
+      "business_hours": "Program de lucru",
+      "weekday": "Zi",
+      "start": "De la",
+      "end": "Până la",
+      "end_hint": "HH:MM, până la 24:00",
+      "add_hours": "Adaugă ore",
+      "holidays": "Sărbători",
+      "holiday": "Dată",
+      "add_holiday": "Adaugă o sărbătoare",
+      "pause_states": "Pauză în stări",
+      "pause_hint": "Ambele cronometre se opresc cât timp elementul de lucru este într-una din aceste stări (după nume, în orice proiect).",
+      "state_name": "Numele stării",
+      "state_group": "Grup",
+      "any_group": "Orice grup",
+      "state_by_id": "Starea {id}",
+      "add_pause_state": "Adaugă o stare",
+      "escalation": "Escaladare",
+      "escalation_hint": "Fără reguli de automatizare: postare într-un canal și notificarea responsabililor. Regulile cu declanșatoarele SLA pot face mai mult.",
+      "channel": "Postează în canal",
+      "no_channel": "Niciun canal",
+      "current_channel": "Canalul ales anterior",
+      "notify_assignees": "Notifică responsabilii",
+      "on_warning": "La avertismente",
+      "on_breach": "La încălcări",
+      "save": "Salvează",
+      "create": "Creează politica"
+    },
+    "report": {
+      "title": "Raport SLA",
+      "description": "Cronometrele deschise acum și cum au evoluat cererile începute în perioadă.",
+      "from": "De la",
+      "to": "Până la",
+      "export": "Exportă CSV",
+      "open_now": "Deschise acum",
+      "breach_rate_period": "Rata de încălcare în perioadă",
+      "by_policy": "Politică",
+      "by_customer": "Client",
+      "by_month": "Lună",
+      "total": "Total",
+      "open": "Deschise",
+      "breach_rate": "Rata de încălcare",
+      "no_rows": "Nimic în această perioadă.",
+      "timers": "Cronometre",
+      "status_filter": "Stare",
+      "no_timers": "Niciun cronometru cu această stare.",
+      "more": "Încarcă mai multe"
+    },
+    "toasts": {
+      "created": "Politică creată",
+      "updated": "Politică salvată",
+      "deleted": "Politică ștearsă",
+      "delete_failed": "Politica nu a putut fi ștearsă",
+      "reorder_failed": "Ordinea nu a putut fi salvată",
+      "save_failed": "Politica nu a putut fi salvată"
+    },
+    "errors": {
+      "invalid": "Unele câmpuri nu sunt valide.",
+      "forbidden": "Nu aveți acces la asta.",
+      "generic": "Ceva nu a mers. Încercați din nou."
+    }
+  }
+}

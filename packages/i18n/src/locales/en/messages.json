@@ -301,7 +301,8 @@
         "empty": "I finished without anything to say. Try asking again with more detail.",
         "rate_limited": "I've been asked too often in a short time. Try again in a few minutes.",
         "still_working": "I'm still working on the last request in this thread. Ask again once I've replied.",
-        "stopped": "You stopped this reply."
+        "stopped": "You stopped this reply.",
+        "usage_cap_reached": "I can't reply: a monthly usage cap for agents is reached. It resets at the start of next month; a workspace admin can change the caps in Workspace settings → Usage."
       }
     },
     "agent_picker": {

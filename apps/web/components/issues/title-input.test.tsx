@@ -30,7 +30,10 @@ vi.mock("@/hooks/store/use-issue-detail", () => ({
 }));
 vi.mock("@/hooks/store/use-member", () => ({ useMember: () => ({ getUserDetails: () => undefined }) }));
 vi.mock("@/hooks/store/use-project-inbox", () => ({ useProjectInbox: () => ({ loader: undefined }) }));
-vi.mock("@/hooks/store/user", () => ({ useUser: () => ({ data: { id: "user" } }) }));
+vi.mock("@/hooks/store/user", () => ({
+  useUser: () => ({ data: { id: "user" } }),
+  useUserPermissions: () => ({ allowPermissions: () => false }),
+}));
 vi.mock("@/hooks/use-reload-confirmation", () => ({ default: () => ({ setShowAlert: vi.fn() }) }));
 vi.mock("@/hooks/use-window-size", () => ({ default: () => [1280, 800] }));
 vi.mock("@/services/issue", () => ({
@@ -51,6 +54,9 @@ vi.mock("@/components/editor/rich-text/description-input/loader", () => ({ Descr
 vi.mock("@/components/issues/attachment", () => ({ IssueAttachmentRoot: mocks.nothing }));
 vi.mock("@/components/issues/issue-type-switcher", () => ({ IssueTypeSwitcher: mocks.nothing }));
 vi.mock("@/components/inbox/content/issue-properties", () => ({ InboxIssueContentProperties: mocks.nothing }));
+// The intake item's triage suggestions and sender notice (inbound intake) load from their own store.
+vi.mock("@/components/inbox/content/intake-suggestions", () => ({ IntakeSuggestions: mocks.nothing }));
+vi.mock("@/components/inbox/unverified-sender", () => ({ UnverifiedSender: mocks.nothing }));
 vi.mock("./issue-detail-widgets", () => ({ IssueDetailWidgets: mocks.nothing }));
 vi.mock("./issue-update-status", () => ({ NameDescriptionUpdateStatus: mocks.nothing }));
 vi.mock("./peek-overview/properties", () => ({ PeekOverviewProperties: mocks.nothing }));

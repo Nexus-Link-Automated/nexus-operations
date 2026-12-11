@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Time",
+    "retry": "Try again",
+    "unknown_member": "Former member",
+    "tabs": {
+      "mine": "My time",
+      "report": "Project report"
+    },
+    "panel": {
+      "title": "Time",
+      "log_time": "Log time",
+      "total": "{logged} logged",
+      "total_of_estimate": "{logged} logged of {estimate} estimated",
+      "over_estimate": "({over} over)",
+      "entries": "Time logs",
+      "empty": "No time logged yet.",
+      "load_failed": "Could not load the time logs.",
+      "logged": "Time logged",
+      "updated": "Time log updated",
+      "deleted": "Time log deleted",
+      "save_failed": "Could not save the time log",
+      "delete_failed": "Could not delete the time log",
+      "edit_aria": "Edit the {duration} log",
+      "delete_aria": "Delete the {duration} log"
+    },
+    "form": {
+      "create_title": "Log time",
+      "edit_title": "Edit time log",
+      "duration": "Time spent",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "For example 1h 30m, 90m, 1.5h or 1:30",
+      "duration_invalid": "Enter a time such as 1h 30m, 90m or 1.5h.",
+      "day": "Date",
+      "day_required": "Pick the day the work was done.",
+      "day_future": "The date cannot be in the future.",
+      "note": "Note",
+      "note_placeholder": "What did you work on?",
+      "log": "Log time",
+      "save": "Save"
+    },
+    "delete_dialog": {
+      "title": "Delete this time log?",
+      "description": "The {duration} log is removed from the work item and from every report.",
+      "confirm": "Delete",
+      "confirming": "Deleting"
+    },
+    "range": {
+      "label": "Period",
+      "this_week": "This week",
+      "last_week": "Last week",
+      "last_7_days": "Last 7 days",
+      "this_month": "This month",
+      "last_month": "Last month",
+      "custom": "Custom",
+      "from": "From",
+      "to": "To",
+      "incomplete": "Pick both dates.",
+      "reversed": "The start date is after the end date.",
+      "too_long": "Pick a period of a year or less."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "You have not logged any time in this period.",
+      "load_failed": "Could not load your time.",
+      "truncated": "Showing the newest {shown} of {total} entries. The totals count them all."
+    },
+    "report": {
+      "project": "Project",
+      "no_projects": "Join a project to see its time report.",
+      "total": "{logged} logged in {count, plural, one {# entry} other {# entries}}",
+      "empty": "No time was logged in this project in this period.",
+      "load_failed": "Could not load the time report.",
+      "by_member": "By member",
+      "by_work_item": "By work item",
+      "member": "Member",
+      "members": "Who",
+      "work_item": "Work item",
+      "entries": "Entries",
+      "time": "Time",
+      "share": "Share",
+      "export": "Export CSV",
+      "export_failed": "Could not export the time report",
+      "export_truncated": "The CSV has the newest {shown} of {total} entries. Pick a shorter period for the rest."
+    },
+    "errors": {
+      "forbidden": "You do not have permission to do that in this project.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
+}

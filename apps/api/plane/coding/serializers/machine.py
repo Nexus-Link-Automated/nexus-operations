@@ -7,6 +7,7 @@ import binascii
 
 from rest_framework import serializers
 
+from plane.usage.serializers import UsageReportSerializer
 from plane.coding.models import EVENT_TEXT_MAX, CodingAgent, CodingMachine, EventKind
 from plane.coding.serializers.base import StrictSerializer
 
@@ -197,3 +198,6 @@ class JobResultSerializer(StrictSerializer):
     changes = _Changes(required=False)
     # Why a job with changed files sends none (too large, ...); said in the comment.
     changes_note = serializers.CharField(max_length=300, required=False)
+    # What the job used (`plane.usage`): tokens when the agent's adapter reported them, the model, the duration and
+    # the turns. Machines from before usage tracking send none.
+    usage = UsageReportSerializer(required=False)

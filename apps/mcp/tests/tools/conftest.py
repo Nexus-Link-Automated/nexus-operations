@@ -13,7 +13,18 @@ os.environ.setdefault("PLANE_WORKSPACE_SLUG", "test")
 
 from plane import PlaneClient  # noqa: E402
 
-from plane_mcp.tools import bot_member, coding_job, coding_machine, dashboard  # noqa: E402
+from plane_mcp.tools import (  # noqa: E402
+    automation,
+    bot_member,
+    coding_job,
+    coding_machine,
+    customer,
+    dashboard,
+    intake_channel,
+    message,
+    sla,
+    usage,
+)
 from plane_mcp.tools import register_tools as register_v2  # noqa: E402
 from plane_mcp.tools.registry import RESOURCES, alias_table, unmapped_table  # noqa: E402
 
@@ -78,11 +89,21 @@ def spy(monkeypatch):
     # Resources gated on a workspace feature probe it first; answer yes so the
     # dispatch under test is what gets exercised.
     client.returns["workspaces.get_features"] = _AllFeaturesOn()
+    # work_log's time reports and collection's project page search are endpoints plane-sdk has no method for.
+    from plane_mcp.tools import collection as collection_tool
+    from plane_mcp.tools import work_log as work_log_tool
+
+    config = PlaneClient(api_key="spy", base_url="http://spy.invalid").config
+    reports, searches = work_log_tool.WorkLogReports(config), collection_tool.CollectionEndpoints(config)
+    monkeypatch.setattr(work_log_tool, "work_log_reports", lambda _c: _Namespace(client, reports, "work_log_reports"))
+    monkeypatch.setattr(
+        collection_tool, "collection_endpoints", lambda _c: _Namespace(client, searches, "collection_endpoints")
+    )
     for mod in RESOURCES:
         if hasattr(mod, "get_plane_client_context"):
             monkeypatch.setattr(mod, "get_plane_client_context", lambda: (client, "acme"))
-    # coding_job and coding_machine reach endpoints plane-sdk has no resource for through their own BaseResource;
-    # record those calls the same way, bound against those classes' signatures.
+    # coding_job, coding_machine and the customer tools reach endpoints plane-sdk has no resource for through their
+    # own BaseResource; record those calls the same way, bound against those classes' signatures.
     coding_jobs = coding_job.CodingJobs(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
     monkeypatch.setattr(coding_job, "coding_jobs", lambda _client: _Namespace(client, coding_jobs, "coding_jobs"))
     bots = bot_member.BotMembers(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
@@ -91,6 +112,22 @@ def spy(monkeypatch):
     monkeypatch.setattr(
         coding_machine, "coding_machines", lambda _client: _Namespace(client, machines, "coding_machines")
     )
+    endpoints = customer.CustomerEndpoints(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(
+        customer, "customer_endpoints", lambda _client: _Namespace(client, endpoints, "customer_endpoints")
+    )
+    chat = message.Chat(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(message, "chat", lambda _client: _Namespace(client, chat, "chat"))
+    rules = automation.Automations(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(automation, "automations", lambda _client: _Namespace(client, rules, "automations"))
+    slas = sla.SLA(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(sla, "sla_api", lambda _client: _Namespace(client, slas, "sla"))
+    channels = intake_channel.IntakeChannels(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(
+        intake_channel, "intake_channels", lambda _client: _Namespace(client, channels, "intake_channels")
+    )
+    usage_resource = usage.Usage(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(usage, "usage_api", lambda _client: _Namespace(client, usage_resource, "usage"))
     board = dashboard.Dashboard(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
     monkeypatch.setattr(dashboard, "dashboard_api", lambda _client: _Namespace(client, board, "dashboard"))
     return client

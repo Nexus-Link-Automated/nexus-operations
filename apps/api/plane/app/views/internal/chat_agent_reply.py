@@ -14,6 +14,7 @@ from plane.app.permissions import AgentBridgeSecretPermission
 from plane.app.views.base import BaseAPIView
 from plane.chat.agent_dm import request_permission, update_draft
 from plane.chat.agent_replies import BRIDGE_ERRORS, finish_run
+from plane.usage.serializers import UsageReportSerializer
 
 _RUN_ID = re.compile(r"[0-9a-f]{32}")
 # What the bridge sends at most; the reply is cut much shorter before it is posted.
@@ -86,8 +87,17 @@ def _dm_extras(data):
     return {"tool_calls": tool_calls, "session_ref": session_ref, "stop_reason": stop_reason}
 
 
+def _usage(value):
+    """What the turn used (`plane.usage`), or None when the bridge sent nothing valid: a bad report never costs the
+    reply."""
+    if not isinstance(value, dict):
+        return None
+    report = UsageReportSerializer(data=value)
+    return report.validated_data if report.is_valid() else None
+
+
 def _outcome(data):
-    """The bridge's report as `finish_run` takes it, or None if it isn't one."""
+    """The bridge's report as `finish_run` takes it, or None if it isn't one. Either may carry `usage`."""
     result = data.get("status")
     if result == "ok":
         text = data.get("text", "")
@@ -101,14 +111,26 @@ def _outcome(data):
         extras = _dm_extras(data)
         if extras is None:
             return None
-        return {"status": "ok", "text": text, "permission_requests": titles, **extras}
+        return {
+            "status": "ok",
+            "text": text,
+            "permission_requests": titles,
+            "usage": _usage(data.get("usage")),
+            **extras,
+        }
     if result == "failed":
         error = data.get("error")
         text = data.get("text", "")
         extras = _dm_extras(data)
         if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS or extras is None:
             return None
-        return {"status": "failed", "error": error if error in BRIDGE_ERRORS else "failed", "text": text, **extras}
+        return {
+            "status": "failed",
+            "error": error if error in BRIDGE_ERRORS else "failed",
+            "text": text,
+            "usage": _usage(data.get("usage")),
+            **extras,
+        }
     return None
 
 

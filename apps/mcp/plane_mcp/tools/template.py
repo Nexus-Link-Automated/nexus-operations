@@ -60,6 +60,7 @@ FOOTER = (
     "template_data is a JSON object holding what gets templated -- for a work item template, "
     'the fields a work item created from it starts with, such as {"name": "Spec", '
     '"description_html": "<p>Context / Acceptance criteria</p>", "priority": "medium"}. '
+    "The web app also applies state_id, label_ids, assignee_ids, type_id and properties ({property_id: value}). "
     "update merges it into what is there rather than replacing it, so pass only what changes. "
     "description is the template's own summary, not the templated body."
 )

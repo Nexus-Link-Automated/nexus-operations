@@ -110,6 +110,13 @@ API_KEY_RATE_LIMIT=60/minute
 # rclone remote for off-server backups. It must be a crypt remote: see README.md.
 BACKUP_REMOTE=nexus-backup-crypt:
 BACKUP_RETENTION_DAYS=30
+# Also keep backups on this server's disk, rotated daily/weekly/monthly.
+#BACKUP_DIR=/srv/backups/nexus-ops
+#BACKUP_KEEP_DAILY=7
+#BACKUP_KEEP_WEEKLY=4
+#BACKUP_KEEP_MONTHLY=6
+# Where a failed backup or restore test is reported, as a JSON POST.
+#BACKUP_ALERT_WEBHOOK_URL=
 # Where backups are put together; must have room for a full backup.
 #BACKUP_STAGING_DIR=/var/backups/nexus-ops
 # More host paths to include, space-separated, such as deployment config.

@@ -925,3 +925,87 @@ class TestMarkdownTakesLinearTime:
             "<p>use <code>a ``b`` c</code> and <code>x`y</code></p>"
         )
         assert markdown_to_html("one ` stays", 100) == "<p>one ` stays</p>"
+
+
+# ── usage and caps (plane.usage) ─────────────────────────────────────────────
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestUsage:
+    def _run(self, ask, bridge):
+        message = ask()
+        respond_to_mentions(str(message.id))
+        return message, bridge.runs[-1]["run_id"]
+
+    def test_a_reply_records_the_turns_usage_for_the_person_who_asked(self, ask, bridge, api_client, member, agent):
+        from plane.usage.models import UsageRecord
+
+        _, run_id = self._run(ask, bridge)
+        usage = {
+            "model": "claude-opus-5-5",
+            "input_tokens": 1200,
+            "output_tokens": 300,
+            "cached_read_tokens": 1000,
+            "duration_ms": 4200,
+            "turns": 1,
+        }
+        res = internal(api_client, {"run_id": run_id, "status": "ok", "text": "Done.", "usage": usage})
+        assert res.status_code == 201, res.data
+        record = UsageRecord.objects.get()
+        assert (record.kind, record.source, record.member_id) == ("agent_turn", "agent_channel", member.user.id)
+        assert (record.agent, record.agent_name, record.agent_id) == ("claude", "Maia", agent.id)
+        assert (record.model, record.input_tokens, record.output_tokens) == ("claude-opus-5-5", 1200, 300)
+        assert (record.duration_ms, record.cost_usd) == (4200, None)
+
+    def test_a_reply_without_usage_records_its_duration_only(self, ask, bridge, api_client):
+        from plane.usage.models import UsageRecord
+
+        _, run_id = self._run(ask, bridge)
+        internal(api_client, {"run_id": run_id, "status": "ok", "text": "Done."})
+        record = UsageRecord.objects.get()
+        assert record.tokens_reported is False and record.duration_ms is not None
+
+    def test_a_bad_usage_report_is_dropped_and_the_reply_still_posts(self, ask, bridge, api_client):
+        from plane.usage.models import UsageRecord
+
+        message, run_id = self._run(ask, bridge)
+        res = internal(api_client, {"run_id": run_id, "status": "ok", "text": "Done.", "usage": {"input_tokens": -1}})
+        assert res.status_code == 201
+        assert replies_in(message)[0].agent_notice is None
+        assert UsageRecord.objects.get().tokens_reported is False
+
+    def test_a_run_that_never_ran_records_nothing(self, ask, bridge):
+        from plane.usage.models import UsageRecord
+
+        bridge.status = 503
+        ask_message = ask()
+        respond_to_mentions(str(ask_message.id))
+        agent_replies.expire_run("0" * 32)
+        assert not UsageRecord.objects.exists()
+
+    def test_over_a_cap_the_agent_says_why_and_no_session_starts(self, ask, bridge, member, workspace):
+        from plane.usage.models import UsageCap, UsageKind, UsageRecord, UsageSource
+
+        UsageCap.objects.create(workspace=workspace, scope="member", max_tokens=100)
+        UsageRecord.objects.create(
+            workspace=workspace,
+            member=member.user,
+            kind=UsageKind.AGENT_TURN,
+            source=UsageSource.AGENT_CHANNEL,
+            tokens_reported=True,
+            input_tokens=100,
+            started_at=timezone.now(),
+        )
+        message = ask()
+        respond_to_mentions(str(message.id))
+        assert bridge.calls == []
+        [note] = replies_in(message)
+        assert note.agent_notice == AgentNotice.USAGE_CAP_REACHED
+        assert "usage cap" in note.body_stripped
+
+    def test_the_bridges_cap_refusal_becomes_the_cap_note(self, ask, bridge, api_client):
+        message, run_id = self._run(ask, bridge)
+        res = internal(api_client, {"run_id": run_id, "status": "failed", "error": "usage_cap"})
+        assert res.status_code == 201
+        assert replies_in(message)[0].agent_notice == AgentNotice.USAGE_CAP_REACHED

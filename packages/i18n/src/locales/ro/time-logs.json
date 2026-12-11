@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Timp",
+    "retry": "Încearcă din nou",
+    "unknown_member": "Fost membru",
+    "tabs": {
+      "mine": "Timpul meu",
+      "report": "Raportul proiectului"
+    },
+    "panel": {
+      "title": "Timp",
+      "log_time": "Înregistrează timp",
+      "total": "{logged} înregistrat",
+      "total_of_estimate": "{logged} înregistrat din {estimate} estimat",
+      "over_estimate": "({over} peste)",
+      "entries": "Înregistrări de timp",
+      "empty": "Încă nu s-a înregistrat timp.",
+      "load_failed": "Înregistrările de timp nu au putut fi încărcate.",
+      "logged": "Timp înregistrat",
+      "updated": "Înregistrarea de timp a fost actualizată",
+      "deleted": "Înregistrarea de timp a fost ștearsă",
+      "save_failed": "Înregistrarea de timp nu a putut fi salvată",
+      "delete_failed": "Înregistrarea de timp nu a putut fi ștearsă",
+      "edit_aria": "Editează înregistrarea de {duration}",
+      "delete_aria": "Șterge înregistrarea de {duration}"
+    },
+    "form": {
+      "create_title": "Înregistrează timp",
+      "edit_title": "Editează înregistrarea de timp",
+      "duration": "Timp lucrat",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "De exemplu 1h 30m, 90m, 1.5h sau 1:30",
+      "duration_invalid": "Introdu un timp precum 1h 30m, 90m sau 1.5h.",
+      "day": "Data",
+      "day_required": "Alege ziua în care s-a lucrat.",
+      "day_future": "Data nu poate fi în viitor.",
+      "note": "Notă",
+      "note_placeholder": "La ce ai lucrat?",
+      "log": "Înregistrează timp",
+      "save": "Salvează"
+    },
+    "delete_dialog": {
+      "title": "Ștergi această înregistrare de timp?",
+      "description": "Înregistrarea de {duration} este eliminată din activitate și din toate rapoartele.",
+      "confirm": "Șterge",
+      "confirming": "Se șterge"
+    },
+    "range": {
+      "label": "Perioadă",
+      "this_week": "Săptămâna aceasta",
+      "last_week": "Săptămâna trecută",
+      "last_7_days": "Ultimele 7 zile",
+      "this_month": "Luna aceasta",
+      "last_month": "Luna trecută",
+      "custom": "Personalizat",
+      "from": "De la",
+      "to": "Până la",
+      "incomplete": "Alege ambele date.",
+      "reversed": "Data de început este după data de sfârșit.",
+      "too_long": "Alege o perioadă de cel mult un an."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Nu ai înregistrat timp în această perioadă.",
+      "load_failed": "Timpul tău nu a putut fi încărcat.",
+      "truncated": "Se afișează cele mai recente {shown} din {total} înregistrări. Totalurile le includ pe toate."
+    },
+    "report": {
+      "project": "Proiect",
+      "no_projects": "Alătură-te unui proiect pentru a-i vedea raportul de timp.",
+      "total": "{logged} înregistrat în {count, plural, one {# înregistrare} few {# înregistrări} other {# de înregistrări}}",
+      "empty": "Nu s-a înregistrat timp în acest proiect în această perioadă.",
+      "load_failed": "Raportul de timp nu a putut fi încărcat.",
+      "by_member": "După membru",
+      "by_work_item": "După activitate",
+      "member": "Membru",
+      "members": "Cine",
+      "work_item": "Activitate",
+      "entries": "Înregistrări",
+      "time": "Timp",
+      "share": "Pondere",
+      "export": "Exportă CSV",
+      "export_failed": "Raportul de timp nu a putut fi exportat",
+      "export_truncated": "CSV-ul conține cele mai recente {shown} din {total} înregistrări. Alege o perioadă mai scurtă pentru restul."
+    },
+    "errors": {
+      "forbidden": "Nu ai permisiunea să faci asta în acest proiect.",
+      "generic": "Ceva n-a mers bine. Încearcă din nou."
+    }
+  }
+}

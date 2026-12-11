@@ -52,11 +52,15 @@ export const SidebarItemBase = observer(function SidebarItemBase({
     "home",
     "messages",
     "agents",
+    "time_tracking",
     "dashboard",
     "projects",
+    "customers",
     "your_work",
     "stickies",
     "drafts",
+    "initiatives",
+    "releases",
     ...(additionalStaticItems || []),
   ];
   const slug = workspaceSlug?.toString() || "";

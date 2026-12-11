@@ -157,6 +157,50 @@
       "ready_public": "已開啟。CRM 可以在此公開儲存庫中建立拉取請求。",
       "off": "已關閉。CRM 暫時無法在此儲存庫中建立拉取請求。",
       "install": "安裝 GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "後續工作：修正 CI 失敗",
+      "review": "後續工作：處理審查意見"
+    },
+    "link_back": {
+      "title": "GitHub 回傳",
+      "description": "當 GitHub 回報編碼工作所建立的拉取請求動態時，CRM 會執行的動作。所有變更皆由 Coding agent 機器人完成。",
+      "done_state": "完成欄",
+      "done_state_hint": "拉取請求合併後，其工作項目要移至的位置。",
+      "done_default": "第一個已完成狀態",
+      "done_first": "目前：{state}（第一個已完成狀態）",
+      "done_none": "目前：此專案沒有已完成狀態，已合併的工作項目將維持不變。",
+      "retry_on_ci_failure": "修正失敗的檢查",
+      "retry_on_ci_failure_description": "當工作的拉取請求 CI 失敗時，在啟動原工作的人員的機器上啟動一個後續工作，於同一個拉取請求中修正問題。",
+      "ci_retry_limit": "每個拉取請求的 CI 重試次數",
+      "follow_up_on_review": "跟進審查",
+      "follow_up_on_review_description": "當具有寫入權限的人在工作的拉取請求上要求變更時，帶著該審查啟動一個後續工作。",
+      "follow_up_limit": "每個拉取請求的後續工作數",
+      "follow_up_limit_hint": "CI 與審查的後續工作合計。超過後由人員接手。",
+      "issue_sync": "同步 GitHub issue",
+      "issue_sync_description": "儲存庫中新開的 issue 會進入接收，完成工作項目時會關閉對應的 issue。需要開啟接收。",
+      "issue_sync_error": "Issue 同步：{error}"
+    },
+    "github_status": {
+      "title": "GitHub Webhook",
+      "loading": "正在載入 Webhook 狀態...",
+      "load_failed": "無法載入 Webhook 狀態。",
+      "refresh": "重新整理",
+      "not_configured": "尚未設定：執行個體管理員需要將 GitHub App 的 Webhook 密鑰提供給 CRM。",
+      "url": "Webhook URL：",
+      "events": "事件：{events}",
+      "last_delivery": "來自儲存庫的最近一次傳送",
+      "last_project_delivery": "作用於此專案的最近一次傳送",
+      "none": "尚無。",
+      "delivery": "{event}，{time}：{status}。{result}",
+      "delivery_status": {
+        "queued": "排隊中",
+        "processed": "已處理",
+        "ignored": "已忽略",
+        "failed": "失敗"
+      },
+      "permission_missing": "GitHub App 在此儲存庫上缺少 {permission} 權限。請在 App 的設定中新增此權限，並在安裝中接受。",
+      "permission_unknown": "無法檢查 GitHub App 的 {permission} 權限：{reason}"
     }
   },
   "coding_machines": {

@@ -532,3 +532,25 @@ class TestAgentSessionTokensHiddenFromUserSettings:
         assert not APIToken.objects.filter(label=AGENT_SESSION_TOKEN_LABEL).exists()
         api_token.refresh_from_db()
         assert api_token.label == "Test API Token"
+
+
+@pytest.mark.contract
+class TestAgentSessionUsageCaps:
+    """A session over a monthly usage cap (`plane.usage`) is refused with the code the bridge maps to its close code."""
+
+    @pytest.mark.django_db
+    def test_over_a_cap_no_token_is_minted(self, bridge_client, create_user, workspace, agent):
+        from plane.usage.models import UsageCap
+
+        UsageCap.objects.create(workspace=workspace, scope="member", max_tokens=0)
+        response = bridge_client.post(SESSIONS_URL, _body(create_user, workspace, agent), format="json")
+        assert response.status_code == status.HTTP_403_FORBIDDEN
+        assert response.json()["code"] == "USAGE_CAP_REACHED"
+        assert not APIToken.objects.filter(label=AGENT_SESSION_TOKEN_LABEL).exists()
+
+    @pytest.mark.django_db
+    def test_a_job_count_cap_does_not_stop_agent_sessions(self, bridge_client, create_user, workspace, agent):
+        from plane.usage.models import UsageCap
+
+        UsageCap.objects.create(workspace=workspace, scope="workspace", max_coding_jobs=0)
+        _mint(bridge_client, create_user, workspace, agent)

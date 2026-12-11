@@ -53,6 +53,10 @@ app.conf.beat_schedule = {
         "task": "plane.chat.digest.send_mention_digests",
         "schedule": crontab(minute="*/5"),  # Every 5 minutes
     },
+    "check-every-five-minutes-to-send-portal-notices": {
+        "task": "plane.portal.tasks.send_portal_notices",
+        "schedule": crontab(minute="*/5"),  # Every 5 minutes
+    },
     "check-every-five-minutes-to-unsnooze-intake-issues": {
         "task": "plane.bgtasks.issue_automation_task.unsnooze_expired_intake_issues",
         "schedule": crontab(minute="*/5"),  # Every 5 minutes
@@ -77,6 +81,10 @@ app.conf.beat_schedule = {
     "check-every-day-to-delete-file-asset": {
         "task": "plane.bgtasks.file_asset_task.delete_unuploaded_file_asset",
         "schedule": crontab(hour=2, minute=0),  # UTC 02:00
+    },
+    "check-every-day-to-delete-expired-portal-sessions": {
+        "task": "plane.portal.tasks.delete_expired_portal_logins",
+        "schedule": crontab(hour=2, minute=15),  # UTC 02:15
     },
     "check-every-day-to-delete-api-logs": {
         "task": "plane.bgtasks.cleanup_task.delete_api_logs",
@@ -117,6 +125,22 @@ app.conf.beat_schedule = {
     "check-every-minute-to-expire-coding-jobs": {
         "task": "plane.coding.tasks.expire_coding_jobs",
         "schedule": crontab(),  # Every minute
+    },
+    "check-every-minute-to-run-scheduled-automations": {
+        "task": "plane.automation.tasks.run_scheduled_automations",
+        "schedule": crontab(),  # Every minute
+    },
+    "purge-old-automation-runs": {
+        "task": "plane.automation.tasks.purge_automation_runs",
+        "schedule": crontab(hour=4, minute=50),  # Daily at 04:50 UTC
+    },
+    "check-every-minute-for-sla-warnings-and-breaches": {
+        "task": "plane.sla.tasks.check_sla_timers",
+        "schedule": crontab(),  # Every minute
+    },
+    "check-every-minute-to-poll-inbound-mailboxes": {
+        "task": "plane.inbound.tasks.poll_inbound_channels",
+        "schedule": crontab(),  # Every minute; each channel has its own interval
     },
     "purge-old-coding-history": {
         "task": "plane.coding.tasks.purge_coding_history",

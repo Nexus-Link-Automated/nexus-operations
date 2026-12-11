@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Wykorzystanie",
+      "title": "Wykorzystanie",
+      "description": "Co zużyły zadania programistyczne i agenci w tej przestrzeni roboczej: tokeny, szacowany koszt i czas, według miesięcy oraz według osoby, agenta, projektu lub modelu. Poniżej możesz ustawić miesięczne limity."
+    },
+    "profile_tab": "Wykorzystanie",
+    "chart": {
+      "title": "Według miesięcy",
+      "tokens": "Tokeny"
+    },
+    "breakdown": "Zestawienie",
+    "period": "Od {from} do {to} ({timezone})",
+    "range": {
+      "label": "Okres",
+      "1": "Ten miesiąc",
+      "3": "Ostatnie 3 miesiące",
+      "6": "Ostatnie 6 miesięcy",
+      "12": "Ostatnie 12 miesięcy"
+    },
+    "group_by": {
+      "label": "Grupuj według",
+      "member": "Osoba lub bot",
+      "agent": "Agent",
+      "project": "Projekt",
+      "model": "Model",
+      "month": "Miesiąc"
+    },
+    "columns": {
+      "runs": "Uruchomienia",
+      "runs_hint": "Zadania programistyczne: {coding_jobs}, tury agenta: {agent_turns}",
+      "tokens": "Tokeny",
+      "tokens_hint": "Wejście: {input} (z pamięci podręcznej: {cached}), wyjście: {output}",
+      "cost": "Szac. koszt",
+      "duration": "Czas"
+    },
+    "totals": {
+      "coding_jobs": "Zadania programistyczne",
+      "agent_turns": "Tury agenta",
+      "tokens": "Tokeny",
+      "cost": "Szacowany koszt",
+      "duration": "Czas"
+    },
+    "measure": {
+      "tokens": "Tokeny",
+      "cost_usd": "Szacowany koszt",
+      "coding_jobs": "Zadania programistyczne"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# uruchomienie nie ma} few {# uruchomienia nie mają} many {# uruchomień nie ma} other {# uruchomienia nie ma}} liczby tokenów: ten agent nie raportuje tokenów. Znany jest tylko czas.",
+      "unpriced": "{count, plural, one {# uruchomienie ma} few {# uruchomienia mają} many {# uruchomień ma} other {# uruchomienia ma}} tokeny, ale brak ceny dla ich modelu, więc koszt jest wyświetlany jako –, dopóki administrator instancji nie ustawi jej w trybie boga → Ceny wykorzystania."
+    },
+    "not_reported": "Ten agent nie raportuje tokenów",
+    "unknown": "Nieznane",
+    "bot": "Bot",
+    "empty": "Brak wykorzystania w tym okresie.",
+    "load_failed": "Nie udało się wczytać wykorzystania. Spróbuj ponownie później.",
+    "caps": {
+      "title": "Limity miesięczne",
+      "description": "Po przekroczeniu limitu uruchomienie zadania programistycznego lub tury agenta jest odrzucane do końca miesiąca (w strefie czasowej przestrzeni roboczej). Limity są sprawdzane przy uruchomieniu, nigdy w trakcie działania. Boty są rozliczane według własnych limitów.",
+      "empty": "Brak limitów: zadań programistycznych i agentów można używać bez miesięcznego ograniczenia.",
+      "applies_to": "Dotyczy",
+      "scope": {
+        "workspace": "Cała przestrzeń robocza",
+        "everyone": "Każdy członek (domyślnie)"
+      },
+      "max_tokens": "Maks. tokenów miesięcznie",
+      "max_cost_usd": "Maks. szacowany koszt miesięcznie (USD)",
+      "max_coding_jobs": "Maks. zadań programistycznych miesięcznie",
+      "no_limit": "Bez limitu",
+      "cost_hint": "Liczy się tylko wykorzystanie modeli, które mają cenę.",
+      "limit_tokens": "Tokeny: {value}",
+      "limit_cost": "{value}",
+      "limit_jobs": "Zadania programistyczne: {value}",
+      "save": "Zapisz limit",
+      "saved": "Limit zapisany",
+      "save_failed": "Nie udało się zapisać limitu",
+      "remove": "Usuń",
+      "removed": "Limit usunięty",
+      "remove_failed": "Nie udało się usunąć limitu",
+      "invalid_number": "Wpisz liczbę całkowitą lub zostaw puste, aby nie ustawiać limitu.",
+      "invalid_cost": "Wpisz kwotę, np. 25 lub 12.50, lub zostaw puste, aby nie ustawiać limitu.",
+      "need_one": "Ustaw co najmniej jeden limit."
+    },
+    "my": {
+      "title": "Moje wykorzystanie",
+      "description": "Co zużyły Twoje zadania programistyczne i czaty z agentami w tej przestrzeni roboczej. Widzisz to tylko Ty i administratorzy przestrzeni roboczej.",
+      "caps_title": "Twoje limity w tym miesiącu",
+      "no_caps": "Nie obowiązują Cię żadne limity.",
+      "yours": "Twoje",
+      "used_of": "{used} z {limit}",
+      "reached": "Limit osiągnięty",
+      "resets": "Reset {date}"
+    },
+    "job": {
+      "label": "Wykorzystanie",
+      "summary": "Tokeny: {tokens} · {cost} · {duration}",
+      "not_reported": "ten agent nie raportuje tokenów · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Ceny wykorzystania",
+      "description": "Ile kosztuje każdy model, w dolarach amerykańskich za milion tokenów. Na ich podstawie wycenia się wykorzystanie, aby oszacować koszt; model bez ceny nie pokazuje kosztu. Nic nie jest wypełniane automatycznie: ustaw ceny, które nalicza Twój dostawca.",
+      "add": "Dodaj cenę",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "delete_title": "Usunąć tę cenę?",
+      "delete_description": "Wykorzystanie już wycenione według niej zachowuje swój koszt. Nowe wykorzystanie modelu {model} nie będzie miało kosztu, dopóki znów nie będzie miał ceny.",
+      "empty": "Brak cen, więc wykorzystanie nie pokazuje kosztu.",
+      "model": "Model",
+      "model_hint": "ID modelu dokładnie tak, jak raportują go agenci, np. claude-opus-5-5.",
+      "input": "Wejście",
+      "cached_input": "Wejście z pamięci podręcznej",
+      "cached_input_hint": "Puste: odczyty z pamięci podręcznej kosztują tyle co wejście.",
+      "output": "Wyjście",
+      "per_million": "za 1 mln tokenów",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "saved": "Cena zapisana",
+      "save_failed": "Nie udało się zapisać ceny",
+      "deleted": "Cena usunięta",
+      "delete_failed": "Nie udało się usunąć ceny",
+      "seen_title": "Modele zgłoszone przez agentów",
+      "seen_description": "Modele w rekordach wykorzystania. Wykorzystanie modelu bez ceny nie ma kosztu, dopóki jej nie dodasz; dodanie ceny wycenia również to wykorzystanie.",
+      "seen_unpriced": "{count, plural, one {# rekord} few {# rekordy} many {# rekordów} other {# rekordu}} bez kosztu",
+      "set_price": "Ustaw cenę",
+      "load_failed": "Nie udało się wczytać cen.",
+      "invalid": "Wpisz cenę, np. 3 lub 0.75."
+    }
+  }
+}

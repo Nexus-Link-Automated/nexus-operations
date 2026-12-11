@@ -101,6 +101,15 @@ describe("CodingJobsPanel", () => {
     expect(row(1).getByText("coding_jobs.outcome.job_error")).toBeTruthy();
   });
 
+  it("says why the CRM started a follow-up job", async () => {
+    await setup([
+      makeJob("j3", { follow_up_of: "j1", follow_up_reason: "ci_failure", follow_up_depth: 1 }),
+      makeJob("j1", { status: "finished", outcome: "fixed", is_active: false }),
+    ]);
+    expect(row(0).getByTestId("coding-job-follow-up").textContent).toBe("coding_jobs.follow_up.ci_failure");
+    expect(row(1).queryByTestId("coding-job-follow-up")).toBeNull();
+  });
+
   it("lets the person who started an active job cancel it, but not retry it", async () => {
     await setup([makeJob("j1", { requested_by: "me" })]);
     expect(button("coding_jobs.panel.cancel")).not.toBeNull();

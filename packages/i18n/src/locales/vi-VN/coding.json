@@ -157,6 +157,50 @@
       "ready_public": "Đang bật. CRM có thể mở pull request trên kho lưu trữ công khai này.",
       "off": "Đang tắt. CRM chưa thể mở pull request trên kho lưu trữ này.",
       "install": "Cài đặt GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Tiếp nối: sửa lỗi CI",
+      "review": "Tiếp nối: xử lý đánh giá"
+    },
+    "link_back": {
+      "title": "Phản hồi từ GitHub",
+      "description": "Những gì CRM làm khi GitHub báo cáo về các pull request do tác vụ lập trình mở. Bot Coding agent thực hiện mọi thay đổi.",
+      "done_state": "Cột hoàn tất",
+      "done_state_hint": "Nơi một pull request đã merge chuyển hạng mục công việc của nó tới.",
+      "done_default": "Trạng thái hoàn tất đầu tiên",
+      "done_first": "Hiện tại: {state} (trạng thái hoàn tất đầu tiên)",
+      "done_none": "Hiện tại: dự án này không có trạng thái hoàn tất, nên các hạng mục công việc đã merge giữ nguyên vị trí.",
+      "retry_on_ci_failure": "Sửa các kiểm tra thất bại",
+      "retry_on_ci_failure_description": "Khi CI thất bại trên pull request của một tác vụ, bắt đầu một tác vụ tiếp nối để sửa trên chính pull request đó, trên máy của người đã bắt đầu tác vụ ban đầu.",
+      "ci_retry_limit": "Số lần thử lại CI cho mỗi pull request",
+      "follow_up_on_review": "Tiếp nối theo đánh giá",
+      "follow_up_on_review_description": "Khi người có quyền ghi yêu cầu thay đổi trên pull request của một tác vụ, bắt đầu một tác vụ tiếp nối kèm đánh giá đó.",
+      "follow_up_limit": "Số tác vụ tiếp nối cho mỗi pull request",
+      "follow_up_limit_hint": "Tính chung tác vụ tiếp nối cho CI và đánh giá. Sau đó, một người sẽ tiếp quản.",
+      "issue_sync": "Đồng bộ issue GitHub",
+      "issue_sync_description": "Các issue được mở trong kho lưu trữ sẽ vào Tiếp nhận, và hoàn tất hạng mục công việc sẽ đóng issue. Cần bật Tiếp nhận.",
+      "issue_sync_error": "Đồng bộ issue: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Đang tải trạng thái webhook...",
+      "load_failed": "Không thể tải trạng thái webhook.",
+      "refresh": "Làm mới",
+      "not_configured": "Chưa thiết lập: quản trị viên phiên bản phải cung cấp cho CRM khóa bí mật webhook của GitHub App.",
+      "url": "URL webhook:",
+      "events": "Sự kiện: {events}",
+      "last_delivery": "Lần gửi gần nhất từ kho lưu trữ",
+      "last_project_delivery": "Lần gửi gần nhất đã tác động đến dự án này",
+      "none": "Chưa có.",
+      "delivery": "{event} lúc {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "đang chờ",
+        "processed": "đã xử lý",
+        "ignored": "bị bỏ qua",
+        "failed": "thất bại"
+      },
+      "permission_missing": "GitHub App thiếu quyền {permission} trên kho lưu trữ này. Hãy thêm quyền trong cài đặt của App và chấp nhận trên bản cài đặt.",
+      "permission_unknown": "Không thể kiểm tra quyền {permission} của GitHub App: {reason}"
     }
   },
   "coding_machines": {

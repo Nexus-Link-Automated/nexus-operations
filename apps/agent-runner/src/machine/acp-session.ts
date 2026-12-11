@@ -14,6 +14,8 @@ import {
   type SessionNotification,
 } from "@agentclientprotocol/sdk";
 
+import { addUsage, readTurnUsage, type TurnTokens } from "./usage.ts";
+
 /**
  * One coding job's conversation with its agent over ACP: initialize, a session in the job's
  * repository in `yolo` mode (the job runs alone in its container, with nobody to approve each
@@ -40,10 +42,38 @@ export interface AgentSessionOptions {
   readonly onUpdate: (update: SessionNotification["update"]) => void;
   /** After each turn: the next prompt in the same session, or undefined to end. */
   readonly nextPrompt?: (stopReason: string) => Promise<string | undefined>;
+  /** Filled in as turns end: tokens, model, turns. */
+  readonly usage?: JobUsage;
 }
 
 export interface AgentSessionResult {
   readonly stopReason: string;
+}
+
+/**
+ * What the job's agent used so far: its turns' token counts summed (when the adapter reports them),
+ * the model, and how many prompt turns ran. Read after each turn, so a job that is stopped still
+ * has what it used until then.
+ */
+export interface JobUsage {
+  tokens: TurnTokens | undefined;
+  model: string | undefined;
+  turns: number;
+}
+
+export function emptyUsage(): JobUsage {
+  return { tokens: undefined, model: undefined, turns: 0 };
+}
+
+/** The model the session started on, from `session/new`'s model select. */
+function sessionModel(response: unknown): string | undefined {
+  const options = (response as { configOptions?: unknown } | undefined)?.configOptions;
+  if (!Array.isArray(options)) return undefined;
+  const select = options.find(
+    (option): option is { currentValue: unknown } =>
+      typeof option === "object" && option !== null && (option as { id?: unknown }).id === "model"
+  );
+  return typeof select?.currentValue === "string" && select.currentValue ? select.currentValue : undefined;
 }
 
 /**
@@ -88,12 +118,19 @@ export async function runAgentSession(options: AgentSessionOptions): Promise<Age
       _meta: { [INITIAL_MODE_META_KEY]: JOB_MODE },
     });
     sessionId = session.sessionId;
+    if (options.usage) options.usage.model = sessionModel(session) ?? options.usage.model;
     if (options.signal.aborted) return { stopReason: "cancelled" };
     options.signal.addEventListener("abort", cancel, { once: true });
     let prompt = options.prompt;
     for (;;) {
       // oxlint-disable-next-line no-await-in-loop -- one turn after the other, in the same session
       const answer = await agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text: prompt }] });
+      if (options.usage) {
+        const turn = readTurnUsage(answer);
+        options.usage.turns += 1;
+        options.usage.tokens = addUsage(options.usage.tokens, turn);
+        if (turn?.model) options.usage.model = turn.model;
+      }
       if (options.signal.aborted || answer.stopReason === "cancelled" || !options.nextPrompt) {
         return { stopReason: answer.stopReason };
       }

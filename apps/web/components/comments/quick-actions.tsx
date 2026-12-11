@@ -25,6 +25,7 @@ import type { TContextMenuItem } from "@plane/blocks/context-menu";
 import { resolveItemVariant } from "@plane/blocks/context-menu";
 // hooks
 import { useUser } from "@/hooks/store/user";
+import { usePortalCommentMenuItems } from "@/components/portal/work-item-portal";
 
 type TCommentCard = {
   activityOperations: TCommentsOperations;
@@ -44,6 +45,8 @@ export const CommentQuickActions = observer(function CommentQuickActions(props: 
   const canDelete = isAuthor;
   // translation
   const { t } = useTranslation();
+  // customer portal: "Reply to customer" / "Stop sharing"
+  const portalItems = usePortalCommentMenuItems(comment, t);
 
   const MENU_ITEMS = useMemo(
     function MENU_ITEMS(): TContextMenuItem[] {
@@ -85,9 +88,20 @@ export const CommentQuickActions = observer(function CommentQuickActions(props: 
           icon: DeleteOutline,
           shouldRender: canDelete,
         },
+        ...portalItems,
       ].filter((item) => item.shouldRender !== false);
     },
-    [t, setEditMode, canEdit, showCopyLinkOption, activityOperations, comment, showAccessSpecifier, canDelete]
+    [
+      t,
+      setEditMode,
+      canEdit,
+      showCopyLinkOption,
+      activityOperations,
+      comment,
+      showAccessSpecifier,
+      canDelete,
+      portalItems,
+    ]
   );
 
   if (MENU_ITEMS.length === 0) return null;

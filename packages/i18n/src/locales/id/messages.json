@@ -301,7 +301,8 @@
         "empty": "Saya selesai tanpa ada yang bisa disampaikan. Coba tanyakan lagi dengan lebih rinci.",
         "rate_limited": "Saya terlalu sering ditanya dalam waktu singkat. Coba lagi dalam beberapa menit.",
         "still_working": "Saya masih mengerjakan permintaan terakhir di utas ini. Tanyakan lagi setelah saya membalas.",
-        "stopped": "Anda menghentikan balasan ini."
+        "stopped": "Anda menghentikan balasan ini.",
+        "usage_cap_reached": "Saya tidak dapat membalas: batas penggunaan bulanan untuk agen telah tercapai. Batas ini direset pada awal bulan depan; admin ruang kerja dapat mengubah batas di Pengaturan ruang kerja → Penggunaan."
       }
     },
     "agent_picker": {

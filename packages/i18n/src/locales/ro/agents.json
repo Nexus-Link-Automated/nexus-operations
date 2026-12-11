@@ -138,6 +138,7 @@
         "idle_timeout": "Chatul a fost închis după o perioadă de inactivitate.",
         "session_expired": "Sesiunea de chat a expirat.",
         "too_many_chats": "Aveți prea multe chaturi deschise. Închideți unul într-o altă filă și încercați din nou.",
+        "usage_cap_reached": "A fost atinsă o limită lunară de utilizare pentru agenți. Se resetează la începutul lunii viitoare; un administrator al spațiului de lucru poate modifica limitele în Setări spațiu de lucru → Utilizare.",
         "agent_unavailable": "Agentul nu este disponibil momentan. Încercați din nou în scurt timp.",
         "agent_busy": "Serviciul de agenți este ocupat momentan. Încercați din nou peste câteva minute.",
         "unknown": "Conexiunea chatului s-a închis în mod neașteptat."

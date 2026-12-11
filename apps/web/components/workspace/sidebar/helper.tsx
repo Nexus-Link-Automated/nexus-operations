@@ -9,13 +9,17 @@ import {
   AnalyticsOutline,
   ArchiveOutline,
   ChatOutline,
+  CustomersOutline,
   CyclesOutline,
   DashboardsOutline,
   DraftsOutline,
   HomeOutline,
   InboxOutline,
+  InitiativeOutline,
   MultipleStickyOutline,
   ProjectsOutline,
+  ReleasesOutline,
+  TimeTrackingOutline,
   ViewsOutline,
   YourWorkOutline,
 } from "@makeplane/propel/icons";
@@ -29,12 +33,16 @@ export const getSidebarNavigationItemIcon = (key: string, className: string = ""
       return <ChatOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "agents":
       return <AiStarFourOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "time_tracking":
+      return <TimeTrackingOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "dashboard":
       return <DashboardsOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "inbox":
       return <InboxOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "projects":
       return <ProjectsOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "customers":
+      return <CustomersOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "views":
       return <ViewsOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "active_cycles":
@@ -49,5 +57,9 @@ export const getSidebarNavigationItemIcon = (key: string, className: string = ""
       return <ArchiveOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "stickies":
       return <MultipleStickyOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "initiatives":
+      return <InitiativeOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "releases":
+      return <ReleasesOutline className={cn("size-4 flex-shrink-0", className)} />;
   }
 };

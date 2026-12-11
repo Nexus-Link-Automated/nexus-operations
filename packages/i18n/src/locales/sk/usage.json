@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Využitie",
+      "title": "Využitie",
+      "description": "Čo v tomto pracovnom priestore spotrebovali programovacie úlohy a agenti: tokeny, odhadované náklady a čas, po mesiacoch a podľa osoby, agenta, projektu alebo modelu. Nižšie nastavte mesačné limity."
+    },
+    "profile_tab": "Využitie",
+    "chart": {
+      "title": "Po mesiacoch",
+      "tokens": "Tokeny"
+    },
+    "breakdown": "Rozpis",
+    "period": "{from} až {to} ({timezone})",
+    "range": {
+      "label": "Obdobie",
+      "1": "Tento mesiac",
+      "3": "Posledné 3 mesiace",
+      "6": "Posledných 6 mesiacov",
+      "12": "Posledných 12 mesiacov"
+    },
+    "group_by": {
+      "label": "Zoskupiť podľa",
+      "member": "Osoba alebo bot",
+      "agent": "Agent",
+      "project": "Projekt",
+      "model": "Model",
+      "month": "Mesiac"
+    },
+    "columns": {
+      "runs": "Behy",
+      "runs_hint": "Programovacie úlohy: {coding_jobs}, kolá agenta: {agent_turns}",
+      "tokens": "Tokeny",
+      "tokens_hint": "Vstup: {input} (z vyrovnávacej pamäte: {cached}), výstup: {output}",
+      "cost": "Odhad. náklady",
+      "duration": "Čas"
+    },
+    "totals": {
+      "coding_jobs": "Programovacie úlohy",
+      "agent_turns": "Kolá agenta",
+      "tokens": "Tokeny",
+      "cost": "Odhadované náklady",
+      "duration": "Čas"
+    },
+    "measure": {
+      "tokens": "Tokeny",
+      "cost_usd": "Odhadované náklady",
+      "coding_jobs": "Programovacie úlohy"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# beh nemá} few {# behy nemajú} many {# behu nemá} other {# behov nemá}} počty tokenov: tento agent tokeny nehlási. Známy je len čas.",
+      "unpriced": "{count, plural, one {# beh má} few {# behy majú} many {# behu má} other {# behov má}} tokeny, ale ich model nemá cenu, takže náklady sa zobrazujú ako –, kým ju správca inštancie nenastaví v božskom režime → Ceny využitia."
+    },
+    "not_reported": "Tento agent tokeny nehlási",
+    "unknown": "Neznáme",
+    "bot": "Bot",
+    "empty": "V tomto období žiadne využitie.",
+    "load_failed": "Využitie sa nepodarilo načítať. Skúste to neskôr.",
+    "caps": {
+      "title": "Mesačné limity",
+      "description": "Po prekročení limitu sa spustenie programovacej úlohy alebo kola agenta až do konca mesiaca odmietne (v časovom pásme pracovného priestoru). Limity sa kontrolujú pri spustení, nikdy počas behu. Boti sa započítavajú do vlastných limitov.",
+      "empty": "Žiadne limity: programovacie úlohy a agentov možno používať bez mesačného obmedzenia.",
+      "applies_to": "Platí pre",
+      "scope": {
+        "workspace": "Celý pracovný priestor",
+        "everyone": "Každý člen (predvolené)"
+      },
+      "max_tokens": "Max. tokenov za mesiac",
+      "max_cost_usd": "Max. odhadované náklady za mesiac (USD)",
+      "max_coding_jobs": "Max. programovacích úloh za mesiac",
+      "no_limit": "Bez limitu",
+      "cost_hint": "Započítava sa len využitie modelov, ktoré majú cenu.",
+      "limit_tokens": "Tokeny: {value}",
+      "limit_cost": "{value}",
+      "limit_jobs": "Programovacie úlohy: {value}",
+      "save": "Uložiť limit",
+      "saved": "Limit uložený",
+      "save_failed": "Limit sa nepodarilo uložiť",
+      "remove": "Odstrániť",
+      "removed": "Limit odstránený",
+      "remove_failed": "Limit sa nepodarilo odstrániť",
+      "invalid_number": "Zadajte celé číslo alebo pole nechajte prázdne pre žiadny limit.",
+      "invalid_cost": "Zadajte sumu ako 25 alebo 12.50 alebo pole nechajte prázdne pre žiadny limit.",
+      "need_one": "Nastavte aspoň jeden limit."
+    },
+    "my": {
+      "title": "Moje využitie",
+      "description": "Čo v tomto pracovnom priestore spotrebovali vaše programovacie úlohy a chaty s agentmi. Vidíte to len vy a správcovia pracovného priestoru.",
+      "caps_title": "Vaše limity tento mesiac",
+      "no_caps": "Nevzťahujú sa na vás žiadne limity.",
+      "yours": "Vaše",
+      "used_of": "{used} z {limit}",
+      "reached": "Limit dosiahnutý",
+      "resets": "Obnoví sa {date}"
+    },
+    "job": {
+      "label": "Využitie",
+      "summary": "Tokeny: {tokens} · {cost} · {duration}",
+      "not_reported": "tento agent tokeny nehlási · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Ceny využitia",
+      "description": "Koľko stojí každý model, v amerických dolároch za milión tokenov. Podľa nich sa oceňuje využitie na odhad nákladov; model bez ceny nezobrazuje žiadne náklady. Nič sa nevypĺňa automaticky: nastavte ceny, ktoré účtuje váš poskytovateľ.",
+      "add": "Pridať cenu",
+      "edit": "Upraviť",
+      "delete": "Odstrániť",
+      "delete_title": "Odstrániť túto cenu?",
+      "delete_description": "Využitie, ktoré už bolo touto cenou ocenené, si svoje náklady ponechá. Nové využitie modelu {model} nebude mať náklady, kým znova nebude mať cenu.",
+      "empty": "Zatiaľ žiadne ceny, takže využitie nezobrazuje náklady.",
+      "model": "Model",
+      "model_hint": "ID modelu presne tak, ako ho hlásia agenti, napr. claude-opus-5-5.",
+      "input": "Vstup",
+      "cached_input": "Vstup z vyrovnávacej pamäte",
+      "cached_input_hint": "Prázdne: čítanie z vyrovnávacej pamäte stojí ako vstup.",
+      "output": "Výstup",
+      "per_million": "za 1 mil. tokenov",
+      "save": "Uložiť",
+      "cancel": "Zrušiť",
+      "saved": "Cena uložená",
+      "save_failed": "Cenu sa nepodarilo uložiť",
+      "deleted": "Cena odstránená",
+      "delete_failed": "Cenu sa nepodarilo odstrániť",
+      "seen_title": "Modely nahlásené agentmi",
+      "seen_description": "Modely v záznamoch o využití. Využitie modelu bez ceny nemá náklady, kým nejakú nepridáte; pridaním ceny sa ocení aj toto využitie.",
+      "seen_unpriced": "{count, plural, one {# záznam} few {# záznamy} many {# záznamu} other {# záznamov}} bez nákladov",
+      "set_price": "Nastaviť cenu",
+      "load_failed": "Ceny sa nepodarilo načítať.",
+      "invalid": "Zadajte cenu ako 3 alebo 0.75."
+    }
+  }
+}

@@ -157,6 +157,50 @@
       "ready_public": "Włączone. CRM może otwierać pull requesty w tym publicznym repozytorium.",
       "off": "Wyłączone. CRM nie może jeszcze otwierać pull requestów w tym repozytorium.",
       "install": "Zainstaluj GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Kontynuacja: napraw błąd CI",
+      "review": "Kontynuacja: uwzględnij przegląd"
+    },
+    "link_back": {
+      "title": "Informacje zwrotne z GitHub",
+      "description": "Co robi CRM, gdy GitHub zgłasza zdarzenia dotyczące pull requestów otwartych przez zadania programistyczne. Wszystkie zmiany wprowadza bot Coding agent.",
+      "done_state": "Kolumna ukończonych",
+      "done_state_hint": "Dokąd scalony pull request przenosi swój element pracy.",
+      "done_default": "Pierwszy stan ukończenia",
+      "done_first": "Obecnie: {state} (pierwszy stan ukończenia)",
+      "done_none": "Obecnie: ten projekt nie ma stanu ukończenia, więc scalone elementy pracy pozostają na miejscu.",
+      "retry_on_ci_failure": "Naprawiaj nieudane sprawdzenia",
+      "retry_on_ci_failure_description": "Gdy CI nie przejdzie w pull requeście zadania, uruchamia zadanie kontynuacyjne, które naprawia problem w tym samym pull requeście, na maszynach osoby, która uruchomiła pierwotne zadanie.",
+      "ci_retry_limit": "Ponowienia CI na pull request",
+      "follow_up_on_review": "Reaguj na przeglądy",
+      "follow_up_on_review_description": "Gdy ktoś z uprawnieniami do zapisu poprosi o zmiany w pull requeście zadania, uruchamia zadanie kontynuacyjne z tym przeglądem.",
+      "follow_up_limit": "Zadania kontynuacyjne na pull request",
+      "follow_up_limit_hint": "Łącznie kontynuacje po CI i po przeglądach. Potem przejmuje człowiek.",
+      "issue_sync": "Synchronizuj issues z GitHub",
+      "issue_sync_description": "Issues otwarte w repozytorium trafiają do Odbioru, a ukończenie elementu pracy zamyka issue. Wymaga włączonego Odbioru.",
+      "issue_sync_error": "Synchronizacja issues: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Wczytywanie stanu webhooka...",
+      "load_failed": "Nie udało się wczytać stanu webhooka.",
+      "refresh": "Odśwież",
+      "not_configured": "Nieskonfigurowany: administrator instancji musi przekazać CRM sekret webhooka GitHub App.",
+      "url": "URL webhooka:",
+      "events": "Zdarzenia: {events}",
+      "last_delivery": "Ostatnie dostarczenie z repozytorium",
+      "last_project_delivery": "Ostatnie dostarczenie, które dotyczyło tego projektu",
+      "none": "Jeszcze brak.",
+      "delivery": "{event} o {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "w kolejce",
+        "processed": "przetworzone",
+        "ignored": "zignorowane",
+        "failed": "nieudane"
+      },
+      "permission_missing": "GitHub App nie ma uprawnienia {permission} w tym repozytorium. Dodaj je w ustawieniach aplikacji i zaakceptuj w instalacji.",
+      "permission_unknown": "Nie udało się sprawdzić uprawnienia {permission} GitHub App: {reason}"
     }
   },
   "coding_machines": {

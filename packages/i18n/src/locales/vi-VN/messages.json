@@ -301,7 +301,8 @@
         "empty": "Tôi đã xong nhưng không có gì để nói. Hãy thử hỏi lại với nhiều chi tiết hơn.",
         "rate_limited": "Tôi được yêu cầu quá thường xuyên trong thời gian ngắn. Hãy thử lại sau vài phút.",
         "still_working": "Tôi vẫn đang xử lý yêu cầu trước trong chuỗi này. Hãy hỏi lại sau khi tôi đã trả lời.",
-        "stopped": "Bạn đã dừng câu trả lời này."
+        "stopped": "Bạn đã dừng câu trả lời này.",
+        "usage_cap_reached": "Tôi không thể trả lời: đã đạt giới hạn sử dụng hằng tháng cho các agent. Giới hạn được đặt lại vào đầu tháng sau; quản trị viên không gian làm việc có thể thay đổi giới hạn trong Cài đặt không gian làm việc → Mức sử dụng."
       }
     },
     "agent_picker": {

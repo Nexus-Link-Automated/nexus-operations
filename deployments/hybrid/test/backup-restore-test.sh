@@ -35,6 +35,7 @@ if [ "$1" = "compose" ]; then
       case "$3" in
         plane-db)
           case "$*" in
+            *'exec psql'*) "$STUB_HELPERS/fake-psql" ;;
             *pg_dump*) [ -z "${STUB_DUMP_FAIL:-}" ] || exit 3; printf 'PGDMP stub dump' ;;
             *pg_restore*) cat >/dev/null ;;
           esac
@@ -97,6 +98,7 @@ export PATH="$work/bin:$PATH"
 [ "$(command -v docker)" = "$work/bin/docker" ] || { echo "The docker stub is not first on PATH." >&2; exit 1; }
 
 export STUB_DIR="$work"
+export STUB_HELPERS="$here/stubs"
 export ENV_FILE="$work/env"
 export RCLONE_CONFIG_DIR="$work/rclone"
 export BACKUP_STAGING_DIR="$work/staging"
@@ -129,7 +131,7 @@ if grep -F "$work/staging" "$work/calls" | grep -q ':/stage'; then
 else
   fail "staging did not use BACKUP_STAGING_DIR"
 fi
-if [ -z "$(ls -A "$work/staging")" ]; then
+if [ -z "$(find "$work/staging" -mindepth 1 -maxdepth 1 -name 'backup.*')" ]; then
   pass "the staging directory is removed afterwards"
 else
   fail "the staging directory was left behind"

@@ -76,12 +76,40 @@ export const WORKSPACE_SETTINGS: Record<TWorkspaceSettingsTabs, TWorkspaceSettin
     access: [EUserWorkspaceRoles.ADMIN],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/coding-machines/`,
   },
+  usage: {
+    key: "usage",
+    i18n_label: "usage.settings.label",
+    href: `/settings/usage`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/usage/`,
+  },
   "bot-members": {
     key: "bot-members",
     i18n_label: "bot_members.label",
     href: `/settings/bot-members`,
     access: [EUserWorkspaceRoles.ADMIN],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/bot-members/`,
+  },
+  "customer-properties": {
+    key: "customer-properties",
+    i18n_label: "customers.properties.title",
+    href: `/settings/customer-properties`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/customer-properties/`,
+  },
+  "customer-portal": {
+    key: "customer-portal",
+    i18n_label: "portal.settings.title",
+    href: `/settings/customer-portal`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/customer-portal/`,
+  },
+  "sla-policies": {
+    key: "sla-policies",
+    i18n_label: "sla.settings.label",
+    href: `/settings/sla-policies`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
+    highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/sla-policies/`,
   },
 };
 
@@ -95,8 +123,13 @@ export const GROUPED_WORKSPACE_SETTINGS: Record<WORKSPACE_SETTINGS_CATEGORY, TWo
     WORKSPACE_SETTINGS["members"],
     WORKSPACE_SETTINGS["billing-and-plans"],
     WORKSPACE_SETTINGS["export"],
+    WORKSPACE_SETTINGS["usage"],
   ],
-  [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [],
+  [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [
+    WORKSPACE_SETTINGS["customer-properties"],
+    WORKSPACE_SETTINGS["customer-portal"],
+    WORKSPACE_SETTINGS["sla-policies"],
+  ],
   [WORKSPACE_SETTINGS_CATEGORY.DEVELOPER]: [
     WORKSPACE_SETTINGS["webhooks"],
     WORKSPACE_SETTINGS["ai-providers"],

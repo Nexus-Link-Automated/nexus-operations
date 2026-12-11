@@ -13,13 +13,13 @@ from plane.chat.permissions import visible_channels
 from plane.chat.references import references_for
 from plane.chat.search import readable_messages, search_messages, snippet_segments, to_tsquery_text, with_snippet
 from plane.chat.serializers import MessageSearchQuerySerializer, MessageSerializer, SearchChannelSerializer
-from plane.chat.views.base import ChatBaseEndpoint, annotate_messages
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint, annotate_messages
 
 DEFAULT_LIMIT = 20
 MAX_LIMIT = 50
 
 
-class MessageSearchEndpoint(ChatBaseEndpoint):
+class MessageSearchMixin:
     rate_limits = {"GET": "search"}
 
     def get(self, request, slug):
@@ -35,6 +35,8 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
         if not query_text:
             # Only punctuation, say: nothing to look for, so nothing matches.
             return Response({"results": [], "has_more": False})
+
+        from plane.automation.actions.notify import projects_readable_in
 
         user = request.user
         matches = search_messages(user, slug, self.role, query_text)
@@ -64,6 +66,7 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
             "references": references_for([message.id for message in messages], user),
             "attachments": attachments_for(messages, user),
             "agents": agents_by_slug(message.sender_agent for message in messages),
+            "automation_projects": projects_readable_in(messages, user),
         }
         return Response(
             {
@@ -80,3 +83,11 @@ class MessageSearchEndpoint(ChatBaseEndpoint):
                 "has_more": has_more,
             }
         )
+
+
+class MessageSearchEndpoint(MessageSearchMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageSearchAPIEndpoint(MessageSearchMixin, ChatPublicEndpoint):
+    pass
