@@ -11,6 +11,7 @@ import {
   BuildingOutline,
   CustomersOutline,
   ExportOutline,
+  GlobeOutline,
   KeyOutline,
   MembersOutline,
   MonitorOutline,
@@ -30,4 +31,5 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   "coding-machines": MonitorOutline,
   "bot-members": AgentOutline,
   "customer-properties": CustomersOutline,
+  "customer-portal": GlobeOutline,
 };

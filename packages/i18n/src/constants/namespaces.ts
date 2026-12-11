@@ -23,6 +23,7 @@ export const NAMESPACES = [
   "navigation",
   "notification",
   "page",
+  "portal",
   "power-k",
   "project",
   "project-settings",

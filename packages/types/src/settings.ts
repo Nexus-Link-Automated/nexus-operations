@@ -19,7 +19,8 @@ export type TWorkspaceSettingsTabs =
   | "ai-providers"
   | "coding-machines"
   | "bot-members"
-  | "customer-properties";
+  | "customer-properties"
+  | "customer-portal";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
   i18n_label: string;
