@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - e2e
   - "!apps/api"
   - "!apps/proxy"
   - "!apps/mcp"
@@ -29,6 +30,7 @@ catalog:
   "@hypermod/utils": "^0.7.1"
   "@makeplane/propel": "0.9.7"
   "@modelcontextprotocol/sdk": "1.32.2"
+  "@playwright/test": "1.65.1"
   "@react-pdf/renderer": "^4.8.1"
   "@react-pdf/types": "^2.13.1"
   "@react-router/dev": "8.3.0"
