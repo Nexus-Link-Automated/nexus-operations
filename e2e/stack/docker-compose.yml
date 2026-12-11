@@ -49,9 +49,16 @@ x-api-env: &api-env
   API_KEY_RATE_LIMIT: 6000/minute
   # Every browser context signs in from the same address; the default is 10/minute.
   AUTHENTICATION_RATE_LIMIT: 1000/minute
+  # Pages call /api/instances/ and the CSRF endpoint without a session, so every page load counts against the
+  # per-address anonymous limit (30/minute by default), and here every browser shares one address.
+  ANON_RATE_LIMIT: 3000/minute
   CHAT_RATE_LIMIT_SEND: 1000/minute
   CHAT_RATE_LIMIT_CHANNEL: 1000/minute
   CHAT_RATE_LIMIT_READ: 5000/minute
+  # Search is limited per user (PAT and session together); specs poll it while Celery indexes.
+  SEARCH_RATE_LIMIT_SEARCH: 1000/minute,20000/hour
+  # Dashboard widgets are cached per viewer for a minute by default; specs read them right after seeding.
+  DASHBOARD_CACHE_SECONDS: "0"
 
 services:
   db:

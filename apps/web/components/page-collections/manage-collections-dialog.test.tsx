@@ -103,7 +103,7 @@ describe("ManageCollectionsDialog", () => {
     fireEvent.change(screen.getByLabelText("page_collections.manage.name", { selector: "#collection-rename-c1" }), {
       target: { value: "Specifications" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
+    fireEvent.click(screen.getByRole("button", { name: "save" }));
     await waitFor(() => expect(service.update).toHaveBeenCalledWith("acme", "c1", { name: "Specifications" }));
     expect(await screen.findByText("Specifications")).toBeTruthy();
   });

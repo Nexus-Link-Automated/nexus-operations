@@ -231,7 +231,7 @@ export const AutomationRunHistory = observer(function AutomationRunHistory({ sco
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label={t("common.close")} onClick={onClose} />
+          <Button variant="secondary" size="md" stretch="auto" label={t("close")} onClick={onClose} />
         </DialogActions>
       </DialogContent>
     </Dialog>

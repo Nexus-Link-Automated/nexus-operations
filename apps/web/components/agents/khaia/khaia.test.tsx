@@ -14,7 +14,7 @@ import { createFakeAgent, memoryTransport, type MemoryTransport } from "@plane/a
 import type { TWorkspaceAgent } from "@plane/types";
 import { AgentChatStore } from "@/store/agent-chat.store";
 import { AgentChatRoot } from "../root";
-import { isAgentsPage, KhaiaWidget } from "./root";
+import { isAgentsPage, isMessagesPage, KhaiaWidget } from "./root";
 
 const AGENTS: TWorkspaceAgent[] = [
   {
@@ -216,6 +216,16 @@ describe("isAgentsPage", () => {
   });
 });
 
+describe("isMessagesPage", () => {
+  it("matches Messages and its channels in the same workspace only", () => {
+    expect(isMessagesPage("/acme/messages", "acme")).toBe(true);
+    expect(isMessagesPage("/acme/messages/0b6f0c1e-1d2a-4c55-9f0e-2f4b8a1d9c11/", "acme")).toBe(true);
+    expect(isMessagesPage("/acme/messages-archive/", "acme")).toBe(false);
+    expect(isMessagesPage("/acme/projects/", "acme")).toBe(false);
+    expect(isMessagesPage("/other/messages/", "acme")).toBe(false);
+  });
+});
+
 describe("KhaiaWidget", () => {
   it("shows the bubble, and connects only once the window opens", async () => {
     const { targets } = setup();
@@ -397,12 +407,18 @@ describe("KhaiaWidget", () => {
     await waitFor(() => expect(targets).toEqual([{ agentId: "agent-1", workspaceSlug: "acme" }]));
   });
 
-  it("stays hidden on the full chat page and when the workspace has no agents", async () => {
+  it("stays hidden on the full chat page, on Messages and when the workspace has no agents", async () => {
     setup();
     const { unmount } = renderWidget("/acme/agents/");
     await waitFor(() => expect(store.getWorkspaceAgents("acme")).toEqual(AGENTS));
     expect(screen.queryByRole("button", { name: OPEN })).toBeNull();
     unmount();
+
+    setup();
+    const messages = renderWidget("/acme/messages/0b6f0c1e-1d2a-4c55-9f0e-2f4b8a1d9c11/");
+    await waitFor(() => expect(store.getWorkspaceAgents("acme")).toEqual(AGENTS));
+    expect(screen.queryByRole("button", { name: OPEN })).toBeNull();
+    messages.unmount();
 
     setup([]);
     renderWidget();

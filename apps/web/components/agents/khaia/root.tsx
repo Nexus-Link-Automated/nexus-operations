@@ -28,6 +28,14 @@ export function isAgentsPage(pathname: string, workspaceSlug: string): boolean {
   return new RegExp(`^/${workspaceSlug}/agents(/|$)`).test(pathname);
 }
 
+/**
+ * True on Messages, which has its own agent chats. The bubble sits in the bottom-right corner, right over the
+ * channel composer and its Join button, so it stays out of the way there too.
+ */
+export function isMessagesPage(pathname: string, workspaceSlug: string): boolean {
+  return new RegExp(`^/${workspaceSlug}/messages(/|$)`).test(pathname);
+}
+
 type Props = { workspaceSlug: string };
 
 /**
@@ -56,7 +64,7 @@ export const KhaiaWidget = observer(function KhaiaWidget({ workspaceSlug }: Prop
 
   const agents = store.getWorkspaceAgents(workspaceSlug);
   const onAgentsPage = isAgentsPage(pathname, workspaceSlug);
-  const hidden = !canUseAgents || onAgentsPage || !agents?.length;
+  const hidden = !canUseAgents || onAgentsPage || isMessagesPage(pathname, workspaceSlug) || !agents?.length;
   const hasChat = store.workspaceSlug === workspaceSlug && !!store.agentId;
   const items = store.workspaceSlug === workspaceSlug ? (store.snapshot?.transcript.items.length ?? 0) : 0;
   const waitingOnPermission = !!store.snapshot?.permissions.length;

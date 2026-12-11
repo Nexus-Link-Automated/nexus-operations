@@ -249,7 +249,7 @@ export const ManageCollectionsDialog = observer(function ManageCollectionsDialog
                                 variant="primary"
                                 size="sm"
                                 stretch="auto"
-                                label={t("common.save")}
+                                label={t("save")}
                                 loading={busy}
                               />
                               <Button
@@ -343,14 +343,7 @@ export const ManageCollectionsDialog = observer(function ManageCollectionsDialog
         </DialogMain>
         <DialogActions>
           {view.kind === "list" ? (
-            <Button
-              variant="secondary"
-              size="md"
-              stretch="auto"
-              label={t("common.close")}
-              disabled={busy}
-              onClick={onClose}
-            />
+            <Button variant="secondary" size="md" stretch="auto" label={t("close")} disabled={busy} onClick={onClose} />
           ) : (
             <Button
               variant="secondary"
