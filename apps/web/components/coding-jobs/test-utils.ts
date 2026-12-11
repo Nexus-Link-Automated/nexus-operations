@@ -7,7 +7,13 @@
 import type { Mock } from "vitest";
 import { vi } from "vitest";
 import { EUserPermissions } from "@plane/constants";
-import type { TCodingJob, TCodingJobQuestion, TCodingRepositoryAccess, TProjectCodingSettings } from "@plane/types";
+import type {
+  TCodingGitHubStatus,
+  TCodingJob,
+  TCodingJobQuestion,
+  TCodingRepositoryAccess,
+  TProjectCodingSettings,
+} from "@plane/types";
 import type { TCodingJobStoreService } from "@/store/coding-job.store";
 
 /** Test data and fakes shared by the coding job component tests. */
@@ -80,12 +86,35 @@ export const makeSettings = (overrides: Partial<TProjectCodingSettings> = {}): T
   ready_state: null,
   failed_state: null,
   in_review_state: null,
+  done_state: null,
+  retry_on_ci_failure: false,
+  ci_retry_limit: 1,
+  follow_up_on_review: false,
+  follow_up_limit: 3,
+  issue_sync: false,
+  issue_sync_error: "",
+  issue_sync_error_at: null,
   columns: {
     ready: { id: "s-ready", name: "Ready", chosen: false },
     failed: null,
     in_review: { id: "s-review", name: "In review", chosen: false },
+    done: { id: "s-done", name: "Done", chosen: false },
   },
   updated_at: null,
+  ...overrides,
+});
+
+export const makeGitHubStatus = (overrides: Partial<TCodingGitHubStatus> = {}): TCodingGitHubStatus => ({
+  webhook_url: "https://crm.example.com/api/v1/github/webhook/",
+  webhook_configured: true,
+  app_configured: true,
+  repo: "acme/app",
+  events: ["check_run", "check_suite", "issues", "pull_request", "pull_request_review"],
+  last_delivery: null,
+  last_project_delivery: null,
+  permissions: {},
+  issue_sync_error: "",
+  issue_sync_error_at: null,
   ...overrides,
 });
 
@@ -101,6 +130,7 @@ export const fakeCodingService = (overrides: Partial<TCodingJobStoreService> = {
     answer: vi.fn(),
     getSettings: vi.fn().mockResolvedValue(makeSettings()),
     getRepository: vi.fn().mockResolvedValue(makeRepository()),
+    getGitHubStatus: vi.fn().mockResolvedValue(makeGitHubStatus()),
     updateSettings: vi.fn(),
     listEvents: vi.fn().mockResolvedValue({ results: [], has_more: false }),
     ...overrides,

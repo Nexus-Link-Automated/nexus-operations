@@ -112,6 +112,7 @@ INSTALLED_APPS = [
     "plane.nexus",
     "plane.chat",
     "plane.coding",
+    "plane.portal",
     "plane.automation",
     "plane.sla",
     # Third-party things
@@ -497,11 +498,30 @@ CELERY_IMPORTS = (
     "plane.chat.export",
     # coding jobs whose machine went quiet or ran out of time
     "plane.coding.tasks",
+    # customer portal sign-in links, contact emails and expired sessions
+    "plane.portal.tasks",
     # automation rules: events, runs, schedules
     "plane.automation.tasks",
     # SLA timers: warnings, breaches, escalations, recomputes
     "plane.sla.tasks",
 )
+
+# Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one
+# client may ask for in PORTAL_LINK_WINDOW_MINUTES, and the shortest gap between two update emails to one contact.
+PORTAL_LINK_TTL_MINUTES = int(os.environ.get("PORTAL_LINK_TTL_MINUTES", "15"))
+PORTAL_SESSION_HOURS = int(os.environ.get("PORTAL_SESSION_HOURS", "12"))
+# A session unused this long ends, whatever is left of PORTAL_SESSION_HOURS.
+PORTAL_SESSION_IDLE_MINUTES = int(os.environ.get("PORTAL_SESSION_IDLE_MINUTES", "120"))
+# New requests one contact may add per hour (across all their sessions).
+PORTAL_REQUESTS_PER_CONTACT_PER_HOUR = int(os.environ.get("PORTAL_REQUESTS_PER_CONTACT_PER_HOUR", "30"))
+PORTAL_LINK_WINDOW_MINUTES = int(os.environ.get("PORTAL_LINK_WINDOW_MINUTES", "15"))
+PORTAL_LINK_LIMIT_PER_EMAIL = int(os.environ.get("PORTAL_LINK_LIMIT_PER_EMAIL", "3"))
+PORTAL_LINK_LIMIT_PER_IP = int(os.environ.get("PORTAL_LINK_LIMIT_PER_IP", "20"))
+# Invites staff may send per workspace per hour (each address also counts against PORTAL_LINK_LIMIT_PER_EMAIL).
+PORTAL_INVITE_LIMIT_PER_HOUR = int(os.environ.get("PORTAL_INVITE_LIMIT_PER_HOUR", "50"))
+PORTAL_NOTICE_MIN_INTERVAL_MINUTES = int(os.environ.get("PORTAL_NOTICE_MIN_INTERVAL_MINUTES", "15"))
+# How long after the first update a contact's email waits, so updates close together go out as one.
+PORTAL_NOTICE_DELAY_SECONDS = int(os.environ.get("PORTAL_NOTICE_DELAY_SECONDS", "60"))
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
 
@@ -524,11 +544,26 @@ GITHUB_APP_PRIVATE_KEY_PATH = os.environ.get("GITHUB_APP_PRIVATE_KEY_PATH", "")
 GITHUB_APP_ALLOWED_OWNERS = os.environ.get("GITHUB_APP_ALLOWED_OWNERS", "")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
+# The secret the GitHub App signs its webhook deliveries with (plane.coding.webhooks). Unset: every delivery is refused.
+GITHUB_APP_WEBHOOK_SECRET = os.environ.get("GITHUB_APP_WEBHOOK_SECRET", "")
+# How long webhook deliveries, and the record of what was acted on, are kept (plane.coding.retention).
+GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS = os.environ.get("GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS", "14")
+GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS = os.environ.get("GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS", "90")
+# Events that happened longer ago than this are not acted on (a replayed delivery); keep it below the handled retention.
+GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS = os.environ.get("GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS", "7")
+# Larger webhook bodies are refused (413) before their signature is checked.
+GITHUB_WEBHOOK_MAX_BODY_BYTES = os.environ.get("GITHUB_WEBHOOK_MAX_BODY_BYTES", str(5 * 1024 * 1024))
+# At most this many GitHub issues become intake items per project and hour (issue sync).
+GITHUB_ISSUE_SYNC_HOURLY_LIMIT = os.environ.get("GITHUB_ISSUE_SYNC_HOURLY_LIMIT", "30")
 
 # Automation rules (plane.automation): how deep a chain of rules setting each other off may go, and how long run
 # logs are kept.
 AUTOMATION_MAX_DEPTH = os.environ.get("AUTOMATION_MAX_DEPTH", "3")
 AUTOMATION_RUN_RETENTION_DAYS = os.environ.get("AUTOMATION_RUN_RETENTION_DAYS", "30")
+# Agent tasks of automation rules (run_agent_task) running at once: per workspace, and per rule. Past the workspace's
+# limit a run waits and tries again; past the rule's, it fails (its previous agent task is still running).
+AUTOMATION_AGENT_TASKS_PER_WORKSPACE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_WORKSPACE", "3")
+AUTOMATION_AGENT_TASKS_PER_RULE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_RULE", "1")
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")

@@ -31,6 +31,7 @@ from plane_mcp.tools import (
     intake,
     label,
     member,
+    message,
     milestone,
     module,
     page,
@@ -88,6 +89,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    message,
     automation,
     sla,
 )

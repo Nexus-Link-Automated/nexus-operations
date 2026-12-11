@@ -535,6 +535,52 @@ async def scenario(c: Client) -> None:
         {"action": "update", "bot_id": "$bot", "description": "e2e, renamed"},
         check=lambda d: same(d["description"], "e2e, renamed", "description"),
     )
+    # Messages, with the bot as the other person in the channel and the DM.
+    await s("message", {"action": "me"}, check=lambda d: same(d["can_create_channels"], True, "can create"))
+    await s("message", {"action": "create_channel", "name": f"e2e-{SUFFIX.lower()}"}, {"channel": "id"})
+    C = {"channel_id": "$channel"}
+    await s(
+        "message",
+        {"action": "list_channels", "member": True},
+        check=lambda d: same(V["channel"] in [c["id"] for c in d], True, "listed"),
+    )
+    await s("message", {"action": "get_channel", **C}, check=lambda d: same(d["my_role"], "admin", "role"))
+    await s(
+        "message",
+        {"action": "update_channel", **C, "description": "e2e"},
+        check=lambda d: same(d["description"], "e2e", "description"),
+    )
+    await s("message", {"action": "add_members", **C, "user_ids": ["$bot"]})
+    await s("message", {"action": "list_members", **C}, check=lambda d: same(len(d), 2, "members"))
+    await s(
+        "message",
+        {"action": "set_role", **C, "user_id": "$bot", "role": "admin"},
+        check=lambda d: same(d["role"], "admin", "role"),
+    )
+    word = f"zebra{SUFFIX.lower()}"
+    await s(
+        "message",
+        {"action": "send", **C, "body_html": f"<p>{word} @[{V['bot']}]</p>"},
+        {"msg": "id"},
+        check=lambda d: same(f"@[{V['bot']}]" in d["body_html"], True, "mention"),
+    )
+    await s("message", {"action": "send", **C, "body_html": "<p>reply</p>", "thread_id": "$msg"}, {"reply": "id"})
+    await s("message", {"action": "list", **C}, check=lambda d: same(first(d), V["msg"], "listed"))
+    await s(
+        "message", {"action": "list", **C, "thread_id": "$msg"}, check=lambda d: same(first(d), V["reply"], "reply")
+    )
+    await s("message", {"action": "get", **C, "message_id": "$msg"})
+    await s("message", {"action": "edit", **C, "message_id": "$reply", "body_html": "<p>edited</p>"})
+    await s("message", {"action": "mark_read", **C, "message_id": "$msg"})
+    await s("message", {"action": "search", "query": word}, check=lambda d: same(len(d["results"]), 1, "found"))
+    await s("message", {"action": "delete", **C, "message_id": "$reply"})
+    await s("message", {"action": "remove_member", **C, "user_id": "$bot"})
+    await s("message", {"action": "open_dm", "user_ids": ["$bot"]}, check=lambda d: same(d["kind"], "dm", "kind"))
+    await s("message", {"action": "leave", **C})
+    await s("message", {"action": "join", **C})
+    await s("message", {"action": "archive_channel", **C})
+    await s("message", {"action": "unarchive_channel", **C})
+    await s("message", {"action": "archive_channel", **C}, label="cleanup")
     await s(
         "coding_machine",
         {"action": "add", "name": f"E2E bot box {SUFFIX}", "owner": "$bot"},
@@ -561,6 +607,14 @@ async def scenario(c: Client) -> None:
         "automation",
         {"action": "types"},
         check=lambda d: same("schedule" in [t["key"] for t in d["triggers"]], True, "types"),
+    )
+    await s(
+        "automation",
+        {"action": "types"},
+        check=lambda d: same(
+            ("run_agent_task" in [a["key"] for a in d["actions"]], len(d["recipes"])), (True, 3), "agent recipes"
+        ),
+        label="agent task and recipes",
     )
     await s(
         "automation",
@@ -785,6 +839,7 @@ async def scenario(c: Client) -> None:
     )
     await s("workitem_property", {"action": "set_value", **W, "property_id": "$prop", "value": "$option"})
     await s("workitem_property", {"action": "get_value", **W, "property_id": "$prop"})
+    await s("workitem_property", {"action": "list_values", **W})
     V["cf_pql"] = f'cf["{V.get("prop")}"] = "{V.get("option")}"'
     await s("workitem", {"action": "list", "project_id": P, "pql": "$cf_pql"})
     await s("workitem_property", {"action": "delete_value", **W, "property_id": "$prop"})

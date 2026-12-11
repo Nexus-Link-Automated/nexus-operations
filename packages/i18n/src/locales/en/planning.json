@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Try again",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleting": "Deleting",
+    "no_match": "Nothing matches these filters.",
+    "no_description": "No description yet.",
+    "not_set": "Not set",
+    "columns": {
+      "name": "Name",
+      "progress": "Progress"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "lead": "Lead",
+      "no_lead": "No lead",
+      "unknown_member": "Former member",
+      "start_date": "Start date",
+      "end_date": "End date"
+    },
+    "form": {
+      "create": "Create",
+      "save": "Save changes"
+    },
+    "validation": {
+      "name_required": "Enter a name.",
+      "title_required": "Enter a title.",
+      "end_before_start": "The end date can't be before the start date."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Add work items to the release first: the changelog is drafted from them.",
+      "forbidden": "You don't have permission to do that.",
+      "not_found": "It no longer exists, or you can't see it.",
+      "generic": "Something went wrong. Try again."
+    },
+    "progress": {
+      "aria": "{percent}% done",
+      "empty": "No work items yet",
+      "summary": "{percent}% done ({done} of {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Unstarted",
+      "started": "Started",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "rich_text": {
+      "edit": "Edit",
+      "save": "Save",
+      "saving": "Saving",
+      "saved": "Saved.",
+      "save_failed": "Couldn't save."
+    },
+    "work_items": {
+      "title": "Work items",
+      "add": "Add work items",
+      "remove": "Remove",
+      "removing": "Removing",
+      "remove_aria": "Remove {id}",
+      "load_failed": "Couldn't load the work items.",
+      "columns": {
+        "name": "Work item",
+        "state": "State",
+        "priority": "Priority"
+      },
+      "remove_dialog": {
+        "title": "Remove {id}?",
+        "description": "The work item itself is kept; only the link is removed."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# work item added} other {# work items added}}.",
+        "add_failed": "Couldn't add the work items.",
+        "removed": "Work item removed.",
+        "remove_failed": "Couldn't remove the work item."
+      }
+    },
+    "panel": {
+      "title": "Planning",
+      "none": "None",
+      "no_milestone": "No milestone",
+      "add_to": "Add to {name}",
+      "remove_aria": "Remove from {name}",
+      "added": "Added to {name}.",
+      "removed": "Removed from {name}.",
+      "failed": "Couldn't change it.",
+      "load_failed": "Couldn't load."
+    }
+  },
+  "initiatives": {
+    "title": "Initiatives",
+    "add": "New initiative",
+    "search_placeholder": "Search initiatives",
+    "load_failed": "Couldn't load initiatives.",
+    "work_items_empty": "No work items in this initiative yet.",
+    "columns": {
+      "dates": "Dates"
+    },
+    "fields": {
+      "state": "State"
+    },
+    "state": {
+      "DRAFT": "Draft",
+      "PLANNED": "Planned",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed",
+      "CLOSED": "Closed"
+    },
+    "filter": {
+      "state": "Filter by state",
+      "all_states": "All states"
+    },
+    "empty": {
+      "title": "No initiatives yet",
+      "description": "Initiatives group projects and work items behind one goal and show how far along it is."
+    },
+    "form": {
+      "create_title": "New initiative",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "This initiative doesn't exist, or you can't see it.",
+      "back": "Back to initiatives"
+    },
+    "projects": {
+      "title": "Projects",
+      "add": "Add a project",
+      "empty": "No projects yet.",
+      "load_failed": "Couldn't load the projects.",
+      "remove_aria": "Remove {name}",
+      "toasts": {
+        "added": "Project added.",
+        "add_failed": "Couldn't add the project.",
+        "removed": "Project removed.",
+        "remove_failed": "Couldn't remove the project."
+      }
+    },
+    "delete_dialog": {
+      "title": "Delete {name}?",
+      "description": "The initiative is deleted. Its projects and work items are kept."
+    },
+    "toasts": {
+      "created": "Initiative created.",
+      "create_failed": "Couldn't create the initiative.",
+      "updated": "Initiative updated.",
+      "update_failed": "Couldn't update the initiative.",
+      "deleted": "Initiative deleted.",
+      "delete_failed": "Couldn't delete the initiative."
+    }
+  },
+  "releases": {
+    "title": "Releases",
+    "add": "New release",
+    "search_placeholder": "Search by name or version",
+    "load_failed": "Couldn't load releases.",
+    "latest": "Latest",
+    "prerelease": "Pre-release",
+    "work_items_empty": "No work items in this release yet.",
+    "status": {
+      "unreleased": "Unreleased",
+      "released": "Released",
+      "cancelled": "Cancelled"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Release date",
+      "tag": "Version",
+      "no_tag": "No version",
+      "labels": "Labels",
+      "no_labels": "No labels",
+      "is_prerelease": "Pre-release"
+    },
+    "filter": {
+      "status": "Filter by status",
+      "all_statuses": "All statuses",
+      "label": "Filter by label",
+      "all_labels": "All labels"
+    },
+    "empty": {
+      "title": "No releases yet",
+      "description": "Releases gather the work items that ship together, with a changelog drafted from them."
+    },
+    "form": {
+      "create_title": "New release",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "This release doesn't exist, or you can't see it.",
+      "back": "Back to releases"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "empty": "No changelog yet. Write one, or generate it from the work items.",
+      "load_failed": "Couldn't load the changelog.",
+      "generate": "Generate from work items",
+      "generating": "Generating",
+      "generated": "{count, plural, one {Changelog generated from # work item} other {Changelog generated from # work items}}.",
+      "generate_failed": "Couldn't generate the changelog.",
+      "replace_dialog": {
+        "title": "Replace the changelog?",
+        "description": "The changelog is rebuilt from the release's work items, replacing what is written now.",
+        "confirm": "Replace"
+      }
+    },
+    "palette": {
+      "title": "Labels and versions",
+      "labels": "Labels",
+      "tags": "Versions",
+      "no_labels": "No labels yet.",
+      "no_tags": "No versions yet.",
+      "label_name": "Label name",
+      "label_color": "Label colour",
+      "add_label": "Add label",
+      "version": "Version, e.g. 1.4.0",
+      "git_tag": "Git tag (optional)",
+      "add_tag": "Add version",
+      "remove_label_aria": "Remove the label {name}",
+      "remove_tag_aria": "Remove the version {version}",
+      "toasts": {
+        "label_added": "Label added.",
+        "label_add_failed": "Couldn't add the label.",
+        "label_removed": "Label removed.",
+        "label_remove_failed": "Couldn't remove the label.",
+        "tag_added": "Version added.",
+        "tag_add_failed": "Couldn't add the version.",
+        "tag_removed": "Version removed.",
+        "tag_remove_failed": "Couldn't remove the version."
+      }
+    },
+    "delete_dialog": {
+      "title": "Delete {name}?",
+      "description": "The release and its changelog are deleted. Its work items are kept."
+    },
+    "toasts": {
+      "created": "Release created.",
+      "create_failed": "Couldn't create the release.",
+      "updated": "Release updated.",
+      "update_failed": "Couldn't update the release.",
+      "deleted": "Release deleted.",
+      "delete_failed": "Couldn't delete the release."
+    }
+  },
+  "project_milestones": {
+    "title": "Milestones",
+    "single": "Milestone",
+    "add": "New milestone",
+    "load_failed": "Couldn't load milestones.",
+    "overdue": "Overdue",
+    "work_items_empty": "No work items in this milestone yet.",
+    "fields": {
+      "title": "Title",
+      "target_date": "Target date"
+    },
+    "empty": {
+      "title": "No milestones yet",
+      "description": "Milestones mark the points a project is working towards, with the work items due by each."
+    },
+    "form": {
+      "create_title": "New milestone",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "This milestone doesn't exist, or you can't see it.",
+      "back": "Back to milestones"
+    },
+    "delete_dialog": {
+      "title": "Delete {name}?",
+      "description": "The milestone is deleted. Its work items are kept."
+    },
+    "toasts": {
+      "created": "Milestone created.",
+      "create_failed": "Couldn't create the milestone.",
+      "updated": "Milestone updated.",
+      "update_failed": "Couldn't update the milestone.",
+      "deleted": "Milestone deleted.",
+      "delete_failed": "Couldn't delete the milestone."
+    }
+  }
+}

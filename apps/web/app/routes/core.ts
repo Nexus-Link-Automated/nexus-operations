@@ -109,14 +109,44 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Customers (Nexus CRM)
+        layout("./(all)/[workspaceSlug]/(projects)/customers/layout.tsx", [
+          route(":workspaceSlug/customers", "./(all)/[workspaceSlug]/(projects)/customers/page.tsx"),
+          route(
+            ":workspaceSlug/customers/:customerId",
+            "./(all)/[workspaceSlug]/(projects)/customers/[customerId]/page.tsx"
+          ),
+        ]),
+
         // Agents (in-app agent chat)
         layout("./(all)/[workspaceSlug]/(projects)/agents/layout.tsx", [
           route(":workspaceSlug/agents", "./(all)/[workspaceSlug]/(projects)/agents/page.tsx"),
         ]),
 
+        // Time tracking (plane.nexus work logs): my time and project time reports
+        layout("./(all)/[workspaceSlug]/(projects)/time/layout.tsx", [
+          route(":workspaceSlug/time", "./(all)/[workspaceSlug]/(projects)/time/page.tsx"),
+        ]),
+
         // Stickies
         layout("./(all)/[workspaceSlug]/(projects)/stickies/layout.tsx", [
           route(":workspaceSlug/stickies", "./(all)/[workspaceSlug]/(projects)/stickies/page.tsx"),
+        ]),
+
+        // Initiatives and releases (Nexus planning)
+        layout("./(all)/[workspaceSlug]/(projects)/initiatives/layout.tsx", [
+          route(":workspaceSlug/initiatives", "./(all)/[workspaceSlug]/(projects)/initiatives/page.tsx"),
+          route(
+            ":workspaceSlug/initiatives/:initiativeId",
+            "./(all)/[workspaceSlug]/(projects)/initiatives/[initiativeId]/page.tsx"
+          ),
+        ]),
+        layout("./(all)/[workspaceSlug]/(projects)/releases/layout.tsx", [
+          route(":workspaceSlug/releases", "./(all)/[workspaceSlug]/(projects)/releases/page.tsx"),
+          route(
+            ":workspaceSlug/releases/:releaseId",
+            "./(all)/[workspaceSlug]/(projects)/releases/[releaseId]/page.tsx"
+          ),
         ]),
 
         // Workspace Views
@@ -230,6 +260,17 @@ export const coreRoutes: RouteConfigEntry[] = [
               "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/intake/page.tsx"
             ),
           ]),
+          // Milestones (Nexus planning)
+          layout("./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/milestones/layout.tsx", [
+            route(
+              ":workspaceSlug/projects/:projectId/milestones",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/milestones/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/projects/:projectId/milestones/:milestoneId",
+              "./(all)/[workspaceSlug]/(projects)/projects/(detail)/[projectId]/milestones/[milestoneId]/page.tsx"
+            ),
+          ]),
         ]),
 
         // Project Archives - Issues, Cycles, Modules
@@ -309,6 +350,14 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/bot-members/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/customer-properties",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-properties/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/customer-portal",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-portal/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/sla-policies",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/sla-policies/page.tsx"
           ),
@@ -367,6 +416,19 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/estimates",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/estimates/page.tsx"
+            ),
+            // Project work item types, templates and relation types
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-types/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-templates",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-templates/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/relation-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/relation-types/page.tsx"
             ),
             // Project Coding jobs
             route(

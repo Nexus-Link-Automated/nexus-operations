@@ -2,7 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""What every chat endpoint shares: session auth, the workspace check, and the queryset annotations."""
+"""What every chat endpoint shares, whichever way it is authenticated: the workspace check, the rate limits, the
+error bodies, and the queryset annotations.
+
+Each endpoint is written once, as a mixin, and mounted on the web app's routes (`ChatBaseEndpoint`, session cookies,
+`plane.chat.urls`) and, for most of them, on the public API as well (`ChatPublicEndpoint`, personal access tokens,
+`plane.chat.urls_api`), the way `plane.coding` does it. Both run the same code, so the permissions, rate limits,
+sanitising, gateway events and notifications are the same whichever way a request comes in.
+"""
 
 import math
 from functools import cached_property
@@ -14,12 +21,15 @@ from rest_framework import status
 from rest_framework.exceptions import Throttled
 from rest_framework.response import Response
 
+from plane.api.views.base import BaseAPIView as PublicBaseAPIView
 from plane.app.permissions.workspace import WorkspaceUserPermission
 from plane.app.views.base import BaseAPIView
+from plane.chat.exceptions import Forbidden
 from plane.chat.models import ChannelMember, Message
 from plane.chat.permissions import get_visible_channel, workspace_role
 from plane.chat.throttles import chat_throttles
-from plane.db.models import Workspace
+from plane.db.models import APIToken, Workspace
+from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL
 
 
 def _count(queryset, group_by):
@@ -71,8 +81,8 @@ def annotate_messages(queryset):
     )
 
 
-class ChatBaseEndpoint(BaseAPIView):
-    """Session-authenticated, and only for active members of the workspace in the URL (403 otherwise)."""
+class ChatEndpointMixin:
+    """Only for active members of the workspace in the URL (403 otherwise)."""
 
     permission_classes = [WorkspaceUserPermission]
     # HTTP method -> the `settings.CHAT_RATE_LIMITS` limit that applies to it, on top of the default throttles.
@@ -111,3 +121,23 @@ class ChatBaseEndpoint(BaseAPIView):
                 response["Retry-After"] = str(wait)
             return response
         return super().handle_exception(exc)
+
+
+class ChatBaseEndpoint(ChatEndpointMixin, BaseAPIView):
+    """The web app's routes: session-authenticated."""
+
+
+class ChatPublicEndpoint(ChatEndpointMixin, PublicBaseAPIView):
+    """The public API's routes (/api/v1/): personal access tokens, bot members' tokens included.
+
+    Never an in-app agent's session token. That agent works from text anyone in the workspace can write (the channel
+    it was mentioned in, say), so with these routes that text could have it read the person's DMs and private channels
+    and post, edit or remove messages in their name. The agent gets the conversation it answers from the bridge, and
+    posts its reply as itself (`plane.chat.agent_replies`).
+    """
+
+    def check_permissions(self, request):
+        super().check_permissions(request)
+        token = request.auth
+        if isinstance(token, str) and APIToken.objects.filter(token=token, label=AGENT_SESSION_TOKEN_LABEL).exists():
+            raise Forbidden("An agent session cannot use Nexus Messages.", code="AGENT_SESSION_NOT_ALLOWED")

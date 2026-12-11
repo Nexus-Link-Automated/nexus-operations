@@ -22,8 +22,11 @@ import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
 // components
 import { CodingJobsPanel } from "@/components/coding-jobs/jobs-panel";
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
+import { WorkItemCustomersPanel } from "@/components/customers/work-item-customers-panel";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
+import { WorkItemPropertiesPanel } from "@/components/work-item-schema/work-item-properties-panel";
+import { WorkItemPlanningPanel } from "@/components/planning/work-item-planning-panel";
 import { WorkItemSlaPanel } from "@/components/sla/work-item-sla-panel";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
@@ -36,6 +39,9 @@ import { IssueLabel } from "./label";
 import { IssueModuleSelect } from "./module-select";
 import type { TIssueOperations } from "./root";
 import { IssueDetailSidebarGroup } from "./sidebar-group";
+// time tracking and linked pages (plane.nexus)
+import { WorkItemPagesPanel } from "@/components/page-collections/work-item-pages-panel";
+import { WorkItemTimePanel } from "@/components/time-tracking/work-item-time-panel";
 
 type Props = {
   workspaceSlug: string;
@@ -146,6 +152,14 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           )}
         </IssueDetailSidebarGroup>
 
+        <WorkItemPropertiesPanel
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          updateIssue={issueOperations.update}
+          disabled={disabled}
+        />
+
         {hasProjectStructureProperties && (
           <>
             <div className="w-full border-t border-subtle" />
@@ -181,9 +195,17 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
         )}
       </div>
 
+      <WorkItemCustomersPanel workspaceSlug={workspaceSlug} issueId={issueId} />
       <WorkItemSlaPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
 
       <CodingJobsPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
+
+      <WorkItemPlanningPanel
+        workspaceSlug={workspaceSlug}
+        projectId={projectId}
+        issueId={issueId}
+        disabled={disabled}
+      />
 
       {auditRows.length > 0 && (
         <div className={cn("flex flex-col gap-1 py-6", { "opacity-60": disabled })}>
@@ -195,6 +217,10 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           ))}
         </div>
       )}
+
+      <WorkItemTimePanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
+
+      <WorkItemPagesPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
     </div>
   );
 });

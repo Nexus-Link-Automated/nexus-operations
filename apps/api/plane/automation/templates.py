@@ -27,6 +27,9 @@ VARIABLES = {
     "work_item.state": "Its state's name",
     "work_item.priority": "Its priority",
     "project.name": "The project's name",
+    "project.identifier": "The project's identifier, such as APP",
+    "workspace.name": "The workspace's name",
+    "workspace.slug": "The workspace's slug, as in its links",
     "rule.name": "This rule's name",
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
@@ -34,6 +37,12 @@ VARIABLES = {
         "The customer request's title (customer_request_created, sla_warning, sla_breached; workspace rules only)"
     ),
     "customer.name": "The customer's name (customer_request_created, sla_warning, sla_breached; workspace rules only)",
+    "github.url": "The pull request's or issue's link on GitHub (github_* triggers)",
+    "github.number": "Its number on GitHub (github_* triggers)",
+    "github.title": "Its title on GitHub (github_* triggers)",
+    "github.repo": "The repository, as owner/name (github_* triggers)",
+    "github.actor": "Who merged, reviewed or opened it on GitHub (github_* triggers)",
+    "github.checks": "The failed checks' names (github_checks_failed)",
     "sla.policy": "The SLA policy's name (sla_warning, sla_breached)",
     "sla.metric": "first response or resolution (sla_warning, sla_breached)",
     "sla.due": "When the SLA target is due, in the policy's time zone (sla_warning, sla_breached)",
@@ -50,7 +59,12 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
     from plane.automation.events import customer_names
     from plane.db.models import User
 
-    values = {"rule.name": rule.name, "now.date": timezone.now().date().isoformat()}
+    values = {
+        "rule.name": rule.name,
+        "now.date": timezone.now().date().isoformat(),
+        "workspace.name": rule.workspace.name,
+        "workspace.slug": rule.workspace.slug,
+    }
     if issue is not None:
         project = issue.project
         values.update(
@@ -65,16 +79,29 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
                 "work_item.state": issue.state.name if issue.state_id else "",
                 "work_item.priority": issue.priority or "none",
                 "project.name": project.name,
+                "project.identifier": project.identifier,
             }
         )
     elif rule.project_id:
         values["project.name"] = rule.project.name
+        values["project.identifier"] = rule.project.identifier
     actor_id = (event or {}).get("actor_id")
     if actor_id:
         actor = User.objects.filter(pk=actor_id).only("display_name", "first_name").first()
         values["actor.name"] = (actor.display_name or actor.first_name) if actor else ""
     values["event.comment"] = ((event or {}).get("comment") or {}).get("text") or ""
     values["customer_request.name"], values["customer.name"] = customer_names(rule, event)
+    github = (event or {}).get("github") or {}
+    values.update(
+        {
+            "github.url": str(github.get("url") or ""),
+            "github.number": str(github.get("number") or ""),
+            "github.title": str(github.get("title") or ""),
+            "github.repo": str(github.get("repo") or ""),
+            "github.actor": str(github.get("actor") or ""),
+            "github.checks": ", ".join(str(name) for name in github.get("checks") or []),
+        }
+    )
     sla = (event or {}).get("sla") or {}
     values.update(
         {

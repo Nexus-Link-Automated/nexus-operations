@@ -350,7 +350,8 @@
       "fix_errors": "Fix the highlighted fields.",
       "yes": "Yes",
       "no": "No",
-      "owner_note": "Saving changes makes you this rule's owner; its coding jobs will run on your machines."
+      "owner_note": "Saving changes makes you this rule's owner; its coding jobs will run on your machines.",
+      "owner_note_agent": "Saving changes makes you this rule's owner: its agent works with your rights and posts where you can read."
     },
     "triggers": {
       "work_item_created": "Work item created",
@@ -361,7 +362,11 @@
       "comment_added": "Comment added",
       "customer_request_created": "Customer request created",
       "schedule": "On a schedule",
-      "manual": "Run by hand"
+      "manual": "Run by hand",
+      "github_pr_merged": "GitHub: pull request merged",
+      "github_checks_failed": "GitHub: checks failed",
+      "github_review_changes_requested": "GitHub: review requested changes",
+      "github_issue_opened": "GitHub: issue opened"
     },
     "actions": {
       "set_state": "Set state",
@@ -373,7 +378,8 @@
       "notify": "Send a message",
       "start_coding_job": "Start a coding job",
       "call_webhook": "Call a webhook",
-      "create_work_item": "Create work item"
+      "create_work_item": "Create work item",
+      "run_agent_task": "Run an agent"
     },
     "fields": {
       "field": "Field",
@@ -408,7 +414,12 @@
       "project_id": "Project",
       "name": "Title",
       "description": "Description",
-      "assignee_ids": "Assignees"
+      "assignee_ids": "Assignees",
+      "agent_id": "Agent",
+      "prompt": "Prompt",
+      "permission_level": "What the agent may do",
+      "output": "Post the answer",
+      "max_minutes": "Time limit (minutes)"
     },
     "values": {
       "add": "Add",
@@ -432,7 +443,12 @@
       "write_test": "Write test",
       "write_and_run_test": "Write & run test",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Read only",
+      "ask_writes": "Read and propose changes",
+      "channel": "In a channel",
+      "owner_dm": "In a DM to the rule's owner",
+      "work_item_comment": "As a comment on the work item"
     },
     "operators": {
       "eq": "is",
@@ -480,6 +496,7 @@
     "run_status": {
       "queued": "Queued",
       "running": "Running",
+      "waiting": "Waiting for the agent",
       "not_matched": "Conditions not met",
       "succeeded": "Succeeded",
       "failed": "Failed",
@@ -516,7 +533,11 @@
       "actions": "Actions",
       "no_actions": "No actions ran.",
       "refresh": "Refresh",
-      "load_more": "Load older runs"
+      "load_more": "Load older runs",
+      "agent": "Agent {name}",
+      "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+      "refused": "{count, plural, one {# change refused} other {# changes refused}}",
+      "open_answer": "Open the answer"
     },
     "toasts": {
       "created": "Rule created",
@@ -537,9 +558,44 @@
       "generic": "Something went wrong. Please try again.",
       "work_item_key": "Enter a work item key such as APP-12.",
       "work_item_not_found": "No work item with that key.",
-      "RULE_RUN_NOT_ALLOWED": "Only admins or the rule's owner can run a rule that starts a coding job or calls a webhook. You can still test it."
+      "RULE_RUN_NOT_ALLOWED": "Only admins or the rule's owner can run a rule that starts a coding job or an agent, or calls a webhook. You can still test it."
     },
     "runs_as": "Runs as {name}",
-    "test_button": "Test"
+    "test_button": "Test",
+    "recipes": {
+      "heading": "Start from a recipe",
+      "label": "Recipe",
+      "placeholder": "Choose a recipe…",
+      "fill_in": "Choose the agent and the channel, check the prompt, then save.",
+      "names": {
+        "morning_intake_triage": "Morning intake triage",
+        "weekly_project_status": "Weekly project status",
+        "stale_item_sweep": "Stale item sweep"
+      }
+    },
+    "agent_task": {
+      "no_agents": "No agents are enabled. An instance admin can add agents in God mode.",
+      "prompt_hint": "What the agent should do. Variables are filled in when the rule runs.",
+      "variables": "Insert a variable",
+      "level_hint": {
+        "read_only": "The agent can only read. Nobody watches the session, so it cannot change anything.",
+        "ask_writes": "The agent can read, and tries the changes it would make: nobody can approve them, so none is made, and each is listed under its answer as a proposal."
+      },
+      "no_work_item": "This trigger has no work item to comment on.",
+      "channel_hint": "Only channels you are in: the answer is posted there.",
+      "owner_hint": "The agent works with the rule owner's rights. The run waits for its answer.",
+      "status": {
+        "queued": "Starting",
+        "running": "Working",
+        "succeeded": "Answered",
+        "failed": "Failed",
+        "timed_out": "Timed out"
+      },
+      "visibility": {
+        "channel": "The agent reads with the rule owner's rights. In a project rule, channel members who aren't members of the project see only that an automation posted; in a workspace rule, everyone in the channel reads the answer.",
+        "owner_dm": "Only the rule's owner reads the answer, in a DM from the Automation bot.",
+        "work_item_comment": "Everyone who can see the work item reads the answer, guests included. The agent reads with the rule owner's rights, so its answer may mention other work items."
+      }
+    }
   }
 }

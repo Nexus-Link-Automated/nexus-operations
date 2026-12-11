@@ -251,6 +251,14 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS: Record<string, IWorkspac
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
     highlight: (pathname: string) => /\/agents(\/|$)/.test(pathname),
   },
+  // Each member's own time and the project time reports (plane.nexus work logs); every role has their own time.
+  time_tracking: {
+    key: "time_tracking",
+    labelTranslationKey: "time_logs.title",
+    href: `/time/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
   inbox: {
     key: "inbox",
     labelTranslationKey: "notification.label",
@@ -272,6 +280,21 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS: Record<string, IWorkspac
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
     highlight: (pathname: string, url: string) => pathname.includes(url),
   },
+  // Guests read initiatives and releases (the API lets them), so the items are shown to every role.
+  initiatives: {
+    key: "initiatives",
+    labelTranslationKey: "initiatives.title",
+    href: `/initiatives/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
+  releases: {
+    key: "releases",
+    labelTranslationKey: "releases.title",
+    href: `/releases/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
   drafts: {
     key: "drafts",
     labelTranslationKey: "drafts",
@@ -286,16 +309,28 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS: Record<string, IWorkspac
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
     highlight: (pathname: string, url: string) => pathname === url,
   },
+  // Guests have no access to customers (the API answers 403), so the item is not shown to them.
+  customers: {
+    key: "customers",
+    labelTranslationKey: "customers.title",
+    href: `/customers/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
 };
 
 export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarNavigationItem[] = [
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["home"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["messages"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["agents"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["time_tracking"],
 ];
 
 export const WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarNavigationItem[] = [
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["projects"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["customers"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["initiatives"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["releases"],
 ];
 
 export const IS_FAVORITE_MENU_OPEN = "is_favorite_menu_open";

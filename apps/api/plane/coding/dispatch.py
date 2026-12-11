@@ -161,12 +161,14 @@ def _order(job: CodingJob) -> dict:
     coding_settings = ProjectCodingSettings.objects.get(project_id=job.project_id)
     issue = job.issue
     timeout = max(60, int((job.deadline_at - job.started_at).total_seconds())) if job.deadline_at else None
+    # A follow-up job starts from its pull request's branch, which the CRM then fast-forwards (`publish`).
+    branch = job.pr_branch if job.is_follow_up and job.pr_branch else coding_settings.default_branch
     return {
         "id": str(job.id),
         "action": job.action,
         "agent": job.agent,
         "repo_url": coding_settings.repo_url,
-        "branch": coding_settings.default_branch,
+        "branch": branch,
         "work_item": {
             "id": str(issue.id),
             "identifier": f"{issue.project.identifier}-{issue.sequence_id}",
@@ -174,7 +176,7 @@ def _order(job: CodingJob) -> dict:
             "url": f"{base_host(request=None, is_app=True).rstrip('/')}/{job.workspace.slug}/browse/"
             f"{issue.project.identifier}-{issue.sequence_id}/",
         },
-        "instructions": build_instructions(job, coding_settings.default_branch),
+        "instructions": build_instructions(job, branch),
         "timeout_seconds": timeout or int(job_timeout().total_seconds()),
     }
 

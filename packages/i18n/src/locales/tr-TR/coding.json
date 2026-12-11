@@ -157,6 +157,50 @@
       "ready_public": "Açık. CRM bu herkese açık repository'de pull request açabilir.",
       "off": "Kapalı. CRM bu repository'de henüz pull request açamaz.",
       "install": "GitHub App'i yükle"
+    },
+    "follow_up": {
+      "ci_failure": "Devam görevi: CI hatasını düzelt",
+      "review": "Devam görevi: incelemeyi ele al"
+    },
+    "link_back": {
+      "title": "GitHub geri bildirimi",
+      "description": "GitHub, kodlama görevlerinin açtığı pull request'ler hakkında bildirim gönderdiğinde CRM'in yaptıkları. Tüm değişiklikleri Coding agent botu yapar.",
+      "done_state": "Tamamlandı sütunu",
+      "done_state_hint": "Birleştirilen bir pull request'in iş öğesini taşıdığı yer.",
+      "done_default": "İlk tamamlanmış durum",
+      "done_first": "Şu an: {state} (ilk tamamlanmış durum)",
+      "done_none": "Şu an: bu projede tamamlanmış durum yok, bu yüzden birleştirilen iş öğeleri olduğu yerde kalır.",
+      "retry_on_ci_failure": "Başarısız kontrolleri düzelt",
+      "retry_on_ci_failure_description": "Bir görevin pull request'inde CI başarısız olursa, sorunu aynı pull request üzerinde düzelten bir devam görevi, asıl görevi başlatan kişinin makinelerinde başlatılır.",
+      "ci_retry_limit": "Pull request başına CI yeniden denemesi",
+      "follow_up_on_review": "İncelemelere devam görevi aç",
+      "follow_up_on_review_description": "Yazma erişimi olan biri bir görevin pull request'inde değişiklik istediğinde, incelemeyle birlikte bir devam görevi başlatılır.",
+      "follow_up_limit": "Pull request başına devam görevi",
+      "follow_up_limit_hint": "CI ve inceleme devam görevlerinin toplamı. Sonrasında bir kişi devralır.",
+      "issue_sync": "GitHub issue'larını eşitle",
+      "issue_sync_description": "Repository'de açılan issue'lar Alım'a düşer ve iş öğesini tamamlamak issue'yu kapatır. Alım'ın açık olması gerekir.",
+      "issue_sync_error": "Issue eşitleme: {error}"
+    },
+    "github_status": {
+      "title": "GitHub webhook'u",
+      "loading": "Webhook durumu yükleniyor...",
+      "load_failed": "Webhook durumu yüklenemedi.",
+      "refresh": "Yenile",
+      "not_configured": "Ayarlanmadı: örnek yöneticisinin GitHub App'in webhook gizli anahtarını CRM'e vermesi gerekir.",
+      "url": "Webhook URL'si:",
+      "events": "Olaylar: {events}",
+      "last_delivery": "Repository'den gelen son teslimat",
+      "last_project_delivery": "Bu projeyi etkileyen son teslimat",
+      "none": "Henüz yok.",
+      "delivery": "{event}, {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "kuyrukta",
+        "processed": "işlendi",
+        "ignored": "yok sayıldı",
+        "failed": "başarısız"
+      },
+      "permission_missing": "GitHub App'in bu repository'de {permission} izni yok. İzni App'in ayarlarından ekleyin ve kurulumda onaylayın.",
+      "permission_unknown": "GitHub App'in {permission} izni kontrol edilemedi: {reason}"
     }
   },
   "coding_machines": {

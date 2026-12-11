@@ -350,7 +350,8 @@
       "fix_errors": "Perbaiki kolom yang ditandai.",
       "yes": "Ya",
       "no": "Tidak",
-      "owner_note": "Menyimpan perubahan menjadikan Anda pemilik aturan ini; tugas kodenya akan berjalan di mesin Anda."
+      "owner_note": "Menyimpan perubahan menjadikan Anda pemilik aturan ini; tugas kodenya akan berjalan di mesin Anda.",
+      "owner_note_agent": "Dengan menyimpan perubahan, Anda menjadi pemilik aturan ini: agennya bekerja dengan hak Anda dan mengirim ke tempat yang dapat Anda baca."
     },
     "triggers": {
       "work_item_created": "Item kerja dibuat",
@@ -361,7 +362,11 @@
       "comment_added": "Komentar ditambahkan",
       "customer_request_created": "Permintaan pelanggan dibuat",
       "schedule": "Sesuai jadwal",
-      "manual": "Dijalankan manual"
+      "manual": "Dijalankan manual",
+      "github_pr_merged": "GitHub: pull request di-merge",
+      "github_checks_failed": "GitHub: pemeriksaan gagal",
+      "github_review_changes_requested": "GitHub: review meminta perubahan",
+      "github_issue_opened": "GitHub: issue dibuka"
     },
     "actions": {
       "set_state": "Atur status",
@@ -373,7 +378,8 @@
       "notify": "Kirim pesan",
       "start_coding_job": "Mulai tugas coding",
       "call_webhook": "Panggil webhook",
-      "create_work_item": "Buat item kerja"
+      "create_work_item": "Buat item kerja",
+      "run_agent_task": "Jalankan agen"
     },
     "fields": {
       "field": "Bidang",
@@ -408,7 +414,12 @@
       "project_id": "Proyek",
       "name": "Judul",
       "description": "Deskripsi",
-      "assignee_ids": "Penugas"
+      "assignee_ids": "Penugas",
+      "agent_id": "Agen",
+      "prompt": "Prompt",
+      "permission_level": "Yang boleh dilakukan agen",
+      "output": "Kirim jawaban",
+      "max_minutes": "Batas waktu (menit)"
     },
     "values": {
       "add": "Tambah",
@@ -432,7 +443,12 @@
       "write_test": "Tulis tes",
       "write_and_run_test": "Tulis & jalankan tes",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Hanya baca",
+      "ask_writes": "Membaca dan mengusulkan perubahan",
+      "channel": "Di kanal",
+      "owner_dm": "Lewat DM ke pemilik aturan",
+      "work_item_comment": "Sebagai komentar pada item kerja"
     },
     "operators": {
       "eq": "adalah",
@@ -480,6 +496,7 @@
     "run_status": {
       "queued": "Dalam antrean",
       "running": "Berjalan",
+      "waiting": "Menunggu agen",
       "not_matched": "Kondisi tidak terpenuhi",
       "succeeded": "Berhasil",
       "failed": "Gagal",
@@ -516,7 +533,11 @@
       "actions": "Aksi",
       "no_actions": "Tidak ada aksi yang dijalankan.",
       "refresh": "Muat ulang",
-      "load_more": "Muat eksekusi lebih lama"
+      "load_more": "Muat eksekusi lebih lama",
+      "agent": "Agen {name}",
+      "attempts": "{count, plural, other {# percobaan}}",
+      "refused": "{count, plural, other {# perubahan ditolak}}",
+      "open_answer": "Buka jawaban"
     },
     "toasts": {
       "created": "Aturan dibuat",
@@ -537,9 +558,44 @@
       "generic": "Terjadi kesalahan. Silakan coba lagi.",
       "work_item_key": "Masukkan kunci item kerja seperti APP-12.",
       "work_item_not_found": "Tidak ada item kerja dengan kunci tersebut.",
-      "RULE_RUN_NOT_ALLOWED": "Hanya admin atau pemilik aturan yang dapat menjalankan aturan yang memulai tugas kode atau memanggil webhook. Anda tetap dapat mengujinya."
+      "RULE_RUN_NOT_ALLOWED": "Hanya admin atau pemilik aturan yang dapat menjalankan aturan yang memulai pekerjaan kode atau agen, atau memanggil webhook. Anda tetap dapat mengujinya."
     },
     "runs_as": "Berjalan sebagai {name}",
-    "test_button": "Uji"
+    "test_button": "Uji",
+    "recipes": {
+      "heading": "Mulai dari resep",
+      "label": "Resep",
+      "placeholder": "Pilih resep…",
+      "fill_in": "Pilih agen dan kanal, periksa prompt, lalu simpan.",
+      "names": {
+        "morning_intake_triage": "Triase intake pagi",
+        "weekly_project_status": "Status proyek mingguan",
+        "stale_item_sweep": "Penyisiran item yang terbengkalai"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Tidak ada agen yang diaktifkan. Admin instans dapat menambahkan agen di God mode.",
+      "prompt_hint": "Apa yang harus dilakukan agen. Variabel diisi saat aturan berjalan.",
+      "variables": "Sisipkan variabel",
+      "level_hint": {
+        "read_only": "Agen hanya dapat membaca. Tidak ada yang mengawasi sesi, jadi agen tidak dapat mengubah apa pun.",
+        "ask_writes": "Agen dapat membaca dan mencoba perubahan yang akan dibuatnya: tidak ada yang dapat menyetujuinya, jadi tidak ada yang dibuat, dan masing-masing dicantumkan di bawah jawabannya sebagai usulan."
+      },
+      "no_work_item": "Pemicu ini tidak memiliki item kerja untuk dikomentari.",
+      "channel_hint": "Hanya kanal tempat Anda berada: jawaban dikirim ke sana.",
+      "owner_hint": "Agen bekerja dengan hak pemilik aturan. Proses menunggu jawabannya.",
+      "status": {
+        "queued": "Memulai",
+        "running": "Bekerja",
+        "succeeded": "Dijawab",
+        "failed": "Gagal",
+        "timed_out": "Waktu habis"
+      },
+      "visibility": {
+        "channel": "Agen membaca dengan hak pemilik aturan. Pada aturan proyek, anggota kanal yang bukan anggota proyek hanya melihat bahwa sebuah otomasi memposting; pada aturan ruang kerja, semua orang di kanal membaca jawabannya.",
+        "owner_dm": "Hanya pemilik aturan yang membaca jawabannya, dalam pesan langsung dari bot Otomasi.",
+        "work_item_comment": "Semua orang yang dapat melihat item kerja membaca jawabannya, termasuk tamu. Agen membaca dengan hak pemilik aturan, jadi jawabannya dapat menyebut item kerja lain."
+      }
+    }
   }
 }

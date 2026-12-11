@@ -19,6 +19,9 @@ An event is plain JSON:
      "customer_request": {"id", "customer_id"}, "customer": {"id"}, "sla": {...},
      "automation": {"depth", "rule_id", "run_id"} | null, "at"}
 
+GitHub link-back (`plane.coding.linkback`) adds `github.*` kinds with a `github` object instead of `changes`:
+`{"repo", "number", "url", "title", "actor", "checks": [names], "review": text}` (what applies to the kind).
+
 `id` is stable for the change it describes (the first activity's id, the comment's id, the work item's id when
 created), so a run is recorded once per rule however often the event is delivered. `automation` is set when a rule's
 action made the change: the engine uses it for loop protection.
@@ -47,7 +50,14 @@ CUSTOMER_REQUEST_CREATED = "customer_request.created"
 SCHEDULE = "schedule"
 MANUAL = "manual"
 
-EVENT_KINDS = (WORK_ITEM_CREATED, WORK_ITEM_UPDATED, COMMENT_CREATED, CUSTOMER_REQUEST_CREATED)
+# From the GitHub App's webhook (`plane.coding.linkback`).
+GITHUB_PR_MERGED = "github.pr_merged"
+GITHUB_CHECKS_FAILED = "github.checks_failed"
+GITHUB_REVIEW_CHANGES_REQUESTED = "github.review_changes_requested"
+GITHUB_ISSUE_OPENED = "github.issue_opened"
+GITHUB_KINDS = (GITHUB_PR_MERGED, GITHUB_CHECKS_FAILED, GITHUB_REVIEW_CHANGES_REQUESTED, GITHUB_ISSUE_OPENED)
+
+EVENT_KINDS = (WORK_ITEM_CREATED, WORK_ITEM_UPDATED, COMMENT_CREATED, CUSTOMER_REQUEST_CREATED, *GITHUB_KINDS)
 
 # Event parts that describe a customer, and the keys of theirs anyone who sees the run may read.
 CUSTOMER_PARTS = ("customer_request", "customer")
@@ -209,6 +219,29 @@ def queue_customer_request_event(customer_request) -> None:
                     "id": str(customer_request.pk),
                     "customer_id": str(customer_request.customer_id),
                 },
+                "automation": None,
+                "at": timezone.now().isoformat(),
+            }
+        )
+    except Exception as error:
+        log_exception(error)
+
+
+def queue_github_event(kind: str, event_id: str, workspace_id, project_id, issue_id, actor_id, github: dict) -> None:
+    """Called by the GitHub link-back once it has acted on a delivery. Never raises."""
+    try:
+        if kind not in GITHUB_KINDS or not listening(kind, workspace_id, project_id):
+            return
+        _queue(
+            {
+                "id": str(event_id)[:128],
+                "kind": kind,
+                "workspace_id": str(workspace_id),
+                "project_id": _str(project_id),
+                "issue_id": _str(issue_id),
+                "actor_id": _str(actor_id),
+                "changes": [],
+                "github": github,
                 "automation": None,
                 "at": timezone.now().isoformat(),
             }

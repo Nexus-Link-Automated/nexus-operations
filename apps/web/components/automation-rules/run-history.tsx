@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
+import Link from "next/link";
 // plane imports
 import { Badge } from "@makeplane/propel/components/badge";
 import { Button } from "@makeplane/propel/components/button";
@@ -22,13 +23,20 @@ import {
 } from "@makeplane/propel/components/dialog";
 import { useTranslation } from "@plane/i18n";
 import type { TAutomationScope } from "@plane/services";
-import type { TAutomationRule, TAutomationRun } from "@plane/types";
+import type { TAutomationAgentTaskDetail, TAutomationRule, TAutomationRun } from "@plane/types";
 import { renderFormattedDate, renderFormattedTime } from "@plane/utils";
 // hooks
 import { useAutomationRule } from "@/hooks/store/use-automation-rule";
 // local imports
 import { ConditionResultList } from "./dry-run-result";
-import { automationErrorMessage, clip, labelOr, RUN_STATUS_VARIANT } from "./helpers";
+import {
+  AGENT_TASK_STATUS_VARIANT,
+  agentTaskDetail,
+  automationErrorMessage,
+  clip,
+  labelOr,
+  RUN_STATUS_VARIANT,
+} from "./helpers";
 
 type Props = {
   scope: TAutomationScope;
@@ -37,6 +45,32 @@ type Props = {
 };
 
 const when = (iso: string) => `${renderFormattedDate(iso)} ${renderFormattedTime(iso, "12-hour")}`;
+
+/** What an agent task did: its session's state, where the answer went (a link, never the answer), or why it failed. */
+export function AgentTaskOutcome({ detail }: { detail: TAutomationAgentTaskDetail }) {
+  const { t } = useTranslation();
+  const url = detail.output_ref?.url;
+  return (
+    <span data-testid="agent-task-outcome" className="flex flex-wrap items-center gap-2 text-tertiary">
+      <span>{t("automation_rules.history.agent", { name: detail.agent })}</span>
+      <Badge
+        size="xs"
+        variant={AGENT_TASK_STATUS_VARIANT[detail.status] ?? "neutral"}
+        label={t(`automation_rules.agent_task.status.${detail.status}`)}
+      />
+      <span>{t(`automation_rules.values.${detail.output}`)}</span>
+      {detail.attempts > 1 && <span>{t("automation_rules.history.attempts", { count: detail.attempts })}</span>}
+      {detail.refused_tool_calls > 0 && (
+        <span>{t("automation_rules.history.refused", { count: detail.refused_tool_calls })}</span>
+      )}
+      {url && url.startsWith("/") && !url.startsWith("//") && (
+        <Link href={url} className="text-accent-primary underline">
+          {t("automation_rules.history.open_answer")}
+        </Link>
+      )}
+    </span>
+  );
+}
 
 /** One run in full: what set it off, each comparison, and what each action did. */
 export function AutomationRunDetail({ run }: { run: TAutomationRun }) {
@@ -79,6 +113,10 @@ export function AutomationRunDetail({ run }: { run: TAutomationRun }) {
                 />
                 {result.error && <span className="text-danger-primary">{clip(result.error)}</span>}
               </span>
+              {(() => {
+                const detail = agentTaskDetail(result);
+                return detail ? <AgentTaskOutcome detail={detail} /> : null;
+              })()}
             </li>
           ))}
         </ol>

@@ -1,6 +1,6 @@
 # The tool surface
 
-**34 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 243 actions in total.
+**36 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 287 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -8,7 +8,7 @@ workitem(action="list", project_id=..., pql='state__group = "started"')
 cycle(action="archive", project_id=..., cycle_id=...)
 ```
 
-A compact catalogue — 34 tools, ~76k characters — loads fully in every MCP client and leaves the context budget to the conversation.
+A compact catalogue — 36 tools, ~84k characters — loads fully in every MCP client and leaves the context budget to the conversation.
 
 Five parts, in this order:
 
@@ -93,36 +93,37 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 |---|---|
 | `automation` | `types` · `list` · `get` · `create` · `update` · `delete` · `enable` · `disable` · `test` · `run` · `runs` |
 | `bot_member` | `list` · `get` · `create` · `update` · `new_token` · `remove` |
-| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `answer` · `settings_get` · `settings_update` · `repository` |
+| `coding_job` | `list` · `get` · `events` · `start` · `cancel` · `retry` · `answer` · `settings_get` · `settings_update` · `repository` · `github_status` |
 | `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` · `audit` |
 | `collection` | `list` · `retrieve` · `create` · `update` · `delete` · `list_pages` · `search_pages` · `add_pages` · `remove_page` · `list_members` · `add_member` · `update_member` · `remove_member` |
-| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
-| `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `get_values` · `set_values` |
-| `customer_request` | `list` · `retrieve` · `create` · `update` · `delete` |
+| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `get_portal` · `set_portal` · `add_contact` · `update_contact` · `remove_contact` · `invite_contact` |
+| `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `delete_option` · `get_values` · `set_values` |
+| `customer_request` | `list` · `retrieve` · `create` · `update` · `delete` · `convert` |
 | `cycle` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `transfer_workitems` · `complete` · `archive` · `unarchive` |
 | `get_pql_reference` | *(no action parameter)* |
 | `initiative` | `list` · `retrieve` · `create` · `update` · `delete` · `list_projects` · `add_projects` · `remove_projects` · `list_workitems` · `manage_workitems` |
 | `intake` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `label` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `member` | `me` · `list_workspace` · `list_project` · `list_roles` · `retrieve_role` |
+| `message` | `me` · `list_channels` · `get_channel` · `create_channel` · `update_channel` · `archive_channel` · `unarchive_channel` · `join` · `leave` · `list_members` · `add_members` · `set_role` · `remove_member` · `open_dm` · `list` · `get` · `send` · `edit` · `delete` · `mark_read` · `search` |
 | `milestone` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
 | `module` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `archive` · `unarchive` |
 | `page` | `list` · `retrieve` · `create` · `update` · `archive` · `delete` · `set_collection` · `list_workitem_pages` · `attach_to_workitem` · `detach_from_workitem` |
 | `project` | `list` · `retrieve` · `create` · `update` · `delete` · `archive` · `unarchive` · `worklog_summary` · `get_features` · `update_features` |
 | `project_estimate` | `retrieve` · `create` · `update` · `delete` · `link` · `list_points` · `create_points` · `update_point` · `delete_point` |
-| `release` | `list` · `retrieve` · `create` · `update` · `delete` · `get_changelog` · `update_changelog` · `list_workitems` · `manage_workitems` |
+| `release` | `list` · `retrieve` · `create` · `update` · `delete` · `get_changelog` · `update_changelog` · `generate_changelog` · `list_workitems` · `manage_workitems` |
 | `release_label` | `list` · `create` · `update` · `delete` · `attach` · `detach` |
 | `release_tag` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `sla` | `policies` · `get_policy` · `create_policy` · `update_policy` · `delete_policy` · `reorder` · `timers` · `timer` · `item_timers` · `report` |
 | `state` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `template` | `list` · `create` · `update` · `delete` |
-| `work_log` | `list` · `create` · `update` · `delete` |
+| `work_log` | `list` · `create` · `update` · `delete` · `mine` · `report` |
 | `workitem` | `list` · `list_archived` · `retrieve` · `retrieve_by_identifier` · `search` · `count` · `create` · `update` · `delete` · `archive` · `manage_assignee` · `manage_label` |
 | `workitem_activity` | `list` · `retrieve` |
 | `workitem_attachment` | `list` · `read` · `download_url` · `upload_from_url` · `delete` |
 | `workitem_comment` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `workitem_link` | `list` · `retrieve` · `create` · `update` · `delete` |
-| `workitem_property` | `list` · `retrieve` · `create` · `update` · `delete` · `manage_type_properties` · `list_options` · `retrieve_option` · `create_option` · `update_option` · `delete_option` · `get_value` · `set_value` · `delete_value` |
+| `workitem_property` | `list` · `retrieve` · `create` · `update` · `delete` · `manage_type_properties` · `list_options` · `retrieve_option` · `create_option` · `update_option` · `delete_option` · `get_value` · `list_values` · `set_value` · `delete_value` |
 | `workitem_relation` | `list` · `create` · `delete` · `list_definitions` · `create_definition` · `update_definition` · `delete_definition` |
 | `workitem_type` | `list` · `retrieve` · `resolve` · `create` · `update` · `delete` · `import_to_project` |
 | `workspace` | `retrieve` · `get_features` · `update_features` |

@@ -20,6 +20,8 @@ from plane.bgtasks.notification_task import notifications
 from plane.automation.events import queue_work_item_event
 from plane.sla.services import on_work_item_activity as sla_on_work_item_activity
 from plane.chat.project_feed import queue_state_changes
+from plane.portal.hooks import queue_status_checks
+from plane.coding.issue_sync import queue_issue_close
 from plane.db.models import (
     CommentReaction,
     Cycle,
@@ -1635,6 +1637,10 @@ def issue_activity(
         issue_activities_created = IssueActivity.objects.bulk_create(issue_activities)
         # State changes go to the chat channels linked to the project (plane.chat.project_feed).
         queue_state_changes(issue_activities_created)
+        # ... and customer portal contacts hear when their request's status changes (plane.portal.hooks).
+        queue_status_checks(issue_activities_created)
+        # A completed work item synced from a GitHub issue closes that issue (plane.coding.linkback).
+        queue_issue_close(issue_activities_created, issue_id)
         # Automation rules listening for this kind of change run after commit (plane.automation.events).
         queue_work_item_event(
             type,

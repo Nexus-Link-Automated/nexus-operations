@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Zákazníci",
+    "add": "Pridať zákazníka",
+    "search_placeholder": "Hľadať podľa názvu, e-mailu, webu alebo odvetvia",
+    "load_failed": "Zákazníkov sa nepodarilo načítať.",
+    "retry": "Skúsiť znova",
+    "sort": {
+      "label": "Zoradiť zákazníkov",
+      "newest": "Najnovší prví",
+      "oldest": "Najstarší prví",
+      "name_asc": "Názov (A–Z)",
+      "name_desc": "Názov (Z–A)",
+      "updated": "Nedávno aktualizovaní",
+      "requests": "Najviac požiadaviek",
+      "employees": "Najviac zamestnancov"
+    },
+    "filter": {
+      "property": "Filtrovať podľa vlastnosti",
+      "value": "Hodnota",
+      "clear": "Vymazať filtre"
+    },
+    "columns": {
+      "name": "Názov",
+      "stage": "Fáza",
+      "contract_status": "Zmluva",
+      "domain": "Odvetvie",
+      "employees": "Zamestnanci",
+      "requests": "Požiadavky",
+      "updated": "Aktualizované"
+    },
+    "fields": {
+      "name": "Názov",
+      "email": "E-mail",
+      "website_url": "Web",
+      "domain": "Odvetvie",
+      "employees": "Zamestnanci",
+      "stage": "Fáza",
+      "contract_status": "Stav zmluvy",
+      "revenue": "Ročný obrat",
+      "description": "Popis"
+    },
+    "stage": {
+      "lead": "Potenciálny zákazník",
+      "sales_qualified_lead": "Kvalifikovaný obchodný kontakt",
+      "contract_negotiation": "Vyjednávanie zmluvy",
+      "closed_won": "Uzavreté – získané",
+      "closed_lost": "Uzavreté – stratené"
+    },
+    "contract_status": {
+      "active": "Aktívna",
+      "pre_contract": "Pred zmluvou",
+      "signed": "Podpísaná",
+      "inactive": "Neaktívna"
+    },
+    "empty": {
+      "title": "Zatiaľ žiadni zákazníci",
+      "description": "Pridajte firmy, s ktorými spolupracujete, aby ste mali prehľad o ich požiadavkách a pracovných položkách, ktoré pre ne robíte.",
+      "no_match": "Tomuto vyhľadávaniu alebo filtru nezodpovedajú žiadni zákazníci."
+    },
+    "pagination": {
+      "summary": "{from}–{to} z {total}"
+    },
+    "form": {
+      "create_title": "Pridať zákazníka",
+      "edit_title": "Upraviť {name}",
+      "create": "Pridať zákazníka",
+      "creating": "Pridáva sa...",
+      "save": "Uložiť",
+      "saving": "Ukladá sa...",
+      "custom_properties": "Vlastné vlastnosti",
+      "validation": {
+        "name_required": "Zadajte názov zákazníka.",
+        "email_invalid": "Zadajte platnú e-mailovú adresu.",
+        "url_invalid": "Zadajte platnú webovú adresu.",
+        "employees_invalid": "Zadajte celý počet zamestnancov.",
+        "number_invalid": "{name} musí byť číslo.",
+        "required": "{name} je povinné."
+      }
+    },
+    "value": {
+      "yes": "Áno",
+      "no": "Nie",
+      "not_set": "Nenastavené",
+      "select": "Vybrať",
+      "comma_separated": "Viac hodnôt oddeľte čiarkami.",
+      "unsupported": "Nastavuje sa cez API alebo agenta."
+    },
+    "toasts": {
+      "created": "Zákazník pridaný",
+      "create_failed": "Zákazníka sa nepodarilo pridať",
+      "updated": "Zákazník uložený",
+      "update_failed": "Zákazníka sa nepodarilo uložiť",
+      "values_failed": "Zákazník bol uložený, ale jeho vlastné vlastnosti nie",
+      "deleted": "Zákazník zmazaný",
+      "delete_failed": "Zákazníka sa nepodarilo zmazať"
+    },
+    "delete_dialog": {
+      "title": "Zmazať {name}?",
+      "description": "Zmažú sa aj jeho požiadavky, hodnoty vlastných vlastností a prepojenia s pracovnými položkami. Samotné pracovné položky zostanú.",
+      "confirm": "Zmazať",
+      "confirming": "Maže sa..."
+    },
+    "detail": {
+      "back": "Všetci zákazníci",
+      "edit": "Upraviť",
+      "delete": "Zmazať",
+      "not_found": "Tento zákazník neexistuje alebo bol zmazaný.",
+      "tabs": {
+        "overview": "Prehľad",
+        "requests": "Požiadavky",
+        "work_items": "Pracovné položky"
+      },
+      "overview": {
+        "details": "Podrobnosti",
+        "added": "Pridané",
+        "custom_properties": "Vlastné vlastnosti",
+        "no_properties": "Zatiaľ žiadne vlastné vlastnosti.",
+        "manage_properties": "Spravovať vlastnosti"
+      }
+    },
+    "requests": {
+      "add": "Pridať požiadavku",
+      "empty": "Od tohto zákazníka zatiaľ nie sú žiadne požiadavky.",
+      "load_failed": "Požiadavky sa nepodarilo načítať.",
+      "added": "Pridané {time}",
+      "linked_items": "Pracovné položky",
+      "no_items": "Zatiaľ žiadne pracovné položky.",
+      "actions": {
+        "convert": "Vytvoriť pracovnú položku",
+        "link_items": "Prepojiť pracovné položky",
+        "edit": "Upraviť",
+        "delete": "Zmazať"
+      },
+      "form": {
+        "create_title": "Pridať požiadavku",
+        "edit_title": "Upraviť {name}",
+        "name": "Požiadavka",
+        "name_placeholder": "O čo zákazník žiadal",
+        "name_required": "Zadajte názov požiadavky.",
+        "link": "Odkaz",
+        "description": "Podrobnosti"
+      },
+      "convert_dialog": {
+        "title": "Vytvoriť pracovnú položku z „{name}“",
+        "description": "Pracovná položka bude so zákazníkom prepojená cez túto požiadavku.",
+        "project": "Projekt",
+        "project_placeholder": "Vyberte projekt",
+        "project_required": "Vyberte projekt, v ktorom sa má pracovná položka vytvoriť.",
+        "no_projects": "Nie ste členom žiadneho projektu, do ktorého môžete pridávať pracovné položky.",
+        "name": "Názov pracovnej položky",
+        "create": "Vytvoriť pracovnú položku",
+        "creating": "Vytvára sa..."
+      },
+      "toasts": {
+        "created": "Požiadavka pridaná",
+        "create_failed": "Požiadavku sa nepodarilo pridať",
+        "updated": "Požiadavka uložená",
+        "update_failed": "Požiadavku sa nepodarilo uložiť",
+        "deleted": "Požiadavka zmazaná",
+        "delete_failed": "Požiadavku sa nepodarilo zmazať",
+        "converted": "Pracovná položka {id} vytvorená",
+        "convert_failed": "Pracovnú položku sa nepodarilo vytvoriť",
+        "linked": "Pracovné položky prepojené s požiadavkou",
+        "link_failed": "Pracovné položky sa nepodarilo prepojiť",
+        "unlinked": "Pracovná položka odpojená od požiadavky",
+        "unlink_failed": "Pracovnú položku sa nepodarilo odpojiť"
+      },
+      "delete_dialog": {
+        "title": "Zmazať požiadavku „{name}“?",
+        "description": "Pracovné položky prepojené jej prostredníctvom budú od zákazníka odpojené, ale nebudú zmazané.",
+        "confirm": "Zmazať",
+        "confirming": "Maže sa..."
+      }
+    },
+    "work_items": {
+      "empty": "S týmto zákazníkom zatiaľ nie sú prepojené žiadne pracovné položky.",
+      "load_failed": "Prepojené pracovné položky sa nepodarilo načítať.",
+      "link": "Prepojiť pracovné položky",
+      "unlink": "Odpojiť",
+      "unlinking": "Odpája sa...",
+      "unlink_aria": "Odpojiť {id}",
+      "columns": {
+        "name": "Pracovná položka",
+        "state": "Stav",
+        "priority": "Priorita"
+      },
+      "unlink_dialog": {
+        "title": "Odpojiť {id}?",
+        "description": "Pracovná položka bude odpojená od zákazníka aj od všetkých jeho požiadaviek. Samotná pracovná položka zostane."
+      },
+      "toasts": {
+        "linked": "Pracovné položky prepojené",
+        "link_failed": "Pracovné položky sa nepodarilo prepojiť",
+        "unlinked": "Pracovná položka odpojená",
+        "unlink_failed": "Pracovnú položku sa nepodarilo odpojiť"
+      }
+    },
+    "properties": {
+      "title": "Vlastnosti zákazníkov",
+      "description": "Vlastné polia, ktoré má každý zákazník, napríklad tarifa, úroveň alebo správca účtu.",
+      "add": "Pridať vlastnosť",
+      "empty": "Zatiaľ žiadne vlastnosti zákazníkov.",
+      "load_failed": "Vlastnosti zákazníkov sa nepodarilo načítať.",
+      "options_count": "{count, plural, one{# možnosť} few{# možnosti} many{# možnosti} other{# možností}}",
+      "columns": {
+        "name": "Vlastnosť",
+        "type": "Typ",
+        "required": "Povinné",
+        "multi": "Viac hodnôt",
+        "status": "Stav"
+      },
+      "status": {
+        "active": "Zobrazené",
+        "inactive": "Skryté"
+      },
+      "actions": {
+        "edit": "Upraviť",
+        "delete": "Zmazať"
+      },
+      "type": {
+        "TEXT": "Text",
+        "DECIMAL": "Číslo",
+        "BOOLEAN": "Áno alebo nie",
+        "DATETIME": "Dátum",
+        "OPTION": "Možnosti",
+        "RELATION": "Vzťah",
+        "URL": "Webová adresa",
+        "EMAIL": "E-mail",
+        "FILE": "Súbor"
+      },
+      "relation_type": {
+        "USER": "Člen pracovného priestoru",
+        "ISSUE": "Pracovná položka"
+      },
+      "form": {
+        "create_title": "Pridať vlastnosť zákazníka",
+        "edit_title": "Upraviť {name}",
+        "display_name": "Názov",
+        "display_name_placeholder": "Napríklad: Tarifa",
+        "name_required": "Zadajte názov vlastnosti.",
+        "description": "Popis",
+        "type": "Typ",
+        "type_locked": "Typ sa po vytvorení vlastnosti nedá zmeniť.",
+        "relation_type": "Vzťahuje sa na",
+        "options": "Možnosti",
+        "option_label": "Možnosť {number}",
+        "option_placeholder": "Názov možnosti",
+        "add_option": "Pridať možnosť",
+        "remove_option": "Odstrániť možnosť {name}",
+        "options_required": "Pridajte aspoň jednu možnosť.",
+        "duplicate_option": "Dve možnosti majú rovnaký názov.",
+        "required": "Povinné",
+        "multi": "Povoliť viac hodnôt",
+        "active": "Zobrazovať pri zákazníkoch",
+        "active_hint": "Skrytá vlastnosť si ponechá svoje hodnoty, ale nezobrazuje sa ani neupravuje."
+      },
+      "option_dialog": {
+        "title": "Odstrániť možnosť {name}?",
+        "description": "Zákazníci, ktorí vybrali „{name}“, túto hodnotu stratia. Túto akciu nie je možné vrátiť späť.",
+        "confirm": "Odstrániť možnosť"
+      },
+      "toasts": {
+        "created": "Vlastnosť pridaná",
+        "create_failed": "Vlastnosť sa nepodarilo pridať",
+        "updated": "Vlastnosť uložená",
+        "update_failed": "Vlastnosť sa nepodarilo uložiť",
+        "deleted": "Vlastnosť zmazaná",
+        "delete_failed": "Vlastnosť sa nepodarilo zmazať",
+        "option_removed": "Možnosť odstránená",
+        "option_remove_failed": "Možnosť sa nepodarilo odstrániť"
+      },
+      "delete_dialog": {
+        "title": "Zmazať vlastnosť {name}?",
+        "description": "Zmažú sa aj hodnoty tejto vlastnosti pri všetkých zákazníkoch. Túto akciu nie je možné vrátiť späť.",
+        "confirm": "Zmazať",
+        "confirming": "Maže sa..."
+      }
+    },
+    "panel": {
+      "title": "Zákazníci",
+      "add": "Prepojiť zákazníka",
+      "empty": "Žiadni prepojení zákazníci.",
+      "load_failed": "Zákazníkov sa nepodarilo načítať.",
+      "search_placeholder": "Hľadať zákazníkov",
+      "results": "Zákazníci na prepojenie",
+      "no_results": "Nenašli sa žiadni zákazníci.",
+      "unlink_aria": "Odpojiť {name}",
+      "linked": "Prepojené so zákazníkom {name}",
+      "link_failed": "Zákazníka sa nepodarilo prepojiť",
+      "unlinked": "Odpojené od zákazníka {name}",
+      "unlink_failed": "Zákazníka sa nepodarilo odpojiť"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Zákazník s týmto názvom už existuje.",
+      "PROPERTY_NAME_EXISTS": "Vlastnosť zákazníka s týmto názvom už existuje.",
+      "PROJECT_FORBIDDEN": "Pracovné položky v tomto projekte môžu vytvárať len jeho členovia.",
+      "PROJECT_NOT_FOUND": "Tento projekt neexistuje alebo bol archivovaný.",
+      "LINK_NOT_FOUND": "Táto pracovná položka nie je so zákazníkom prepojená.",
+      "forbidden": "Na túto akciu nemáte oprávnenie.",
+      "generic": "Niečo sa pokazilo. Skúste to znova."
+    }
+  }
+}

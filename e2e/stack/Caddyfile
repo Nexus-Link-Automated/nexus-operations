@@ -1,0 +1,36 @@
+# One origin for the e2e stack, routed like production (deployments/hybrid/vps/Caddyfile and
+# apps/web/caddy/Caddyfile): the backend paths go to their services, everything else is the web
+# app's static bundle with a single-page-app fallback.
+
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:80 {
+	request_body {
+		max_size {$FILE_SIZE_LIMIT:5242880}
+	}
+
+	@chat path /chat /chat/*
+	handle @chat {
+		reverse_proxy chat-gateway:3420
+	}
+
+	@api path /api/* /auth/* /static/*
+	handle @api {
+		reverse_proxy api:8000
+	}
+
+	@uploads path /uploads /uploads/*
+	handle @uploads {
+		reverse_proxy minio:9000
+	}
+
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}

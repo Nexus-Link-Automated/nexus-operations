@@ -15,6 +15,8 @@ export type TPropertyValuesValidationProps = {
   projectId: string | null;
   workspaceSlug: string;
   watch: UseFormWatch<TIssue>;
+  /** Saved as a draft: a draft keeps no custom property values, so none are checked. */
+  isDraft?: boolean;
 };
 
 export type TActiveAdditionalPropertiesProps = {
@@ -39,6 +41,8 @@ export type TCreateSubWorkItemProps = {
 
 export type THandleTemplateChangeProps = {
   workspaceSlug: string;
+  /** The project the work item is created in; a template's labels, states and type are matched against it. */
+  projectId?: string | null;
   reset: UseFormReset<TIssue>;
   editorRef: React.MutableRefObject<EditorRefApi | null>;
 };

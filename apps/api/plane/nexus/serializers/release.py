@@ -6,12 +6,18 @@
 
 Response shapes follow plane-sdk 0.3.1 (plane.models.releases, .milestones, .initiatives).
 Every serializer that writes takes the target workspace as context["workspace"].
+
+Additions for the web app (the SDK ignores fields it does not know): `progress` on releases,
+milestones and initiatives (the view counts it into context["progress"]), and each linked
+work item's project identifier and state name, group and color.
 """
 
+from django.db.models import Prefetch
 from django.utils.html import strip_tags
 from rest_framework import serializers
 
-from plane.db.models import Issue, User
+from plane.api.serializers import IssueSerializer
+from plane.db.models import Issue, IssueAssignee, IssueLabel, User
 from plane.nexus.models import (
     Initiative,
     Milestone,
@@ -52,6 +58,18 @@ class _WorkspaceScoped(serializers.ModelSerializer):
             )
         if "tag" in self.fields:
             self.fields["tag"].queryset = ReleaseTag.objects.filter(workspace=workspace)
+
+
+class _Progress(serializers.ModelSerializer):
+    """`progress`: the linked work items the caller can view, in all and per state group."""
+
+    progress = serializers.SerializerMethodField()
+
+    def get_progress(self, obj):
+        counts = (self.context.get("progress") or {}).get(str(obj.pk))
+        if counts is None:
+            counts = {"total": 0, "backlog": 0, "unstarted": 0, "started": 0, "completed": 0, "cancelled": 0}
+        return counts
 
 
 class _RichText(serializers.ModelSerializer):
@@ -127,7 +145,7 @@ class ReleaseLabelSerializer(serializers.ModelSerializer):
         return value
 
 
-class ReleaseSerializer(_WorkspaceScoped, _RichText):
+class ReleaseSerializer(_WorkspaceScoped, _Progress, _RichText):
     description = serializers.SerializerMethodField()
     is_latest = serializers.SerializerMethodField()
     label_ids = serializers.SerializerMethodField()
@@ -152,6 +170,7 @@ class ReleaseSerializer(_WorkspaceScoped, _RichText):
             "is_latest",
             "is_prerelease",
             "label_ids",
+            "progress",
             "external_source",
             "external_id",
             "workspace",
@@ -215,23 +234,38 @@ class ReleaseWorkItemSerializer(serializers.ModelSerializer):
     """A work item linked to a release (plane-sdk ReleaseWorkItem)."""
 
     project_identifier = serializers.CharField(source="project.identifier", read_only=True)
+    state_name = serializers.CharField(source="state.name", read_only=True, allow_null=True)
+    state_group = serializers.CharField(source="state.group", read_only=True, allow_null=True)
+    state_color = serializers.CharField(source="state.color", read_only=True, allow_null=True)
 
     class Meta:
         model = Issue
-        fields = ["id", "name", "project_id", "project_identifier", "sequence_id", "state_id", "priority"]
+        fields = [
+            "id",
+            "name",
+            "project_id",
+            "project_identifier",
+            "sequence_id",
+            "state_id",
+            "state_name",
+            "state_group",
+            "state_color",
+            "priority",
+        ]
         read_only_fields = fields
 
 
 # ---------------------------------------------------------------- milestones
 
 
-class MilestoneSerializer(serializers.ModelSerializer):
+class MilestoneSerializer(_Progress):
     class Meta:
         model = Milestone
         fields = [
             "id",
             "title",
             "target_date",
+            "progress",
             "external_source",
             "external_id",
             "project",
@@ -257,17 +291,35 @@ class MilestoneWorkItemSerializer(serializers.ModelSerializer):
     sequence_id = serializers.IntegerField(source="issue.sequence_id", read_only=True)
     state_id = serializers.UUIDField(source="issue.state_id", read_only=True)
     priority = serializers.CharField(source="issue.priority", read_only=True)
+    project_identifier = serializers.CharField(source="issue.project.identifier", read_only=True)
+    state_name = serializers.CharField(source="issue.state.name", read_only=True, allow_null=True)
+    state_group = serializers.CharField(source="issue.state.group", read_only=True, allow_null=True)
+    state_color = serializers.CharField(source="issue.state.color", read_only=True, allow_null=True)
 
     class Meta:
         model = MilestoneWorkItem
-        fields = ["id", "issue", "milestone", "project", "name", "sequence_id", "state_id", "priority", "created_at"]
+        fields = [
+            "id",
+            "issue",
+            "milestone",
+            "project",
+            "project_identifier",
+            "name",
+            "sequence_id",
+            "state_id",
+            "state_name",
+            "state_group",
+            "state_color",
+            "priority",
+            "created_at",
+        ]
         read_only_fields = fields
 
 
 # ---------------------------------------------------------------- initiatives
 
 
-class InitiativeSerializer(_WorkspaceScoped, _RichText):
+class InitiativeSerializer(_WorkspaceScoped, _Progress, _RichText):
     description = serializers.CharField(source="description_stripped", read_only=True)
     description_stripped = serializers.CharField(read_only=True)
     description_html = serializers.CharField(required=False, allow_blank=True)
@@ -289,6 +341,7 @@ class InitiativeSerializer(_WorkspaceScoped, _RichText):
             "logo_props",
             "state",
             "lead",
+            "progress",
             "workspace",
             "created_at",
             "updated_at",
@@ -321,3 +374,36 @@ class InitiativeSerializer(_WorkspaceScoped, _RichText):
         if start and end and start > end:
             raise serializers.ValidationError({"end_date": "end_date cannot be before start_date."})
         return attrs
+
+
+class InitiativeWorkItemSerializer(IssueSerializer):
+    """A work item linked to an initiative: plane-sdk's WorkItem, plus its project identifier and state."""
+
+    project_identifier = serializers.CharField(source="project.identifier", read_only=True)
+    state_name = serializers.CharField(source="state.name", read_only=True, allow_null=True)
+    state_group = serializers.CharField(source="state.group", read_only=True, allow_null=True)
+    state_color = serializers.CharField(source="state.color", read_only=True, allow_null=True)
+
+    class Meta(IssueSerializer.Meta):
+        pass
+
+    def to_representation(self, instance):
+        # IssueSerializer reads each item's assignees and labels with two queries of its own. When the view has
+        # prefetched them (`prefetch_assignees_and_labels`), use those instead: a page costs the same at any size.
+        cache = getattr(instance, "_prefetched_objects_cache", {})
+        if self.expand or "issue_assignee" not in cache or "label_issue" not in cache:
+            return super().to_representation(instance)
+        data = super(IssueSerializer, self).to_representation(instance)
+        if "assignees" in self.fields:
+            data["assignees"] = [str(link.assignee_id) for link in instance.issue_assignee.all()]
+        if "labels" in self.fields:
+            data["labels"] = [str(link.label_id) for link in instance.label_issue.all()]
+        return data
+
+
+def prefetch_assignees_and_labels(issues):
+    """The live assignee and label links InitiativeWorkItemSerializer reads, in two queries for the whole page."""
+    return issues.prefetch_related(
+        Prefetch("issue_assignee", queryset=IssueAssignee.objects.only("id", "issue_id", "assignee_id")),
+        Prefetch("label_issue", queryset=IssueLabel.objects.only("id", "issue_id", "label_id")),
+    )

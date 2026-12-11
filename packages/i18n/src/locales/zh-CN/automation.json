@@ -350,7 +350,8 @@
       "fix_errors": "请修正标出的字段。",
       "yes": "是",
       "no": "否",
-      "owner_note": "保存更改后你将成为此规则的所有者；它的编码任务将在你的机器上运行。"
+      "owner_note": "保存更改后你将成为此规则的所有者；它的编码任务将在你的机器上运行。",
+      "owner_note_agent": "保存更改后你将成为此规则的所有者：其智能体以你的权限工作，并发布到你能阅读的地方。"
     },
     "triggers": {
       "work_item_created": "工作项已创建",
@@ -361,7 +362,11 @@
       "comment_added": "已添加评论",
       "customer_request_created": "客户请求已创建",
       "schedule": "按计划",
-      "manual": "手动运行"
+      "manual": "手动运行",
+      "github_pr_merged": "GitHub：拉取请求已合并",
+      "github_checks_failed": "GitHub：检查失败",
+      "github_review_changes_requested": "GitHub：审查要求更改",
+      "github_issue_opened": "GitHub：issue 已创建"
     },
     "actions": {
       "set_state": "设置状态",
@@ -373,7 +378,8 @@
       "notify": "发送消息",
       "start_coding_job": "启动编码任务",
       "call_webhook": "调用 Webhook",
-      "create_work_item": "创建工作项"
+      "create_work_item": "创建工作项",
+      "run_agent_task": "运行智能体"
     },
     "fields": {
       "field": "字段",
@@ -408,7 +414,12 @@
       "project_id": "项目",
       "name": "标题",
       "description": "描述",
-      "assignee_ids": "负责人"
+      "assignee_ids": "负责人",
+      "agent_id": "智能体",
+      "prompt": "提示词",
+      "permission_level": "智能体可以做什么",
+      "output": "发布回答",
+      "max_minutes": "时间限制（分钟）"
     },
     "values": {
       "add": "添加",
@@ -432,7 +443,12 @@
       "write_test": "编写测试",
       "write_and_run_test": "编写并运行测试",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "只读",
+      "ask_writes": "读取并提出更改建议",
+      "channel": "在频道中",
+      "owner_dm": "私信给规则所有者",
+      "work_item_comment": "作为工作项评论"
     },
     "operators": {
       "eq": "是",
@@ -480,6 +496,7 @@
     "run_status": {
       "queued": "排队中",
       "running": "运行中",
+      "waiting": "等待智能体",
       "not_matched": "未满足条件",
       "succeeded": "成功",
       "failed": "失败",
@@ -516,7 +533,11 @@
       "actions": "操作",
       "no_actions": "没有执行任何操作。",
       "refresh": "刷新",
-      "load_more": "加载更早的运行"
+      "load_more": "加载更早的运行",
+      "agent": "智能体 {name}",
+      "attempts": "{count, plural, other {# 次尝试}}",
+      "refused": "{count, plural, other {# 项更改被拒绝}}",
+      "open_answer": "打开回答"
     },
     "toasts": {
       "created": "规则已创建",
@@ -537,9 +558,44 @@
       "generic": "出了点问题，请重试。",
       "work_item_key": "请输入工作项键，例如 APP-12。",
       "work_item_not_found": "没有该键对应的工作项。",
-      "RULE_RUN_NOT_ALLOWED": "只有管理员或规则所有者可以运行会启动编码任务或调用 Webhook 的规则。你仍然可以测试它。"
+      "RULE_RUN_NOT_ALLOWED": "只有管理员或规则所有者才能运行会启动编码任务或智能体、或调用 webhook 的规则。你仍然可以测试它。"
     },
     "runs_as": "以 {name} 的身份运行",
-    "test_button": "测试"
+    "test_button": "测试",
+    "recipes": {
+      "heading": "从模板开始",
+      "label": "模板",
+      "placeholder": "选择模板…",
+      "fill_in": "选择智能体和频道，检查提示词，然后保存。",
+      "names": {
+        "morning_intake_triage": "早间收件分拣",
+        "weekly_project_status": "每周项目状态",
+        "stale_item_sweep": "停滞项排查"
+      }
+    },
+    "agent_task": {
+      "no_agents": "没有启用的智能体。实例管理员可以在 God mode 中添加智能体。",
+      "prompt_hint": "智能体要做的事。规则运行时会填入变量。",
+      "variables": "插入变量",
+      "level_hint": {
+        "read_only": "智能体只能读取。没有人看着会话，因此它无法更改任何内容。",
+        "ask_writes": "智能体可以读取，并尝试它想做的更改：没有人能批准，因此不会做任何更改，每项都会作为建议列在其回答下方。"
+      },
+      "no_work_item": "此触发器没有可评论的工作项。",
+      "channel_hint": "仅限你所在的频道：回答会发布在那里。",
+      "owner_hint": "智能体以规则所有者的权限工作。运行会等待其回答。",
+      "status": {
+        "queued": "正在启动",
+        "running": "工作中",
+        "succeeded": "已回答",
+        "failed": "失败",
+        "timed_out": "已超时"
+      },
+      "visibility": {
+        "channel": "智能体以规则所有者的权限读取。在项目规则中，不是项目成员的频道成员只能看到有自动化发布了消息；在工作区规则中，频道中的所有人都能读到回答。",
+        "owner_dm": "只有规则所有者能读到回答，通过自动化机器人的私信。",
+        "work_item_comment": "所有能看到该工作项的人（包括访客）都能读到回答。智能体以规则所有者的权限读取，因此回答可能提及其他工作项。"
+      }
+    }
   }
 }

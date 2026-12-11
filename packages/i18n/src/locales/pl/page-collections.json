@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Kolekcja",
+      "all": "Wszystkie kolekcje",
+      "empty": "Żadna strona z tej karty nie jest w tej kolekcji."
+    },
+    "privacy": {
+      "public": "Publiczna",
+      "private": "Prywatna"
+    },
+    "access": {
+      "view": "Może wyświetlać",
+      "comment": "Może komentować",
+      "edit": "Może edytować"
+    },
+    "picker": {
+      "none": "Brak kolekcji",
+      "aria": "Kolekcja: {name}. Zmień",
+      "remove": "Usuń z kolekcji",
+      "moved": "Strona przeniesiona do {name}",
+      "removed": "Strona usunięta ze swojej kolekcji",
+      "failed": "Nie udało się zmienić kolekcji strony"
+    },
+    "manage": {
+      "open": "Kolekcje",
+      "title": "Kolekcje",
+      "create_title": "Nowa kolekcja",
+      "name": "Nazwa",
+      "name_placeholder": "Specyfikacje, instrukcje, notatki ze spotkań…",
+      "name_required": "Nadaj kolekcji nazwę.",
+      "privacy": "Prywatność",
+      "privacy_hint": "Prywatność ustawia się raz, przy tworzeniu kolekcji. Prywatną kolekcję widzą tylko jej członkowie. Strony projektów w niej umieszczone zachowują dostęp swojego projektu.",
+      "create": "Utwórz",
+      "created": "Utworzono kolekcję {name}",
+      "create_failed": "Nie udało się utworzyć kolekcji",
+      "renamed": "Zmieniono nazwę kolekcji na {name}",
+      "rename_failed": "Nie udało się zmienić nazwy kolekcji",
+      "deleted": "Usunięto kolekcję {name}",
+      "delete_failed": "Nie udało się usunąć kolekcji",
+      "empty": "Brak kolekcji. Utwórz kolekcję, aby grupować strony.",
+      "list": "Kolekcje",
+      "page_count": "{count, plural, one {# strona w tym projekcie} few {# strony w tym projekcie} many {# stron w tym projekcie} other {# strony w tym projekcie}}",
+      "members_aria": "Członkowie {name}",
+      "rename_aria": "Zmień nazwę {name}",
+      "delete_aria": "Usuń {name}",
+      "back": "Wstecz"
+    },
+    "delete": {
+      "description": "Usunąć kolekcję {name}? Jej strony zostaną zachowane, zostaną tylko z niej wyjęte.",
+      "archive_pages": "Zarchiwizuj także jej strony",
+      "private_note": "Strony przestrzeni roboczej w prywatnej kolekcji i tak są archiwizowane, aby nie stały się widoczne dla wszystkich.",
+      "confirm": "Usuń kolekcję"
+    },
+    "members": {
+      "title": "Członkowie {name}",
+      "public_hint": "Każdy w przestrzeni roboczej może edytować publiczną kolekcję, chyba że członek ma tu niższy poziom.",
+      "private_hint": "Tę prywatną kolekcję widzą tylko ci członkowie.",
+      "load_failed": "Nie udało się wczytać członków.",
+      "owner": "(właściciel)",
+      "unknown": "Były członek",
+      "access_aria": "Poziom dostępu dla {name}",
+      "remove_aria": "Usuń {name}",
+      "add_title": "Dodaj członka",
+      "member": "Członek",
+      "pick": "Wybierz członka",
+      "access": "Dostęp",
+      "add": "Dodaj",
+      "add_failed": "Nie udało się dodać członka",
+      "update_failed": "Nie udało się zmienić poziomu dostępu",
+      "remove_failed": "Nie udało się usunąć członka"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Umieszczenie strony projektu wymaga roli członka w jej projekcie.",
+      "ALREADY_MEMBER": "Ta osoba jest już członkiem tej kolekcji.",
+      "PAGE_IN_OTHER_COLLECTION": "Ta strona jest już w innej kolekcji.",
+      "forbidden": "Nie masz uprawnień do zmiany tej kolekcji.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "work_item_pages": {
+    "title": "Strony",
+    "add": "Połącz stronę",
+    "empty": "Brak połączonych stron.",
+    "load_failed": "Nie udało się wczytać połączonych stron.",
+    "search_placeholder": "Szukaj stron tego projektu",
+    "results": "Strony",
+    "no_results": "Brak stron do połączenia.",
+    "linked": "Połączono {name}",
+    "unlinked": "Odłączono {name}",
+    "link_failed": "Nie udało się połączyć strony",
+    "unlink_failed": "Nie udało się odłączyć strony",
+    "unlink_aria": "Odłącz {name}",
+    "workspace_page": "Strona przestrzeni roboczej"
+  }
+}
