@@ -13,7 +13,17 @@ os.environ.setdefault("PLANE_WORKSPACE_SLUG", "test")
 
 from plane import PlaneClient  # noqa: E402
 
-from plane_mcp.tools import automation, bot_member, coding_job, coding_machine, customer, intake_channel, message, sla, usage  # noqa: E402
+from plane_mcp.tools import (  # noqa: E402
+    automation,
+    bot_member,
+    coding_job,
+    coding_machine,
+    customer,
+    intake_channel,
+    message,
+    sla,
+    usage,
+)
 from plane_mcp.tools import register_tools as register_v2  # noqa: E402
 from plane_mcp.tools.registry import RESOURCES, alias_table, unmapped_table  # noqa: E402
 
