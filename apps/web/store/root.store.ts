@@ -56,6 +56,8 @@ import type { IInboundChannelStore } from "./inbound-channel.store";
 import { InboundChannelStore } from "./inbound-channel.store";
 import type { IUsageStore } from "./usage.store";
 import { UsageStore } from "./usage.store";
+import type { IWorkspaceDashboardStore } from "./workspace-dashboard.store";
+import { WorkspaceDashboardStore } from "./workspace-dashboard.store";
 import type { ICycleStore } from "./cycle.store";
 import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
@@ -148,6 +150,7 @@ export class CoreRootStore {
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
   inboundChannel: IInboundChannelStore;
+  workspaceDashboard: IWorkspaceDashboardStore;
   botMember: IBotMemberStore;
   customer: ICustomerStore;
   portal: IPortalStore;
@@ -197,6 +200,7 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.inboundChannel = new InboundChannelStore();
+    this.workspaceDashboard = new WorkspaceDashboardStore();
     this.botMember = new BotMemberStore();
     this.customer = new CustomerStore();
     this.portal = new PortalStore();
@@ -252,6 +256,7 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.inboundChannel = new InboundChannelStore();
+    this.workspaceDashboard = new WorkspaceDashboardStore();
     this.botMember = new BotMemberStore();
     this.customer = new CustomerStore();
     this.portal = new PortalStore();

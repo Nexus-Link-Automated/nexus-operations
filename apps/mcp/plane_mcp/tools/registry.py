@@ -26,6 +26,7 @@ from plane_mcp.tools import (
     customer_property,
     customer_request,
     cycle,
+    dashboard,
     get_pql_reference,
     initiative,
     intake,
@@ -96,6 +97,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     sla,
     intake_channel,
     usage,
+    dashboard,
 )
 
 

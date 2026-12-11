@@ -259,6 +259,13 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS: Record<string, IWorkspac
     access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER, EUserWorkspaceRoles.GUEST],
     highlight: (pathname: string, url: string) => pathname.includes(url),
   },
+  dashboard: {
+    key: "dashboard",
+    labelTranslationKey: "workspace_dashboard.title",
+    href: `/dashboard/`,
+    access: [EUserWorkspaceRoles.ADMIN, EUserWorkspaceRoles.MEMBER],
+    highlight: (pathname: string, url: string) => pathname.includes(url),
+  },
   inbox: {
     key: "inbox",
     labelTranslationKey: "notification.label",
@@ -324,6 +331,7 @@ export const WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarN
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["messages"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["agents"],
   WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["time_tracking"],
+  WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["dashboard"],
 ];
 
 export const WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS: IWorkspaceSidebarNavigationItem[] = [

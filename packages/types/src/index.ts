@@ -16,6 +16,7 @@ export * from "./customer";
 export * from "./portal";
 export * from "./inbound";
 export * from "./usage";
+export * from "./workspace-dashboard";
 export * from "./ai";
 export * from "./analytics";
 export * from "./api_token";

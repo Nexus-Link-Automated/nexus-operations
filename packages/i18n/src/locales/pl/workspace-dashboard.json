@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Pulpit",
+    "description": "Twój własny pulpit. Liczy tylko projekty, których jesteś członkiem.",
+    "add_widget": "Dodaj widżet",
+    "reset_layout": "Resetuj układ",
+    "reset_confirm": "Wrócić do domyślnego pulpitu? Twoje widżety i ich ustawienia zostaną zastąpione.",
+    "no_widgets": "Brak widżetów. Dodaj jeden, aby zacząć.",
+    "widgets": {
+      "throughput": {
+        "title": "Przepustowość",
+        "description": "Zadania ukończone tygodniowo."
+      },
+      "cycle_time": {
+        "title": "Czas cyklu",
+        "description": "Dni od rozpoczęcia do ukończenia: mediana i 85. percentyl."
+      },
+      "work_aging": {
+        "title": "Wiek zadań",
+        "description": "Otwarte zadania według wieku od utworzenia."
+      },
+      "time_logged": {
+        "title": "Zarejestrowany czas",
+        "description": "Czas rejestrowany tygodniowo przez wszystkich w Twoich projektach, przy elementach pracy, które widzisz."
+      },
+      "customer_health": {
+        "title": "Kondycja klientów",
+        "description": "Klienci z największą liczbą otwartych próśb, najstarsza otwarta prośba i powiązane zadania."
+      },
+      "coding_activity": {
+        "title": "Aktywność kodowania",
+        "description": "Zadania kodowania tygodniowo, odsetek powodzeń i czas działania według agenta."
+      }
+    },
+    "actions": {
+      "refresh": "Odśwież",
+      "move_up": "Przesuń w górę",
+      "move_down": "Przesuń w dół",
+      "remove": "Usuń widżet",
+      "size": "Rozmiar",
+      "show_table": "Pokaż jako tabelę",
+      "show_chart": "Pokaż jako wykres",
+      "retry": "Spróbuj ponownie",
+      "settings": "Ustawienia widżetu"
+    },
+    "sizes": {
+      "S": "Mały",
+      "M": "Średni",
+      "L": "Duży"
+    },
+    "params": {
+      "range": "Zakres",
+      "project": "Projekt",
+      "all_projects": "Wszystkie moje projekty",
+      "group_by": "Grupuj według",
+      "limit": "Pokaż",
+      "ranges": {
+        "4w": "Ostatnie 4 tygodnie",
+        "12w": "Ostatnie 12 tygodni",
+        "26w": "Ostatnie 26 tygodni",
+        "52w": "Ostatnie 52 tygodnie"
+      },
+      "group_by_options": {
+        "project": "Projekt",
+        "priority": "Priorytet",
+        "state_group": "Grupa stanów",
+        "member": "Członek",
+        "status": "Status",
+        "agent": "Agent",
+        "action": "Akcja",
+        "outcome": "Wynik"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Ładowanie…",
+      "empty": "Brak danych do wyświetlenia dla tego zakresu.",
+      "error": "Nie udało się wczytać tego widżetu.",
+      "save_failed": "Nie udało się zapisać Twojego pulpitu.",
+      "load_failed": "Nie udało się wczytać pulpitu."
+    },
+    "summary": {
+      "total": "Ukończone",
+      "weekly_average": "Tygodniowo",
+      "median": "Mediana",
+      "p85": "85. percentyl",
+      "lead_median": "Mediana czasu realizacji",
+      "without_start": "Nigdy nierozpoczęte",
+      "open": "Otwarte",
+      "median_age": "Mediana wieku",
+      "oldest_age": "Najstarsze",
+      "total_time": "Łącznie",
+      "includes_others": "Czas wszystkich przy elementach pracy, które widzisz, tak jak w raporcie czasu projektu.",
+      "customers": "Klienci",
+      "with_open_requests": "Z otwartymi prośbami",
+      "open_requests": "Otwarte prośby",
+      "jobs": "Zadania (joby)",
+      "success_rate": "Odsetek powodzeń",
+      "median_run": "Mediana czasu działania",
+      "day_field_note": "Liczone według dnia, w którym wpis został zapisany."
+    },
+    "table": {
+      "category": "Kategoria",
+      "week": "Tydzień",
+      "age": "Wiek",
+      "group": "Grupa",
+      "customer": "Klient",
+      "open_requests": "Otwarte prośby",
+      "oldest_open": "Najstarsza otwarta prośba",
+      "items_open": "Powiązane otwarte",
+      "items_done": "Powiązane ukończone",
+      "agent": "Agent",
+      "jobs": "Zadania (joby)",
+      "ended": "Zakończone",
+      "succeeded": "Udane",
+      "success_rate": "Odsetek powodzeń",
+      "median_run": "Mediana czasu działania",
+      "completed": "Ukończone",
+      "median": "Mediana",
+      "p85": "85. percentyl",
+      "caption": "{title}, jako tabela"
+    },
+    "units": {
+      "items": "Zadania",
+      "days": "Dni",
+      "hours": "Godziny",
+      "jobs": "Zadania (joby)"
+    },
+    "age_buckets": {
+      "0-7d": "Poniżej 7 dni",
+      "7-30d": "7–30 dni",
+      "30-90d": "30–90 dni",
+      "90d+": "90 dni lub więcej"
+    },
+    "days_value": "{count} d",
+    "other": "Inne",
+    "unknown_member": "Usunięty członek",
+    "none": "Brak",
+    "chart_label": "Wykres: {title}. Te same dane znajdują się w tabeli poniżej.",
+    "updated": "Zaktualizowano {time}"
+  }
+}

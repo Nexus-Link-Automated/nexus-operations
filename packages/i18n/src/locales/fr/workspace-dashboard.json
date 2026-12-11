@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Tableau de bord",
+    "description": "Votre propre tableau de bord. Il ne compte que les projets dont vous êtes membre.",
+    "add_widget": "Ajouter un widget",
+    "reset_layout": "Réinitialiser la disposition",
+    "reset_confirm": "Revenir au tableau de bord par défaut ? Vos widgets et leurs paramètres seront remplacés.",
+    "no_widgets": "Aucun widget pour l'instant. Ajoutez-en un pour commencer.",
+    "widgets": {
+      "throughput": {
+        "title": "Débit",
+        "description": "Éléments de travail terminés par semaine."
+      },
+      "cycle_time": {
+        "title": "Temps de cycle",
+        "description": "Jours entre le début et la fin : médiane et 85e centile."
+      },
+      "work_aging": {
+        "title": "Ancienneté du travail",
+        "description": "Éléments de travail ouverts par ancienneté depuis leur création."
+      },
+      "time_logged": {
+        "title": "Temps enregistré",
+        "description": "Temps enregistré par semaine par tous dans vos projets, sur les éléments de travail que vous pouvez voir."
+      },
+      "customer_health": {
+        "title": "Santé des clients",
+        "description": "Clients avec le plus de demandes ouvertes, la plus ancienne demande ouverte et éléments de travail liés."
+      },
+      "coding_activity": {
+        "title": "Activité de codage",
+        "description": "Tâches de codage par semaine, taux de réussite et durée d'exécution par agent."
+      }
+    },
+    "actions": {
+      "refresh": "Actualiser",
+      "move_up": "Monter",
+      "move_down": "Descendre",
+      "remove": "Supprimer le widget",
+      "size": "Taille",
+      "show_table": "Afficher en tableau",
+      "show_chart": "Afficher en graphique",
+      "retry": "Réessayer",
+      "settings": "Paramètres du widget"
+    },
+    "sizes": {
+      "S": "Petit",
+      "M": "Moyen",
+      "L": "Grand"
+    },
+    "params": {
+      "range": "Période",
+      "project": "Projet",
+      "all_projects": "Tous mes projets",
+      "group_by": "Grouper par",
+      "limit": "Afficher",
+      "ranges": {
+        "4w": "4 dernières semaines",
+        "12w": "12 dernières semaines",
+        "26w": "26 dernières semaines",
+        "52w": "52 dernières semaines"
+      },
+      "group_by_options": {
+        "project": "Projet",
+        "priority": "Priorité",
+        "state_group": "Groupe d'états",
+        "member": "Membre",
+        "status": "Statut",
+        "agent": "Agent",
+        "action": "Action",
+        "outcome": "Résultat"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Chargement…",
+      "empty": "Rien à afficher pour cette période.",
+      "error": "Impossible de charger ce widget.",
+      "save_failed": "Votre tableau de bord n'a pas pu être enregistré.",
+      "load_failed": "Le tableau de bord n'a pas pu être chargé."
+    },
+    "summary": {
+      "total": "Terminés",
+      "weekly_average": "Par semaine",
+      "median": "Médiane",
+      "p85": "85e centile",
+      "lead_median": "Délai de livraison médian",
+      "without_start": "Jamais démarrés",
+      "open": "Ouverts",
+      "median_age": "Ancienneté médiane",
+      "oldest_age": "Plus ancien",
+      "total_time": "Total",
+      "includes_others": "Le temps de tous sur les éléments de travail que vous pouvez voir, comme dans le rapport de temps du projet.",
+      "customers": "Clients",
+      "with_open_requests": "Avec demandes ouvertes",
+      "open_requests": "Demandes ouvertes",
+      "jobs": "Tâches",
+      "success_rate": "Taux de réussite",
+      "median_run": "Durée d'exécution médiane",
+      "day_field_note": "Compté selon le jour où chaque entrée a été saisie."
+    },
+    "table": {
+      "category": "Catégorie",
+      "week": "Semaine",
+      "age": "Ancienneté",
+      "group": "Groupe",
+      "customer": "Client",
+      "open_requests": "Demandes ouvertes",
+      "oldest_open": "Plus ancienne demande ouverte",
+      "items_open": "Liés ouverts",
+      "items_done": "Liés terminés",
+      "agent": "Agent",
+      "jobs": "Tâches",
+      "ended": "Terminées",
+      "succeeded": "Réussies",
+      "success_rate": "Taux de réussite",
+      "median_run": "Durée d'exécution médiane",
+      "completed": "Terminés",
+      "median": "Médiane",
+      "p85": "85e centile",
+      "caption": "{title}, sous forme de tableau"
+    },
+    "units": {
+      "items": "Éléments de travail",
+      "days": "Jours",
+      "hours": "Heures",
+      "jobs": "Tâches"
+    },
+    "age_buckets": {
+      "0-7d": "Moins de 7 jours",
+      "7-30d": "7–30 jours",
+      "30-90d": "30–90 jours",
+      "90d+": "90 jours ou plus"
+    },
+    "days_value": "{count} j",
+    "other": "Autre",
+    "unknown_member": "Membre supprimé",
+    "none": "Aucun",
+    "chart_label": "Graphique {title}. Les mêmes données figurent dans le tableau ci-dessous.",
+    "updated": "Mis à jour {time}"
+  }
+}

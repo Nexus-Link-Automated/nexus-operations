@@ -19,6 +19,7 @@ from plane_mcp.tools import (  # noqa: E402
     coding_job,
     coding_machine,
     customer,
+    dashboard,
     intake_channel,
     message,
     sla,
@@ -127,6 +128,8 @@ def spy(monkeypatch):
     )
     usage_resource = usage.Usage(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
     monkeypatch.setattr(usage, "usage_api", lambda _client: _Namespace(client, usage_resource, "usage"))
+    board = dashboard.Dashboard(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(dashboard, "dashboard_api", lambda _client: _Namespace(client, board, "dashboard"))
     return client
 
 

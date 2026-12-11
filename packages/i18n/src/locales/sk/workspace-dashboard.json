@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Prehľad",
+    "description": "Váš vlastný prehľad. Počíta iba projekty, ktorých ste členom.",
+    "add_widget": "Pridať widget",
+    "reset_layout": "Obnoviť rozloženie",
+    "reset_confirm": "Vrátiť sa k predvolenému prehľadu? Vaše widgety a ich nastavenia budú nahradené.",
+    "no_widgets": "Zatiaľ žiadne widgety. Pridajte jeden a začnite.",
+    "widgets": {
+      "throughput": {
+        "title": "Priepustnosť",
+        "description": "Pracovné položky dokončené za týždeň."
+      },
+      "cycle_time": {
+        "title": "Čas cyklu",
+        "description": "Dni od začatia do dokončenia: medián a 85. percentil."
+      },
+      "work_aging": {
+        "title": "Vek práce",
+        "description": "Otvorené pracovné položky podľa veku od vytvorenia."
+      },
+      "time_logged": {
+        "title": "Zaznamenaný čas",
+        "description": "Čas zaznamenaný za týždeň všetkými vo vašich projektoch, pri pracovných položkách, ktoré vidíte."
+      },
+      "customer_health": {
+        "title": "Zdravie zákazníkov",
+        "description": "Zákazníci s najviac otvorenými požiadavkami, najstaršia otvorená požiadavka a prepojené pracovné položky."
+      },
+      "coding_activity": {
+        "title": "Aktivita kódovania",
+        "description": "Úlohy kódovania za týždeň, úspešnosť a čas behu podľa agenta."
+      }
+    },
+    "actions": {
+      "refresh": "Obnoviť",
+      "move_up": "Posunúť nahor",
+      "move_down": "Posunúť nadol",
+      "remove": "Odstrániť widget",
+      "size": "Veľkosť",
+      "show_table": "Zobraziť ako tabuľku",
+      "show_chart": "Zobraziť ako graf",
+      "retry": "Skúsiť znova",
+      "settings": "Nastavenia widgetu"
+    },
+    "sizes": {
+      "S": "Malý",
+      "M": "Stredný",
+      "L": "Veľký"
+    },
+    "params": {
+      "range": "Rozsah",
+      "project": "Projekt",
+      "all_projects": "Všetky moje projekty",
+      "group_by": "Zoskupiť podľa",
+      "limit": "Zobraziť",
+      "ranges": {
+        "4w": "Posledné 4 týždne",
+        "12w": "Posledných 12 týždňov",
+        "26w": "Posledných 26 týždňov",
+        "52w": "Posledných 52 týždňov"
+      },
+      "group_by_options": {
+        "project": "Projekt",
+        "priority": "Priorita",
+        "state_group": "Skupina stavov",
+        "member": "Člen",
+        "status": "Stav",
+        "agent": "Agent",
+        "action": "Akcia",
+        "outcome": "Výsledok"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Načítava sa…",
+      "empty": "Pre tento rozsah nie je čo zobraziť.",
+      "error": "Tento widget sa nepodarilo načítať.",
+      "save_failed": "Váš prehľad sa nepodarilo uložiť.",
+      "load_failed": "Prehľad sa nepodarilo načítať."
+    },
+    "summary": {
+      "total": "Dokončené",
+      "weekly_average": "Za týždeň",
+      "median": "Medián",
+      "p85": "85. percentil",
+      "lead_median": "Medián priebežnej doby",
+      "without_start": "Nikdy nezačaté",
+      "open": "Otvorené",
+      "median_age": "Medián veku",
+      "oldest_age": "Najstaršie",
+      "total_time": "Spolu",
+      "includes_others": "Čas všetkých pri pracovných položkách, ktoré vidíte, rovnako ako v časovom prehľade projektu.",
+      "customers": "Zákazníci",
+      "with_open_requests": "S otvorenými požiadavkami",
+      "open_requests": "Otvorené požiadavky",
+      "jobs": "Úlohy",
+      "success_rate": "Úspešnosť",
+      "median_run": "Medián času behu",
+      "day_field_note": "Počítané podľa dňa, kedy bol každý záznam zapísaný."
+    },
+    "table": {
+      "category": "Kategória",
+      "week": "Týždeň",
+      "age": "Vek",
+      "group": "Skupina",
+      "customer": "Zákazník",
+      "open_requests": "Otvorené požiadavky",
+      "oldest_open": "Najstaršia otvorená požiadavka",
+      "items_open": "Prepojené otvorené",
+      "items_done": "Prepojené dokončené",
+      "agent": "Agent",
+      "jobs": "Úlohy",
+      "ended": "Ukončené",
+      "succeeded": "Úspešné",
+      "success_rate": "Úspešnosť",
+      "median_run": "Medián času behu",
+      "completed": "Dokončené",
+      "median": "Medián",
+      "p85": "85. percentil",
+      "caption": "{title}, ako tabuľka"
+    },
+    "units": {
+      "items": "Pracovné položky",
+      "days": "Dni",
+      "hours": "Hodiny",
+      "jobs": "Úlohy"
+    },
+    "age_buckets": {
+      "0-7d": "Menej ako 7 dní",
+      "7-30d": "7–30 dní",
+      "30-90d": "30–90 dní",
+      "90d+": "90 dní alebo viac"
+    },
+    "days_value": "{count} d",
+    "other": "Ostatné",
+    "unknown_member": "Odstránený člen",
+    "none": "Žiadne",
+    "chart_label": "Graf {title}. Rovnaké údaje sú v tabuľke nižšie.",
+    "updated": "Aktualizované {time}"
+  }
+}

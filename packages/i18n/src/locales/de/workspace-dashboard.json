@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Dashboard",
+    "description": "Dein eigenes Dashboard. Es zählt nur Projekte, in denen du Mitglied bist.",
+    "add_widget": "Widget hinzufügen",
+    "reset_layout": "Layout zurücksetzen",
+    "reset_confirm": "Zum Standard-Dashboard zurückkehren? Deine Widgets und ihre Einstellungen werden ersetzt.",
+    "no_widgets": "Noch keine Widgets. Füge eines hinzu, um zu beginnen.",
+    "widgets": {
+      "throughput": {
+        "title": "Durchsatz",
+        "description": "Pro Woche abgeschlossene Arbeitselemente."
+      },
+      "cycle_time": {
+        "title": "Durchlaufzeit",
+        "description": "Tage von Start bis Abschluss: Median und 85. Perzentil."
+      },
+      "work_aging": {
+        "title": "Arbeitsalter",
+        "description": "Offene Arbeitselemente nach Alter seit ihrer Erstellung."
+      },
+      "time_logged": {
+        "title": "Erfasste Zeit",
+        "description": "Pro Woche erfasste Zeit aller Personen in deinen Projekten, bei den Arbeitselementen, die du sehen kannst."
+      },
+      "customer_health": {
+        "title": "Kundenzustand",
+        "description": "Kunden mit den meisten offenen Anfragen, die älteste offene Anfrage und verknüpfte Arbeitselemente."
+      },
+      "coding_activity": {
+        "title": "Coding-Aktivität",
+        "description": "Coding-Jobs pro Woche, Erfolgsquote und Laufzeit je Agent."
+      }
+    },
+    "actions": {
+      "refresh": "Aktualisieren",
+      "move_up": "Nach oben",
+      "move_down": "Nach unten",
+      "remove": "Widget entfernen",
+      "size": "Größe",
+      "show_table": "Als Tabelle anzeigen",
+      "show_chart": "Als Diagramm anzeigen",
+      "retry": "Erneut versuchen",
+      "settings": "Widget-Einstellungen"
+    },
+    "sizes": {
+      "S": "Klein",
+      "M": "Mittel",
+      "L": "Groß"
+    },
+    "params": {
+      "range": "Zeitraum",
+      "project": "Projekt",
+      "all_projects": "Alle meine Projekte",
+      "group_by": "Gruppieren nach",
+      "limit": "Anzeigen",
+      "ranges": {
+        "4w": "Letzte 4 Wochen",
+        "12w": "Letzte 12 Wochen",
+        "26w": "Letzte 26 Wochen",
+        "52w": "Letzte 52 Wochen"
+      },
+      "group_by_options": {
+        "project": "Projekt",
+        "priority": "Priorität",
+        "state_group": "Statusgruppe",
+        "member": "Mitglied",
+        "status": "Status",
+        "agent": "Agent",
+        "action": "Aktion",
+        "outcome": "Ergebnis"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Wird geladen…",
+      "empty": "Für diesen Zeitraum gibt es nichts anzuzeigen.",
+      "error": "Dieses Widget konnte nicht geladen werden.",
+      "save_failed": "Dein Dashboard konnte nicht gespeichert werden.",
+      "load_failed": "Das Dashboard konnte nicht geladen werden."
+    },
+    "summary": {
+      "total": "Abgeschlossen",
+      "weekly_average": "Pro Woche",
+      "median": "Median",
+      "p85": "85. Perzentil",
+      "lead_median": "Median der Vorlaufzeit",
+      "without_start": "Nie gestartet",
+      "open": "Offen",
+      "median_age": "Mediane Alter",
+      "oldest_age": "Älteste",
+      "total_time": "Gesamt",
+      "includes_others": "Die Zeit aller bei den Arbeitselementen, die du sehen kannst, wie im Zeitbericht des Projekts.",
+      "customers": "Kunden",
+      "with_open_requests": "Mit offenen Anfragen",
+      "open_requests": "Offene Anfragen",
+      "jobs": "Jobs",
+      "success_rate": "Erfolgsquote",
+      "median_run": "Median der Laufzeit",
+      "day_field_note": "Gezählt nach dem Tag, an dem jeder Eintrag geschrieben wurde."
+    },
+    "table": {
+      "category": "Kategorie",
+      "week": "Woche",
+      "age": "Alter",
+      "group": "Gruppe",
+      "customer": "Kunde",
+      "open_requests": "Offene Anfragen",
+      "oldest_open": "Älteste offene Anfrage",
+      "items_open": "Verknüpft, offen",
+      "items_done": "Verknüpft, erledigt",
+      "agent": "Agent",
+      "jobs": "Jobs",
+      "ended": "Beendet",
+      "succeeded": "Erfolgreich",
+      "success_rate": "Erfolgsquote",
+      "median_run": "Median der Laufzeit",
+      "completed": "Abgeschlossen",
+      "median": "Median",
+      "p85": "85. Perzentil",
+      "caption": "{title} als Tabelle"
+    },
+    "units": {
+      "items": "Arbeitselemente",
+      "days": "Tage",
+      "hours": "Stunden",
+      "jobs": "Jobs"
+    },
+    "age_buckets": {
+      "0-7d": "Unter 7 Tagen",
+      "7-30d": "7–30 Tage",
+      "30-90d": "30–90 Tage",
+      "90d+": "90 Tage oder mehr"
+    },
+    "days_value": "{count} T",
+    "other": "Sonstige",
+    "unknown_member": "Entferntes Mitglied",
+    "none": "Keine",
+    "chart_label": "Diagramm: {title}. Dieselben Daten stehen in der Tabelle unten.",
+    "updated": "Aktualisiert {time}"
+  }
+}
