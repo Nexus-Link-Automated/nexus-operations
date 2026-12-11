@@ -1,0 +1,144 @@
+{
+  "workspace_search": {
+    "title": "Wyszukiwanie",
+    "placeholder": "Szukaj elementów pracy, stron i wiadomości",
+    "results": "Wyniki wyszukiwania",
+    "hint": "Wpisz co najmniej 2 znaki, aby wyszukać.",
+    "loading": "Wyszukiwanie…",
+    "empty_title": "Brak wyników",
+    "empty": "Nic, co możesz zobaczyć, nie pasuje do „{query}”.",
+    "retry": "Spróbuj ponownie",
+    "load_more": "Wczytaj więcej",
+    "hybrid": "Wyniki obejmują dopasowania według znaczenia.",
+    "direct_message": "Wiadomość bezpośrednia",
+    "archived": "Zarchiwizowane",
+    "private": "Prywatne",
+    "matched_in": {
+      "comment": "w komentarzu"
+    },
+    "errors": {
+      "failed": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
+      "rate_limited": "Zbyt wiele wyszukiwań. Poczekaj chwilę i spróbuj ponownie.",
+      "invalid": "Nie można wykonać tego wyszukiwania. Sprawdź filtry."
+    },
+    "tabs": {
+      "label": "Typy wyników",
+      "all": "Wszystko",
+      "work_item": "Elementy pracy",
+      "page": "Strony",
+      "message": "Wiadomości"
+    },
+    "filters": {
+      "project": "Projekt",
+      "any_project": "Wszystkie projekty",
+      "state_group": "Stan",
+      "any_state": "Dowolny stan",
+      "updated": "Zaktualizowano",
+      "include_archived": "Uwzględnij zarchiwizowane",
+      "periods": {
+        "any": "Dowolny czas",
+        "week": "Ostatnie 7 dni",
+        "month": "Ostatnie 30 dni",
+        "year": "Ostatni rok"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nierozpoczęte",
+      "started": "Rozpoczęte",
+      "completed": "Ukończone",
+      "cancelled": "Anulowane"
+    },
+    "ask": {
+      "title": "Zapytaj przestrzeń roboczą",
+      "placeholder": "Zadaj pytanie o swoje elementy pracy, strony i wiadomości",
+      "submit": "Zapytaj",
+      "asking": "Myślę…",
+      "disabled": "Funkcja pytań wymaga dostawcy AI. Administrator instancji może go skonfigurować w God mode → AI.",
+      "sources": "Źródła",
+      "disclaimer": "Napisane przez AI na podstawie tego, co możesz zobaczyć. Sprawdź źródła.",
+      "errors": {
+        "not_configured": "Funkcja pytań wymaga dostawcy AI. Administrator instancji może go skonfigurować w God mode → AI.",
+        "rate_limited": "Zadajesz zbyt wiele pytań. Poczekaj chwilę i spróbuj ponownie.",
+        "provider": "Dostawca AI nie odpowiedział. Spróbuj ponownie za chwilę.",
+        "invalid": "Zadaj pytanie o długości od 3 do 500 znaków.",
+        "failed": "Nie udało się odpowiedzieć na pytanie. Spróbuj ponownie."
+      }
+    },
+    "power_k": {
+      "search_all": "Szukaj wszędzie: „{query}”"
+    },
+    "admin": {
+      "title": "Wyszukiwanie",
+      "description": "Wyszukuj w elementach pracy, stronach i wiadomościach. Wyszukiwanie pełnotekstowe działa od razu; embeddingi dodają dopasowania według znaczenia.",
+      "load_failed": "Nie udało się wczytać ustawień wyszukiwania.",
+      "retry": "Spróbuj ponownie",
+      "status": {
+        "title": "Indeks",
+        "text_config": "Język wyszukiwania tekstowego: {config}",
+        "trigrams": "Tytuły odporne na literówki (pg_trgm): {state}",
+        "on": "włączone",
+        "off": "wyłączone",
+        "ask": "Zapytaj przestrzeń roboczą: {state}",
+        "ask_on": "włączone (używa dostawcy AI)",
+        "ask_off": "wyłączone (ustaw dostawcę AI w sekcji AI)",
+        "documents": "Zindeksowano: elementy pracy: {work_items}, komentarze: {comments}, strony: {pages}"
+      },
+      "backfill": {
+        "title": "Backfill",
+        "description": "Indeksuje wszystko, co już istnieje. Uruchom raz po instalacji oraz po zmianie języka wyszukiwania tekstowego (przebudowa).",
+        "start": "Rozpocznij backfill",
+        "rebuild": "Przebuduj wszystko",
+        "started": "Backfill rozpoczęty.",
+        "running": "Backfill jest już uruchomiony.",
+        "failed_to_start": "Nie udało się rozpocząć backfillu.",
+        "none": "Nie uruchomiono jeszcze żadnego backfillu.",
+        "progress": "{kind}: {done} z {total}",
+        "status": {
+          "queued": "W kolejce",
+          "running": "W toku",
+          "done": "Gotowe",
+          "failed": "Niepowodzenie"
+        },
+        "kinds": {
+          "work_item": "Elementy pracy",
+          "comment": "Komentarze",
+          "page": "Strony"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddingi (opcjonalnie)",
+        "description": "Endpoint embeddingów zgodny z OpenAI. Wymaga rozszerzenia pgvector w bazie danych.",
+        "data_notice": "Włączenie embeddingów wysyła do tego endpointu tekst każdego elementu pracy, komentarza i strony we wszystkich przestrzeniach roboczych tej instancji (tytuły, opisy, komentarze i treść stron), a także wyszukiwane słowa. Wiadomości nie są wysyłane. Używaj tylko endpointu, któremu powierzasz te dane.",
+        "enabled": "Używaj embeddingów",
+        "base_url": "Bazowy URL",
+        "base_url_hint": "Endpoint to <bazowy URL>/embeddings, np. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "Klucz API",
+        "api_key_hint": "Przechowywany w postaci zaszyfrowanej. Zostaw bez zmian, aby zachować zapisany klucz.",
+        "dimensions": "Rozmiar wektora",
+        "dimensions_hint": "Liczba wartości w każdym embeddingu, np. 1536.",
+        "daily_token_limit": "Dzienny limit tokenów",
+        "daily_token_limit_hint": "Tworzenie embeddingów zatrzymuje się na dany dzień po wysłaniu tylu tokenów.",
+        "save": "Zapisz",
+        "saving": "Zapisywanie",
+        "saved": "Ustawienia wyszukiwania zapisane.",
+        "save_failed": "Nie udało się zapisać ustawień.",
+        "prepare": "Utwórz tabelę wektorów",
+        "prepared": "Tabela wektorów gotowa.",
+        "prepare_failed": "Nie udało się utworzyć tabeli wektorów.",
+        "usage": "Embeddingi: {embedded} z {documents} dokumentów · dziś użyto {tokens} z {limit} tokenów",
+        "last_error": "Ostatni błąd: {error}",
+        "reasons": {
+          "ready": "Embeddingi są używane: wyszukiwanie łączy pełny tekst i znaczenie.",
+          "disabled": "Embeddingi są wyłączone: wyszukiwanie używa pełnego tekstu.",
+          "incomplete_settings": "Ustaw bazowy URL, model i rozmiar wektora.",
+          "extension_unavailable": "Ta baza danych nie ma pgvector. Wyszukiwanie używa pełnego tekstu. Zobacz uwagi o wdrożeniu, aby je dodać.",
+          "extension_not_installed": "pgvector jest dostępny, ale nie jest zainstalowany. Uruchom `python manage.py search_vectors enable`.",
+          "table_missing": "Tabela wektorów jeszcze nie istnieje. Utwórz ją tutaj albo zostanie utworzona przy następnym uruchomieniu embeddingów.",
+          "dimension_mismatch": "Tabela wektorów ma inny rozmiar. Uruchom `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

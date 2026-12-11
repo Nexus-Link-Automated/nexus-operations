@@ -127,6 +127,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Search across the workspace and "ask the workspace"
+        layout("./(all)/[workspaceSlug]/(projects)/search/layout.tsx", [
+          route(":workspaceSlug/search", "./(all)/[workspaceSlug]/(projects)/search/page.tsx"),
+        ]),
+
         // Agents (in-app agent chat)
         layout("./(all)/[workspaceSlug]/(projects)/agents/layout.tsx", [
           route(":workspaceSlug/agents", "./(all)/[workspaceSlug]/(projects)/agents/page.tsx"),

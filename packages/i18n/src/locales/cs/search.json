@@ -1,0 +1,144 @@
+{
+  "workspace_search": {
+    "title": "Hledat",
+    "placeholder": "Hledejte pracovní položky, stránky a zprávy",
+    "results": "Výsledky hledání",
+    "hint": "Pro hledání zadejte alespoň 2 znaky.",
+    "loading": "Hledání…",
+    "empty_title": "Žádné výsledky",
+    "empty": "Nic, co vidíte, neodpovídá „{query}“.",
+    "retry": "Zkusit znovu",
+    "load_more": "Načíst další",
+    "hybrid": "Výsledky zahrnují shody podle významu.",
+    "direct_message": "Přímá zpráva",
+    "archived": "Archivováno",
+    "private": "Soukromé",
+    "matched_in": {
+      "comment": "v komentáři"
+    },
+    "errors": {
+      "failed": "Hledání se nezdařilo. Zkuste to znovu.",
+      "rate_limited": "Příliš mnoho hledání. Chvíli počkejte a zkuste to znovu.",
+      "invalid": "Toto hledání nelze spustit. Zkontrolujte filtry."
+    },
+    "tabs": {
+      "label": "Typy výsledků",
+      "all": "Vše",
+      "work_item": "Pracovní položky",
+      "page": "Stránky",
+      "message": "Zprávy"
+    },
+    "filters": {
+      "project": "Projekt",
+      "any_project": "Všechny projekty",
+      "state_group": "Stav",
+      "any_state": "Jakýkoli stav",
+      "updated": "Aktualizováno",
+      "include_archived": "Zahrnout archivované",
+      "periods": {
+        "any": "Kdykoli",
+        "week": "Posledních 7 dní",
+        "month": "Posledních 30 dní",
+        "year": "Poslední rok"
+      }
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nezahájeno",
+      "started": "Zahájeno",
+      "completed": "Dokončeno",
+      "cancelled": "Zrušeno"
+    },
+    "ask": {
+      "title": "Zeptat se pracovního prostoru",
+      "placeholder": "Položte otázku o svých pracovních položkách, stránkách a zprávách",
+      "submit": "Zeptat se",
+      "asking": "Přemýšlím…",
+      "disabled": "Funkce Zeptat se vyžaduje poskytovatele AI. Správce instance jej může nastavit v God mode → AI.",
+      "sources": "Zdroje",
+      "disclaimer": "Napsáno umělou inteligencí podle toho, co vidíte. Zkontrolujte zdroje.",
+      "errors": {
+        "not_configured": "Funkce Zeptat se vyžaduje poskytovatele AI. Správce instance jej může nastavit v God mode → AI.",
+        "rate_limited": "Ptali jste se příliš často. Chvíli počkejte a zkuste to znovu.",
+        "provider": "Poskytovatel AI neodpověděl. Zkuste to za chvíli znovu.",
+        "invalid": "Zadejte otázku o délce 3 až 500 znaků.",
+        "failed": "Na otázku se nepodařilo odpovědět. Zkuste to znovu."
+      }
+    },
+    "power_k": {
+      "search_all": "Hledat všude „{query}“"
+    },
+    "admin": {
+      "title": "Hledání",
+      "description": "Hledání napříč pracovními položkami, stránkami a zprávami. Fulltext funguje hned; embeddingy přidávají shody podle významu.",
+      "load_failed": "Nastavení hledání se nepodařilo načíst.",
+      "retry": "Zkusit znovu",
+      "status": {
+        "title": "Index",
+        "text_config": "Jazyk textového hledání: {config}",
+        "trigrams": "Názvy tolerantní k překlepům (pg_trgm): {state}",
+        "on": "zapnuto",
+        "off": "vypnuto",
+        "ask": "Zeptat se pracovního prostoru: {state}",
+        "ask_on": "zapnuto (používá poskytovatele AI)",
+        "ask_off": "vypnuto (nastavte poskytovatele AI v části AI)",
+        "documents": "Indexováno: pracovních položek {work_items}, komentářů {comments}, stránek {pages}"
+      },
+      "backfill": {
+        "title": "Doindexování",
+        "description": "Zaindexuje vše, co již existuje. Spusťte jednou po instalaci a po změně jazyka textového hledání (přebudování).",
+        "start": "Spustit doindexování",
+        "rebuild": "Přebudovat vše",
+        "started": "Doindexování bylo spuštěno.",
+        "running": "Doindexování již běží.",
+        "failed_to_start": "Doindexování se nepodařilo spustit.",
+        "none": "Doindexování zatím neproběhlo.",
+        "progress": "{kind}: {done} z {total}",
+        "status": {
+          "queued": "Ve frontě",
+          "running": "Běží",
+          "done": "Hotovo",
+          "failed": "Selhalo"
+        },
+        "kinds": {
+          "work_item": "Pracovní položky",
+          "comment": "Komentáře",
+          "page": "Stránky"
+        }
+      },
+      "embeddings": {
+        "title": "Embeddingy (volitelné)",
+        "description": "Endpoint embeddingů kompatibilní s OpenAI. Vyžaduje rozšíření pgvector v databázi.",
+        "data_notice": "Zapnutím embeddingů se na tento endpoint odešle text každé pracovní položky, komentáře a stránky ve všech pracovních prostorech této instance (názvy, popisy, komentáře a obsah stránek) a také slova, která lidé hledají. Zprávy se neodesílají. Používejte jen endpoint, kterému tato data svěříte.",
+        "enabled": "Používat embeddingy",
+        "base_url": "Základní URL",
+        "base_url_hint": "Endpoint je <základní URL>/embeddings, např. https://api.openai.com/v1",
+        "model": "Model",
+        "api_key": "Klíč API",
+        "api_key_hint": "Uloženo šifrovaně. Ponechte beze změny, pokud chcete zachovat uložený klíč.",
+        "dimensions": "Velikost vektoru",
+        "dimensions_hint": "Počet hodnot v každém embeddingu, např. 1536.",
+        "daily_token_limit": "Denní limit tokenů",
+        "daily_token_limit_hint": "Embedding se pro daný den zastaví, jakmile bude odesláno tolik tokenů.",
+        "save": "Uložit",
+        "saving": "Ukládání",
+        "saved": "Nastavení hledání bylo uloženo.",
+        "save_failed": "Nastavení se nepodařilo uložit.",
+        "prepare": "Vytvořit tabulku vektorů",
+        "prepared": "Tabulka vektorů je připravena.",
+        "prepare_failed": "Tabulku vektorů se nepodařilo vytvořit.",
+        "usage": "Embeddingy: {embedded} z {documents} dokumentů · dnes použito {tokens} z {limit} tokenů",
+        "last_error": "Poslední chyba: {error}",
+        "reasons": {
+          "ready": "Embeddingy se používají: hledání kombinuje fulltext a význam.",
+          "disabled": "Embeddingy jsou vypnuté: hledání používá fulltext.",
+          "incomplete_settings": "Nastavte základní URL, model a velikost vektoru.",
+          "extension_unavailable": "Tato databáze nemá pgvector. Hledání používá fulltext. Jak jej přidat, najdete v poznámkách k nasazení.",
+          "extension_not_installed": "pgvector je k dispozici, ale není nainstalován. Spusťte `python manage.py search_vectors enable`.",
+          "table_missing": "Tabulka vektorů zatím neexistuje. Vytvořte ji zde, nebo se vytvoří při příštím spuštění embeddingu.",
+          "dimension_mismatch": "Tabulka vektorů má jinou velikost. Spusťte `python manage.py search_vectors enable --recreate`."
+        }
+      }
+    }
+  }
+}

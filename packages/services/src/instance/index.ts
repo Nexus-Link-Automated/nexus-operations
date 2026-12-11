@@ -7,3 +7,4 @@
 export * from "./instance.service";
 export * from "./agent.service";
 export * from "./chat.service";
+export * from "./search.service";

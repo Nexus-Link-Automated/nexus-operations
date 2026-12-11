@@ -1,0 +1,144 @@
+{
+  "workspace_search": {
+    "title": "搜尋",
+    "placeholder": "搜尋工作項目、頁面和訊息",
+    "results": "搜尋結果",
+    "hint": "請至少輸入 2 個字元進行搜尋。",
+    "loading": "搜尋中…",
+    "empty_title": "沒有結果",
+    "empty": "沒有您可見的內容符合「{query}」。",
+    "retry": "重試",
+    "load_more": "載入更多",
+    "hybrid": "結果包含語意相符的項目。",
+    "direct_message": "私訊",
+    "archived": "已封存",
+    "private": "私人",
+    "matched_in": {
+      "comment": "在留言中"
+    },
+    "errors": {
+      "failed": "搜尋失敗，請重試。",
+      "rate_limited": "搜尋過於頻繁，請稍候再試。",
+      "invalid": "無法執行此搜尋，請檢查篩選條件。"
+    },
+    "tabs": {
+      "label": "結果類型",
+      "all": "全部",
+      "work_item": "工作項目",
+      "page": "頁面",
+      "message": "訊息"
+    },
+    "filters": {
+      "project": "專案",
+      "any_project": "所有專案",
+      "state_group": "狀態",
+      "any_state": "任何狀態",
+      "updated": "更新時間",
+      "include_archived": "包含已封存",
+      "periods": {
+        "any": "任何時間",
+        "week": "最近 7 天",
+        "month": "最近 30 天",
+        "year": "最近一年"
+      }
+    },
+    "state_groups": {
+      "backlog": "待辦",
+      "unstarted": "未開始",
+      "started": "進行中",
+      "completed": "已完成",
+      "cancelled": "已取消"
+    },
+    "ask": {
+      "title": "向工作區提問",
+      "placeholder": "詢問關於您的工作項目、頁面和訊息的問題",
+      "submit": "提問",
+      "asking": "思考中…",
+      "disabled": "提問需要 AI 提供者。執行個體管理員可在 God mode → AI 中進行設定。",
+      "sources": "來源",
+      "disclaimer": "由 AI 根據您可見的內容撰寫。請核對來源。",
+      "errors": {
+        "not_configured": "提問需要 AI 提供者。執行個體管理員可在 God mode → AI 中進行設定。",
+        "rate_limited": "您提問過於頻繁，請稍候再試。",
+        "provider": "AI 提供者未回應，請稍後再試。",
+        "invalid": "請提出 3 到 500 個字元的問題。",
+        "failed": "無法回答此問題，請重試。"
+      }
+    },
+    "power_k": {
+      "search_all": "在全部內容中搜尋「{query}」"
+    },
+    "admin": {
+      "title": "搜尋",
+      "description": "跨工作項目、頁面和訊息搜尋。全文搜尋開箱即用；嵌入可增加語意相符的結果。",
+      "load_failed": "無法載入搜尋設定。",
+      "retry": "重試",
+      "status": {
+        "title": "索引",
+        "text_config": "文字搜尋語言：{config}",
+        "trigrams": "容錯標題搜尋 (pg_trgm)：{state}",
+        "on": "開啟",
+        "off": "關閉",
+        "ask": "向工作區提問：{state}",
+        "ask_on": "開啟（使用 AI 提供者）",
+        "ask_off": "關閉（請在 AI 下設定 AI 提供者）",
+        "documents": "已索引 {work_items} 個工作項目、{comments} 則留言、{pages} 個頁面"
+      },
+      "backfill": {
+        "title": "回填",
+        "description": "為所有既有內容建立索引。安裝後執行一次，變更文字搜尋語言後也需執行（重建）。",
+        "start": "開始回填",
+        "rebuild": "全部重建",
+        "started": "回填已開始。",
+        "running": "回填已在執行中。",
+        "failed_to_start": "無法開始回填。",
+        "none": "尚未執行過回填。",
+        "progress": "{kind}：{done} / {total}",
+        "status": {
+          "queued": "排隊中",
+          "running": "執行中",
+          "done": "已完成",
+          "failed": "失敗"
+        },
+        "kinds": {
+          "work_item": "工作項目",
+          "comment": "留言",
+          "page": "頁面"
+        }
+      },
+      "embeddings": {
+        "title": "嵌入（選用）",
+        "description": "相容 OpenAI 的嵌入端點。需要資料庫中安裝 pgvector 擴充功能。",
+        "data_notice": "開啟嵌入後，本執行個體所有工作區中每個工作項目、留言和頁面的文字（標題、描述、留言和頁面內容）以及使用者搜尋的字詞都會傳送到此端點。訊息不會被傳送。請只使用你信任能處理這些資料的端點。",
+        "enabled": "使用嵌入",
+        "base_url": "基礎 URL",
+        "base_url_hint": "端點為 <基礎 URL>/embeddings，例如 https://api.openai.com/v1",
+        "model": "模型",
+        "api_key": "API 金鑰",
+        "api_key_hint": "已加密儲存。保持原樣即可保留已儲存的金鑰。",
+        "dimensions": "向量維度",
+        "dimensions_hint": "每個嵌入包含的數值個數，例如 1536。",
+        "daily_token_limit": "每日權杖上限",
+        "daily_token_limit_hint": "傳送的權杖數達到此值後，當天將停止嵌入。",
+        "save": "儲存",
+        "saving": "儲存中",
+        "saved": "搜尋設定已儲存。",
+        "save_failed": "無法儲存設定。",
+        "prepare": "建立向量資料表",
+        "prepared": "向量資料表已就緒。",
+        "prepare_failed": "無法建立向量資料表。",
+        "usage": "已嵌入 {embedded} / {documents} 份文件 · 今日已使用 {tokens} / {limit} 個權杖",
+        "last_error": "上次錯誤：{error}",
+        "reasons": {
+          "ready": "正在使用嵌入：搜尋會結合全文與語意。",
+          "disabled": "嵌入已關閉：搜尋使用全文。",
+          "incomplete_settings": "請設定基礎 URL、模型和向量維度。",
+          "extension_unavailable": "此資料庫沒有 pgvector。搜尋使用全文。新增方式請參閱部署說明。",
+          "extension_not_installed": "pgvector 可用但尚未安裝。請執行 `python manage.py search_vectors enable`。",
+          "table_missing": "向量資料表尚不存在。可在此建立，或在下次嵌入執行時自動建立。",
+          "dimension_mismatch": "向量資料表的維度不同。請執行 `python manage.py search_vectors enable --recreate`。"
+        }
+      }
+    }
+  }
+}

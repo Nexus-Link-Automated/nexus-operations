@@ -118,6 +118,7 @@ INSTALLED_APPS = [
     "plane.inbound",
     "plane.usage",
     "plane.dashboards",
+    "plane.search",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -511,6 +512,8 @@ CELERY_IMPORTS = (
     "plane.inbound.tasks",
     # usage: pricing records once a model gets a price
     "plane.usage.tasks",
+    # the search index: updates after saves, backfills, embeddings
+    "plane.search.tasks",
 )
 
 # Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one
@@ -531,6 +534,41 @@ PORTAL_NOTICE_MIN_INTERVAL_MINUTES = int(os.environ.get("PORTAL_NOTICE_MIN_INTER
 PORTAL_NOTICE_DELAY_SECONDS = int(os.environ.get("PORTAL_NOTICE_DELAY_SECONDS", "60"))
 
 FILE_SIZE_LIMIT = int(os.environ.get("FILE_SIZE_LIMIT", 5242880))
+
+# Search across the workspace (`plane.search`). The text search configuration words are stemmed in; every row is
+# also indexed in `simple`. Changing it needs `python manage.py search_backfill --rebuild`.
+SEARCH_TEXT_CONFIG = os.environ.get("SEARCH_TEXT_CONFIG", "english")
+# Saves of one work item, comment or page within this many seconds share one index update.
+SEARCH_INDEX_DEBOUNCE_SECONDS = os.environ.get("SEARCH_INDEX_DEBOUNCE_SECONDS", "5")
+SEARCH_BACKFILL_BATCH_SIZE = os.environ.get("SEARCH_BACKFILL_BATCH_SIZE", "200")
+SEARCH_BACKFILL_BATCHES_PER_TASK = os.environ.get("SEARCH_BACKFILL_BATCHES_PER_TASK", "20")
+# How many results "ask" gives the AI provider as sources.
+SEARCH_ASK_SOURCES = os.environ.get("SEARCH_ASK_SOURCES", "8")
+# How long "ask" waits for the AI provider, in seconds (it holds a web worker meanwhile; no retries).
+SEARCH_ASK_TIMEOUT = os.environ.get("SEARCH_ASK_TIMEOUT", "45")
+# Optional embeddings (God mode → Search holds the endpoint, model, key, vector size and daily token limit).
+SEARCH_EMBEDDINGS_REQUESTS_PER_MINUTE = os.environ.get("SEARCH_EMBEDDINGS_REQUESTS_PER_MINUTE", "60")
+SEARCH_EMBEDDINGS_DOCS_PER_RUN = os.environ.get("SEARCH_EMBEDDINGS_DOCS_PER_RUN", "256")
+SEARCH_EMBEDDINGS_QUERY_TIMEOUT = os.environ.get("SEARCH_EMBEDDINGS_QUERY_TIMEOUT", "5")
+# Nearest neighbours further than this cosine distance are not results.
+SEARCH_VECTOR_MAX_DISTANCE = os.environ.get("SEARCH_VECTOR_MAX_DISTANCE", "0.65")
+# Per-user rate limits, like CHAT_RATE_LIMITS: SEARCH_RATE_LIMIT_SEARCH / SEARCH_RATE_LIMIT_ASK override one.
+_SEARCH_RATE_LIMIT_DEFAULTS = {"search": "60/minute,1000/hour", "ask": "5/minute,60/day"}
+
+
+def _search_rate_limits(environ):
+    limits = dict(_SEARCH_RATE_LIMIT_DEFAULTS)
+    for name in limits:
+        env_var = f"SEARCH_RATE_LIMIT_{name.upper()}"
+        raw = environ.get(env_var, "").replace(" ", "")
+        if raw and all(_CHAT_RATE.fullmatch(rate) for rate in raw.split(",")):
+            limits[name] = raw
+        elif raw:
+            _logger.warning("%s: ignoring invalid value %r", env_var, raw)
+    return limits
+
+
+SEARCH_RATE_LIMITS = _search_rate_limits(os.environ)
 
 # How long a coding job may run on a machine before it is stopped (plane.coding.dispatch).
 CODING_JOB_TIMEOUT_MINUTES = os.environ.get("CODING_JOB_TIMEOUT_MINUTES", "60")
