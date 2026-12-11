@@ -29,12 +29,14 @@ import type { TAutomationAction, TAutomationDryRun, TAutomationRule, TAutomation
 // hooks
 import { useAutomationRule } from "@/hooks/store/use-automation-rule";
 // local imports
+import { AutomationAgentTaskForm } from "./agent-task-form";
 import { AutomationConditionsEditor } from "./conditions-editor";
 import type { TPickerOptions } from "./config-form";
 import { AutomationConfigForm } from "./config-form";
 import { AutomationDryRunResult } from "./dry-run-result";
 import type { TRuleForm } from "./helpers";
 import {
+  AGENT_TASK,
   automationErrorMessage,
   automationFieldErrors,
   changedFields,
@@ -43,6 +45,7 @@ import {
   formToWrite,
   labelOr,
   MAX_RUNS_PER_HOUR,
+  recipeToForm,
   ruleActsAsOwner,
   ruleToForm,
   validateRuleForm,
@@ -93,6 +96,11 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
     () => types.actions.filter((action) => action.scopes.includes(scopeName)),
     [types, scopeName]
   );
+  const recipes = useMemo(
+    () => (types.recipes ?? []).filter((recipe) => recipe.scopes.includes(scopeName)),
+    [types, scopeName]
+  );
+  const [recipeKey, setRecipeKey] = useState<string>("");
   const [form, setForm] = useState<TRuleForm>(() => {
     if (rule) return ruleToForm(rule);
     const first = triggers[0];
@@ -107,6 +115,22 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
   const [newActionType, setNewActionType] = useState<string>("");
 
   const trigger = types.triggers.find((item) => item.key === form.trigger_type);
+  const recipe = recipes.find((item) => item.key === recipeKey);
+  /** Whether the action at `index` has a work item: the trigger gives one, or an earlier action makes one. */
+  const hasWorkItemAt = (index: number) =>
+    !!trigger?.provides_work_item ||
+    form.actions
+      .slice(0, index)
+      .some((action) => types.actions.find((item) => item.key === action.type)?.provides_work_item);
+  const pickRecipe = (key: string) => {
+    const picked = recipes.find((item) => item.key === key);
+    if (!picked) return;
+    setRecipeKey(key);
+    setErrors({});
+    setDryRun(null);
+    setForm(recipeToForm(picked));
+  };
+  const usesCodingJobs = form.actions.some((action) => action.type === "start_coding_job");
   const set = <K extends keyof TRuleForm>(key: K, value: TRuleForm[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
   const setAction = (index: number, action: TAutomationAction) =>
@@ -197,8 +221,38 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
           <DialogBody>
             {rule && rule.owner !== currentUserId && ruleActsAsOwner(form, types) && (
               <p data-testid="owner-note" className="mb-4 text-body-xs-regular text-tertiary">
-                {t("automation_rules.builder.owner_note")}
+                {t(
+                  usesCodingJobs ? "automation_rules.builder.owner_note" : "automation_rules.builder.owner_note_agent"
+                )}
               </p>
+            )}
+            {!rule && recipes.length > 0 && (
+              <section
+                className="mb-6 flex flex-col gap-2 rounded-md border border-subtle p-3"
+                aria-labelledby="automation-recipe-heading"
+              >
+                <h3 id="automation-recipe-heading" className="text-body-sm-medium text-primary">
+                  {t("automation_rules.recipes.heading")}
+                </h3>
+                <SelectField<string>
+                  label={t("automation_rules.recipes.label")}
+                  size="lg"
+                  width="auto"
+                  placeholder={t("automation_rules.recipes.placeholder")}
+                  options={recipes.map((item) => ({
+                    value: item.key,
+                    label: labelOr(t, `automation_rules.recipes.names.${item.key}`, item.name),
+                  }))}
+                  value={recipeKey}
+                  onValueChange={(key) => key && pickRecipe(key)}
+                  disabled={busy}
+                />
+                {recipe && (
+                  <p data-testid="recipe-description" className="text-body-xs-regular text-tertiary">
+                    {recipe.description} {t("automation_rules.recipes.fill_in")}
+                  </p>
+                )}
+              </section>
             )}
             <form
               id="automation-rule-form"
@@ -339,7 +393,20 @@ export const AutomationRuleBuilder = observer(function AutomationRuleBuilder({
                           />
                         </div>
                       </div>
-                      {actionType && (
+                      {actionType && action.type === AGENT_TASK && (
+                        <AutomationAgentTaskForm
+                          idPrefix={`action-${index}`}
+                          value={action.config}
+                          onChange={(config) => setAction(index, { ...action, config })}
+                          agents={types.agents ?? []}
+                          channels={options.channels}
+                          variables={types.template_variables}
+                          hasWorkItem={hasWorkItemAt(index)}
+                          errors={under(actionErrors, "config")}
+                          disabled={busy}
+                        />
+                      )}
+                      {actionType && action.type !== AGENT_TASK && (
                         <AutomationConfigForm
                           idPrefix={`action-${index}`}
                           schema={actionType.config_schema}

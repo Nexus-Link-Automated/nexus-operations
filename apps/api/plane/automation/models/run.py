@@ -21,6 +21,8 @@ class RunStatus(models.TextChoices):
     RUNNING = "running", "Running"
     # The conditions did not hold: nothing was done.
     NOT_MATCHED = "not_matched", "Conditions not met"
+    # The actions are done, but one left work going (an agent task) whose outcome is still to come.
+    WAITING = "waiting", "Waiting for an agent"
     SUCCEEDED = "succeeded", "Succeeded"
     FAILED = "failed", "Failed"
     # Not run at all: loop protection, the rule switched off meanwhile, or its work item gone.

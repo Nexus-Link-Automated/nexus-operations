@@ -350,7 +350,8 @@
       "fix_errors": "Hãy sửa các trường được đánh dấu.",
       "yes": "Có",
       "no": "Không",
-      "owner_note": "Lưu thay đổi sẽ khiến bạn trở thành chủ sở hữu quy tắc này; các tác vụ lập trình của nó sẽ chạy trên máy của bạn."
+      "owner_note": "Lưu thay đổi sẽ khiến bạn trở thành chủ sở hữu quy tắc này; các tác vụ lập trình của nó sẽ chạy trên máy của bạn.",
+      "owner_note_agent": "Khi lưu thay đổi, bạn trở thành chủ của quy tắc này: tác tử của nó làm việc bằng quyền của bạn và đăng ở nơi bạn đọc được."
     },
     "triggers": {
       "work_item_created": "Mục công việc được tạo",
@@ -373,7 +374,8 @@
       "notify": "Gửi tin nhắn",
       "start_coding_job": "Bắt đầu tác vụ lập trình",
       "call_webhook": "Gọi webhook",
-      "create_work_item": "Tạo mục công việc"
+      "create_work_item": "Tạo mục công việc",
+      "run_agent_task": "Chạy một tác tử"
     },
     "fields": {
       "field": "Trường",
@@ -408,7 +410,12 @@
       "project_id": "Dự án",
       "name": "Tiêu đề",
       "description": "Mô tả",
-      "assignee_ids": "Người được giao"
+      "assignee_ids": "Người được giao",
+      "agent_id": "Tác tử",
+      "prompt": "Lời nhắc",
+      "permission_level": "Tác tử được làm gì",
+      "output": "Đăng câu trả lời",
+      "max_minutes": "Giới hạn thời gian (phút)"
     },
     "values": {
       "add": "Thêm",
@@ -432,7 +439,12 @@
       "write_test": "Viết kiểm thử",
       "write_and_run_test": "Viết và chạy kiểm thử",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Chỉ đọc",
+      "ask_writes": "Đọc và đề xuất thay đổi",
+      "channel": "Trong một kênh",
+      "owner_dm": "Trong tin nhắn riêng cho chủ quy tắc",
+      "work_item_comment": "Dưới dạng bình luận trên mục công việc"
     },
     "operators": {
       "eq": "là",
@@ -480,6 +492,7 @@
     "run_status": {
       "queued": "Đang chờ",
       "running": "Đang chạy",
+      "waiting": "Đang chờ tác tử",
       "not_matched": "Không đáp ứng điều kiện",
       "succeeded": "Thành công",
       "failed": "Thất bại",
@@ -516,7 +529,11 @@
       "actions": "Hành động",
       "no_actions": "Không có hành động nào được chạy.",
       "refresh": "Làm mới",
-      "load_more": "Tải các lần chạy cũ hơn"
+      "load_more": "Tải các lần chạy cũ hơn",
+      "agent": "Tác tử {name}",
+      "attempts": "{count, plural, other {# lần thử}}",
+      "refused": "{count, plural, other {# thay đổi bị từ chối}}",
+      "open_answer": "Mở câu trả lời"
     },
     "toasts": {
       "created": "Đã tạo quy tắc",
@@ -537,9 +554,44 @@
       "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
       "work_item_key": "Nhập khóa mục công việc, ví dụ APP-12.",
       "work_item_not_found": "Không có mục công việc nào với khóa đó.",
-      "RULE_RUN_NOT_ALLOWED": "Chỉ quản trị viên hoặc chủ sở hữu quy tắc mới có thể chạy quy tắc khởi động tác vụ lập trình hoặc gọi webhook. Bạn vẫn có thể kiểm tra nó."
+      "RULE_RUN_NOT_ALLOWED": "Chỉ quản trị viên hoặc chủ quy tắc mới có thể chạy quy tắc khởi động một tác vụ lập trình hoặc một tác tử, hoặc gọi webhook. Bạn vẫn có thể thử nghiệm nó."
     },
     "runs_as": "Chạy với tư cách {name}",
-    "test_button": "Kiểm tra"
+    "test_button": "Kiểm tra",
+    "recipes": {
+      "heading": "Bắt đầu từ công thức",
+      "label": "Công thức",
+      "placeholder": "Chọn một công thức…",
+      "fill_in": "Chọn tác tử và kênh, kiểm tra lời nhắc, rồi lưu.",
+      "names": {
+        "morning_intake_triage": "Phân loại intake buổi sáng",
+        "weekly_project_status": "Trạng thái dự án hằng tuần",
+        "stale_item_sweep": "Rà soát mục bị bỏ quên"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Chưa bật tác tử nào. Quản trị viên phiên bản có thể thêm tác tử trong God mode.",
+      "prompt_hint": "Việc tác tử cần làm. Các biến được điền khi quy tắc chạy.",
+      "variables": "Chèn biến",
+      "level_hint": {
+        "read_only": "Tác tử chỉ có thể đọc. Không ai theo dõi phiên, nên nó không thể thay đổi gì.",
+        "ask_writes": "Tác tử có thể đọc và thử các thay đổi nó sẽ làm: không ai phê duyệt được, nên không thay đổi nào được thực hiện, và mỗi thay đổi được liệt kê dưới câu trả lời như một đề xuất."
+      },
+      "no_work_item": "Trình kích hoạt này không có mục công việc để bình luận.",
+      "channel_hint": "Chỉ các kênh bạn tham gia: câu trả lời được đăng ở đó.",
+      "owner_hint": "Tác tử làm việc bằng quyền của chủ quy tắc. Lượt chạy chờ câu trả lời của nó.",
+      "status": {
+        "queued": "Đang khởi động",
+        "running": "Đang làm",
+        "succeeded": "Đã trả lời",
+        "failed": "Thất bại",
+        "timed_out": "Hết thời gian"
+      },
+      "visibility": {
+        "channel": "Tác tử đọc bằng quyền của chủ sở hữu quy tắc. Với quy tắc dự án, thành viên kênh không thuộc dự án chỉ thấy rằng một tự động hóa đã đăng; với quy tắc không gian làm việc, mọi người trong kênh đều đọc câu trả lời.",
+        "owner_dm": "Chỉ chủ sở hữu quy tắc đọc câu trả lời, trong tin nhắn trực tiếp từ bot Tự động hóa.",
+        "work_item_comment": "Mọi người có thể xem mục công việc đều đọc câu trả lời, kể cả khách. Tác tử đọc bằng quyền của chủ sở hữu quy tắc, nên câu trả lời có thể nhắc đến các mục công việc khác."
+      }
+    }
   }
 }

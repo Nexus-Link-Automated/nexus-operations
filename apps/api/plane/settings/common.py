@@ -546,6 +546,10 @@ GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
 # logs are kept.
 AUTOMATION_MAX_DEPTH = os.environ.get("AUTOMATION_MAX_DEPTH", "3")
 AUTOMATION_RUN_RETENTION_DAYS = os.environ.get("AUTOMATION_RUN_RETENTION_DAYS", "30")
+# Agent tasks of automation rules (run_agent_task) running at once: per workspace, and per rule. Past the workspace's
+# limit a run waits and tries again; past the rule's, it fails (its previous agent task is still running).
+AUTOMATION_AGENT_TASKS_PER_WORKSPACE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_WORKSPACE", "3")
+AUTOMATION_AGENT_TASKS_PER_RULE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_RULE", "1")
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")

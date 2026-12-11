@@ -51,11 +51,14 @@ def require_agent_dm_writable(channel):
 
 
 def _serialized(messages, user, many):
+    from plane.automation.actions.notify import projects_readable_in
+
     ids = [message.id for message in messages]
     context = {
         "references": references_for(ids, user),
         "attachments": attachments_for(messages, user),
         "agents": agents_by_slug(message.sender_agent for message in messages),
+        "automation_projects": projects_readable_in(messages, user),
     }
     return MessageSerializer(messages if many else messages[0], many=many, context=context).data
 

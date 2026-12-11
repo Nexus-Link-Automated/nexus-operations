@@ -57,6 +57,12 @@ def check_definition(trigger_type, trigger_config, conditions, actions, scope: R
         errors["actions"] = f"At most {MAX_ACTIONS} actions."
         actions = []
     has_item = trigger is not None and trigger.provides_work_item
+    # The locked actions the rule already had, each matching at most one action sent (so none can be copied).
+    kept_locked = [
+        action
+        for action in scope.previous_actions or []
+        if isinstance(action, dict) and getattr(ACTIONS.get(action.get("type")), "agent_session_locked", False)
+    ]
     for index, action in enumerate(actions):
         where = f"actions[{index}]"
         if not isinstance(action, dict) or set(action) - {"type", "config"} or "type" not in action:
@@ -70,7 +76,7 @@ def check_definition(trigger_type, trigger_config, conditions, actions, scope: R
             raise Forbidden(
                 f"An agent session cannot add or change a '{action_type.key}' action.", code="AGENT_SESSION_NOT_ALLOWED"
             )
-        if action_type.needs_work_item and not has_item:
+        if action_type.needs_work_item_for(action.get("config")) and not has_item:
             errors[where] = (
                 f"'{action_type.key}' needs a work item: this trigger has none (add create_work_item before it)."
             )
@@ -84,6 +90,17 @@ def check_definition(trigger_type, trigger_config, conditions, actions, scope: R
         except ConfigError as error:
             errors.update(_prefixed(f"{where}.config", error.errors))
             continue
+        if action_type.agent_session_locked and scope.agent_session:
+            # Compared as stored, once checked: an edit form sends an untouched action back as it was.
+            same = next(
+                (old for old in kept_locked if old.get("type") == action_type.key and old.get("config") == config), None
+            )
+            if same is None:
+                raise Forbidden(
+                    f"An agent session cannot add or change a '{action_type.key}' action.",
+                    code="AGENT_SESSION_NOT_ALLOWED",
+                )
+            kept_locked.remove(same)
         has_item = has_item or action_type.provides_work_item
         cleaned["actions"].append({"type": action_type.key, "config": config})
     if errors:
@@ -169,6 +186,14 @@ def uses_action_flag(actions, flag: str) -> bool:
     )
 
 
+def uses_locked_action(actions) -> bool:
+    """Whether any of `actions` is one an agent session may not set up (`ActionType.locked_for_agent_sessions`)."""
+    return any(
+        action_type is not None and action_type.locked_for_agent_sessions()
+        for action_type in (ACTIONS.get(action.get("type")) for action in actions or [] if isinstance(action, dict))
+    )
+
+
 def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> AutomationRule:
     changed = set()
     if any(key in data for key in DEFINITION_FIELDS):
@@ -192,15 +217,33 @@ def update_rule(rule: AutomationRule, data: dict, scope: RuleScopeContext) -> Au
             and rule.owner_id != scope.user.id
             and uses_action_flag(definition["actions"], "acts_as_owner")
         ):
+            # Nor may an agent session take a rule's agent task over: it would then run unattended as the session's
+            # person, set up by their agent.
+            if scope.agent_session and uses_action_flag(definition["actions"], "agent_session_locked"):
+                raise Forbidden(
+                    "An agent session cannot take over a rule that runs an agent.", code="AGENT_SESSION_NOT_ALLOWED"
+                )
             rule.owner = scope.user
         for key, value in definition.items():
             setattr(rule, key, value)
     if data.get("run_on_automation_events", rule.run_on_automation_events) != rule.run_on_automation_events:
         changed.add("run_on_automation_events")
-    # An agent session may keep a rule's webhook, but not make it fire on other events: what goes out would change.
-    if scope.agent_session and changed - {"actions"} and uses_action_flag(rule.actions, "sensitive"):
+    # An agent session may keep a rule's webhook or agent task, but not make it fire on other events: what goes out, or
+    # what the agent is set off on, would change. Nor may it switch an agent task's rule on: the agent would work again
+    # with its owner's rights, unattended.
+    if scope.agent_session and changed - {"actions"} and uses_locked_action(rule.actions):
         raise Forbidden(
-            "An agent session cannot change when a rule that sends data out runs.", code="AGENT_SESSION_NOT_ALLOWED"
+            "An agent session cannot change when a rule that sends data out or runs an agent runs.",
+            code="AGENT_SESSION_NOT_ALLOWED",
+        )
+    if (
+        scope.agent_session
+        and data.get("enabled") is True
+        and not rule.enabled
+        and uses_action_flag(rule.actions, "agent_session_locked")
+    ):
+        raise Forbidden(
+            "An agent session cannot switch on a rule that runs an agent.", code="AGENT_SESSION_NOT_ALLOWED"
         )
     for key in ("name", "description", "enabled", "run_on_automation_events", "max_runs_per_hour"):
         if key in data:

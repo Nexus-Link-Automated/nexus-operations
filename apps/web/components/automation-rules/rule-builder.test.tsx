@@ -11,7 +11,7 @@ import { AutomationServiceError } from "@plane/services";
 import { AutomationRuleStore } from "@/store/automation-rule.store";
 import { EMPTY_OPTIONS } from "./config-form";
 import { AutomationInputError } from "./helpers";
-import { fakeAutomationService, makeRule, makeTypes } from "./test-utils";
+import { fakeAutomationService, makeAgentTypes, makeRule, makeTypes } from "./test-utils";
 
 const mocks = vi.hoisted(() => ({ store: undefined as unknown, setToast: vi.fn() }));
 
@@ -270,5 +270,106 @@ describe("AutomationRuleBuilder", () => {
     expect(within(result).getByText("This action needs a work item.")).toBeTruthy();
     expect(service.create).not.toHaveBeenCalled();
     expect(service.update).not.toHaveBeenCalled();
+  });
+
+  describe("scheduled agents", () => {
+    const agentSetup = (props: Partial<Parameters<typeof AutomationRuleBuilder>[0]> = {}) =>
+      setup({
+        types: makeAgentTypes(),
+        options: { ...EMPTY_OPTIONS, channels: [{ value: "c1", label: "#ops" }] },
+        ...props,
+      });
+
+    it("starts a new rule from a recipe; the agent and channel are left to choose", async () => {
+      const { service } = agentSetup();
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("combobox", { name: "automation_rules.recipes.label" }));
+      // Only the recipes for this scope are offered.
+      expect(screen.queryByRole("option", { name: "Workspace only" })).toBeNull();
+      await user.click(await screen.findByRole("option", { name: "Weekly project status" }));
+      expect(nameInput().value).toBe("Weekly project status");
+      expect(screen.getByTestId("recipe-description").textContent).toContain("Mondays at 09:00");
+      expect(screen.getByTestId("agent-task-form")).toBeTruthy();
+      expect((screen.getByLabelText("automation_rules.fields.prompt") as HTMLTextAreaElement).value).toBe(
+        "Status of {{project.name}}"
+      );
+      save();
+      expect(await screen.findByRole("alert")).toBeTruthy();
+      expect(screen.getAllByText("automation_rules.builder.required").length).toBe(2);
+      expect(service.create).not.toHaveBeenCalled();
+
+      await user.click(screen.getByRole("combobox", { name: "automation_rules.fields.agent_id" }));
+      await user.click(await screen.findByRole("option", { name: "Maia" }));
+      await user.click(screen.getByRole("combobox", { name: "automation_rules.fields.channel_id" }));
+      await user.click(await screen.findByRole("option", { name: "#ops" }));
+      service.create.mockResolvedValue(makeRule("new"));
+      save();
+      await waitFor(() => expect(service.create).toHaveBeenCalled());
+      expect(service.create.mock.calls[0][1]).toMatchObject({
+        name: "Weekly project status",
+        trigger_type: "schedule",
+        trigger_config: { cron: "0 9 * * 1", timezone: "Europe/Berlin" },
+        actions: [
+          {
+            type: "run_agent_task",
+            config: {
+              agent_id: "a1",
+              channel_id: "c1",
+              prompt: "Status of {{project.name}}",
+              permission_level: "read_only",
+              output: "channel",
+              max_minutes: 10,
+            },
+          },
+        ],
+      });
+    });
+
+    it("offers no recipes when editing a rule", () => {
+      agentSetup({ rule: makeRule("r1") });
+      expect(screen.queryByRole("combobox", { name: "automation_rules.recipes.label" })).toBeNull();
+    });
+
+    it("tells the editor of an agent rule that it will run as them", () => {
+      agentSetup({
+        rule: makeRule("r1", {
+          owner: "someone-else",
+          actions: [{ type: "run_agent_task", config: { agent_id: "a1", prompt: "x", output: "owner_dm" } }],
+        }),
+        currentUserId: "me",
+      });
+      expect(screen.getByTestId("owner-note").textContent).toBe("automation_rules.builder.owner_note_agent");
+    });
+
+    it("drops the channel when the answer goes elsewhere", async () => {
+      const { service } = agentSetup({
+        rule: makeRule("r1", {
+          actions: [
+            {
+              type: "run_agent_task",
+              config: {
+                agent_id: "a1",
+                prompt: "x",
+                permission_level: "read_only",
+                output: "channel",
+                channel_id: "c1",
+              },
+            },
+          ],
+        }),
+      });
+      const user = userEvent.setup();
+      await user.click(screen.getByRole("combobox", { name: "automation_rules.fields.output" }));
+      await user.click(await screen.findByRole("option", { name: "automation_rules.values.owner_dm" }));
+      service.update.mockResolvedValue(makeRule("r1"));
+      save();
+      await waitFor(() => expect(service.update).toHaveBeenCalled());
+      expect(service.update.mock.calls[0][2].actions[0].config).toEqual({
+        agent_id: "a1",
+        prompt: "x",
+        permission_level: "read_only",
+        output: "owner_dm",
+      });
+    });
   });
 });

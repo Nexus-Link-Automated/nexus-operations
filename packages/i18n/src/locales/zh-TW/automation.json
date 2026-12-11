@@ -350,7 +350,8 @@
       "fix_errors": "請修正標示的欄位。",
       "yes": "是",
       "no": "否",
-      "owner_note": "儲存變更後你將成為此規則的擁有者；它的程式設計工作將在你的機器上執行。"
+      "owner_note": "儲存變更後你將成為此規則的擁有者；它的程式設計工作將在你的機器上執行。",
+      "owner_note_agent": "儲存變更後你將成為此規則的擁有者：其代理以你的權限工作，並發布到你能閱讀的地方。"
     },
     "triggers": {
       "work_item_created": "工作項目已建立",
@@ -373,7 +374,8 @@
       "notify": "傳送訊息",
       "start_coding_job": "啟動程式設計工作",
       "call_webhook": "呼叫 Webhook",
-      "create_work_item": "建立工作項目"
+      "create_work_item": "建立工作項目",
+      "run_agent_task": "執行代理"
     },
     "fields": {
       "field": "欄位",
@@ -408,7 +410,12 @@
       "project_id": "專案",
       "name": "標題",
       "description": "描述",
-      "assignee_ids": "指派對象"
+      "assignee_ids": "指派對象",
+      "agent_id": "代理",
+      "prompt": "提示詞",
+      "permission_level": "代理可以做什麼",
+      "output": "發布回答",
+      "max_minutes": "時間限制（分鐘）"
     },
     "values": {
       "add": "新增",
@@ -432,7 +439,12 @@
       "write_test": "撰寫測試",
       "write_and_run_test": "撰寫並執行測試",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "唯讀",
+      "ask_writes": "讀取並提出變更建議",
+      "channel": "在頻道中",
+      "owner_dm": "私訊給規則擁有者",
+      "work_item_comment": "作為工作項目留言"
     },
     "operators": {
       "eq": "是",
@@ -480,6 +492,7 @@
     "run_status": {
       "queued": "佇列中",
       "running": "執行中",
+      "waiting": "等待代理",
       "not_matched": "未符合條件",
       "succeeded": "成功",
       "failed": "失敗",
@@ -516,7 +529,11 @@
       "actions": "動作",
       "no_actions": "沒有執行任何動作。",
       "refresh": "重新整理",
-      "load_more": "載入較早的執行"
+      "load_more": "載入較早的執行",
+      "agent": "代理 {name}",
+      "attempts": "{count, plural, other {# 次嘗試}}",
+      "refused": "{count, plural, other {# 項變更遭拒}}",
+      "open_answer": "開啟回答"
     },
     "toasts": {
       "created": "規則已建立",
@@ -537,9 +554,44 @@
       "generic": "發生錯誤，請再試一次。",
       "work_item_key": "請輸入工作項目鍵，例如 APP-12。",
       "work_item_not_found": "沒有該鍵對應的工作項目。",
-      "RULE_RUN_NOT_ALLOWED": "只有管理員或規則擁有者可以執行會啟動程式設計工作或呼叫 Webhook 的規則。你仍然可以測試它。"
+      "RULE_RUN_NOT_ALLOWED": "只有管理員或規則擁有者才能執行會啟動程式設計工作或代理、或呼叫 webhook 的規則。你仍然可以測試它。"
     },
     "runs_as": "以 {name} 的身分執行",
-    "test_button": "測試"
+    "test_button": "測試",
+    "recipes": {
+      "heading": "從範本開始",
+      "label": "範本",
+      "placeholder": "選擇範本…",
+      "fill_in": "選擇代理與頻道，檢查提示詞，然後儲存。",
+      "names": {
+        "morning_intake_triage": "晨間收件分類",
+        "weekly_project_status": "每週專案狀態",
+        "stale_item_sweep": "停滯項目檢查"
+      }
+    },
+    "agent_task": {
+      "no_agents": "沒有已啟用的代理。執行個體管理員可以在 God mode 中新增代理。",
+      "prompt_hint": "代理要做的事。規則執行時會填入變數。",
+      "variables": "插入變數",
+      "level_hint": {
+        "read_only": "代理只能讀取。沒有人看著工作階段，因此它無法變更任何內容。",
+        "ask_writes": "代理可以讀取，並嘗試它想做的變更：沒有人能核准，因此不會做任何變更，每項都會作為建議列在其回答下方。"
+      },
+      "no_work_item": "此觸發條件沒有可留言的工作項目。",
+      "channel_hint": "僅限你所在的頻道：回答會發布在那裡。",
+      "owner_hint": "代理以規則擁有者的權限工作。執行會等待其回答。",
+      "status": {
+        "queued": "正在啟動",
+        "running": "工作中",
+        "succeeded": "已回答",
+        "failed": "失敗",
+        "timed_out": "已逾時"
+      },
+      "visibility": {
+        "channel": "代理以規則擁有者的權限讀取。在專案規則中，非專案成員的頻道成員只會看到有自動化發佈了訊息；在工作區規則中，頻道中的所有人都能讀到回答。",
+        "owner_dm": "只有規則擁有者能讀到回答，透過自動化機器人的私訊。",
+        "work_item_comment": "所有能看到該工作項目的人（包括訪客）都能讀到回答。代理以規則擁有者的權限讀取，因此回答可能提及其他工作項目。"
+      }
+    }
   }
 }
