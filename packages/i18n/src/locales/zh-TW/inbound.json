@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "進件管道",
+    "description": "將電子郵件與網頁表單提交轉換為進件項目。寄件者會與客戶比對,回覆會成為留言,且絕不會回寄任何內容。",
+    "ai_unavailable": "為此執行個體設定 AI 提供者後,就會顯示 AI 分流建議。",
+    "intake_off": "請先在上方開啟進件,再新增管道。",
+    "empty": "尚無管道。",
+    "load_failed": "無法載入進件管道。",
+    "add": {
+      "imap": "新增 IMAP 信箱",
+      "webhook": "新增電子郵件 Webhook",
+      "form": "新增網頁表單"
+    },
+    "kinds": {
+      "imap": "IMAP 信箱",
+      "webhook": "電子郵件 Webhook",
+      "form": "網頁表單"
+    },
+    "kinds_hint": {
+      "imap": "每隔幾分鐘透過 TLS 讀取信箱中的未讀郵件。已處理的郵件會標示為已讀或移動。",
+      "webhook": "您的電子郵件服務商會將每封收到的郵件傳送到一個秘密位址。支援通用 JSON、Postmark 與 Mailgun。",
+      "form": "任何人都能填寫的公開頁面,並具備垃圾訊息防護。每次提交都會成為一個進件項目。"
+    },
+    "status": {
+      "ok": "正常",
+      "error": "錯誤",
+      "new": "尚未使用",
+      "disabled": "已關閉"
+    },
+    "auto_apply_badge": "自動套用 AI 建議",
+    "last_error": "最近錯誤:{error}({count, plural, one{連續失敗 # 次} other{連續失敗 # 次}})",
+    "form_url": "公開表單位址",
+    "copy": "複製",
+    "copied": "已複製到剪貼簿",
+    "actions": {
+      "edit": "編輯",
+      "enable": "開啟",
+      "disable": "關閉",
+      "test": "測試連線",
+      "poll": "立即檢查",
+      "rotate_webhook": "新權杖",
+      "rotate_form": "新位址",
+      "messages": "最近郵件",
+      "hide_messages": "隱藏最近郵件",
+      "remove": "移除"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "新增 IMAP 信箱",
+        "webhook": "新增電子郵件 Webhook",
+        "form": "新增網頁表單"
+      },
+      "edit_title": "編輯管道",
+      "save": "儲存",
+      "saving": "正在儲存..."
+    },
+    "fields": {
+      "name": "名稱",
+      "imap_host": "IMAP 伺服器",
+      "imap_port": "連接埠",
+      "imap_security": "安全性",
+      "imap_username": "使用者名稱",
+      "imap_password": "密碼",
+      "imap_folder": "資料夾",
+      "imap_processed_folder": "將已處理郵件移至",
+      "processed_folder_hint": "留空則標示為已讀",
+      "poll_interval_seconds": "檢查間隔(秒)",
+      "secret_kept": "已儲存。輸入新值即可取代。",
+      "webhook_format": "酬載格式",
+      "mailgun_signing_key": "Mailgun 簽署金鑰",
+      "form_title": "表單標題",
+      "form_description": "表單說明",
+      "form_success_message": "送出後的訊息",
+      "is_enabled": "開啟",
+      "match_customers": "將寄件者連結至客戶",
+      "match_customers_hint": "依客戶的電子郵件比對,否則依其電子郵件或網站網域比對。會建立一個客戶請求。",
+      "ai_triage": "AI 分流建議",
+      "ai_triage_hint": "設定 AI 提供者後,會建議標籤、優先順序與可能的重複項目。",
+      "auto_apply_suggestions": "自動套用建議",
+      "auto_apply_hint": "僅限標籤與優先順序。可能的重複項目一律等待人工處理。"
+    },
+    "security": {
+      "ssl": "TLS(連接埠 993)",
+      "starttls": "STARTTLS(連接埠 143)"
+    },
+    "formats": {
+      "generic": "通用 JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "欄位",
+      "field_label": "標籤",
+      "field_type": "類型",
+      "maps_to": "對應至",
+      "options": "選項",
+      "options_placeholder": "以逗號分隔",
+      "required": "必填",
+      "move_up": "上移",
+      "move_down": "下移",
+      "remove_field": "移除",
+      "add_field": "新增欄位",
+      "types": {
+        "text": "短文字",
+        "textarea": "長文字",
+        "email": "電子郵件",
+        "select": "選擇",
+        "checkbox": "核取方塊"
+      },
+      "mapping": {
+        "none": "列於說明中",
+        "title": "標題",
+        "description": "說明",
+        "email": "寄件者電子郵件",
+        "property": "自訂屬性"
+      },
+      "errors": {
+        "no_fields": "請至少新增一個欄位。",
+        "too_many_fields": "一個表單最多有 20 個欄位。",
+        "label_required": "請為此欄位加上標籤。",
+        "options_required": "選擇題至少需要一個選項。",
+        "too_many_options": "選擇題最多有 50 個選項。",
+        "options_unique": "每個選項必須不同。",
+        "mapping_taken": "已有其他欄位對應到此處。"
+      }
+    },
+    "token_dialog": {
+      "title": "{name} 的 Webhook 權杖",
+      "description": "請立即將此位址提供給您的電子郵件服務商。權杖只會顯示一次且不會儲存;若遺失,請重新產生。",
+      "token": "權杖",
+      "done": "完成",
+      "basic_url": "建議網址(權杖作為密碼)",
+      "basic_hint": "Postmark、Mailgun 和大多數服務商都支援這種形式,權杖不會出現在伺服器存取記錄中。",
+      "path_url": "備案:權杖放在路徑末尾"
+    },
+    "remove_dialog": {
+      "title": "要移除 {name} 嗎?",
+      "description": "郵件與提交將不再透過此管道進入。已儲存的密碼或金鑰會被刪除。已建立的進件項目會保留。",
+      "confirm": "移除",
+      "confirming": "正在移除..."
+    },
+    "messages": {
+      "empty": "尚未收到任何內容。"
+    },
+    "results": {
+      "created": "新進件項目",
+      "commented": "已新增為留言",
+      "auto_reply": "自動回覆,已略過",
+      "rate_limited": "寄件者超出限制",
+      "too_large": "過大",
+      "no_sender": "無寄件者",
+      "failed": "失敗"
+    },
+    "customer_match": {
+      "email": "已依電子郵件比對客戶",
+      "domain": "已依網域比對客戶",
+      "ambiguous": "多個客戶共用此網域",
+      "none": "無客戶"
+    },
+    "toasts": {
+      "added": "已新增管道",
+      "saved": "已儲存管道",
+      "save_failed": "無法儲存管道",
+      "removed": "已移除管道",
+      "rotated": "已產生新位址;舊位址已無法使用",
+      "failed": "操作未成功",
+      "test_ok": "已連線。{count, plural, one{# 封未讀郵件} other{# 封未讀郵件}}等待處理。",
+      "test_failed": "無法連線",
+      "poll_queued": "稍後將檢查信箱"
+    },
+    "errors": {
+      "generic": "發生錯誤,請再試一次。",
+      "required": "必填"
+    },
+    "next_try": "下次嘗試:{time}",
+    "rotate_dialog": {
+      "title_webhook": "為 {name} 產生新權杖?",
+      "title_form": "為 {name} 產生新網址?",
+      "description_webhook": "目前的權杖會立即失效。在您的郵件服務商使用新網址之前,以它寄出的郵件都會被拒絕。",
+      "description_form": "目前的網址會立即失效。開啟它的人會看到表單已關閉。",
+      "confirm": "產生新的",
+      "confirming": "正在產生..."
+    },
+    "webhook_address": "Webhook 網址。請把權杖作為密碼交給郵件服務商(https://inbound:TOKEN@host/...),或加在路徑末尾。"
+  },
+  "intake_suggestions": {
+    "title": "AI 建議",
+    "none": "沒有待處理的建議。",
+    "label": "新增標籤 {name}",
+    "priority": "將優先順序設為 {priority}",
+    "duplicate": "可能與 {key} {name} 重複",
+    "priorities": {
+      "urgent": "緊急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "無"
+    },
+    "apply": "套用",
+    "dismiss": "略過",
+    "applied": "已套用建議",
+    "failed": "無法更新建議",
+    "ask_again": "重新詢問",
+    "asked": "已再次詢問 AI。請稍後重新整理。",
+    "refresh": "重新整理",
+    "decided": "已套用 {applied} 項,已略過 {dismissed} 項",
+    "load_failed": "無法載入 AI 建議。",
+    "retry": "重試",
+    "duplicate_dialog": {
+      "title": "標記為重複?",
+      "description": "此收件項目將被標記為 {key} 的重複項目,並離開未處理收件清單。",
+      "confirm": "標記為重複",
+      "confirming": "正在標記..."
+    },
+    "admin_only": "只有專案管理員可以將項目標記為重複。",
+    "budget_used_title": "AI 建議已暫停",
+    "budget_used": "此專案本小時的 AI 建議已用完。請稍後再試。"
+  },
+  "public_intake_form": {
+    "loading": "正在載入表單...",
+    "not_found": "此表單不存在或已關閉。",
+    "send": "送出",
+    "sending": "正在送出...",
+    "sent_title": "已送出",
+    "send_another": "再送出一份",
+    "failed": "無法送出表單,請再試一次。",
+    "honeypot_label": "請將此欄留空",
+    "load_failed": "無法載入表單。請檢查網路連線後重試。",
+    "retry": "重試",
+    "problems": {
+      "too_fast": "送出太快了。請等待幾秒後再次送出表單。",
+      "expired": "表單已重新整理。請檢查您的回答後再次送出。",
+      "rate_limited": "目前送出次數過多。請稍後再試。",
+      "invalid": "部分回答需要您注意。"
+    },
+    "answer_problems": {
+      "required": "此欄位為必填。",
+      "email": "請輸入有效的電子郵件地址。"
+    }
+  },
+  "intake_sender": {
+    "unverified": "未驗證的寄件者",
+    "unverified_tooltip": "此地址未經驗證。郵件或網頁表單的寄件者可能是偽造的。",
+    "from": "來自 {email}",
+    "via_email": "透過郵件收到",
+    "via_form": "透過網頁表單送出"
+  }
+}

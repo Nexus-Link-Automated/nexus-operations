@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Canales de entrada",
+    "description": "Convierte los correos y los envíos de formularios web en elementos de entrada. Los remitentes se vinculan con clientes, las respuestas se convierten en comentarios y nunca se envía nada de vuelta.",
+    "ai_unavailable": "Las sugerencias de clasificación con AI aparecen cuando se configura un proveedor de AI para esta instancia.",
+    "intake_off": "Activa Entrada arriba para añadir canales.",
+    "empty": "Aún no hay canales.",
+    "load_failed": "No se pudieron cargar los canales de entrada.",
+    "add": {
+      "imap": "Añadir buzón IMAP",
+      "webhook": "Añadir webhook de correo",
+      "form": "Añadir formulario web"
+    },
+    "kinds": {
+      "imap": "Buzón IMAP",
+      "webhook": "Webhook de correo",
+      "form": "Formulario web"
+    },
+    "kinds_hint": {
+      "imap": "Lee el correo no leído de un buzón mediante TLS cada pocos minutos. Los mensajes procesados se marcan como leídos o se mueven.",
+      "webhook": "Tu proveedor de correo envía cada correo entrante a una dirección secreta. Se admiten JSON genérico, Postmark y Mailgun.",
+      "form": "Una página pública que cualquiera puede rellenar, con protección contra spam. Cada envío se convierte en un elemento de entrada."
+    },
+    "status": {
+      "ok": "Funcionando",
+      "error": "Error",
+      "new": "Aún no usado",
+      "disabled": "Desactivado"
+    },
+    "auto_apply_badge": "Aplica sugerencias de AI",
+    "last_error": "Último error: {error} ({count, plural, one{# fallo seguido} other{# fallos seguidos}})",
+    "form_url": "Dirección pública del formulario",
+    "copy": "Copiar",
+    "copied": "Copiado al portapapeles",
+    "actions": {
+      "edit": "Editar",
+      "enable": "Activar",
+      "disable": "Desactivar",
+      "test": "Probar conexión",
+      "poll": "Comprobar ahora",
+      "rotate_webhook": "Nuevo token",
+      "rotate_form": "Nueva dirección",
+      "messages": "Correo reciente",
+      "hide_messages": "Ocultar correo reciente",
+      "remove": "Eliminar"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Añadir un buzón IMAP",
+        "webhook": "Añadir un webhook de correo",
+        "form": "Añadir un formulario web"
+      },
+      "edit_title": "Editar canal",
+      "save": "Guardar",
+      "saving": "Guardando..."
+    },
+    "fields": {
+      "name": "Nombre",
+      "imap_host": "Servidor IMAP",
+      "imap_port": "Puerto",
+      "imap_security": "Seguridad",
+      "imap_username": "Nombre de usuario",
+      "imap_password": "Contraseña",
+      "imap_folder": "Carpeta",
+      "imap_processed_folder": "Mover el correo procesado a",
+      "processed_folder_hint": "Déjalo vacío para marcarlo como leído",
+      "poll_interval_seconds": "Comprobar cada (segundos)",
+      "secret_kept": "Guardado. Escribe para reemplazarlo.",
+      "webhook_format": "Formato del payload",
+      "mailgun_signing_key": "Clave de firma de Mailgun",
+      "form_title": "Título del formulario",
+      "form_description": "Descripción del formulario",
+      "form_success_message": "Mensaje tras el envío",
+      "is_enabled": "Activado",
+      "match_customers": "Vincular remitentes con clientes",
+      "match_customers_hint": "Por el correo del cliente o, si no, por su dominio de correo o de sitio web. Se abre una solicitud de cliente.",
+      "ai_triage": "Sugerencias de clasificación con AI",
+      "ai_triage_hint": "Sugiere etiquetas, una prioridad y posibles duplicados cuando hay un proveedor de AI configurado.",
+      "auto_apply_suggestions": "Aplicar sugerencias automáticamente",
+      "auto_apply_hint": "Solo etiquetas y prioridad. Los posibles duplicados siempre esperan a una persona."
+    },
+    "security": {
+      "ssl": "TLS (puerto 993)",
+      "starttls": "STARTTLS (puerto 143)"
+    },
+    "formats": {
+      "generic": "JSON genérico",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Campos",
+      "field_label": "Etiqueta",
+      "field_type": "Tipo",
+      "maps_to": "Va a",
+      "options": "Opciones",
+      "options_placeholder": "Separadas por comas",
+      "required": "Obligatorio",
+      "move_up": "Subir",
+      "move_down": "Bajar",
+      "remove_field": "Eliminar",
+      "add_field": "Añadir campo",
+      "types": {
+        "text": "Texto corto",
+        "textarea": "Texto largo",
+        "email": "Correo electrónico",
+        "select": "Opción",
+        "checkbox": "Casilla"
+      },
+      "mapping": {
+        "none": "Incluido en la descripción",
+        "title": "Título",
+        "description": "Descripción",
+        "email": "Correo del remitente",
+        "property": "Propiedad personalizada"
+      },
+      "errors": {
+        "no_fields": "Añade al menos un campo.",
+        "too_many_fields": "Un formulario tiene como máximo 20 campos.",
+        "label_required": "Ponle una etiqueta a este campo.",
+        "options_required": "Una opción múltiple necesita al menos una opción.",
+        "too_many_options": "Una opción múltiple tiene como máximo 50 opciones.",
+        "options_unique": "Cada opción debe ser distinta.",
+        "mapping_taken": "Otro campo ya va ahí."
+      }
+    },
+    "token_dialog": {
+      "title": "Token de webhook para {name}",
+      "description": "Da esta dirección a tu proveedor de correo ahora. El token se muestra solo una vez y no se guarda; crea uno nuevo si se pierde.",
+      "token": "Token",
+      "done": "Listo",
+      "basic_url": "Dirección recomendada (el token es la contraseña)",
+      "basic_hint": "Postmark, Mailgun y la mayoría de proveedores aceptan esta forma. Así el token no aparece en los registros de acceso del servidor.",
+      "path_url": "Alternativa: el token al final de la ruta"
+    },
+    "remove_dialog": {
+      "title": "¿Eliminar {name}?",
+      "description": "Dejarán de llegar correos y envíos por este canal. Se borran la contraseña o las claves guardadas. Los elementos de entrada ya creados se conservan.",
+      "confirm": "Eliminar",
+      "confirming": "Eliminando..."
+    },
+    "messages": {
+      "empty": "Todavía no ha llegado nada."
+    },
+    "results": {
+      "created": "Nuevo elemento de entrada",
+      "commented": "Añadido como comentario",
+      "auto_reply": "Respuesta automática, ignorada",
+      "rate_limited": "Remitente por encima del límite",
+      "too_large": "Demasiado grande",
+      "no_sender": "Sin remitente",
+      "failed": "Fallido"
+    },
+    "customer_match": {
+      "email": "Cliente vinculado por correo",
+      "domain": "Cliente vinculado por dominio",
+      "ambiguous": "Varios clientes comparten este dominio",
+      "none": "Sin cliente"
+    },
+    "toasts": {
+      "added": "Canal añadido",
+      "saved": "Canal guardado",
+      "save_failed": "No se pudo guardar el canal",
+      "removed": "Canal eliminado",
+      "rotated": "Nueva dirección creada; la anterior ya no funciona",
+      "failed": "No ha funcionado",
+      "test_ok": "Conectado. {count, plural, one{# mensaje no leído} other{# mensajes no leídos}} en espera.",
+      "test_failed": "No se pudo conectar",
+      "poll_queued": "El buzón se comprobará en un momento"
+    },
+    "errors": {
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "required": "Obligatorio"
+    },
+    "next_try": "Próximo intento: {time}",
+    "rotate_dialog": {
+      "title_webhook": "¿Crear un token nuevo para {name}?",
+      "title_form": "¿Dar una dirección nueva a {name}?",
+      "description_webhook": "El token actual deja de funcionar de inmediato. Los correos enviados con él se rechazan hasta que tu proveedor de correo tenga la nueva dirección.",
+      "description_form": "La dirección actual deja de funcionar de inmediato. Quien la abra verá que el formulario está cerrado.",
+      "confirm": "Crear nuevo",
+      "confirming": "Creando..."
+    },
+    "webhook_address": "Dirección del webhook. Da a tu proveedor el token como contraseña (https://inbound:TOKEN@host/...) o añádelo al final de la ruta."
+  },
+  "intake_suggestions": {
+    "title": "Sugerencias de AI",
+    "none": "No hay sugerencias pendientes.",
+    "label": "Añadir etiqueta {name}",
+    "priority": "Establecer prioridad en {priority}",
+    "duplicate": "Posible duplicado de {key} {name}",
+    "priorities": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Baja",
+      "none": "Ninguna"
+    },
+    "apply": "Aplicar",
+    "dismiss": "Descartar",
+    "applied": "Sugerencia aplicada",
+    "failed": "No se pudo actualizar la sugerencia",
+    "ask_again": "Volver a preguntar",
+    "asked": "Se ha vuelto a preguntar a la AI. Actualiza en un momento.",
+    "refresh": "Actualizar",
+    "decided": "{applied} aplicadas, {dismissed} descartadas",
+    "load_failed": "No se pudieron cargar las sugerencias de IA.",
+    "retry": "Reintentar",
+    "duplicate_dialog": {
+      "title": "¿Marcar como duplicado?",
+      "description": "Este elemento de entrada se marca como duplicado de {key} y sale de la lista de entradas abiertas.",
+      "confirm": "Marcar como duplicado",
+      "confirming": "Marcando..."
+    },
+    "admin_only": "Solo los administradores del proyecto pueden marcar un elemento como duplicado.",
+    "budget_used_title": "Sugerencias de IA en pausa",
+    "budget_used": "Este proyecto usó sus sugerencias de IA de esta hora. Inténtalo más tarde."
+  },
+  "public_intake_form": {
+    "loading": "Cargando el formulario...",
+    "not_found": "Este formulario no existe o está cerrado.",
+    "send": "Enviar",
+    "sending": "Enviando...",
+    "sent_title": "Enviado",
+    "send_another": "Enviar otro",
+    "failed": "No se pudo enviar el formulario. Inténtalo de nuevo.",
+    "honeypot_label": "Deja esto vacío",
+    "load_failed": "No se pudo cargar el formulario. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "problems": {
+      "too_fast": "Fue muy rápido. Espera unos segundos y envía el formulario de nuevo.",
+      "expired": "El formulario se actualizó. Revisa tus respuestas y envíalo de nuevo.",
+      "rate_limited": "Demasiados envíos ahora mismo. Inténtalo más tarde.",
+      "invalid": "Algunas respuestas necesitan tu atención."
+    },
+    "answer_problems": {
+      "required": "Este campo es obligatorio.",
+      "email": "Introduce una dirección de correo válida."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Remitente no verificado",
+    "unverified_tooltip": "Esta dirección no está verificada. El remitente de un correo o de un formulario web puede falsificarse.",
+    "from": "De {email}",
+    "via_email": "Recibido por correo",
+    "via_form": "Enviado mediante un formulario web"
+  }
+}

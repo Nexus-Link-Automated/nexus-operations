@@ -36,10 +36,12 @@ class IntakeIssueSerializer(BaseSerializer):
             "duplicate_to",
             "snoozed_till",
             "source",
+            # Who sent an email or form item: an address nobody verified, shown as such by the web app.
+            "source_email",
             "issue",
             "created_by",
         ]
-        read_only_fields = ["project", "workspace"]
+        read_only_fields = ["project", "workspace", "source_email"]
 
     def validate(self, attrs):
         """
@@ -110,9 +112,10 @@ class IntakeIssueDetailSerializer(BaseSerializer):
             "snoozed_till",
             "duplicate_issue_detail",
             "source",
+            "source_email",
             "issue",
         ]
-        read_only_fields = ["project", "workspace"]
+        read_only_fields = ["project", "workspace", "source_email"]
 
     def to_representation(self, instance):
         # Pass the annotated fields to the Issue instance if they exist

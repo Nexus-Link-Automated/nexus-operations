@@ -32,8 +32,9 @@ from plane_mcp.toolkit.spec import action_names
 # 75_600 for its dry run of an unsaved rule (the web builder's "Test"), which the API has and MCP lacked.
 # Raised from 75_700 for the GitHub link-back: coding_job github_status and six link-back settings (~0.8k).
 # Raised from 75_700 for the sla tool (policies, timers, report: ~2.1k, ten actions, the policy shape kept terse).
-# December wave merges: re-measured after each merge and set to measured + ~1% (84_229 after #143).
-LISTING_BUDGET_CHARS = 85_100
+# Raised from 73_500 for intake_channel (email and web forms into Intake, triage suggestions): ~2.3k.
+# December wave merges: re-measured after each merge and set to measured + ~1% (86_393 after #140).
+LISTING_BUDGET_CHARS = 87_300
 # Raised from 35 in the December wave merges: the sla tool (#143) makes 36. 40 is the strictest published client
 # cap, so this is the ceiling: past it, fold actions into existing tools instead of adding tools.
 MAX_ADVERTISED_TOOLS = 40
@@ -91,6 +92,7 @@ CATALOGUE = [
     "message",
     "automation",
     "sla",
+    "intake_channel",
 ]
 
 

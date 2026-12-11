@@ -1,6 +1,6 @@
 # The tool surface
 
-**36 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 287 actions in total.
+**37 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 300 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -8,7 +8,7 @@ workitem(action="list", project_id=..., pql='state__group = "started"')
 cycle(action="archive", project_id=..., cycle_id=...)
 ```
 
-A compact catalogue — 36 tools, ~84k characters — loads fully in every MCP client and leaves the context budget to the conversation.
+A compact catalogue — 37 tools, ~86k characters — loads fully in every MCP client and leaves the context budget to the conversation.
 
 Five parts, in this order:
 
@@ -103,6 +103,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `get_pql_reference` | *(no action parameter)* |
 | `initiative` | `list` · `retrieve` · `create` · `update` · `delete` · `list_projects` · `add_projects` · `remove_projects` · `list_workitems` · `manage_workitems` |
 | `intake` | `list` · `retrieve` · `create` · `update` · `delete` |
+| `intake_channel` | `list` · `get` · `create` · `update` · `delete` · `rotate` · `test` · `poll` · `messages` · `suggestions` · `suggest` · `apply_suggestion` · `dismiss_suggestion` |
 | `label` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `member` | `me` · `list_workspace` · `list_project` · `list_roles` · `retrieve_role` |
 | `message` | `me` · `list_channels` · `get_channel` · `create_channel` · `update_channel` · `archive_channel` · `unarchive_channel` · `join` · `leave` · `list_members` · `add_members` · `set_role` · `remove_member` · `open_dm` · `list` · `get` · `send` · `edit` · `delete` · `mark_read` · `search` |

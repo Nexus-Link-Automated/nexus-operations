@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Intake channels",
+    "description": "Turn email and web form submissions into intake items. Senders are matched to customers, replies become comments, and nothing is ever sent back.",
+    "ai_unavailable": "AI triage suggestions appear once an AI provider is set up for this instance.",
+    "intake_off": "Turn on Intake above to add channels.",
+    "empty": "No channels yet.",
+    "load_failed": "Couldn't load the intake channels.",
+    "add": {
+      "imap": "Add IMAP mailbox",
+      "webhook": "Add email webhook",
+      "form": "Add web form"
+    },
+    "kinds": {
+      "imap": "IMAP mailbox",
+      "webhook": "Email webhook",
+      "form": "Web form"
+    },
+    "kinds_hint": {
+      "imap": "Reads unread mail from a mailbox over TLS every few minutes. Handled messages are marked read or moved.",
+      "webhook": "Your email provider posts each inbound email to a secret address. Generic JSON, Postmark and Mailgun are understood.",
+      "form": "A public page anyone can fill in, with spam protection. Each submission becomes an intake item."
+    },
+    "status": {
+      "ok": "Working",
+      "error": "Error",
+      "new": "Not used yet",
+      "disabled": "Off"
+    },
+    "auto_apply_badge": "Applies AI suggestions",
+    "last_error": "Last error: {error} ({count, plural, one{# failure in a row} other{# failures in a row}})",
+    "form_url": "Public form address",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "actions": {
+      "edit": "Edit",
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "test": "Test connection",
+      "poll": "Check now",
+      "rotate_webhook": "New token",
+      "rotate_form": "New address",
+      "messages": "Recent mail",
+      "hide_messages": "Hide recent mail",
+      "remove": "Remove"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Add an IMAP mailbox",
+        "webhook": "Add an email webhook",
+        "form": "Add a web form"
+      },
+      "edit_title": "Edit channel",
+      "save": "Save",
+      "saving": "Saving..."
+    },
+    "fields": {
+      "name": "Name",
+      "imap_host": "IMAP server",
+      "imap_port": "Port",
+      "imap_security": "Security",
+      "imap_username": "Username",
+      "imap_password": "Password",
+      "imap_folder": "Folder",
+      "imap_processed_folder": "Move handled mail to",
+      "processed_folder_hint": "Leave empty to mark it read",
+      "poll_interval_seconds": "Check every (seconds)",
+      "secret_kept": "Saved. Type to replace it.",
+      "webhook_format": "Payload format",
+      "mailgun_signing_key": "Mailgun signing key",
+      "form_title": "Form title",
+      "form_description": "Form description",
+      "form_success_message": "Message after sending",
+      "is_enabled": "On",
+      "match_customers": "Link senders to customers",
+      "match_customers_hint": "By the customer's email, else by its email or website domain. A customer request is opened.",
+      "ai_triage": "AI triage suggestions",
+      "ai_triage_hint": "Suggest labels, a priority and possible duplicates when an AI provider is set up.",
+      "auto_apply_suggestions": "Apply suggestions automatically",
+      "auto_apply_hint": "Labels and priority only. Possible duplicates always wait for a person."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "Generic JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Fields",
+      "field_label": "Label",
+      "field_type": "Type",
+      "maps_to": "Goes to",
+      "options": "Options",
+      "options_placeholder": "Comma-separated",
+      "required": "Required",
+      "move_up": "Up",
+      "move_down": "Down",
+      "remove_field": "Remove",
+      "add_field": "Add field",
+      "types": {
+        "text": "Short text",
+        "textarea": "Long text",
+        "email": "Email",
+        "select": "Choice",
+        "checkbox": "Checkbox"
+      },
+      "mapping": {
+        "none": "Listed in the description",
+        "title": "Title",
+        "description": "Description",
+        "email": "Sender email",
+        "property": "Custom property"
+      },
+      "errors": {
+        "no_fields": "Add at least one field.",
+        "too_many_fields": "A form has at most 20 fields.",
+        "label_required": "Give this field a label.",
+        "options_required": "A choice needs at least one option.",
+        "too_many_options": "A choice has at most 50 options.",
+        "options_unique": "Each option must be different.",
+        "mapping_taken": "Another field already goes there."
+      }
+    },
+    "token_dialog": {
+      "title": "Webhook token for {name}",
+      "description": "Give this address to your email provider now. The token is shown only once and is not stored; make a new one if it is lost.",
+      "token": "Token",
+      "done": "Done",
+      "basic_url": "Recommended address (the token is the password)",
+      "basic_hint": "Postmark, Mailgun and most providers accept this form. It keeps the token out of server access logs.",
+      "path_url": "Fallback: the token at the end of the path"
+    },
+    "remove_dialog": {
+      "title": "Remove {name}?",
+      "description": "Mail and submissions stop arriving through this channel. Its stored password or keys are deleted. Intake items already made stay.",
+      "confirm": "Remove",
+      "confirming": "Removing..."
+    },
+    "messages": {
+      "empty": "Nothing has arrived yet."
+    },
+    "results": {
+      "created": "New intake item",
+      "commented": "Added as a comment",
+      "auto_reply": "Automatic reply, ignored",
+      "rate_limited": "Sender over the limit",
+      "too_large": "Too large",
+      "no_sender": "No sender",
+      "failed": "Failed"
+    },
+    "customer_match": {
+      "email": "Customer matched by email",
+      "domain": "Customer matched by domain",
+      "ambiguous": "Several customers share this domain",
+      "none": "No customer"
+    },
+    "toasts": {
+      "added": "Channel added",
+      "saved": "Channel saved",
+      "save_failed": "Couldn't save the channel",
+      "removed": "Channel removed",
+      "rotated": "New address made; the old one no longer works",
+      "failed": "That didn't work",
+      "test_ok": "Connected. {count, plural, one{# unread message} other{# unread messages}} waiting.",
+      "test_failed": "Couldn't connect",
+      "poll_queued": "The mailbox will be checked in a moment"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "required": "Required"
+    },
+    "next_try": "Next try: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Make a new token for {name}?",
+      "title_form": "Give {name} a new address?",
+      "description_webhook": "The current token stops working at once. Mail sent with it is refused until your email provider has the new address.",
+      "description_form": "The current address stops working at once. Anyone opening it sees that the form is closed.",
+      "confirm": "Make new",
+      "confirming": "Making..."
+    },
+    "webhook_address": "Webhook address. Give your provider the token as the password (https://inbound:TOKEN@host/...), or add it at the end of the path."
+  },
+  "intake_suggestions": {
+    "title": "AI suggestions",
+    "none": "No open suggestions.",
+    "label": "Add label {name}",
+    "priority": "Set priority to {priority}",
+    "duplicate": "Possible duplicate of {key} {name}",
+    "priorities": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "none": "None"
+    },
+    "apply": "Apply",
+    "dismiss": "Dismiss",
+    "applied": "Suggestion applied",
+    "failed": "Couldn't update the suggestion",
+    "ask_again": "Ask again",
+    "asked": "Asked the AI again. Refresh in a moment.",
+    "refresh": "Refresh",
+    "decided": "{applied} applied, {dismissed} dismissed",
+    "load_failed": "Couldn't load the AI suggestions.",
+    "retry": "Try again",
+    "duplicate_dialog": {
+      "title": "Mark as a duplicate?",
+      "description": "This intake item is marked as a duplicate of {key} and leaves the open intake list.",
+      "confirm": "Mark as duplicate",
+      "confirming": "Marking..."
+    },
+    "admin_only": "Only project admins can mark an item as a duplicate.",
+    "budget_used_title": "AI suggestions paused",
+    "budget_used": "This project used its AI suggestions for this hour. Try again later."
+  },
+  "public_intake_form": {
+    "loading": "Loading the form...",
+    "not_found": "This form does not exist or is closed.",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent_title": "Sent",
+    "send_another": "Send another",
+    "failed": "Couldn't send the form. Try again.",
+    "honeypot_label": "Leave this empty",
+    "load_failed": "Couldn't load the form. Check your connection and try again.",
+    "retry": "Try again",
+    "problems": {
+      "too_fast": "That was quick. Wait a few seconds and send the form again.",
+      "expired": "The form was refreshed. Check your answers and send it again.",
+      "rate_limited": "Too many submissions right now. Try again later.",
+      "invalid": "Some answers need your attention."
+    },
+    "answer_problems": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Unverified sender",
+    "unverified_tooltip": "This address isn't verified. The sender of an email or a web form can be forged.",
+    "from": "From {email}",
+    "via_email": "Received by email",
+    "via_form": "Sent through a web form"
+  }
+}

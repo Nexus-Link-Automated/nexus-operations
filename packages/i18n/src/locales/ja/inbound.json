@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "インテークチャネル",
+    "description": "メールと Web フォームの送信をインテーク項目に変換します。送信者は顧客と照合され、返信はコメントになり、相手に何かが送り返されることはありません。",
+    "ai_unavailable": "このインスタンスに AI プロバイダーが設定されると、AI のトリアージ提案が表示されます。",
+    "intake_off": "チャネルを追加するには、上でインテークをオンにしてください。",
+    "empty": "チャネルはまだありません。",
+    "load_failed": "インテークチャネルを読み込めませんでした。",
+    "add": {
+      "imap": "IMAP メールボックスを追加",
+      "webhook": "メール Webhook を追加",
+      "form": "Web フォームを追加"
+    },
+    "kinds": {
+      "imap": "IMAP メールボックス",
+      "webhook": "メール Webhook",
+      "form": "Web フォーム"
+    },
+    "kinds_hint": {
+      "imap": "数分ごとに TLS 経由でメールボックスの未読メールを読み込みます。処理済みのメッセージは既読にするか移動します。",
+      "webhook": "メールプロバイダーが受信メールを 1 通ずつ秘密のアドレスに送信します。汎用 JSON、Postmark、Mailgun に対応しています。",
+      "form": "誰でも入力できる、スパム対策付きの公開ページです。送信ごとにインテーク項目になります。"
+    },
+    "status": {
+      "ok": "正常",
+      "error": "エラー",
+      "new": "未使用",
+      "disabled": "オフ"
+    },
+    "auto_apply_badge": "AI の提案を適用",
+    "last_error": "最後のエラー: {error}({count, plural, one{# 回連続で失敗} other{# 回連続で失敗}})",
+    "form_url": "公開フォームのアドレス",
+    "copy": "コピー",
+    "copied": "クリップボードにコピーしました",
+    "actions": {
+      "edit": "編集",
+      "enable": "オンにする",
+      "disable": "オフにする",
+      "test": "接続をテスト",
+      "poll": "今すぐ確認",
+      "rotate_webhook": "新しいトークン",
+      "rotate_form": "新しいアドレス",
+      "messages": "最近のメール",
+      "hide_messages": "最近のメールを隠す",
+      "remove": "削除"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "IMAP メールボックスを追加",
+        "webhook": "メール Webhook を追加",
+        "form": "Web フォームを追加"
+      },
+      "edit_title": "チャネルを編集",
+      "save": "保存",
+      "saving": "保存中..."
+    },
+    "fields": {
+      "name": "名前",
+      "imap_host": "IMAP サーバー",
+      "imap_port": "ポート",
+      "imap_security": "セキュリティ",
+      "imap_username": "ユーザー名",
+      "imap_password": "パスワード",
+      "imap_folder": "フォルダー",
+      "imap_processed_folder": "処理済みメールの移動先",
+      "processed_folder_hint": "空欄の場合は既読にします",
+      "poll_interval_seconds": "確認間隔(秒)",
+      "secret_kept": "保存済みです。置き換えるには入力してください。",
+      "webhook_format": "ペイロード形式",
+      "mailgun_signing_key": "Mailgun 署名キー",
+      "form_title": "フォームのタイトル",
+      "form_description": "フォームの説明",
+      "form_success_message": "送信後のメッセージ",
+      "is_enabled": "オン",
+      "match_customers": "送信者を顧客に紐付ける",
+      "match_customers_hint": "顧客のメールアドレスで、なければメールまたは Web サイトのドメインで照合します。顧客リクエストが作成されます。",
+      "ai_triage": "AI のトリアージ提案",
+      "ai_triage_hint": "AI プロバイダーが設定されている場合、ラベル、優先度、重複の可能性を提案します。",
+      "auto_apply_suggestions": "提案を自動で適用",
+      "auto_apply_hint": "ラベルと優先度のみです。重複の可能性は常に人の判断を待ちます。"
+    },
+    "security": {
+      "ssl": "TLS(ポート 993)",
+      "starttls": "STARTTLS(ポート 143)"
+    },
+    "formats": {
+      "generic": "汎用 JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "フィールド",
+      "field_label": "ラベル",
+      "field_type": "種類",
+      "maps_to": "割り当て先",
+      "options": "選択肢",
+      "options_placeholder": "カンマ区切り",
+      "required": "必須",
+      "move_up": "上へ",
+      "move_down": "下へ",
+      "remove_field": "削除",
+      "add_field": "フィールドを追加",
+      "types": {
+        "text": "短いテキスト",
+        "textarea": "長いテキスト",
+        "email": "メール",
+        "select": "選択",
+        "checkbox": "チェックボックス"
+      },
+      "mapping": {
+        "none": "説明に記載",
+        "title": "タイトル",
+        "description": "説明",
+        "email": "送信者のメール",
+        "property": "カスタムプロパティ"
+      },
+      "errors": {
+        "no_fields": "フィールドを1つ以上追加してください。",
+        "too_many_fields": "フォームのフィールドは最大20個です。",
+        "label_required": "このフィールドにラベルを付けてください。",
+        "options_required": "選択肢には1つ以上のオプションが必要です。",
+        "too_many_options": "選択肢のオプションは最大50個です。",
+        "options_unique": "オプションはそれぞれ異なる必要があります。",
+        "mapping_taken": "別のフィールドがすでにそこに割り当てられています。"
+      }
+    },
+    "token_dialog": {
+      "title": "{name} の Webhook トークン",
+      "description": "今すぐこのアドレスをメールプロバイダーに設定してください。トークンは一度だけ表示され、保存されません。紛失した場合は新しく作成してください。",
+      "token": "トークン",
+      "done": "完了",
+      "basic_url": "推奨アドレス (トークンがパスワード)",
+      "basic_hint": "Postmark、Mailgun などほとんどのプロバイダーがこの形式に対応しています。トークンがサーバーのアクセスログに残りません。",
+      "path_url": "代替: パスの末尾にトークン"
+    },
+    "remove_dialog": {
+      "title": "{name} を削除しますか?",
+      "description": "このチャネル経由でメールや送信が届かなくなります。保存されたパスワードやキーは削除されます。作成済みのインテーク項目は残ります。",
+      "confirm": "削除",
+      "confirming": "削除中..."
+    },
+    "messages": {
+      "empty": "まだ何も届いていません。"
+    },
+    "results": {
+      "created": "新しいインテーク項目",
+      "commented": "コメントとして追加",
+      "auto_reply": "自動返信のため無視",
+      "rate_limited": "送信者が上限を超過",
+      "too_large": "サイズ超過",
+      "no_sender": "送信者なし",
+      "failed": "失敗"
+    },
+    "customer_match": {
+      "email": "メールで顧客と一致",
+      "domain": "ドメインで顧客と一致",
+      "ambiguous": "複数の顧客がこのドメインを共有しています",
+      "none": "顧客なし"
+    },
+    "toasts": {
+      "added": "チャネルを追加しました",
+      "saved": "チャネルを保存しました",
+      "save_failed": "チャネルを保存できませんでした",
+      "removed": "チャネルを削除しました",
+      "rotated": "新しいアドレスを作成しました。古いアドレスは使えなくなりました",
+      "failed": "うまくいきませんでした",
+      "test_ok": "接続しました。{count, plural, one{# 件の未読メッセージ} other{# 件の未読メッセージ}}があります。",
+      "test_failed": "接続できませんでした",
+      "poll_queued": "まもなくメールボックスを確認します"
+    },
+    "errors": {
+      "generic": "問題が発生しました。もう一度お試しください。",
+      "required": "必須"
+    },
+    "next_try": "次の試行: {time}",
+    "rotate_dialog": {
+      "title_webhook": "{name} の新しいトークンを作成しますか?",
+      "title_form": "{name} に新しいアドレスを割り当てますか?",
+      "description_webhook": "現在のトークンはすぐに使えなくなります。メールプロバイダーに新しいアドレスを設定するまで、このトークンで送られたメールは拒否されます。",
+      "description_form": "現在のアドレスはすぐに使えなくなります。開いた人にはフォームが締め切られたと表示されます。",
+      "confirm": "新しく作成",
+      "confirming": "作成中..."
+    },
+    "webhook_address": "Webhook アドレス。トークンをパスワードとしてプロバイダーに設定するか (https://inbound:TOKEN@host/...)、パスの末尾に追加してください。"
+  },
+  "intake_suggestions": {
+    "title": "AI の提案",
+    "none": "未処理の提案はありません。",
+    "label": "ラベル {name} を追加",
+    "priority": "優先度を {priority} に設定",
+    "duplicate": "{key} {name} の重複の可能性",
+    "priorities": {
+      "urgent": "緊急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "なし"
+    },
+    "apply": "適用",
+    "dismiss": "却下",
+    "applied": "提案を適用しました",
+    "failed": "提案を更新できませんでした",
+    "ask_again": "もう一度尋ねる",
+    "asked": "AI に再度問い合わせました。しばらくしてから更新してください。",
+    "refresh": "更新",
+    "decided": "{applied} 件適用、{dismissed} 件却下",
+    "load_failed": "AI の提案を読み込めませんでした。",
+    "retry": "再試行",
+    "duplicate_dialog": {
+      "title": "重複としてマークしますか?",
+      "description": "このインテーク項目は {key} の重複としてマークされ、未処理のインテーク一覧から外れます。",
+      "confirm": "重複としてマーク",
+      "confirming": "マーク中..."
+    },
+    "admin_only": "重複としてマークできるのはプロジェクト管理者だけです。",
+    "budget_used_title": "AI の提案を一時停止中",
+    "budget_used": "このプロジェクトはこの 1 時間の AI 提案を使い切りました。後でもう一度お試しください。"
+  },
+  "public_intake_form": {
+    "loading": "フォームを読み込み中...",
+    "not_found": "このフォームは存在しないか、締め切られています。",
+    "send": "送信",
+    "sending": "送信中...",
+    "sent_title": "送信しました",
+    "send_another": "もう一度送信",
+    "failed": "フォームを送信できませんでした。もう一度お試しください。",
+    "honeypot_label": "この欄は空のままにしてください",
+    "load_failed": "フォームを読み込めませんでした。接続を確認して、もう一度お試しください。",
+    "retry": "再試行",
+    "problems": {
+      "too_fast": "送信が早すぎます。数秒待ってからもう一度送信してください。",
+      "expired": "フォームが更新されました。回答を確認して、もう一度送信してください。",
+      "rate_limited": "現在送信が多すぎます。しばらくしてからお試しください。",
+      "invalid": "確認が必要な回答があります。"
+    },
+    "answer_problems": {
+      "required": "この項目は必須です。",
+      "email": "有効なメールアドレスを入力してください。"
+    }
+  },
+  "intake_sender": {
+    "unverified": "未確認の送信者",
+    "unverified_tooltip": "このアドレスは確認されていません。メールや Web フォームの送信者は偽装できます。",
+    "from": "{email} から",
+    "via_email": "メールで受信",
+    "via_form": "Web フォームから送信"
+  }
+}

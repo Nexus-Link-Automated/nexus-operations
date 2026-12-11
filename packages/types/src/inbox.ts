@@ -37,6 +37,8 @@ export type TInboxIssue = {
   snoozed_till: Date | null;
   duplicate_to: string | undefined;
   source: EInboxIssueSource | undefined;
+  /** The sender an email or web form gave (unverified), when the API sends it. */
+  source_email?: string | null;
   issue: TIssue;
   created_by: string;
   duplicate_issue_detail: TInboxDuplicateIssueDetails | undefined;

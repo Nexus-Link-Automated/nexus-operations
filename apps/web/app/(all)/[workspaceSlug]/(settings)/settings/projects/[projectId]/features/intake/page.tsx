@@ -14,6 +14,7 @@ import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
 import { ProjectSettingsFeatureControlItem } from "@/components/settings/project/content/feature-control-item";
+import { InboundChannelsSection } from "@/components/inbound-channels/channels-section";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -55,6 +56,13 @@ function FeaturesIntakeSettingsPage({ params }: Route.ComponentProps) {
             projectId={projectId}
             value={!!currentProjectDetails?.inbox_view}
             workspaceSlug={workspaceSlug}
+          />
+        </div>
+        <div className="mt-10">
+          <InboundChannelsSection
+            workspaceSlug={workspaceSlug}
+            projectId={projectId}
+            intakeEnabled={!!currentProjectDetails?.inbox_view}
           />
         </div>
       </section>

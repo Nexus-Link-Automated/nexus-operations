@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Canale pentru Cereri",
+    "description": "Transformă e-mailurile și trimiterile din formulare web în cereri. Expeditorii sunt asociați cu clienți, răspunsurile devin comentarii și nu se trimite niciodată nimic înapoi.",
+    "ai_unavailable": "Sugestiile de triere AI apar după ce este configurat un furnizor AI pentru această instanță.",
+    "intake_off": "Activează Cereri mai sus pentru a adăuga canale.",
+    "empty": "Încă nu există canale.",
+    "load_failed": "Canalele pentru Cereri nu au putut fi încărcate.",
+    "add": {
+      "imap": "Adaugă căsuță IMAP",
+      "webhook": "Adaugă webhook de e-mail",
+      "form": "Adaugă formular web"
+    },
+    "kinds": {
+      "imap": "Căsuță IMAP",
+      "webhook": "Webhook de e-mail",
+      "form": "Formular web"
+    },
+    "kinds_hint": {
+      "imap": "Citește la câteva minute e-mailurile necitite dintr-o căsuță prin TLS. Mesajele procesate sunt marcate ca citite sau mutate.",
+      "webhook": "Furnizorul tău de e-mail trimite fiecare e-mail primit la o adresă secretă. Sunt acceptate JSON generic, Postmark și Mailgun.",
+      "form": "O pagină publică pe care o poate completa oricine, cu protecție anti-spam. Fiecare trimitere devine o cerere."
+    },
+    "status": {
+      "ok": "Funcționează",
+      "error": "Eroare",
+      "new": "Neutilizat încă",
+      "disabled": "Oprit"
+    },
+    "auto_apply_badge": "Aplică sugestiile AI",
+    "last_error": "Ultima eroare: {error} ({count, plural, one{# eșec consecutiv} few{# eșecuri consecutive} other{# de eșecuri consecutive}})",
+    "form_url": "Adresa publică a formularului",
+    "copy": "Copiază",
+    "copied": "Copiat în clipboard",
+    "actions": {
+      "edit": "Editează",
+      "enable": "Pornește",
+      "disable": "Oprește",
+      "test": "Testează conexiunea",
+      "poll": "Verifică acum",
+      "rotate_webhook": "Token nou",
+      "rotate_form": "Adresă nouă",
+      "messages": "E-mailuri recente",
+      "hide_messages": "Ascunde e-mailurile recente",
+      "remove": "Elimină"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Adaugă o căsuță IMAP",
+        "webhook": "Adaugă un webhook de e-mail",
+        "form": "Adaugă un formular web"
+      },
+      "edit_title": "Editează canalul",
+      "save": "Salvează",
+      "saving": "Se salvează..."
+    },
+    "fields": {
+      "name": "Nume",
+      "imap_host": "Server IMAP",
+      "imap_port": "Port",
+      "imap_security": "Securitate",
+      "imap_username": "Nume de utilizator",
+      "imap_password": "Parolă",
+      "imap_folder": "Dosar",
+      "imap_processed_folder": "Mută e-mailurile procesate în",
+      "processed_folder_hint": "Lasă gol pentru a le marca drept citite",
+      "poll_interval_seconds": "Verifică la fiecare (secunde)",
+      "secret_kept": "Salvat. Tastează pentru a-l înlocui.",
+      "webhook_format": "Formatul payload-ului",
+      "mailgun_signing_key": "Cheie de semnare Mailgun",
+      "form_title": "Titlul formularului",
+      "form_description": "Descrierea formularului",
+      "form_success_message": "Mesaj după trimitere",
+      "is_enabled": "Pornit",
+      "match_customers": "Asociază expeditorii cu clienții",
+      "match_customers_hint": "După e-mailul clientului, altfel după domeniul de e-mail sau al site-ului. Se deschide o solicitare de client.",
+      "ai_triage": "Sugestii de triere AI",
+      "ai_triage_hint": "Sugerează etichete, o prioritate și posibile duplicate atunci când este configurat un furnizor AI.",
+      "auto_apply_suggestions": "Aplică automat sugestiile",
+      "auto_apply_hint": "Doar etichete și prioritate. Posibilele duplicate așteaptă întotdeauna o persoană."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "JSON generic",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Câmpuri",
+      "field_label": "Etichetă",
+      "field_type": "Tip",
+      "maps_to": "Merge în",
+      "options": "Opțiuni",
+      "options_placeholder": "Separate prin virgulă",
+      "required": "Obligatoriu",
+      "move_up": "Sus",
+      "move_down": "Jos",
+      "remove_field": "Elimină",
+      "add_field": "Adaugă câmp",
+      "types": {
+        "text": "Text scurt",
+        "textarea": "Text lung",
+        "email": "E-mail",
+        "select": "Opțiune",
+        "checkbox": "Casetă de bifare"
+      },
+      "mapping": {
+        "none": "Listat în descriere",
+        "title": "Titlu",
+        "description": "Descriere",
+        "email": "E-mailul expeditorului",
+        "property": "Proprietate personalizată"
+      },
+      "errors": {
+        "no_fields": "Adaugă cel puțin un câmp.",
+        "too_many_fields": "Un formular are cel mult 20 de câmpuri.",
+        "label_required": "Dă o etichetă acestui câmp.",
+        "options_required": "O alegere are nevoie de cel puțin o opțiune.",
+        "too_many_options": "O alegere are cel mult 50 de opțiuni.",
+        "options_unique": "Fiecare opțiune trebuie să fie diferită.",
+        "mapping_taken": "Alt câmp merge deja acolo."
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhook pentru {name}",
+      "description": "Dă acum această adresă furnizorului tău de e-mail. Tokenul este afișat o singură dată și nu este stocat; generează unul nou dacă îl pierzi.",
+      "token": "Token",
+      "done": "Gata",
+      "basic_url": "Adresă recomandată (tokenul este parola)",
+      "basic_hint": "Postmark, Mailgun și majoritatea furnizorilor acceptă această formă. Tokenul nu ajunge astfel în jurnalele de acces ale serverului.",
+      "path_url": "Alternativă: tokenul la finalul căii"
+    },
+    "remove_dialog": {
+      "title": "Elimini {name}?",
+      "description": "E-mailurile și trimiterile nu vor mai sosi prin acest canal. Parola sau cheile stocate sunt șterse. Cererile deja create rămân.",
+      "confirm": "Elimină",
+      "confirming": "Se elimină..."
+    },
+    "messages": {
+      "empty": "Nu a sosit încă nimic."
+    },
+    "results": {
+      "created": "Cerere nouă",
+      "commented": "Adăugat ca comentariu",
+      "auto_reply": "Răspuns automat, ignorat",
+      "rate_limited": "Expeditor peste limită",
+      "too_large": "Prea mare",
+      "no_sender": "Fără expeditor",
+      "failed": "Eșuat"
+    },
+    "customer_match": {
+      "email": "Client asociat după e-mail",
+      "domain": "Client asociat după domeniu",
+      "ambiguous": "Mai mulți clienți au acest domeniu",
+      "none": "Niciun client"
+    },
+    "toasts": {
+      "added": "Canal adăugat",
+      "saved": "Canal salvat",
+      "save_failed": "Canalul nu a putut fi salvat",
+      "removed": "Canal eliminat",
+      "rotated": "Adresă nouă creată; cea veche nu mai funcționează",
+      "failed": "Nu a funcționat",
+      "test_ok": "Conectat. {count, plural, one{# mesaj necitit} few{# mesaje necitite} other{# de mesaje necitite}} în așteptare.",
+      "test_failed": "Nu s-a putut conecta",
+      "poll_queued": "Căsuța va fi verificată în curând"
+    },
+    "errors": {
+      "generic": "Ceva nu a mers bine. Încearcă din nou.",
+      "required": "Obligatoriu"
+    },
+    "next_try": "Următoarea încercare: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Creezi un token nou pentru {name}?",
+      "title_form": "Dai o adresă nouă pentru {name}?",
+      "description_webhook": "Tokenul actual nu mai funcționează imediat. E-mailurile trimise cu el sunt refuzate până când furnizorul de e-mail are noua adresă.",
+      "description_form": "Adresa actuală nu mai funcționează imediat. Oricine o deschide vede că formularul este închis.",
+      "confirm": "Creează nou",
+      "confirming": "Se creează..."
+    },
+    "webhook_address": "Adresa webhookului. Dă furnizorului tokenul ca parolă (https://inbound:TOKEN@host/...) sau adaugă-l la finalul căii."
+  },
+  "intake_suggestions": {
+    "title": "Sugestii AI",
+    "none": "Nicio sugestie deschisă.",
+    "label": "Adaugă eticheta {name}",
+    "priority": "Setează prioritatea la {priority}",
+    "duplicate": "Posibil duplicat al {key} {name}",
+    "priorities": {
+      "urgent": "Urgentă",
+      "high": "Ridicată",
+      "medium": "Medie",
+      "low": "Scăzută",
+      "none": "Niciuna"
+    },
+    "apply": "Aplică",
+    "dismiss": "Respinge",
+    "applied": "Sugestie aplicată",
+    "failed": "Sugestia nu a putut fi actualizată",
+    "ask_again": "Întreabă din nou",
+    "asked": "AI a fost întrebat din nou. Reîmprospătează în câteva momente.",
+    "refresh": "Reîmprospătează",
+    "decided": "{applied} aplicate, {dismissed} respinse",
+    "load_failed": "Sugestiile AI nu au putut fi încărcate.",
+    "retry": "Încearcă din nou",
+    "duplicate_dialog": {
+      "title": "Marchezi ca duplicat?",
+      "description": "Acest element de intrare este marcat ca duplicat al {key} și iese din lista intrărilor deschise.",
+      "confirm": "Marchează ca duplicat",
+      "confirming": "Se marchează..."
+    },
+    "admin_only": "Doar administratorii proiectului pot marca un element ca duplicat.",
+    "budget_used_title": "Sugestii AI în pauză",
+    "budget_used": "Acest proiect și-a folosit sugestiile AI pentru această oră. Încearcă mai târziu."
+  },
+  "public_intake_form": {
+    "loading": "Se încarcă formularul...",
+    "not_found": "Acest formular nu există sau este închis.",
+    "send": "Trimite",
+    "sending": "Se trimite...",
+    "sent_title": "Trimis",
+    "send_another": "Trimite altul",
+    "failed": "Formularul nu a putut fi trimis. Încearcă din nou.",
+    "honeypot_label": "Lasă acest câmp gol",
+    "load_failed": "Formularul nu a putut fi încărcat. Verifică conexiunea și încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "problems": {
+      "too_fast": "A fost rapid. Așteaptă câteva secunde și trimite formularul din nou.",
+      "expired": "Formularul a fost reîmprospătat. Verifică răspunsurile și trimite-l din nou.",
+      "rate_limited": "Prea multe trimiteri acum. Încearcă mai târziu.",
+      "invalid": "Unele răspunsuri necesită atenție."
+    },
+    "answer_problems": {
+      "required": "Acest câmp este obligatoriu.",
+      "email": "Introdu o adresă de e-mail validă."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Expeditor neverificat",
+    "unverified_tooltip": "Această adresă nu este verificată. Expeditorul unui e-mail sau al unui formular web poate fi falsificat.",
+    "from": "De la {email}",
+    "via_email": "Primit prin e-mail",
+    "via_form": "Trimis printr-un formular web"
+  }
+}

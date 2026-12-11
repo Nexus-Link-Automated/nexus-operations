@@ -29,6 +29,7 @@ from plane_mcp.tools import (
     get_pql_reference,
     initiative,
     intake,
+    intake_channel,
     label,
     member,
     message,
@@ -92,6 +93,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     message,
     automation,
     sla,
+    intake_channel,
 )
 
 

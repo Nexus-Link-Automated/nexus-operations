@@ -38,6 +38,10 @@ urlpatterns = [
     # SLA policies, timers and the report: the public API (above) and the web app's routes (below).
     path("api/v1/", include("plane.sla.urls.api")),
     path("api/", include("plane.sla.urls.app")),
+    # Inbound intake: channels and triage suggestions (public API and web app), the email webhook and public forms.
+    path("api/v1/", include("plane.inbound.urls.api")),
+    path("api/", include("plane.inbound.urls.app")),
+    path("api/public/", include("plane.inbound.urls.public")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     # ...and on the public API, for bot members and scripts.
