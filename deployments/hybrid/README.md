@@ -36,7 +36,7 @@ The production VPS does not run `vps/` yet. It runs a separately maintained stac
 
 The datastores and the gateway run the same images in both, including the RabbitMQ setting in `vps/rabbitmq-nexus.conf`. Change them in both places together: Valkey and RabbitMQ cannot be downgraded over existing data, and `pg_restore` cannot read a dump from a newer Postgres major version.
 
-Steps 2 to 4, Upgrades and Backups assume a server that runs `vps/`. Do not follow them on the production VPS. Moving production onto `vps/` means aligning these differences first, then migrating the data.
+Steps 2 to 4 and Upgrades assume a server that runs `vps/`. Do not follow them on the production VPS. `backup.sh` and `restore.sh verify` can be pointed at another stack through their compose settings (see [Backups](#backups)), but `restore.sh restore` has only been tried on `vps/`. Moving production onto `vps/` means aligning these differences first, then migrating the data.
 
 ## Things worth knowing
 
@@ -235,28 +235,95 @@ Expect to do this on every upstream merge that adds a migration to `db` or `lice
 
 ## Backups
 
-`backup.sh` runs daily at about 02:30 UTC, from the `nexus-ops-backup.timer` that `bootstrap.sh` installs. Each backup holds the Postgres dump, the uploads bucket, the agents' working dirs (`agent_workspaces.tar.gz`), `.env`, and any extra paths you add. Check on it with `systemctl status nexus-ops-backup.timer` and `journalctl -u nexus-ops-backup`. A run that fails leaves `nexus-ops-backup.service` in the failed state, and `systemctl --failed` shows it.
+`backup.sh` backs up the Postgres database (`pg_dump` custom format), the uploads bucket, the agents' working dirs (`agent_workspaces.tar.gz`), `.env`, and any extra paths you add, with a `MANIFEST.json` and `SHA256SUMS`. It can keep backups on this server's disk (`BACKUP_DIR`), send them to an rclone crypt remote (`BACKUP_REMOTE`), or both. Valkey and RabbitMQ are not backed up: they hold caches and queued tasks, and a restore empties both anyway.
+
+`bootstrap.sh` installs two timers from `systemd/`:
+
+- `nexus-ops-backup.timer` runs `backup.sh` nightly at 03:30 UTC (up to 15 minutes later, at random), and at the next boot if the server was off then.
+- `nexus-ops-backup-verify.timer` runs `restore.sh verify latest` on Sundays at 05:00 UTC. A test missed while the server was off is not caught up at boot, where it would compete with the stack starting, and a backup that comes due during a test waits for it.
+
+Both run at low CPU and idle I/O priority. The heavy part of the dump runs inside the database container, so that priority covers the archiving and checksumming on the host. Check on them with `systemctl list-timers 'nexus-ops-backup*'` and `journalctl -u nexus-ops-backup -u nexus-ops-backup-verify`.
 
 ```bash
-./backup.sh                     # run one now
-./restore.sh list               # show available backups
-./restore.sh verify <backup>    # restore into a throwaway database; touches nothing live
-./restore.sh restore <backup>   # replaces live data; asks you to type the backup name
+./backup.sh                          # run one now
+./restore.sh list                    # show finished backups, oldest first
+./restore.sh verify [<backup>]       # restore into a throwaway database (default: latest); touches nothing live
+./restore.sh restore <backup>        # replaces live data; asks you to type the backup name
 ```
 
-Both scripts read these settings, from the environment or from `.env`:
+### Where backups go
 
-| Setting                 | Default                  | Meaning                                                                                                                        |
-| ----------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `BACKUP_REMOTE`         | (required)               | rclone crypt remote, such as `nexus-backup-crypt:`.                                                                            |
-| `BACKUP_RETENTION_DAYS` | `30`                     | Backups older than this are deleted, after a successful run only.                                                              |
-| `BACKUP_STAGING_DIR`    | `/var/backups/nexus-ops` | Where a backup is put together, or a restore downloaded. It needs room for a full backup, so do not point it at a small tmpfs. |
-| `BACKUP_EXTRA_PATHS`    | (none)                   | Extra host paths to include, space-separated, such as deployment config. Must exist, or the backup fails.                      |
-| `ENV_FILE`              | `./.env`                 | Env file to read. It has to come from the environment.                                                                         |
-| `COMPOSE_FILES`         | `-f docker-compose.yml`  | Compose arguments.                                                                                                             |
-| `RCLONE_CONFIG_DIR`     | `./rclone`               | Directory holding `rclone.conf`.                                                                                               |
+With `BACKUP_DIR` set, each backup is a directory `BACKUP_DIR/<UTC start time>/`, such as `20261210T033012Z/`, and `BACKUP_DIR/latest` points at the newest. A backup is put together in a hidden `.incomplete-*` directory next to the others and renamed into place once its `SHA256SUMS` is written, so a backup either exists complete or not at all. A run that dies leaves only its `.incomplete-*` directory, which the next run removes. Everything is readable by root only.
 
-To get extra paths back, download the archive and unpack it where you want to review it:
+After a good run, rotation keeps the newest backup of each of the last `BACKUP_KEEP_DAILY` days that have one, of each of the last `BACKUP_KEEP_WEEKLY` ISO weeks, and of each of the last `BACKUP_KEEP_MONTHLY` months, and deletes the rest. With nightly backups and the defaults (7/4/6), that keeps 13 to 15 backups. Rotation reads the dates from the directory names, and never touches other directories in `BACKUP_DIR`.
+
+With `BACKUP_REMOTE` set too, each finished backup is also uploaded there, and remote backups older than `BACKUP_RETENTION_DAYS` are deleted after a good run. With only `BACKUP_REMOTE`, the backup is put together in `BACKUP_STAGING_DIR` and removed after the upload. A remote backup only counts as finished once its `SHA256SUMS` has been uploaded, which happens last; `restore.sh list` offers only finished backups. The remote must be an rclone **crypt** remote, because backups contain `.env`. For any other off-server copy, `BACKUP_POST_HOOK` names a program that `backup.sh` runs after each good local backup, with the backup's directory as its argument; if it fails, the run fails.
+
+Before dumping, `backup.sh` checks the free space where the backup is written: it needs the size of the last backup plus a fifth (or, for the first, the database's size on disk), plus `BACKUP_MIN_FREE_MB`.
+
+### What is in a backup
+
+| File                                               | Contents                                                                                                                                                                    |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `postgres.dump`                                    | `pg_dump -Fc`. A psql session holds a repeatable-read transaction open and `pg_dump` uses its snapshot, so the row counts in the manifest describe exactly the dumped data. |
+| `uploads.tar.gz` or `uploads-mirror.tar.gz`        | MinIO's data dir (`BACKUP_UPLOADS_METHOD=volume`), or the bucket's objects as plain files, copied with `mc mirror` (`mirror`).                                              |
+| `agent_workspaces.tar.gz`, or `WORKSPACES_OMITTED` | The agents' working dirs; see below.                                                                                                                                        |
+| `env`, `extra.tar.gz`                              | The `.env` file, and `BACKUP_EXTRA_PATHS`.                                                                                                                                  |
+| `MANIFEST.json`                                    | When and where the backup was made, the Postgres version and image, the row counts of key tables, the number of uploaded objects, and each file's size and sha256.          |
+| `SHA256SUMS`                                       | Checksums of everything above. Written last.                                                                                                                                |
+
+### Failures and alerts
+
+`backup.sh` exits 0 for a good backup, 75 when another backup, verify or restore holds the lock (`.lock` in `BACKUP_DIR`), 129/130/143 when stopped by a signal, and 1 for anything else. A run that fails before its backup is complete keeps nothing, and skips rotation and retention. If only the upload or `BACKUP_POST_HOOK` fails, the local backup is kept and rotated as usual, but the run still counts as failed. Rotation never removes the backup its own run wrote, even if the clock was wrong. The lock is an `flock`, so it is released when the process ends, including after a crash or a reboot.
+
+Every run that gets past checking its settings and taking the lock writes `status.json` (or `BACKUP_STATUS_FILE`): `status` (`ok` or `failed`), the step that failed, the error, the backup's path and size, and `last_success_stamp` and `last_success_at`, which a failed run carries over. A monitor can alert on a failed status or on a last success older than a day. `restore.sh verify` writes `verify-status.json` next to it.
+
+If `BACKUP_ALERT_WEBHOOK_URL` is set, a failed backup or verify POSTs that JSON there, with `text` and `content` fields that Slack and Discord webhooks show as the message. `BACKUP_ALERT_ON_SUCCESS=true` posts good runs too, for a dead man's switch such as Healthchecks. A failed run also leaves the systemd service failed, so `systemctl --failed` shows it.
+
+### Restore test
+
+`restore.sh verify` checks the checksums and the archives, then starts a throwaway Postgres container with no network, one CPU and `BACKUP_VERIFY_MEMORY`, from the image the backup was made with (from the manifest; older backups use `plane-db`'s image in the compose file). It lists the dump with `pg_restore --list`, restores it, and compares the number of tables, the row counts of the key tables and the number of uploaded objects with the manifest. The container and its volume are removed afterwards, whether it passed or not. Any difference fails the verify.
+
+### Settings
+
+From the environment, `/etc/nexus-ops/backup.env` (the systemd units read it if it exists) or `.env`:
+
+| Setting                       | Default                       | Meaning                                                                                                                             |
+| ----------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `BACKUP_DIR`                  | (none)                        | Keep backups on this server's disk, here. Set this, `BACKUP_REMOTE`, or both.                                                       |
+| `BACKUP_KEEP_DAILY`           | `7`                           | Rotation of `BACKUP_DIR`: days, ISO weeks and months to keep a backup of.                                                           |
+| `BACKUP_KEEP_WEEKLY`          | `4`                           |                                                                                                                                     |
+| `BACKUP_KEEP_MONTHLY`         | `6`                           |                                                                                                                                     |
+| `BACKUP_MIN_FREE_MB`          | `1024`                        | Disk to leave free, beyond the backup's estimated size.                                                                             |
+| `BACKUP_STATUS_FILE`          | `status.json` in the dir      | Status of the last run.                                                                                                             |
+| `BACKUP_ALERT_WEBHOOK_URL`    | (none)                        | POST the status here when a backup or verify fails.                                                                                 |
+| `BACKUP_ALERT_ON_SUCCESS`     | `false`                       | `true` posts good runs too.                                                                                                         |
+| `BACKUP_POST_HOOK`            | (none)                        | Program run after each good local backup, with its directory as the argument.                                                       |
+| `BACKUP_REMOTE`               | (none)                        | rclone crypt remote, such as `nexus-backup-crypt:`.                                                                                 |
+| `BACKUP_RETENTION_DAYS`       | `30`                          | Remote backups older than this are deleted, after a successful run only.                                                            |
+| `BACKUP_STAGING_DIR`          | `/var/backups/nexus-ops`      | Remote only: where a backup is put together, or a restore downloaded. It needs room for a full backup, so not a small tmpfs.        |
+| `BACKUP_EXTRA_PATHS`          | (none)                        | Extra host paths to include, space-separated, such as deployment config. Must exist, or the backup fails.                           |
+| `BACKUP_WORKSPACES_MAX_BYTES` | 20 GiB                        | Cap on the agent workspaces archive; see below.                                                                                     |
+| `BACKUP_WORKSPACES_SERVICE`   | `agent-runner`                | Service holding the agent workspaces; `none` leaves them out.                                                                       |
+| `BACKUP_DB_SERVICE`           | `plane-db`                    | Postgres service.                                                                                                                   |
+| `BACKUP_PG_USER`              | the service's `POSTGRES_USER` | Role and database to dump.                                                                                                          |
+| `BACKUP_PG_DB`                | the service's `POSTGRES_DB`   |                                                                                                                                     |
+| `BACKUP_COUNT_TABLES`         | users, workspaces, issues…    | Tables whose row counts go in the manifest and are checked by verify. Missing tables are skipped.                                   |
+| `BACKUP_MINIO_SERVICE`        | `plane-minio`                 | MinIO service.                                                                                                                      |
+| `BACKUP_UPLOADS_METHOD`       | `volume`                      | `volume` archives MinIO's data dir; `mirror` copies the bucket through MinIO's API, which also works when the data is not a volume. |
+| `BACKUP_UPLOADS_PATH`         | `/export`                     | `volume`: MinIO's data dir inside its container.                                                                                    |
+| `BACKUP_UPLOADS_BUCKET`       | `uploads`                     | The uploads bucket.                                                                                                                 |
+| `BACKUP_VERIFY_IMAGE`         | from the manifest             | Postgres image for the restore test.                                                                                                |
+| `BACKUP_VERIFY_MEMORY`        | `1g`                          | Memory limit of the restore test's database.                                                                                        |
+| `BACKUP_SOURCE`               | `local` if `BACKUP_DIR` set   | Where `restore.sh` reads backups: `local` or `remote`.                                                                              |
+| `ENV_FILE`                    | `./.env`                      | Env file to read, and to back up. It has to come from the environment.                                                              |
+| `COMPOSE_FILES`               | `-f docker-compose.yml`       | Compose arguments.                                                                                                                  |
+| `COMPOSE_PROJECT`             | the file's own                | Compose project name.                                                                                                               |
+| `RCLONE_CONFIG_DIR`           | `./rclone`                    | Directory holding `rclone.conf`.                                                                                                    |
+
+`ENV_FILE`, `COMPOSE_FILES` and `COMPOSE_PROJECT` also let the scripts back up a stack that does not run from this directory: point them at that stack's `.env`, compose file and project name in `/etc/nexus-ops/backup.env`, and install the units with `@INSTALL_DIR@` replaced by this directory. `ENV_FILE` is read as shell, so its values must be valid shell assignments.
+
+To get extra paths back from a remote backup, download the archive and unpack it where you want to review it:
 
 ```bash
 docker run --rm -v "$PWD/rclone:/config/rclone:ro" -v "$PWD:/out" rclone/rclone:1.75.2 \
@@ -264,19 +331,21 @@ docker run --rm -v "$PWD/rclone:/config/rclone:ro" -v "$PWD:/out" rclone/rclone:
 tar xzf extra.tar.gz -C /path/to/review
 ```
 
-A backup only counts as finished once its `SHA256SUMS` has been uploaded, which happens last. If the run fails at any point, retention does not run, and `backup.sh` exits with an error that says the backup is not complete. `restore.sh list` offers only finished backups, and `restore` refuses one whose upload did not finish.
+### Restoring
 
-The database runs Postgres 18, the same major version as production, because `pg_restore` cannot read a dump made by a newer major version. `verify` uses whatever image `plane-db` has in `docker-compose.yml`, so change it there only.
+The database runs Postgres 18, the same major version as production, because `pg_restore` cannot read a dump made by a newer major version.
 
-`restore` stops every application service, including `agent-bridge` and `agent-runner`, then replaces the database, the uploads and the `agent_workspaces` volume. The workspaces are unpacked with their numeric owners and modes, because each one belongs to its own uid; the uid map in `.runner/uids.json` comes back with them. A backup made before the agent chat has no workspaces archive, and a restore of one leaves the volume as it is.
+`restore` stops every application service, including `agent-bridge` and `agent-runner`, then replaces the database, the uploads and the `agent_workspaces` volume. A `volume` uploads archive replaces MinIO's data dir; a `mirror` one is copied back into the bucket with `mc mirror --remove`. The workspaces are unpacked with their numeric owners and modes, because each one belongs to its own uid; the uid map in `.runner/uids.json` comes back with them. A backup made before the agent chat, or with `BACKUP_WORKSPACES_SERVICE=none`, has no workspaces archive, and a restore of one leaves the volume as it is.
 
 It also stops Valkey and RabbitMQ, and once the data is back it empties both before starting anything that consumes them. Tasks queued before the restore refer to data that may no longer exist, so they must not run against it.
 
 A restore does not apply the backed-up `.env`. If you are rebuilding on a new server, copy that `env` file into place as `.env` before starting the stack, or Plane cannot read its encrypted settings.
 
-The agent workspaces archive stores sparse files as holes, and is capped at `BACKUP_WORKSPACES_MAX_BYTES` (default 20 GiB, set it in `.env`). A larger archive is left out of the backup and `backup.sh` exits with an error, so the database and uploads are still backed up while the failure shows up in `systemctl status`. Retention is skipped for that run. Such a backup still counts as finished and can be restored, and a `WORKSPACES_OMITTED` file inside it records why the archive is missing. `restore.sh` says so before asking for confirmation, and leaves the `agent_workspaces` volume as it is.
+The agent workspaces archive stores sparse files as holes, and is capped at `BACKUP_WORKSPACES_MAX_BYTES` (default 20 GiB, set it in `.env`). A larger archive is left out of the backup and `backup.sh` exits with an error, so the database and uploads are still backed up while the failure shows up in `systemctl status` and `status.json`. Rotation and retention are skipped for that run. Such a backup is still kept and can be restored, and a `WORKSPACES_OMITTED` file inside it records why the archive is missing. `restore.sh` says so before asking for confirmation, and leaves the `agent_workspaces` volume as it is.
 
-Nothing but systemd alerts you if a backup fails. Add monitoring, or run `verify` on a schedule you will notice.
+## Staging
+
+[`staging/`](staging/README.md) runs the whole deployment on one machine, web app included, with production's images and an anonymised copy of a production backup: `staging-restore.sh` refreshes it from a backup made by `backup.sh`, and `staging-deploy.sh` deploys one commit's images to it and runs a smoke check. Its README covers choosing a host, setting it up, and the rules that keep it from sending email, calling production's webhooks or using production's keys.
 
 ## Testing locally
 
@@ -289,7 +358,9 @@ APP_RELEASE=<tag> deployments/hybrid/test/run.sh   # test images build-hybrid.ym
 
 The first build takes a while and needs several GB of free memory. Later runs reuse Docker's build cache.
 
-`test/backup-restore-test.sh` checks `backup.sh` and `restore.sh` with a stubbed `docker` on `PATH`, using a local directory as the remote. It starts no containers, needs no root, and covers the staging directory, extra paths, partial and failed backups, and the order of the restore steps.
+`test/backup-restore-test.sh` checks `backup.sh` and `restore.sh` with a stubbed `docker` on `PATH`, using a local directory as the remote. It starts no containers, needs no root, and covers the staging directory, extra paths, partial and failed backups, and the order of the restore steps. `test/backup-local-test.sh` does the same for local backups: rotation over a year of backups with faked dates, the status file and webhook, the lock, the disk-space check, the post hook and the systemd units.
+
+`test/backup-e2e-test.sh` runs the real thing against the API test stack (`docker compose -p nexustest -f docker-compose-test.yml up -d test-db test-minio`), in a database and bucket of its own, and against a throwaway project with `vps/`'s Postgres and MinIO images: a backup, `restore.sh verify` including a row count that does not match, a failed login, the lock, and rotation over backups with faked dates. It removes everything it creates.
 
 Besides the smoke checks, the test:
 
@@ -307,7 +378,10 @@ The host scripts have their own tests, which use stubs on `PATH` and change noth
 deployments/hybrid/test/agents-firewall-test.sh    # atomic updates, --verify, and the rule order
 deployments/hybrid/test/harden-ssh-test.sh         # the SSH lockout guards
 deployments/hybrid/test/backup-workspaces-test.sh  # sparse files and the workspace archive cap
+deployments/hybrid/test/backup-local-test.sh       # local backups, rotation, status, lock, units
 ```
+
+The staging kit has its own tests, described in [`staging/README.md`](staging/README.md#tests).
 
 ## Agent chat
 
