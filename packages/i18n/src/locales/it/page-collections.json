@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Raccolta",
+      "all": "Tutte le raccolte",
+      "empty": "Nessuna pagina di questa scheda è in questa raccolta."
+    },
+    "privacy": {
+      "public": "Pubblica",
+      "private": "Privata"
+    },
+    "access": {
+      "view": "Può visualizzare",
+      "comment": "Può commentare",
+      "edit": "Può modificare"
+    },
+    "picker": {
+      "none": "Nessuna raccolta",
+      "aria": "Raccolta: {name}. Cambiala",
+      "remove": "Rimuovi dalla raccolta",
+      "moved": "Pagina spostata in {name}",
+      "removed": "Pagina rimossa dalla sua raccolta",
+      "failed": "Impossibile cambiare la raccolta della pagina"
+    },
+    "manage": {
+      "open": "Raccolte",
+      "title": "Raccolte",
+      "create_title": "Nuova raccolta",
+      "name": "Nome",
+      "name_placeholder": "Specifiche, runbook, note delle riunioni…",
+      "name_required": "Dai un nome alla raccolta.",
+      "privacy": "Privacy",
+      "privacy_hint": "La privacy si imposta una sola volta, alla creazione della raccolta. Una raccolta privata è visibile solo ai suoi membri. Le pagine di progetto che contiene mantengono l’accesso del loro progetto.",
+      "create": "Crea",
+      "created": "Raccolta {name} creata",
+      "create_failed": "Impossibile creare la raccolta",
+      "renamed": "Raccolta rinominata in {name}",
+      "rename_failed": "Impossibile rinominare la raccolta",
+      "deleted": "Raccolta {name} eliminata",
+      "delete_failed": "Impossibile eliminare la raccolta",
+      "empty": "Ancora nessuna raccolta. Creane una per raggruppare le pagine.",
+      "list": "Raccolte",
+      "page_count": "{count, plural, one {# pagina in questo progetto} other {# pagine in questo progetto}}",
+      "members_aria": "Membri di {name}",
+      "rename_aria": "Rinomina {name}",
+      "delete_aria": "Elimina {name}",
+      "back": "Indietro"
+    },
+    "delete": {
+      "description": "Eliminare la raccolta {name}? Le sue pagine vengono mantenute; vengono solo tolte dalla raccolta.",
+      "archive_pages": "Archivia anche le sue pagine",
+      "private_note": "Le pagine dello spazio di lavoro in una raccolta privata vengono comunque archiviate, così non diventano visibili a tutti.",
+      "confirm": "Elimina raccolta"
+    },
+    "members": {
+      "title": "Membri di {name}",
+      "public_hint": "Chiunque nello spazio di lavoro può modificare una raccolta pubblica, a meno che un membro qui abbia un livello inferiore.",
+      "private_hint": "Solo questi membri vedono questa raccolta privata.",
+      "load_failed": "Impossibile caricare i membri.",
+      "owner": "(proprietario)",
+      "unknown": "Ex membro",
+      "access_aria": "Livello di accesso di {name}",
+      "remove_aria": "Rimuovi {name}",
+      "add_title": "Aggiungi un membro",
+      "member": "Membro",
+      "pick": "Scegli un membro",
+      "access": "Accesso",
+      "add": "Aggiungi",
+      "add_failed": "Impossibile aggiungere il membro",
+      "update_failed": "Impossibile cambiare il livello di accesso",
+      "remove_failed": "Impossibile rimuovere il membro"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Per inserire una pagina di progetto in una raccolta devi essere membro del suo progetto.",
+      "ALREADY_MEMBER": "Questa persona è già membro di questa raccolta.",
+      "PAGE_IN_OTHER_COLLECTION": "Questa pagina è già in un’altra raccolta.",
+      "forbidden": "Non hai il permesso di modificare questa raccolta.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "work_item_pages": {
+    "title": "Pagine",
+    "add": "Collega pagina",
+    "empty": "Nessuna pagina collegata.",
+    "load_failed": "Impossibile caricare le pagine collegate.",
+    "search_placeholder": "Cerca nelle pagine di questo progetto",
+    "results": "Pagine",
+    "no_results": "Nessuna pagina da collegare.",
+    "linked": "{name} collegata",
+    "unlinked": "{name} scollegata",
+    "link_failed": "Impossibile collegare la pagina",
+    "unlink_failed": "Impossibile scollegare la pagina",
+    "unlink_aria": "Scollega {name}",
+    "workspace_page": "Pagina dello spazio di lavoro"
+  }
+}

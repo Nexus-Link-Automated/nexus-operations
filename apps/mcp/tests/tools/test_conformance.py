@@ -19,9 +19,19 @@ from plane_mcp.toolkit.spec import action_names
 # Raised from 70_000 for coding_machine (machine registration): a new tool is ~1.1k chars even kept terse.
 # Raised from 70_500 for coding jobs Steps 5-8: the bot_member tool (~1.4k) and coding_job repository/answer,
 # coding_machine owner/audit (~1.3k).
+# Raised from 73_500 for the Customers screens: customer_request convert, customer_property delete_option and the
+# customer list's workitem_id / property_filter (~0.45k, kept terse).
+# Raised from 74_000 for the customer portal: six portal/contact actions on the existing customer tool instead of a
+# new tool (~1.07k, the tool count stays put).
+# Raised from 73_500 for the Initiatives, Releases and Milestones screens: release generate_changelog and workitem_id
+# on the release, milestone and initiative lists (~0.1k).
+# Raised from 73_500 for time reports: work_log mine/report with logged_on, date_from, date_to, member_id and
+# include_entries, and project_id on collection search_pages (~0.3k after trimming the descriptions).
+# Raised from 73_500 for the message tool (Nexus Messages, 20 actions, ~2.7k): the one tool bot members chat through.
 # Raised from 73_500 for the automation tool (rules, runs, dry runs: ~2.1k with eleven actions kept terse), and from
 # 75_600 for its dry run of an unsaved rule (the web builder's "Test"), which the API has and MCP lacked.
-LISTING_BUDGET_CHARS = 75_700
+# December wave merges: re-measured after each merge and set to measured + ~1% (81_261 after #135).
+LISTING_BUDGET_CHARS = 82_100
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape
@@ -74,6 +84,7 @@ CATALOGUE = [
     "coding_job",
     "coding_machine",
     "bot_member",
+    "message",
     "automation",
 ]
 

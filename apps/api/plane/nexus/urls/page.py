@@ -2,7 +2,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""URL routes for the page feature group, mounted under /api/v1/."""
+"""URL routes for the page feature group, mounted under /api/v1/.
+
+Collections and work item ↔ page links are also mounted under /api/ for the web app's session
+(`plane.nexus.urls.app`), through `collection_routes`, as the customer routes are. Pages themselves are not: the web
+app has its own page routes there.
+"""
+
+from collections.abc import Callable
 
 from django.urls import path
 
@@ -14,6 +21,7 @@ from plane.nexus.views.page import (
     CollectionPageDetailEndpoint,
     CollectionPageListEndpoint,
     CollectionPageSearchEndpoint,
+    ProjectPageCollectionsEndpoint,
     NexusEstimatePointDetailEndpoint,
     NexusEstimatePointListCreateEndpoint,
     NexusProjectEstimateEndpoint,
@@ -30,6 +38,65 @@ from plane.nexus.views.page import (
 WS = "workspaces/<str:slug>/"
 PROJECT = WS + "projects/<uuid:project_id>/"
 COLLECTION = WS + "collections/<uuid:collection_id>/"
+
+
+def collection_routes(wrap: Callable[[type], type] = lambda view: view, prefix: str = "nexus") -> list:
+    """Work item ↔ page links and collections; `wrap` turns each public-API view into the one this mount serves."""
+    return [
+        # Work item ↔ page links
+        path(
+            PROJECT + "work-items/<uuid:work_item_id>/pages/",
+            wrap(WorkItemPageEndpoint).as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-work-item-pages",
+        ),
+        path(
+            PROJECT + "work-items/<uuid:work_item_id>/pages/<uuid:work_item_page_id>/",
+            wrap(WorkItemPageDetailEndpoint).as_view(http_method_names=["get", "delete"]),
+            name=f"{prefix}-work-item-page",
+        ),
+        # Collections
+        path(
+            WS + "collections/",
+            wrap(CollectionListEndpoint).as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-collections",
+        ),
+        path(
+            COLLECTION,
+            wrap(CollectionDetailEndpoint).as_view(http_method_names=["get", "patch", "delete"]),
+            name=f"{prefix}-collection",
+        ),
+        path(
+            COLLECTION + "members/",
+            wrap(CollectionMemberListEndpoint).as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-collection-members",
+        ),
+        path(
+            COLLECTION + "members/<uuid:member_id>/",
+            wrap(CollectionMemberDetailEndpoint).as_view(http_method_names=["patch", "delete"]),
+            name=f"{prefix}-collection-member",
+        ),
+        path(
+            COLLECTION + "pages/",
+            wrap(CollectionPageListEndpoint).as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-collection-pages",
+        ),
+        path(
+            COLLECTION + "pages-search/",
+            wrap(CollectionPageSearchEndpoint).as_view(http_method_names=["get"]),
+            name=f"{prefix}-collection-pages-search",
+        ),
+        path(
+            COLLECTION + "pages/<uuid:page_collection_id>/",
+            wrap(CollectionPageDetailEndpoint).as_view(http_method_names=["patch", "delete"]),
+            name=f"{prefix}-collection-page",
+        ),
+        path(
+            PROJECT + "page-collections/",
+            wrap(ProjectPageCollectionsEndpoint).as_view(http_method_names=["get"]),
+            name=f"{prefix}-project-page-collections",
+        ),
+    ]
+
 
 urlpatterns = [
     # Workspace (wiki) pages
@@ -60,51 +127,7 @@ urlpatterns = [
         ProjectPageArchiveEndpoint.as_view(http_method_names=["post", "delete"]),
         name="nexus-project-page-archive",
     ),
-    # Work item ↔ page links
-    path(
-        PROJECT + "work-items/<uuid:work_item_id>/pages/",
-        WorkItemPageEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-work-item-pages",
-    ),
-    path(
-        PROJECT + "work-items/<uuid:work_item_id>/pages/<uuid:work_item_page_id>/",
-        WorkItemPageDetailEndpoint.as_view(http_method_names=["get", "delete"]),
-        name="nexus-work-item-page",
-    ),
-    # Collections
-    path(
-        WS + "collections/", CollectionListEndpoint.as_view(http_method_names=["get", "post"]), name="nexus-collections"
-    ),
-    path(
-        COLLECTION,
-        CollectionDetailEndpoint.as_view(http_method_names=["get", "patch", "delete"]),
-        name="nexus-collection",
-    ),
-    path(
-        COLLECTION + "members/",
-        CollectionMemberListEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-collection-members",
-    ),
-    path(
-        COLLECTION + "members/<uuid:member_id>/",
-        CollectionMemberDetailEndpoint.as_view(http_method_names=["patch", "delete"]),
-        name="nexus-collection-member",
-    ),
-    path(
-        COLLECTION + "pages/",
-        CollectionPageListEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-collection-pages",
-    ),
-    path(
-        COLLECTION + "pages-search/",
-        CollectionPageSearchEndpoint.as_view(http_method_names=["get"]),
-        name="nexus-collection-pages-search",
-    ),
-    path(
-        COLLECTION + "pages/<uuid:page_collection_id>/",
-        CollectionPageDetailEndpoint.as_view(http_method_names=["patch", "delete"]),
-        name="nexus-collection-page",
-    ),
+    *collection_routes(),
     # Estimates: CE's own public views, which CE leaves unregistered
     path(
         PROJECT + "estimates/",

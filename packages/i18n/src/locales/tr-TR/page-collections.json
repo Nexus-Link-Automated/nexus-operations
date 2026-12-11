@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Koleksiyon",
+      "all": "Tüm koleksiyonlar",
+      "empty": "Bu sekmede bu koleksiyona eklenmiş sayfa yok."
+    },
+    "privacy": {
+      "public": "Herkese açık",
+      "private": "Özel"
+    },
+    "access": {
+      "view": "Görüntüleyebilir",
+      "comment": "Yorum yapabilir",
+      "edit": "Düzenleyebilir"
+    },
+    "picker": {
+      "none": "Koleksiyon yok",
+      "aria": "Koleksiyon: {name}. Değiştir",
+      "remove": "Koleksiyondan kaldır",
+      "moved": "Sayfa {name} koleksiyonuna taşındı",
+      "removed": "Sayfa koleksiyonundan kaldırıldı",
+      "failed": "Sayfanın koleksiyonu değiştirilemedi"
+    },
+    "manage": {
+      "open": "Koleksiyonlar",
+      "title": "Koleksiyonlar",
+      "create_title": "Yeni koleksiyon",
+      "name": "Ad",
+      "name_placeholder": "Spesifikasyonlar, runbook'lar, toplantı notları…",
+      "name_required": "Koleksiyona bir ad verin.",
+      "privacy": "Gizlilik",
+      "privacy_hint": "Gizlilik, koleksiyon oluşturulurken bir kez ayarlanır. Özel bir koleksiyonu yalnızca üyeleri görür. İçine eklenen proje sayfaları kendi projelerinin erişimini korur.",
+      "create": "Oluştur",
+      "created": "{name} koleksiyonu oluşturuldu",
+      "create_failed": "Koleksiyon oluşturulamadı",
+      "renamed": "Koleksiyonun adı {name} olarak değiştirildi",
+      "rename_failed": "Koleksiyonun adı değiştirilemedi",
+      "deleted": "{name} koleksiyonu silindi",
+      "delete_failed": "Koleksiyon silinemedi",
+      "empty": "Henüz koleksiyon yok. Sayfaları gruplamak için bir tane oluşturun.",
+      "list": "Koleksiyonlar",
+      "page_count": "{count, plural, one {Bu projede # sayfa} other {Bu projede # sayfa}}",
+      "members_aria": "{name} üyeleri",
+      "rename_aria": "{name} adını değiştir",
+      "delete_aria": "{name} öğesini sil",
+      "back": "Geri"
+    },
+    "delete": {
+      "description": "{name} koleksiyonu silinsin mi? Sayfaları korunur; yalnızca koleksiyondan çıkarılır.",
+      "archive_pages": "Sayfalarını da arşivle",
+      "private_note": "Özel bir koleksiyondaki çalışma alanı sayfaları, herkese görünür hale gelmemeleri için yine de arşivlenir.",
+      "confirm": "Koleksiyonu sil"
+    },
+    "members": {
+      "title": "{name} üyeleri",
+      "public_hint": "Buradaki bir üyenin daha düşük bir düzeyi yoksa çalışma alanındaki herkes herkese açık bir koleksiyonu düzenleyebilir.",
+      "private_hint": "Bu özel koleksiyonu yalnızca bu üyeler görür.",
+      "load_failed": "Üyeler yüklenemedi.",
+      "owner": "(sahip)",
+      "unknown": "Eski üye",
+      "access_aria": "{name} erişim düzeyi",
+      "remove_aria": "{name} kişisini kaldır",
+      "add_title": "Üye ekle",
+      "member": "Üye",
+      "pick": "Bir üye seçin",
+      "access": "Erişim",
+      "add": "Ekle",
+      "add_failed": "Üye eklenemedi",
+      "update_failed": "Erişim düzeyi değiştirilemedi",
+      "remove_failed": "Üye kaldırılamadı"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Bir proje sayfasını eklemek için projesinde üye rolü gerekir.",
+      "ALREADY_MEMBER": "Bu kişi zaten bu koleksiyonun üyesi.",
+      "PAGE_IN_OTHER_COLLECTION": "Bu sayfa zaten başka bir koleksiyonda.",
+      "forbidden": "Bu koleksiyonu değiştirme izniniz yok.",
+      "generic": "Bir hata oluştu. Lütfen tekrar deneyin."
+    }
+  },
+  "work_item_pages": {
+    "title": "Sayfalar",
+    "add": "Sayfa bağla",
+    "empty": "Bağlı sayfa yok.",
+    "load_failed": "Bağlı sayfalar yüklenemedi.",
+    "search_placeholder": "Bu projenin sayfalarında ara",
+    "results": "Sayfalar",
+    "no_results": "Bağlanacak sayfa yok.",
+    "linked": "{name} bağlandı",
+    "unlinked": "{name} bağlantısı kaldırıldı",
+    "link_failed": "Sayfa bağlanamadı",
+    "unlink_failed": "Sayfanın bağlantısı kaldırılamadı",
+    "unlink_aria": "{name} bağlantısını kaldır",
+    "workspace_page": "Çalışma alanı sayfası"
+  }
+}

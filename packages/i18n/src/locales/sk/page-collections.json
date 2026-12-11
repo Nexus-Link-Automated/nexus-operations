@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Kolekcia",
+      "all": "Všetky kolekcie",
+      "empty": "Žiadne stránky z tejto karty nie sú zaradené v tejto kolekcii."
+    },
+    "privacy": {
+      "public": "Verejná",
+      "private": "Súkromná"
+    },
+    "access": {
+      "view": "Môže zobraziť",
+      "comment": "Môže komentovať",
+      "edit": "Môže upravovať"
+    },
+    "picker": {
+      "none": "Bez kolekcie",
+      "aria": "Kolekcia: {name}. Zmeniť",
+      "remove": "Odstrániť z kolekcie",
+      "moved": "Stránka presunutá do {name}",
+      "removed": "Stránka odstránená zo svojej kolekcie",
+      "failed": "Kolekciu stránky sa nepodarilo zmeniť"
+    },
+    "manage": {
+      "open": "Kolekcie",
+      "title": "Kolekcie",
+      "create_title": "Nová kolekcia",
+      "name": "Názov",
+      "name_placeholder": "Špecifikácie, príručky, zápisnice zo stretnutí…",
+      "name_required": "Zadajte názov kolekcie.",
+      "privacy": "Súkromie",
+      "privacy_hint": "Súkromie sa nastavuje raz, pri vytvorení kolekcie. Súkromnú kolekciu vidia len jej členovia. Stránky projektov v nej zaradené si ponechávajú prístup svojho projektu.",
+      "create": "Vytvoriť",
+      "created": "Kolekcia {name} vytvorená",
+      "create_failed": "Kolekciu sa nepodarilo vytvoriť",
+      "renamed": "Kolekcia premenovaná na {name}",
+      "rename_failed": "Kolekciu sa nepodarilo premenovať",
+      "deleted": "Kolekcia {name} odstránená",
+      "delete_failed": "Kolekciu sa nepodarilo odstrániť",
+      "empty": "Zatiaľ žiadne kolekcie. Vytvorte jednu na zoskupenie stránok.",
+      "list": "Kolekcie",
+      "page_count": "{count, plural, one {# stránka v tomto projekte} few {# stránky v tomto projekte} many {# stránky v tomto projekte} other {# stránok v tomto projekte}}",
+      "members_aria": "Členovia {name}",
+      "rename_aria": "Premenovať {name}",
+      "delete_aria": "Odstrániť {name}",
+      "back": "Späť"
+    },
+    "delete": {
+      "description": "Odstrániť kolekciu {name}? Jej stránky zostanú zachované, len sa z nej vyberú.",
+      "archive_pages": "Archivovať aj jej stránky",
+      "private_note": "Stránky pracovného priestoru v súkromnej kolekcii sa archivujú vždy, aby sa nestali viditeľnými pre všetkých.",
+      "confirm": "Odstrániť kolekciu"
+    },
+    "members": {
+      "title": "Členovia {name}",
+      "public_hint": "Verejnú kolekciu môže upravovať ktokoľvek v pracovnom priestore, pokiaľ tu člen nemá nižšiu úroveň.",
+      "private_hint": "Túto súkromnú kolekciu vidia len títo členovia.",
+      "load_failed": "Členov sa nepodarilo načítať.",
+      "owner": "(vlastník)",
+      "unknown": "Bývalý člen",
+      "access_aria": "Úroveň prístupu pre {name}",
+      "remove_aria": "Odstrániť {name}",
+      "add_title": "Pridať člena",
+      "member": "Člen",
+      "pick": "Vyberte člena",
+      "access": "Prístup",
+      "add": "Pridať",
+      "add_failed": "Člena sa nepodarilo pridať",
+      "update_failed": "Úroveň prístupu sa nepodarilo zmeniť",
+      "remove_failed": "Člena sa nepodarilo odstrániť"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Zaradenie stránky projektu vyžaduje rolu člena v jej projekte.",
+      "ALREADY_MEMBER": "Táto osoba už je členom tejto kolekcie.",
+      "PAGE_IN_OTHER_COLLECTION": "Táto stránka už je v inej kolekcii.",
+      "forbidden": "Nemáte oprávnenie meniť túto kolekciu.",
+      "generic": "Niečo sa pokazilo. Skúste to znova."
+    }
+  },
+  "work_item_pages": {
+    "title": "Stránky",
+    "add": "Prepojiť stránku",
+    "empty": "Žiadne prepojené stránky.",
+    "load_failed": "Prepojené stránky sa nepodarilo načítať.",
+    "search_placeholder": "Hľadať v stránkach tohto projektu",
+    "results": "Stránky",
+    "no_results": "Žiadne stránky na prepojenie.",
+    "linked": "Prepojené: {name}",
+    "unlinked": "Odpojené: {name}",
+    "link_failed": "Stránku sa nepodarilo prepojiť",
+    "unlink_failed": "Stránku sa nepodarilo odpojiť",
+    "unlink_aria": "Odpojiť {name}",
+    "workspace_page": "Stránka pracovného priestoru"
+  }
+}

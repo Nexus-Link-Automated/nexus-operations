@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "工時",
+    "retry": "重試",
+    "unknown_member": "前成員",
+    "tabs": {
+      "mine": "我的工時",
+      "report": "專案報告"
+    },
+    "panel": {
+      "title": "工時",
+      "log_time": "記錄工時",
+      "total": "已記錄 {logged}",
+      "total_of_estimate": "已記錄 {logged}，評估 {estimate}",
+      "over_estimate": "（超出 {over}）",
+      "entries": "工時記錄",
+      "empty": "尚未記錄工時。",
+      "load_failed": "無法載入工時記錄。",
+      "logged": "已記錄工時",
+      "updated": "工時記錄已更新",
+      "deleted": "工時記錄已刪除",
+      "save_failed": "無法儲存工時記錄",
+      "delete_failed": "無法刪除工時記錄",
+      "edit_aria": "編輯 {duration} 的記錄",
+      "delete_aria": "刪除 {duration} 的記錄"
+    },
+    "form": {
+      "create_title": "記錄工時",
+      "edit_title": "編輯工時記錄",
+      "duration": "花費時間",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "例如 1h 30m、90m、1.5h 或 1:30",
+      "duration_invalid": "請輸入時間，例如 1h 30m、90m 或 1.5h。",
+      "day": "日期",
+      "day_required": "請選擇完成工作的日期。",
+      "day_future": "日期不能是未來。",
+      "note": "備註",
+      "note_placeholder": "您做了什麼工作？",
+      "log": "記錄工時",
+      "save": "儲存"
+    },
+    "delete_dialog": {
+      "title": "要刪除此工時記錄嗎？",
+      "description": "這筆 {duration} 的記錄將從工作事項和所有報告中移除。",
+      "confirm": "刪除",
+      "confirming": "正在刪除"
+    },
+    "range": {
+      "label": "期間",
+      "this_week": "本週",
+      "last_week": "上週",
+      "last_7_days": "最近 7 天",
+      "this_month": "本月",
+      "last_month": "上個月",
+      "custom": "自訂",
+      "from": "開始",
+      "to": "結束",
+      "incomplete": "請選擇兩個日期。",
+      "reversed": "開始日期晚於結束日期。",
+      "too_long": "請選擇一年或更短的期間。"
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "您在此期間未記錄任何工時。",
+      "load_failed": "無法載入您的工時。",
+      "truncated": "顯示 {total} 筆記錄中最新的 {shown} 筆。合計包含全部記錄。"
+    },
+    "report": {
+      "project": "專案",
+      "no_projects": "加入專案即可查看其工時報告。",
+      "total": "在 {count, plural, one {# 筆記錄} other {# 筆記錄}}中記錄了 {logged}",
+      "empty": "此期間內此專案未記錄工時。",
+      "load_failed": "無法載入工時報告。",
+      "by_member": "依成員",
+      "by_work_item": "依工作事項",
+      "member": "成員",
+      "members": "人員",
+      "work_item": "工作事項",
+      "entries": "記錄數",
+      "time": "工時",
+      "share": "占比",
+      "export": "匯出 CSV",
+      "export_failed": "無法匯出工時報告",
+      "export_truncated": "CSV 包含 {total} 筆記錄中最新的 {shown} 筆。如需其餘記錄，請選擇較短的期間。"
+    },
+    "errors": {
+      "forbidden": "您沒有權限在此專案中執行此操作。",
+      "generic": "發生錯誤，請再試一次。"
+    }
+  }
+}
