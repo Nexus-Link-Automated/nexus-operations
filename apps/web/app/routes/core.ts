@@ -321,6 +321,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             ":workspaceSlug/settings/customer-properties",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-properties/page.tsx"
           ),
+          route(
+            ":workspaceSlug/settings/customer-portal",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-portal/page.tsx"
+          ),
         ]),
 
         // --------------------------------------------------------------------

@@ -17,6 +17,9 @@ import { useTranslation } from "@plane/i18n";
 import { CustomerServiceError } from "@plane/services";
 // hooks
 import { useCustomer } from "@/hooks/store/use-customer";
+// components
+import { CustomerPortalTab } from "@/components/portal/customer-portal-tab";
+import { CustomerRequestsPortalNotice } from "@/components/portal/customer-requests-notice";
 // local imports
 import { CustomerFormDialog } from "./customer-form-dialog";
 import { CustomerOverview } from "./customer-overview";
@@ -24,7 +27,7 @@ import { CustomerRequests } from "./customer-requests";
 import { CustomerWorkItems } from "./customer-work-items";
 import { contractStatusLabel, customerErrorMessage, stageLabel } from "./helpers";
 
-export type TCustomerTab = "overview" | "requests" | "work_items";
+export type TCustomerTab = "overview" | "requests" | "work_items" | "portal";
 
 type Props = {
   workspaceSlug: string;
@@ -34,8 +37,8 @@ type Props = {
 };
 
 /**
- * One customer: its name, stage and contract status, Edit and Delete, and three tabs: Overview (details, description,
- * custom properties), Requests, and Work items. Rendered for workspace members and admins only. The API keeps no
+ * One customer: its name, stage and contract status, Edit and Delete, and four tabs: Overview (details, description,
+ * custom properties), Requests, Work items, and Portal (its contacts' access to the customer portal). Rendered for workspace members and admins only. The API keeps no
  * activity history for customers, so there is no activity tab.
  */
 export const CustomerDetail = observer(function CustomerDetail(props: Props) {
@@ -139,6 +142,7 @@ export const CustomerDetail = observer(function CustomerDetail(props: Props) {
           <Tab value="overview" label={t("customers.detail.tabs.overview")} />
           <Tab value="requests" label={`${t("customers.detail.tabs.requests")} (${customer.customer_request_count})`} />
           <Tab value="work_items" label={t("customers.detail.tabs.work_items")} />
+          <Tab value="portal" label={t("portal.customer.tab")} />
         </TabsList>
         <TabsPanel value="overview">
           <div className="pt-4">
@@ -151,12 +155,26 @@ export const CustomerDetail = observer(function CustomerDetail(props: Props) {
         </TabsPanel>
         <TabsPanel value="requests">
           <div className="pt-4">
+            {tab === "requests" && (
+              <CustomerRequestsPortalNotice workspaceSlug={workspaceSlug} customerId={customer.id} />
+            )}
             <CustomerRequests workspaceSlug={workspaceSlug} customerId={customer.id} />
           </div>
         </TabsPanel>
         <TabsPanel value="work_items">
           <div className="pt-4">
             <CustomerWorkItems workspaceSlug={workspaceSlug} customerId={customer.id} />
+          </div>
+        </TabsPanel>
+        <TabsPanel value="portal">
+          <div className="pt-4">
+            {tab === "portal" && (
+              <CustomerPortalTab
+                workspaceSlug={workspaceSlug}
+                customerId={customer.id}
+                isWorkspaceAdmin={canManageProperties}
+              />
+            )}
           </div>
         </TabsPanel>
       </Tabs>

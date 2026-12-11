@@ -1,6 +1,6 @@
 # The tool surface
 
-**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 234 actions in total.
+**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 240 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -8,7 +8,7 @@ workitem(action="list", project_id=..., pql='state__group = "started"')
 cycle(action="archive", project_id=..., cycle_id=...)
 ```
 
-A compact catalogue — 33 tools, ~74k characters — loads fully in every MCP client and leaves the context budget to the conversation.
+A compact catalogue — 33 tools, ~75k characters — loads fully in every MCP client and leaves the context budget to the conversation.
 
 Five parts, in this order:
 
@@ -95,7 +95,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `coding_machine` | `list` · `list_all` · `get` · `add` · `rename` · `approve` · `remove` · `revoke` · `audit` |
 | `bot_member` | `list` · `get` · `create` · `update` · `new_token` · `remove` |
 | `collection` | `list` · `retrieve` · `create` · `update` · `delete` · `list_pages` · `search_pages` · `add_pages` · `remove_page` · `list_members` · `add_member` · `update_member` · `remove_member` |
-| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` |
+| `customer` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `get_portal` · `set_portal` · `add_contact` · `update_contact` · `remove_contact` · `invite_contact` |
 | `customer_property` | `list` · `retrieve` · `create` · `update` · `delete` · `delete_option` · `get_values` · `set_values` |
 | `customer_request` | `list` · `retrieve` · `create` · `update` · `delete` · `convert` |
 | `cycle` | `list` · `retrieve` · `create` · `update` · `delete` · `list_workitems` · `manage_workitems` · `transfer_workitems` · `complete` · `archive` · `unarchive` |

@@ -18,6 +18,7 @@ from django.utils import timezone
 from plane.app.serializers import IssueActivitySerializer
 from plane.bgtasks.notification_task import notifications
 from plane.chat.project_feed import queue_state_changes
+from plane.portal.hooks import queue_status_checks
 from plane.db.models import (
     CommentReaction,
     Cycle,
@@ -1631,6 +1632,8 @@ def issue_activity(
         issue_activities_created = IssueActivity.objects.bulk_create(issue_activities)
         # State changes go to the chat channels linked to the project (plane.chat.project_feed).
         queue_state_changes(issue_activities_created)
+        # ... and customer portal contacts hear when their request's status changes (plane.portal.hooks).
+        queue_status_checks(issue_activities_created)
 
         if notification:
             notifications.delay(
