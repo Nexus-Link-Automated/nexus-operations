@@ -1,0 +1,6 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+# Seed output and signed-in browser states; they hold throwaway tokens and cookies.
+.auth/

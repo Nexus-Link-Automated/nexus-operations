@@ -10,6 +10,7 @@ import { observer } from "mobx-react";
 import type { ISearchIssueResponse, TIssue } from "@plane/types";
 // components
 import { IssueModalContext } from "@/components/issues/issue-modal/context";
+import { useModalSchema } from "@/components/work-item-schema/use-modal-schema";
 // hooks
 import { useUser } from "@/hooks/store/user/user-user";
 
@@ -26,6 +27,7 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
   const [selectedParentIssue, setSelectedParentIssue] = useState<ISearchIssueResponse | null>(null);
   // store hooks
   const { projectsWithCreatePermissions } = useUser();
+  const schema = useModalSchema();
   // derived values
   const projectIdsWithCreatePermissions = Object.keys(projectsWithCreatePermissions ?? {});
 
@@ -34,22 +36,11 @@ export const IssueModalProvider = observer(function IssueModalProvider(props: TI
       // oxlint-disable-next-line react/jsx-no-constructed-context-values
       value={{
         allowedProjectIds: allowedProjectIds ?? projectIdsWithCreatePermissions,
-        workItemTemplateId: null,
-        setWorkItemTemplateId: () => {},
-        isApplyingTemplate: false,
-        setIsApplyingTemplate: () => {},
+        // Work item types, templates and custom property values (plane.nexus).
+        ...schema,
         selectedParentIssue,
         setSelectedParentIssue,
-        issuePropertyValues: {},
-        setIssuePropertyValues: () => {},
-        issuePropertyValueErrors: {},
-        setIssuePropertyValueErrors: () => {},
-        getIssueTypeIdOnProjectChange: () => null,
-        getActiveAdditionalPropertiesLength: () => 0,
-        handlePropertyValuesValidation: () => true,
-        handleCreateUpdatePropertyValues: () => Promise.resolve(),
         handleProjectEntitiesFetch: () => Promise.resolve(),
-        handleTemplateChange: () => Promise.resolve(),
         handleConvert: () => Promise.resolve(),
         handleCreateSubWorkItem: () => Promise.resolve(),
       }}

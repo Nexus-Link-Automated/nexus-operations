@@ -1,0 +1,12 @@
+{
+  "extends": "@plane/typescript-config/node-library.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": false,
+    "types": ["node"]
+  },
+  "include": ["*.ts", "support/**/*", "tests/**/*"],
+  "exclude": ["node_modules", "test-results", "playwright-report"]
+}

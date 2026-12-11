@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from fastmcp import FastMCP
 from plane.models.customers import (
@@ -23,6 +23,7 @@ from plane_mcp.toolkit import (
     opt,
     page_params,
 )
+from plane_mcp.tools import customer as customer_tool
 
 NAME = "customer_request"
 TITLE = "Customer requests"
@@ -43,6 +44,12 @@ ACTIONS = (
         note="only the fields you pass are changed",
     ),
     Action("delete", ("customer_id", "request_id"), destructive=True),
+    Action(
+        "convert",
+        ("customer_id", "request_id", "project_id"),
+        ("name", "priority", "state_id"),
+        note="creates a work item from the request in that project, linked through it; name defaults to the request's",
+    ),
 )
 
 FOOTER = (
@@ -66,17 +73,20 @@ def register(mcp: FastMCP) -> None:
         annotations=build_annotations(TITLE, ACTIONS),
     )
     def customer_request(
-        action: Literal["list", "retrieve", "create", "update", "delete"],
+        action: Literal["list", "retrieve", "create", "update", "delete", "convert"],
         customer_id: str = "",
         request_id: str = "",
         name: str = "",
         description_html: str = "",
         link: str = "",
         workitem_ids: IdList = "",
+        project_id: str = "",
+        priority: str = "",
+        state_id: str = "",
         query: str = "",
         cursor: str = "",
         per_page: int = 0,
-    ) -> CustomerRequest | PaginatedCustomerRequestResponse | str | None:
+    ) -> CustomerRequest | PaginatedCustomerRequestResponse | dict[str, Any] | str | None:
         client, workspace_slug = get_plane_client_context()
 
         if not customer_id:
@@ -107,6 +117,14 @@ def register(mcp: FastMCP) -> None:
 
         if not request_id:
             return missing(action, "request_id")
+
+        if action == "convert":
+            if not project_id:
+                return missing(action, "project_id")
+            data = {"project_id": project_id, "name": opt(name), "priority": opt(priority), "state_id": opt(state_id)}
+            return customer_tool.customer_endpoints(client).convert_request(
+                workspace_slug, customer_id, request_id, {key: value for key, value in data.items() if value}
+            )
 
         if action == "retrieve":
             return requests.retrieve(workspace_slug=workspace_slug, customer_id=customer_id, request_id=request_id)

@@ -11,6 +11,7 @@ import type { TIssueServiceType, TWorkItemWidgets } from "@plane/types";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useTimeLineRelationOptions } from "@/components/relations";
+import { CustomRelationsSection } from "@/components/work-item-schema/custom-relations";
 // local imports
 import { AttachmentsCollapsible } from "./attachments";
 import { LinksCollapsible } from "./links";
@@ -67,6 +68,14 @@ export const IssueDetailWidgetCollapsibles = observer(function IssueDetailWidget
           issueId={issueId}
           disabled={disabled}
           issueServiceType={issueServiceType}
+        />
+      )}
+      {!hideWidgets?.includes("relations") && (
+        <CustomRelationsSection
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          disabled={disabled}
         />
       )}
       {shouldRenderLinks && (

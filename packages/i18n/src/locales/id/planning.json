@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Coba lagi",
+    "close": "Tutup",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "deleting": "Menghapus",
+    "no_match": "Tidak ada yang cocok dengan filter ini.",
+    "no_description": "Belum ada deskripsi.",
+    "not_set": "Belum diatur",
+    "columns": {
+      "name": "Nama",
+      "progress": "Progres"
+    },
+    "fields": {
+      "name": "Nama",
+      "description": "Deskripsi",
+      "lead": "Penanggung jawab",
+      "no_lead": "Tanpa penanggung jawab",
+      "unknown_member": "Mantan anggota",
+      "start_date": "Tanggal mulai",
+      "end_date": "Tanggal selesai"
+    },
+    "form": {
+      "create": "Buat",
+      "save": "Simpan perubahan"
+    },
+    "validation": {
+      "name_required": "Masukkan nama.",
+      "title_required": "Masukkan judul.",
+      "end_before_start": "Tanggal selesai tidak boleh sebelum tanggal mulai."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Tambahkan item kerja ke rilis terlebih dahulu: changelog disusun dari item kerja tersebut.",
+      "forbidden": "Anda tidak memiliki izin untuk melakukannya.",
+      "not_found": "Sudah tidak ada, atau Anda tidak dapat melihatnya.",
+      "generic": "Terjadi kesalahan. Coba lagi."
+    },
+    "progress": {
+      "aria": "{percent}% selesai",
+      "empty": "Belum ada item kerja",
+      "summary": "{percent}% selesai ({done} dari {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Belum dimulai",
+      "started": "Dimulai",
+      "completed": "Selesai",
+      "cancelled": "Dibatalkan"
+    },
+    "rich_text": {
+      "edit": "Edit",
+      "save": "Simpan",
+      "saving": "Menyimpan",
+      "saved": "Tersimpan.",
+      "save_failed": "Gagal menyimpan."
+    },
+    "work_items": {
+      "title": "Item kerja",
+      "add": "Tambah item kerja",
+      "remove": "Hapus dari daftar",
+      "removing": "Menghapus dari daftar",
+      "remove_aria": "Hapus {id} dari daftar",
+      "load_failed": "Gagal memuat item kerja.",
+      "columns": {
+        "name": "Item kerja",
+        "state": "Status",
+        "priority": "Prioritas"
+      },
+      "remove_dialog": {
+        "title": "Hapus {id} dari daftar?",
+        "description": "Item kerja itu sendiri tetap ada; hanya tautannya yang dihapus."
+      },
+      "toasts": {
+        "added": "{count, plural, other {# item kerja ditambahkan}}.",
+        "add_failed": "Gagal menambahkan item kerja.",
+        "removed": "Item kerja dihapus dari daftar.",
+        "remove_failed": "Gagal menghapus item kerja dari daftar."
+      }
+    },
+    "panel": {
+      "title": "Perencanaan",
+      "none": "Tidak ada",
+      "no_milestone": "Tanpa tonggak",
+      "add_to": "Tambahkan ke {name}",
+      "remove_aria": "Hapus dari {name}",
+      "added": "Ditambahkan ke {name}.",
+      "removed": "Dihapus dari {name}.",
+      "failed": "Gagal mengubahnya.",
+      "load_failed": "Gagal memuat."
+    }
+  },
+  "initiatives": {
+    "title": "Inisiatif",
+    "add": "Inisiatif baru",
+    "search_placeholder": "Cari inisiatif",
+    "load_failed": "Gagal memuat inisiatif.",
+    "work_items_empty": "Belum ada item kerja dalam inisiatif ini.",
+    "columns": {
+      "dates": "Tanggal"
+    },
+    "fields": {
+      "state": "Status"
+    },
+    "state": {
+      "DRAFT": "Draf",
+      "PLANNED": "Direncanakan",
+      "ACTIVE": "Aktif",
+      "COMPLETED": "Selesai",
+      "CLOSED": "Ditutup"
+    },
+    "filter": {
+      "state": "Filter menurut status",
+      "all_states": "Semua status"
+    },
+    "empty": {
+      "title": "Belum ada inisiatif",
+      "description": "Inisiatif mengelompokkan proyek dan item kerja di balik satu tujuan serta menunjukkan sejauh mana kemajuannya."
+    },
+    "form": {
+      "create_title": "Inisiatif baru",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "Inisiatif ini tidak ada, atau Anda tidak dapat melihatnya.",
+      "back": "Kembali ke inisiatif"
+    },
+    "projects": {
+      "title": "Proyek",
+      "add": "Tambah proyek",
+      "empty": "Belum ada proyek.",
+      "load_failed": "Gagal memuat proyek.",
+      "remove_aria": "Hapus {name} dari daftar",
+      "toasts": {
+        "added": "Proyek ditambahkan.",
+        "add_failed": "Gagal menambahkan proyek.",
+        "removed": "Proyek dihapus dari daftar.",
+        "remove_failed": "Gagal menghapus proyek dari daftar."
+      }
+    },
+    "delete_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Inisiatif akan dihapus. Proyek dan item kerjanya tetap ada."
+    },
+    "toasts": {
+      "created": "Inisiatif dibuat.",
+      "create_failed": "Gagal membuat inisiatif.",
+      "updated": "Inisiatif diperbarui.",
+      "update_failed": "Gagal memperbarui inisiatif.",
+      "deleted": "Inisiatif dihapus.",
+      "delete_failed": "Gagal menghapus inisiatif."
+    }
+  },
+  "releases": {
+    "title": "Rilis",
+    "add": "Rilis baru",
+    "search_placeholder": "Cari menurut nama atau versi",
+    "load_failed": "Gagal memuat rilis.",
+    "latest": "Terbaru",
+    "prerelease": "Pra-rilis",
+    "work_items_empty": "Belum ada item kerja dalam rilis ini.",
+    "status": {
+      "unreleased": "Belum dirilis",
+      "released": "Dirilis",
+      "cancelled": "Dibatalkan"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Tanggal rilis",
+      "tag": "Versi",
+      "no_tag": "Tanpa versi",
+      "labels": "Label",
+      "no_labels": "Tanpa label",
+      "is_prerelease": "Pra-rilis"
+    },
+    "filter": {
+      "status": "Filter menurut status",
+      "all_statuses": "Semua status",
+      "label": "Filter menurut label",
+      "all_labels": "Semua label"
+    },
+    "empty": {
+      "title": "Belum ada rilis",
+      "description": "Rilis mengumpulkan item kerja yang dirilis bersama, dengan changelog yang disusun dari item tersebut."
+    },
+    "form": {
+      "create_title": "Rilis baru",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "Rilis ini tidak ada, atau Anda tidak dapat melihatnya.",
+      "back": "Kembali ke rilis"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "empty": "Belum ada changelog. Tulis sendiri, atau buat dari item kerja.",
+      "load_failed": "Gagal memuat changelog.",
+      "generate": "Buat dari item kerja",
+      "generating": "Membuat",
+      "generated": "{count, plural, other {Changelog dibuat dari # item kerja}}.",
+      "generate_failed": "Gagal membuat changelog.",
+      "replace_dialog": {
+        "title": "Ganti changelog?",
+        "description": "Changelog disusun ulang dari item kerja rilis dan menggantikan yang tertulis saat ini.",
+        "confirm": "Ganti"
+      }
+    },
+    "palette": {
+      "title": "Label dan versi",
+      "labels": "Label",
+      "tags": "Versi",
+      "no_labels": "Belum ada label.",
+      "no_tags": "Belum ada versi.",
+      "label_name": "Nama label",
+      "label_color": "Warna label",
+      "add_label": "Tambah label",
+      "version": "Versi, mis. 1.4.0",
+      "git_tag": "Tag Git (opsional)",
+      "add_tag": "Tambah versi",
+      "remove_label_aria": "Hapus label {name}",
+      "remove_tag_aria": "Hapus versi {version}",
+      "toasts": {
+        "label_added": "Label ditambahkan.",
+        "label_add_failed": "Gagal menambahkan label.",
+        "label_removed": "Label dihapus.",
+        "label_remove_failed": "Gagal menghapus label.",
+        "tag_added": "Versi ditambahkan.",
+        "tag_add_failed": "Gagal menambahkan versi.",
+        "tag_removed": "Versi dihapus.",
+        "tag_remove_failed": "Gagal menghapus versi."
+      }
+    },
+    "delete_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Rilis dan changelog-nya akan dihapus. Item kerjanya tetap ada."
+    },
+    "toasts": {
+      "created": "Rilis dibuat.",
+      "create_failed": "Gagal membuat rilis.",
+      "updated": "Rilis diperbarui.",
+      "update_failed": "Gagal memperbarui rilis.",
+      "deleted": "Rilis dihapus.",
+      "delete_failed": "Gagal menghapus rilis."
+    }
+  },
+  "project_milestones": {
+    "title": "Tonggak",
+    "single": "Tonggak",
+    "add": "Tonggak baru",
+    "load_failed": "Gagal memuat tonggak.",
+    "overdue": "Terlambat",
+    "work_items_empty": "Belum ada item kerja dalam tonggak ini.",
+    "fields": {
+      "title": "Judul",
+      "target_date": "Tanggal target"
+    },
+    "empty": {
+      "title": "Belum ada tonggak",
+      "description": "Tonggak menandai titik yang dituju sebuah proyek, beserta item kerja yang jatuh tempo pada masing-masing."
+    },
+    "form": {
+      "create_title": "Tonggak baru",
+      "edit_title": "Edit {name}"
+    },
+    "detail": {
+      "not_found": "Tonggak ini tidak ada, atau Anda tidak dapat melihatnya.",
+      "back": "Kembali ke tonggak"
+    },
+    "delete_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Tonggak akan dihapus. Item kerjanya tetap ada."
+    },
+    "toasts": {
+      "created": "Tonggak dibuat.",
+      "create_failed": "Gagal membuat tonggak.",
+      "updated": "Tonggak diperbarui.",
+      "update_failed": "Gagal memperbarui tonggak.",
+      "deleted": "Tonggak dihapus.",
+      "delete_failed": "Gagal menghapus tonggak."
+    }
+  }
+}

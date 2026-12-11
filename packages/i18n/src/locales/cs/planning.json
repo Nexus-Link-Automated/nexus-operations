@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Zkusit znovu",
+    "close": "Zavřít",
+    "edit": "Upravit",
+    "delete": "Smazat",
+    "deleting": "Mazání",
+    "no_match": "Těmto filtrům nic neodpovídá.",
+    "no_description": "Zatím žádný popis.",
+    "not_set": "Nenastaveno",
+    "columns": {
+      "name": "Název",
+      "progress": "Pokrok"
+    },
+    "fields": {
+      "name": "Název",
+      "description": "Popis",
+      "lead": "Vedoucí",
+      "no_lead": "Bez vedoucího",
+      "unknown_member": "Bývalý člen",
+      "start_date": "Datum zahájení",
+      "end_date": "Datum ukončení"
+    },
+    "form": {
+      "create": "Vytvořit",
+      "save": "Uložit změny"
+    },
+    "validation": {
+      "name_required": "Zadejte název.",
+      "title_required": "Zadejte titulek.",
+      "end_before_start": "Datum ukončení nemůže být před datem zahájení."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Nejdřív do vydání přidejte pracovní položky: seznam změn se z nich sestavuje.",
+      "forbidden": "K tomu nemáte oprávnění.",
+      "not_found": "Už neexistuje, nebo ho nevidíte.",
+      "generic": "Něco se pokazilo. Zkuste to znovu."
+    },
+    "progress": {
+      "aria": "Dokončeno {percent} %",
+      "empty": "Zatím žádné pracovní položky",
+      "summary": "Dokončeno {percent} % ({done} z {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nezahájeno",
+      "started": "Zahájeno",
+      "completed": "Dokončeno",
+      "cancelled": "Zrušeno"
+    },
+    "rich_text": {
+      "edit": "Upravit",
+      "save": "Uložit",
+      "saving": "Ukládání",
+      "saved": "Uloženo.",
+      "save_failed": "Uložení se nezdařilo."
+    },
+    "work_items": {
+      "title": "Pracovní položky",
+      "add": "Přidat pracovní položky",
+      "remove": "Odebrat",
+      "removing": "Odebírání",
+      "remove_aria": "Odebrat {id}",
+      "load_failed": "Pracovní položky se nepodařilo načíst.",
+      "columns": {
+        "name": "Pracovní položka",
+        "state": "Stav",
+        "priority": "Priorita"
+      },
+      "remove_dialog": {
+        "title": "Odebrat {id}?",
+        "description": "Samotná pracovní položka zůstane zachována; odstraní se jen propojení."
+      },
+      "toasts": {
+        "added": "{count, plural, one {Přidána # pracovní položka} few {Přidány # pracovní položky} many {Přidáno # pracovní položky} other {Přidáno # pracovních položek}}.",
+        "add_failed": "Pracovní položky se nepodařilo přidat.",
+        "removed": "Pracovní položka odebrána.",
+        "remove_failed": "Pracovní položku se nepodařilo odebrat."
+      }
+    },
+    "panel": {
+      "title": "Plánování",
+      "none": "Žádný",
+      "no_milestone": "Bez milníku",
+      "add_to": "Přidat do {name}",
+      "remove_aria": "Odebrat z {name}",
+      "added": "Přidáno do {name}.",
+      "removed": "Odebráno z {name}.",
+      "failed": "Změna se nezdařila.",
+      "load_failed": "Načtení se nezdařilo."
+    }
+  },
+  "initiatives": {
+    "title": "Iniciativy",
+    "add": "Nová iniciativa",
+    "search_placeholder": "Hledat iniciativy",
+    "load_failed": "Iniciativy se nepodařilo načíst.",
+    "work_items_empty": "V této iniciativě zatím nejsou žádné pracovní položky.",
+    "columns": {
+      "dates": "Data"
+    },
+    "fields": {
+      "state": "Stav"
+    },
+    "state": {
+      "DRAFT": "Koncept",
+      "PLANNED": "Plánovaná",
+      "ACTIVE": "Aktivní",
+      "COMPLETED": "Dokončená",
+      "CLOSED": "Uzavřená"
+    },
+    "filter": {
+      "state": "Filtrovat podle stavu",
+      "all_states": "Všechny stavy"
+    },
+    "empty": {
+      "title": "Zatím žádné iniciativy",
+      "description": "Iniciativy seskupují projekty a pracovní položky za jedním cílem a ukazují, jak daleko je."
+    },
+    "form": {
+      "create_title": "Nová iniciativa",
+      "edit_title": "Upravit {name}"
+    },
+    "detail": {
+      "not_found": "Tato iniciativa neexistuje, nebo ji nevidíte.",
+      "back": "Zpět na iniciativy"
+    },
+    "projects": {
+      "title": "Projekty",
+      "add": "Přidat projekt",
+      "empty": "Zatím žádné projekty.",
+      "load_failed": "Projekty se nepodařilo načíst.",
+      "remove_aria": "Odebrat {name}",
+      "toasts": {
+        "added": "Projekt přidán.",
+        "add_failed": "Projekt se nepodařilo přidat.",
+        "removed": "Projekt odebrán.",
+        "remove_failed": "Projekt se nepodařilo odebrat."
+      }
+    },
+    "delete_dialog": {
+      "title": "Smazat {name}?",
+      "description": "Iniciativa bude smazána. Její projekty a pracovní položky zůstanou zachovány."
+    },
+    "toasts": {
+      "created": "Iniciativa vytvořena.",
+      "create_failed": "Iniciativu se nepodařilo vytvořit.",
+      "updated": "Iniciativa aktualizována.",
+      "update_failed": "Iniciativu se nepodařilo aktualizovat.",
+      "deleted": "Iniciativa smazána.",
+      "delete_failed": "Iniciativu se nepodařilo smazat."
+    }
+  },
+  "releases": {
+    "title": "Vydání",
+    "add": "Nové vydání",
+    "search_placeholder": "Hledat podle názvu nebo verze",
+    "load_failed": "Vydání se nepodařilo načíst.",
+    "latest": "Nejnovější",
+    "prerelease": "Předběžné vydání",
+    "work_items_empty": "V tomto vydání zatím nejsou žádné pracovní položky.",
+    "status": {
+      "unreleased": "Nevydáno",
+      "released": "Vydáno",
+      "cancelled": "Zrušeno"
+    },
+    "fields": {
+      "status": "Stav",
+      "release_date": "Datum vydání",
+      "tag": "Verze",
+      "no_tag": "Bez verze",
+      "labels": "Štítky",
+      "no_labels": "Bez štítků",
+      "is_prerelease": "Předběžné vydání"
+    },
+    "filter": {
+      "status": "Filtrovat podle stavu",
+      "all_statuses": "Všechny stavy",
+      "label": "Filtrovat podle štítku",
+      "all_labels": "Všechny štítky"
+    },
+    "empty": {
+      "title": "Zatím žádná vydání",
+      "description": "Vydání sdružují pracovní položky, které se dodávají společně, se seznamem změn sestaveným z nich."
+    },
+    "form": {
+      "create_title": "Nové vydání",
+      "edit_title": "Upravit {name}"
+    },
+    "detail": {
+      "not_found": "Toto vydání neexistuje, nebo ho nevidíte.",
+      "back": "Zpět na vydání"
+    },
+    "changelog": {
+      "title": "Seznam změn",
+      "empty": "Zatím žádný seznam změn. Napište ho, nebo ho vygenerujte z pracovních položek.",
+      "load_failed": "Seznam změn se nepodařilo načíst.",
+      "generate": "Vygenerovat z pracovních položek",
+      "generating": "Generování",
+      "generated": "{count, plural, one {Seznam změn vygenerován z # pracovní položky} few {Seznam změn vygenerován z # pracovních položek} many {Seznam změn vygenerován z # pracovní položky} other {Seznam změn vygenerován z # pracovních položek}}.",
+      "generate_failed": "Seznam změn se nepodařilo vygenerovat.",
+      "replace_dialog": {
+        "title": "Nahradit seznam změn?",
+        "description": "Seznam změn se znovu sestaví z pracovních položek vydání a nahradí to, co je napsáno nyní.",
+        "confirm": "Nahradit"
+      }
+    },
+    "palette": {
+      "title": "Štítky a verze",
+      "labels": "Štítky",
+      "tags": "Verze",
+      "no_labels": "Zatím žádné štítky.",
+      "no_tags": "Zatím žádné verze.",
+      "label_name": "Název štítku",
+      "label_color": "Barva štítku",
+      "add_label": "Přidat štítek",
+      "version": "Verze, např. 1.4.0",
+      "git_tag": "Git tag (volitelné)",
+      "add_tag": "Přidat verzi",
+      "remove_label_aria": "Odebrat štítek {name}",
+      "remove_tag_aria": "Odebrat verzi {version}",
+      "toasts": {
+        "label_added": "Štítek přidán.",
+        "label_add_failed": "Štítek se nepodařilo přidat.",
+        "label_removed": "Štítek odebrán.",
+        "label_remove_failed": "Štítek se nepodařilo odebrat.",
+        "tag_added": "Verze přidána.",
+        "tag_add_failed": "Verzi se nepodařilo přidat.",
+        "tag_removed": "Verze odebrána.",
+        "tag_remove_failed": "Verzi se nepodařilo odebrat."
+      }
+    },
+    "delete_dialog": {
+      "title": "Smazat {name}?",
+      "description": "Vydání a jeho seznam změn budou smazány. Jeho pracovní položky zůstanou zachovány."
+    },
+    "toasts": {
+      "created": "Vydání vytvořeno.",
+      "create_failed": "Vydání se nepodařilo vytvořit.",
+      "updated": "Vydání aktualizováno.",
+      "update_failed": "Vydání se nepodařilo aktualizovat.",
+      "deleted": "Vydání smazáno.",
+      "delete_failed": "Vydání se nepodařilo smazat."
+    }
+  },
+  "project_milestones": {
+    "title": "Milníky",
+    "single": "Milník",
+    "add": "Nový milník",
+    "load_failed": "Milníky se nepodařilo načíst.",
+    "overdue": "Po termínu",
+    "work_items_empty": "V tomto milníku zatím nejsou žádné pracovní položky.",
+    "fields": {
+      "title": "Název",
+      "target_date": "Cílové datum"
+    },
+    "empty": {
+      "title": "Zatím žádné milníky",
+      "description": "Milníky označují body, ke kterým projekt směřuje, s pracovními položkami splatnými u každého z nich."
+    },
+    "form": {
+      "create_title": "Nový milník",
+      "edit_title": "Upravit {name}"
+    },
+    "detail": {
+      "not_found": "Tento milník neexistuje, nebo ho nevidíte.",
+      "back": "Zpět na milníky"
+    },
+    "delete_dialog": {
+      "title": "Smazat {name}?",
+      "description": "Milník bude smazán. Jeho pracovní položky zůstanou zachovány."
+    },
+    "toasts": {
+      "created": "Milník vytvořen.",
+      "create_failed": "Milník se nepodařilo vytvořit.",
+      "updated": "Milník aktualizován.",
+      "update_failed": "Milník se nepodařilo aktualizovat.",
+      "deleted": "Milník smazán.",
+      "delete_failed": "Milník se nepodařilo smazat."
+    }
+  }
+}

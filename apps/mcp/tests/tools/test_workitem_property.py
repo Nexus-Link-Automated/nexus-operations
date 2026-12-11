@@ -218,3 +218,28 @@ def test_property_crud_binds_in_every_scope(action, ids, method, id_kwarg, regis
     call = spy.recorder.only()
     assert call.method == method.format(action)
     assert call.kwargs[id_kwarg] == "prop-1"
+
+
+# --- list_values: every value of a work item in one read ---
+
+
+def test_list_values_reads_every_value_of_the_work_item(registered, spy):
+    rows = [{"property_id": "pr", "value": "o1", "value_type": "OPTION"}]
+    spy.returns["work_item_properties.values._get"] = rows
+    result = registered["workitem_property"].fn(action="list_values", project_id="p", workitem_id="w")
+    assert result == rows
+    call = spy.recorder.only()
+    assert call.method == "work_item_properties.values._get"
+    assert call.kwargs["endpoint"] == "acme/projects/p/work-items/w/work-item-property-values"
+
+
+def test_list_values_needs_the_work_item(registered, spy):
+    result = registered["workitem_property"].fn(action="list_values", project_id="p")
+    assert isinstance(result, str) and result.startswith("Error:") and "workitem_id" in result
+    assert not spy.recorder.calls
+
+
+def test_list_values_does_not_swallow_a_refusal(registered, spy):
+    spy.returns["work_item_properties.values._get"] = HttpError("HTTP 404", 404, {})
+    with pytest.raises(HttpError):
+        registered["workitem_property"].fn(action="list_values", project_id="p", workitem_id="w")

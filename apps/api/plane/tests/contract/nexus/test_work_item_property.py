@@ -394,10 +394,16 @@ class TestValues:
         alien = Issue.objects.create(name="Alien", project=other_project, workspace=other_ws)
         assert client.post(_values_url(project_url, alien, severity), {"value": "x"}, format="json").status_code == 404
 
-    def test_permissions(self, guest_client, member_client, outsider_client, client, project_url, issue, workspace):
+    def test_permissions(
+        self, guest_client, member_client, outsider_client, client, project_url, project, issue, workspace
+    ):
         flag = _prop(workspace, "Flag", "BOOLEAN")
         url = _values_url(project_url, issue, flag)
         client.post(url, {"value": True}, format="json")
+        # A guest who may only see their own work items does not see this one's values.
+        assert guest_client.get(url).status_code == 404
+        project.guest_view_all_features = True
+        project.save()
         assert guest_client.get(url).status_code == 200
         assert guest_client.post(url, {"value": False}, format="json").status_code == 403
         assert member_client.post(url, {"value": False}, format="json").status_code == 200

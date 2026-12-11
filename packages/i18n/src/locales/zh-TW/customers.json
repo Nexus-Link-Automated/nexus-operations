@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "客戶",
+    "add": "新增客戶",
+    "search_placeholder": "依名稱、電子郵件、網站或產業搜尋",
+    "load_failed": "無法載入客戶。",
+    "retry": "重試",
+    "sort": {
+      "label": "排序客戶",
+      "newest": "最新優先",
+      "oldest": "最舊優先",
+      "name_asc": "名稱（A 到 Z）",
+      "name_desc": "名稱（Z 到 A）",
+      "updated": "最近更新",
+      "requests": "需求最多",
+      "employees": "員工最多"
+    },
+    "filter": {
+      "property": "依屬性篩選",
+      "value": "值",
+      "clear": "清除篩選"
+    },
+    "columns": {
+      "name": "名稱",
+      "stage": "階段",
+      "contract_status": "合約",
+      "domain": "產業",
+      "employees": "員工數",
+      "requests": "需求",
+      "updated": "更新時間"
+    },
+    "fields": {
+      "name": "名稱",
+      "email": "電子郵件",
+      "website_url": "網站",
+      "domain": "產業",
+      "employees": "員工數",
+      "stage": "階段",
+      "contract_status": "合約狀態",
+      "revenue": "年營收",
+      "description": "描述"
+    },
+    "stage": {
+      "lead": "潛在客戶",
+      "sales_qualified_lead": "銷售合格潛在客戶",
+      "contract_negotiation": "合約協商",
+      "closed_won": "已成交",
+      "closed_lost": "未成交"
+    },
+    "contract_status": {
+      "active": "生效中",
+      "pre_contract": "簽約前",
+      "signed": "已簽約",
+      "inactive": "未生效"
+    },
+    "empty": {
+      "title": "尚無客戶",
+      "description": "新增與你合作的公司，追蹤他們的需求以及為他們進行的工作事項。",
+      "no_match": "沒有符合此搜尋或篩選條件的客戶。"
+    },
+    "pagination": {
+      "summary": "第 {from}-{to} 筆，共 {total} 筆"
+    },
+    "form": {
+      "create_title": "新增客戶",
+      "edit_title": "編輯 {name}",
+      "create": "新增客戶",
+      "creating": "新增中...",
+      "save": "儲存",
+      "saving": "儲存中...",
+      "custom_properties": "自訂屬性",
+      "validation": {
+        "name_required": "請輸入客戶名稱。",
+        "email_invalid": "請輸入有效的電子郵件地址。",
+        "url_invalid": "請輸入有效的網址。",
+        "employees_invalid": "請以整數輸入員工數。",
+        "number_invalid": "{name} 必須是數字。",
+        "required": "{name} 為必填。"
+      }
+    },
+    "value": {
+      "yes": "是",
+      "no": "否",
+      "not_set": "未設定",
+      "select": "選擇",
+      "comma_separated": "多個值請以逗號分隔。",
+      "unsupported": "透過 API 或代理程式設定。"
+    },
+    "toasts": {
+      "created": "已新增客戶",
+      "create_failed": "無法新增客戶",
+      "updated": "已儲存客戶",
+      "update_failed": "無法儲存客戶",
+      "values_failed": "客戶已儲存，但其自訂屬性未儲存",
+      "deleted": "已刪除客戶",
+      "delete_failed": "無法刪除客戶"
+    },
+    "delete_dialog": {
+      "title": "要刪除 {name} 嗎？",
+      "description": "其需求、自訂屬性值和工作事項連結也會一併刪除。工作事項本身會保留。",
+      "confirm": "刪除",
+      "confirming": "刪除中..."
+    },
+    "detail": {
+      "back": "所有客戶",
+      "edit": "編輯",
+      "delete": "刪除",
+      "not_found": "此客戶不存在或已被刪除。",
+      "tabs": {
+        "overview": "概覽",
+        "requests": "需求",
+        "work_items": "工作事項"
+      },
+      "overview": {
+        "details": "詳情",
+        "added": "新增時間",
+        "custom_properties": "自訂屬性",
+        "no_properties": "尚無自訂屬性。",
+        "manage_properties": "管理屬性"
+      }
+    },
+    "requests": {
+      "add": "新增需求",
+      "empty": "此客戶尚無需求。",
+      "load_failed": "無法載入需求。",
+      "added": "新增於 {time}",
+      "linked_items": "工作事項",
+      "no_items": "尚無工作事項。",
+      "actions": {
+        "convert": "建立工作事項",
+        "link_items": "連結工作事項",
+        "edit": "編輯",
+        "delete": "刪除"
+      },
+      "form": {
+        "create_title": "新增需求",
+        "edit_title": "編輯 {name}",
+        "name": "需求",
+        "name_placeholder": "客戶提出的需求",
+        "name_required": "請輸入需求名稱。",
+        "link": "連結",
+        "description": "詳情"
+      },
+      "convert_dialog": {
+        "title": "從「{name}」建立工作事項",
+        "description": "此工作事項會透過此需求連結到客戶。",
+        "project": "專案",
+        "project_placeholder": "選擇專案",
+        "project_required": "請選擇要建立工作事項的專案。",
+        "no_projects": "你不是任何可新增工作事項之專案的成員。",
+        "name": "工作事項標題",
+        "create": "建立工作事項",
+        "creating": "建立中..."
+      },
+      "toasts": {
+        "created": "已新增需求",
+        "create_failed": "無法新增需求",
+        "updated": "已儲存需求",
+        "update_failed": "無法儲存需求",
+        "deleted": "已刪除需求",
+        "delete_failed": "無法刪除需求",
+        "converted": "已建立工作事項 {id}",
+        "convert_failed": "無法建立工作事項",
+        "linked": "已將工作事項連結到需求",
+        "link_failed": "無法連結工作事項",
+        "unlinked": "已取消工作事項與需求的連結",
+        "unlink_failed": "無法取消連結工作事項"
+      },
+      "delete_dialog": {
+        "title": "要刪除需求「{name}」嗎？",
+        "description": "透過它連結的工作事項會與客戶取消連結，但不會被刪除。",
+        "confirm": "刪除",
+        "confirming": "刪除中..."
+      }
+    },
+    "work_items": {
+      "empty": "尚無工作事項連結到此客戶。",
+      "load_failed": "無法載入已連結的工作事項。",
+      "link": "連結工作事項",
+      "unlink": "取消連結",
+      "unlinking": "取消連結中...",
+      "unlink_aria": "取消連結 {id}",
+      "columns": {
+        "name": "工作事項",
+        "state": "狀態",
+        "priority": "優先順序"
+      },
+      "unlink_dialog": {
+        "title": "要取消連結 {id} 嗎？",
+        "description": "此工作事項會與客戶及其所有需求取消連結。工作事項本身會保留。"
+      },
+      "toasts": {
+        "linked": "已連結工作事項",
+        "link_failed": "無法連結工作事項",
+        "unlinked": "已取消連結工作事項",
+        "unlink_failed": "無法取消連結工作事項"
+      }
+    },
+    "properties": {
+      "title": "客戶屬性",
+      "description": "每個客戶都有的自訂欄位，例如方案、等級或客戶經理。",
+      "add": "新增屬性",
+      "empty": "尚無客戶屬性。",
+      "load_failed": "無法載入客戶屬性。",
+      "options_count": "{count, plural, other{# 個選項}}",
+      "columns": {
+        "name": "屬性",
+        "type": "類型",
+        "required": "必填",
+        "multi": "多個值",
+        "status": "狀態"
+      },
+      "status": {
+        "active": "顯示",
+        "inactive": "隱藏"
+      },
+      "actions": {
+        "edit": "編輯",
+        "delete": "刪除"
+      },
+      "type": {
+        "TEXT": "文字",
+        "DECIMAL": "數字",
+        "BOOLEAN": "是或否",
+        "DATETIME": "日期",
+        "OPTION": "選項",
+        "RELATION": "關聯",
+        "URL": "網址",
+        "EMAIL": "電子郵件",
+        "FILE": "檔案"
+      },
+      "relation_type": {
+        "USER": "工作區成員",
+        "ISSUE": "工作事項"
+      },
+      "form": {
+        "create_title": "新增客戶屬性",
+        "edit_title": "編輯 {name}",
+        "display_name": "名稱",
+        "display_name_placeholder": "例如：方案",
+        "name_required": "請輸入屬性名稱。",
+        "description": "描述",
+        "type": "類型",
+        "type_locked": "屬性建立後無法變更類型。",
+        "relation_type": "關聯對象",
+        "options": "選項",
+        "option_label": "選項 {number}",
+        "option_placeholder": "選項名稱",
+        "add_option": "新增選項",
+        "remove_option": "移除選項 {name}",
+        "options_required": "請至少新增一個選項。",
+        "duplicate_option": "有兩個選項名稱相同。",
+        "required": "必填",
+        "multi": "允許多個值",
+        "active": "在客戶上顯示",
+        "active_hint": "隱藏的屬性會保留其值，但不會顯示或被編輯。"
+      },
+      "option_dialog": {
+        "title": "要移除選項 {name} 嗎？",
+        "description": "選擇了「{name}」的客戶將失去該值。此操作無法復原。",
+        "confirm": "移除選項"
+      },
+      "toasts": {
+        "created": "已新增屬性",
+        "create_failed": "無法新增屬性",
+        "updated": "已儲存屬性",
+        "update_failed": "無法儲存屬性",
+        "deleted": "已刪除屬性",
+        "delete_failed": "無法刪除屬性",
+        "option_removed": "已移除選項",
+        "option_remove_failed": "無法移除選項"
+      },
+      "delete_dialog": {
+        "title": "要刪除屬性 {name} 嗎？",
+        "description": "所有客戶在此屬性上的值也會一併刪除。此操作無法復原。",
+        "confirm": "刪除",
+        "confirming": "刪除中..."
+      }
+    },
+    "panel": {
+      "title": "客戶",
+      "add": "連結客戶",
+      "empty": "尚未連結客戶。",
+      "load_failed": "無法載入客戶。",
+      "search_placeholder": "搜尋客戶",
+      "results": "可連結的客戶",
+      "no_results": "找不到客戶。",
+      "unlink_aria": "取消連結 {name}",
+      "linked": "已連結到 {name}",
+      "link_failed": "無法連結客戶",
+      "unlinked": "已取消與 {name} 的連結",
+      "unlink_failed": "無法取消連結客戶"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "已有同名的客戶。",
+      "PROPERTY_NAME_EXISTS": "已有同名的客戶屬性。",
+      "PROJECT_FORBIDDEN": "只有該專案的成員才能在其中建立工作事項。",
+      "PROJECT_NOT_FOUND": "該專案不存在或已封存。",
+      "LINK_NOT_FOUND": "該工作事項未連結到此客戶。",
+      "forbidden": "你沒有執行此操作的權限。",
+      "generic": "發生錯誤，請重試。"
+    }
+  }
+}

@@ -4,8 +4,8 @@
 
 """URL routes for the work_item feature group, mounted under /api/v1/.
 
-The time tracking routes are also mounted under /api/ for the web app's session (`plane.nexus.urls.app`), through
-`worklog_routes`, as the customer routes are.
+The relation routes are also mounted for the web app's session (`plane.nexus.urls.app`). So are the time tracking
+routes, under /api/, through `worklog_routes`, as the customer routes are.
 """
 
 from collections.abc import Callable
@@ -31,6 +31,23 @@ from plane.nexus.views.work_item import (
 WS = "workspaces/<str:slug>/"
 PROJECT = WS + "projects/<uuid:project_id>/"
 WORK_ITEM = PROJECT + "work-items/<uuid:issue_id>/"
+
+
+def relation_routes(wrap=lambda view: view, prefix="nexus") -> list:
+    """Relations typed by CE's relates_to/duplicate or a workspace relation definition."""
+    view = wrap(WorkItemRelationEndpoint)
+    return [
+        path(
+            WORK_ITEM + "work-item-relations/",
+            view.as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-work-item-relations",
+        ),
+        path(
+            WORK_ITEM + "work-item-relations/<uuid:related_issue_id>/",
+            view.as_view(http_method_names=["delete"]),
+            name=f"{prefix}-work-item-relation",
+        ),
+    ]
 
 
 def worklog_routes(wrap: Callable[[type], type] = lambda view: view, prefix: str = "nexus") -> list:
@@ -96,16 +113,7 @@ urlpatterns = [
         WorkItemDependencyEndpoint.as_view(http_method_names=["delete"]),
         name="nexus-work-item-dependency",
     ),
-    path(
-        WORK_ITEM + "work-item-relations/",
-        WorkItemRelationEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-work-item-relations",
-    ),
-    path(
-        WORK_ITEM + "work-item-relations/<uuid:related_issue_id>/",
-        WorkItemRelationEndpoint.as_view(http_method_names=["delete"]),
-        name="nexus-work-item-relation",
-    ),
+    *relation_routes(),
     *worklog_routes(),
     path(
         PROJECT + "intake-issues/<uuid:issue_id>/status/",
