@@ -120,3 +120,47 @@ def test_answer_sends_the_text(registered, spy):
 def test_answer_needs_text(registered, spy):
     result = registered["coding_job"].fn(action="answer", **W, job_id="j")
     assert result.startswith("Error:") and not spy.recorder.calls
+
+
+def test_settings_update_sends_the_github_link_back_settings(registered, spy):
+    registered["coding_job"].fn(
+        action="settings_update",
+        project_id="p",
+        done_state_id="s-9",
+        retry_on_ci_failure=True,
+        ci_retry_limit=2,
+        follow_up_on_review=False,
+        follow_up_limit=4,
+        issue_sync=True,
+    )
+    assert spy.recorder.only().kwargs["data"] == {
+        "done_state": "s-9",
+        "retry_on_ci_failure": True,
+        "ci_retry_limit": 2,
+        "follow_up_on_review": False,
+        "follow_up_limit": 4,
+        "issue_sync": True,
+    }
+
+
+def test_settings_update_done_state_none_goes_back_to_the_default(registered, spy):
+    registered["coding_job"].fn(action="settings_update", project_id="p", done_state_id="none")
+    assert spy.recorder.only().kwargs["data"] == {"done_state": None}
+
+
+def test_github_status_reads_the_webhook_status(registered, spy):
+    registered["coding_job"].fn(action="github_status", project_id="p")
+    call = spy.recorder.only()
+    assert call.method == "coding_jobs.github_status"
+
+
+def test_github_status_needs_a_project(registered, spy):
+    result = registered["coding_job"].fn(action="github_status")
+    assert result.startswith("Error:") and not spy.recorder.calls
+
+
+def test_a_refused_github_status_reads_the_api_reason(registered, spy):
+    body = {"error": "Only project admins can see the GitHub webhook's status."}
+    spy.returns["coding_jobs.github_status"] = HttpError("HTTP 403", 403, body)
+    result = registered["coding_job"].fn(action="github_status", project_id="p")
+    assert result == f"Error: {body['error']}"

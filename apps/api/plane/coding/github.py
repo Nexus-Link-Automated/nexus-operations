@@ -13,6 +13,8 @@ permissions the task needs:
   never leaves the CRM: it is used, then dropped.
 - Cloning a private repository (`dispatch.py`): contents, read. It goes in the job's order, only when the repository
   is private.
+- GitHub link-back (`linkback.py`): checks and pull requests, read, for a failed CI run's details and a review's
+  comments; issues, write, to close a synced issue.
 
 GitHub ends installation tokens after one hour; the CRM never stores one. Errors read as `GitHubError` with a reason a
 person can act on; the token never appears in one.
@@ -32,8 +34,11 @@ from django.core.cache import cache
 logger = logging.getLogger("plane.coding")
 
 __all__ = [
+    "CHECKS_PERMISSIONS",
     "CLONE_PERMISSIONS",
+    "ISSUES_PERMISSIONS",
     "PUSH_PERMISSIONS",
+    "REVIEW_PERMISSIONS",
     "GitHubError",
     "Repo",
     "RepoToken",
@@ -54,6 +59,11 @@ LOOKUP_CACHE_SECONDS = 300
 
 PUSH_PERMISSIONS = {"contents": "write", "pull_requests": "write"}
 CLONE_PERMISSIONS = {"contents": "read"}
+# GitHub link-back: a failed CI run's check output (and whether the pull request still has that head), a review's
+# comments, and closing a synced issue.
+CHECKS_PERMISSIONS = {"checks": "read", "pull_requests": "read"}
+REVIEW_PERMISSIONS = {"pull_requests": "read"}
+ISSUES_PERMISSIONS = {"issues": "write"}
 
 # Tests swap this for an `httpx.MockTransport` standing in for GitHub.
 _transport: httpx.BaseTransport | None = None
@@ -317,3 +327,122 @@ def clone_token(repo_url: str) -> RepoToken | None:
     except Exception:  # an unexpected answer from GitHub never fails a heartbeat
         logger.exception("coding: no clone token for %s", repo.full_name)
         return None
+
+
+# --------------------------------------------------------------------------- reads and writes for GitHub link-back
+
+
+def canonical_pr_url(repo: Repo, number: int) -> str:
+    """The pull request's web address as the CRM stores it on a job (`publish._pull_request_url`)."""
+    return f"{web_url()}/{repo.owner}/{repo.name}/pull/{int(number)}"
+
+
+def _get_json(http: httpx.Client, path: str, what: str, params: dict | None = None):
+    response = request(http, "GET", path, params=params)
+    if response.status_code != 200:
+        raise GitHubError(f"GitHub did not show {what}: {_message(response)}.", status=response.status_code)
+    try:
+        return response.json()
+    except ValueError as error:
+        raise GitHubError(f"GitHub's answer about {what} is not JSON.") from error
+
+
+def pull_request(repo: Repo, number: int, token: RepoToken) -> dict:
+    """`{"state", "merged", "head_ref", "head_sha", "head_repo"}` of a pull request."""
+    with client(token.token) as http:
+        body = _get_json(http, f"{repo.path}/pulls/{int(number)}", f"pull request #{number}")
+    head = body.get("head") or {}
+    return {
+        "state": str(body.get("state") or ""),
+        "merged": bool(body.get("merged")),
+        "head_ref": str(head.get("ref") or ""),
+        "head_sha": str(head.get("sha") or ""),
+        "head_repo": str((head.get("repo") or {}).get("full_name") or "").lower(),
+    }
+
+
+def check_runs(repo: Repo, sha: str, token: RepoToken, limit: int = 100) -> list[dict]:
+    """The latest check run of each check on a commit (one page: `limit` at most)."""
+    with client(token.token) as http:
+        body = _get_json(
+            http,
+            f"{repo.path}/commits/{quote(sha, safe='')}/check-runs",
+            "the commit's checks",
+            params={"filter": "latest", "per_page": limit},
+        )
+    runs = body.get("check_runs") if isinstance(body, dict) else None
+    return [run for run in runs or [] if isinstance(run, dict)]
+
+
+def check_run_annotations(repo: Repo, check_run_id: int, token: RepoToken, limit: int = 20) -> list[dict]:
+    with client(token.token) as http:
+        body = _get_json(
+            http,
+            f"{repo.path}/check-runs/{int(check_run_id)}/annotations",
+            "a check's annotations",
+            params={"per_page": limit},
+        )
+    return [item for item in body if isinstance(item, dict)][:limit] if isinstance(body, list) else []
+
+
+def review_comments(repo: Repo, number: int, review_id: int, token: RepoToken, limit: int = 30) -> list[dict]:
+    """The line comments of one review."""
+    with client(token.token) as http:
+        body = _get_json(
+            http,
+            f"{repo.path}/pulls/{int(number)}/reviews/{int(review_id)}/comments",
+            "the review's comments",
+            params={"per_page": limit},
+        )
+    return [item for item in body if isinstance(item, dict)][:limit] if isinstance(body, list) else []
+
+
+_WRITE_ROLES = {"admin", "maintain", "write"}
+
+
+def has_write_access(repo: Repo, login: str, token: RepoToken) -> bool:
+    """Whether GitHub user `login` may push to `repo` (admin, maintain or write), asked of GitHub itself.
+
+    A review's `author_association` is not enough: an organisation member (`MEMBER`) or an invited collaborator
+    (`COLLABORATOR`) may have read or triage access only. Any installation token may ask (metadata: read)."""
+    if not login:
+        return False
+    with client(token.token) as http:
+        response = request(http, "GET", f"{repo.path}/collaborators/{quote(login, safe='')}/permission")
+    if response.status_code == 404:
+        return False
+    if response.status_code != 200:
+        raise GitHubError(
+            f"GitHub did not say what access {login} has to {repo.full_name}: {_message(response)}.",
+            status=response.status_code,
+        )
+    try:
+        body = response.json()
+    except ValueError as error:
+        raise GitHubError("GitHub's answer about a collaborator's access is not JSON.") from error
+    body = body if isinstance(body, dict) else {}
+    # `permission` is the legacy level (maintain reads as write, triage as read); `role_name` the precise one.
+    return str(body.get("permission") or "").lower() in ("admin", "write") or (
+        str(body.get("role_name") or "").lower() in _WRITE_ROLES
+    )
+
+
+def close_issue(repo: Repo, number: int, token: RepoToken) -> None:
+    with client(token.token) as http:
+        response = request(
+            http,
+            "PATCH",
+            f"{repo.path}/issues/{int(number)}",
+            json={"state": "closed", "state_reason": "completed"},
+        )
+    if response.status_code != 200:
+        raise GitHubError(
+            f"GitHub refused to close issue #{number} in {repo.full_name}: {_message(response)}.",
+            status=response.status_code,
+        )
+
+
+def app_bot_login() -> str:
+    """The login GitHub gives the App's own actions (`<slug>[bot]`), lowercased; empty without a slug."""
+    slug = getattr(settings, "GITHUB_APP_SLUG", "") or ""
+    return f"{slug}[bot]".lower() if slug else ""

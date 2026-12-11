@@ -541,6 +541,17 @@ GITHUB_APP_PRIVATE_KEY_PATH = os.environ.get("GITHUB_APP_PRIVATE_KEY_PATH", "")
 GITHUB_APP_ALLOWED_OWNERS = os.environ.get("GITHUB_APP_ALLOWED_OWNERS", "")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 GITHUB_WEB_URL = os.environ.get("GITHUB_WEB_URL", "https://github.com")
+# The secret the GitHub App signs its webhook deliveries with (plane.coding.webhooks). Unset: every delivery is refused.
+GITHUB_APP_WEBHOOK_SECRET = os.environ.get("GITHUB_APP_WEBHOOK_SECRET", "")
+# How long webhook deliveries, and the record of what was acted on, are kept (plane.coding.retention).
+GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS = os.environ.get("GITHUB_WEBHOOK_DELIVERY_RETENTION_DAYS", "14")
+GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS = os.environ.get("GITHUB_WEBHOOK_HANDLED_RETENTION_DAYS", "90")
+# Events that happened longer ago than this are not acted on (a replayed delivery); keep it below the handled retention.
+GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS = os.environ.get("GITHUB_WEBHOOK_MAX_EVENT_AGE_DAYS", "7")
+# Larger webhook bodies are refused (413) before their signature is checked.
+GITHUB_WEBHOOK_MAX_BODY_BYTES = os.environ.get("GITHUB_WEBHOOK_MAX_BODY_BYTES", str(5 * 1024 * 1024))
+# At most this many GitHub issues become intake items per project and hour (issue sync).
+GITHUB_ISSUE_SYNC_HOURLY_LIMIT = os.environ.get("GITHUB_ISSUE_SYNC_HOURLY_LIMIT", "30")
 
 # Automation rules (plane.automation): how deep a chain of rules setting each other off may go, and how long run
 # logs are kept.

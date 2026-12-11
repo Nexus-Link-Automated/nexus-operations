@@ -362,7 +362,11 @@
       "comment_added": "კომენტარი დაემატა",
       "customer_request_created": "მომხმარებლის მოთხოვნა შეიქმნა",
       "schedule": "განრიგის მიხედვით",
-      "manual": "ხელით გაშვება"
+      "manual": "ხელით გაშვება",
+      "github_pr_merged": "GitHub: pull request შერწყმულია",
+      "github_checks_failed": "GitHub: შემოწმებები ჩავარდა",
+      "github_review_changes_requested": "GitHub: განხილვა ცვლილებებს ითხოვს",
+      "github_issue_opened": "GitHub: issue გაიხსნა"
     },
     "actions": {
       "set_state": "მდგომარეობის დაყენება",

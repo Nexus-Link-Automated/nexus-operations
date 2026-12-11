@@ -362,7 +362,11 @@
       "comment_added": "Komentar ditambahkan",
       "customer_request_created": "Permintaan pelanggan dibuat",
       "schedule": "Sesuai jadwal",
-      "manual": "Dijalankan manual"
+      "manual": "Dijalankan manual",
+      "github_pr_merged": "GitHub: pull request di-merge",
+      "github_checks_failed": "GitHub: pemeriksaan gagal",
+      "github_review_changes_requested": "GitHub: review meminta perubahan",
+      "github_issue_opened": "GitHub: issue dibuka"
     },
     "actions": {
       "set_state": "Atur status",

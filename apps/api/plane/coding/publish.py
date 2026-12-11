@@ -11,10 +11,13 @@ project's one repository that it asks GitHub for right then (`github.repo_token`
    commit's tree, a commit with that commit as its parent: GitHub's Git Data API, so no git runs on the server);
 2. creates the job's branch, `nexus/<action>/<first 8 hex of the job id>`, pointing at it. The branch name comes from
    the job, never from the agent or the machine. The ref is created, never updated, so an existing branch, the
-   default branch included, is never moved; and a name that is the default branch is refused before anything is sent;
-3. opens a pull request from that branch into the project's default branch. Its title and body come from the work
-   item and the outcome; everything an agent or a person wrote goes in a fenced code block, so it cannot mention
-   people or add links or images. A `bug_found` pull request (it carries the failing test) is a draft.
+   default branch included, is never moved; and a name that is the default branch is refused before anything is sent.
+   A follow-up job (`plane.coding.follow_ups`) is the one exception: its commit goes on its pull request's own job
+   branch, and only as a fast-forward from the commit the job started from (`_push_follow_up`);
+3. opens a pull request (not for a follow-up, whose pull request is open) from that branch into the project's
+   default branch. Its title and body come from the work item and the outcome; everything an agent or a person
+   wrote goes in a fenced code block, so it cannot mention people or add links or images. A `bug_found` pull
+   request (it carries the failing test) is a draft.
 
 Then the outcome is applied with the pull request's link (`outcomes.apply_result(pr_url=...)`). When any of that fails,
 the job ends as a job error with the reason (never Failed: Failed means only that the product code is buggy), and the
@@ -253,12 +256,64 @@ def _as_text(content: str) -> str | None:
         return None
 
 
-def _push_and_open(job: CodingJob, changes: CodingJobChanges, data: dict, repo: Repo, default_branch: str) -> Published:
+def _refuse_workflows(changes: CodingJobChanges) -> None:
     workflows = [f["path"] for f in changes.files if f["path"].lower().startswith(".github/workflows/")]
     if workflows:
         # The App cannot change CI workflows (no workflows permission), and changes that would run with the
         # repository's secrets are a person's to make.
         raise PublishError(f"The job changed CI workflows ({workflows[0]}), which jobs may not push.")
+
+
+def _commit(http, job: CodingJob, changes: CodingJobChanges, repo: Repo) -> str:
+    """A commit of the job's changes on the commit its clone started from; returns its sha."""
+    base = github.request(http, "GET", f"{repo.path}/git/commits/{changes.base_commit}")
+    if base.status_code == 404:
+        raise PublishError(f"The commit the job started from ({changes.base_commit[:12]}) is not in {repo.full_name}.")
+    base_tree = _expect(base, 200, "read the commit the job started from")["tree"]["sha"]
+
+    entries = []
+    for file in changes.files:
+        if file.get("deleted"):
+            entries.append({"path": file["path"], "mode": "100644", "type": "blob", "sha": None})
+            continue
+        text = _as_text(file["content"])
+        if text is not None:
+            # Text goes in the tree itself: one request for all of it, not one per file (GitHub limits how fast
+            # content can be created).
+            entries.append({"path": file["path"], "mode": file["mode"], "type": "blob", "content": text})
+            continue
+        blob = github.request(
+            http, "POST", f"{repo.path}/git/blobs", json={"content": file["content"], "encoding": "base64"}
+        )
+        sha = _expect(blob, 201, f"store {file['path']}")["sha"]
+        entries.append({"path": file["path"], "mode": file["mode"], "type": "blob", "sha": sha})
+    tree = github.request(http, "POST", f"{repo.path}/git/trees", json={"base_tree": base_tree, "tree": entries})
+    tree_sha = _expect(tree, 201, "store the changed files")["sha"]
+    if tree_sha == base_tree:
+        raise PublishError("The job's changes are already in the repository: there is nothing to push.")
+
+    message = f"{_identifier(job)}: {job.get_action_display()}\n\nCoding job {job.id}."
+    if job.is_follow_up:
+        message = (
+            f"{_identifier(job)}: {job.get_follow_up_reason_display()}\n\nCoding job {job.id}, a follow-up to "
+            f"job {job.follow_up_of_id}."
+        )
+    commit = github.request(
+        http,
+        "POST",
+        f"{repo.path}/git/commits",
+        json={"message": message, "tree": tree_sha, "parents": [changes.base_commit]},
+    )
+    commit_sha = _expect(commit, 201, "make the commit")["sha"]
+
+    # The job may have been cancelled meanwhile: nothing is pushed for an ended job.
+    if not CodingJob.all_objects.filter(pk=job.pk, outcome__isnull=True).exists():
+        raise PublishError("The job ended before its branch was pushed.")
+    return commit_sha
+
+
+def _push_and_open(job: CodingJob, changes: CodingJobChanges, data: dict, repo: Repo, default_branch: str) -> Published:
+    _refuse_workflows(changes)
     token = github.repo_token(repo, github.PUSH_PERMISSIONS)
     branch = branch_name(job)
     with github.client(token.token) as http:
@@ -268,46 +323,7 @@ def _push_and_open(job: CodingJob, changes: CodingJobChanges, data: dict, repo: 
         repo_default = str(info.json().get("default_branch") or "")
         check_branch(branch, [default_branch, repo_default])
 
-        base = github.request(http, "GET", f"{repo.path}/git/commits/{changes.base_commit}")
-        if base.status_code == 404:
-            raise PublishError(
-                f"The commit the job started from ({changes.base_commit[:12]}) is not in {repo.full_name}."
-            )
-        base_tree = _expect(base, 200, "read the commit the job started from")["tree"]["sha"]
-
-        entries = []
-        for file in changes.files:
-            if file.get("deleted"):
-                entries.append({"path": file["path"], "mode": "100644", "type": "blob", "sha": None})
-                continue
-            text = _as_text(file["content"])
-            if text is not None:
-                # Text goes in the tree itself: one request for all of it, not one per file (GitHub limits how fast
-                # content can be created).
-                entries.append({"path": file["path"], "mode": file["mode"], "type": "blob", "content": text})
-                continue
-            blob = github.request(
-                http, "POST", f"{repo.path}/git/blobs", json={"content": file["content"], "encoding": "base64"}
-            )
-            sha = _expect(blob, 201, f"store {file['path']}")["sha"]
-            entries.append({"path": file["path"], "mode": file["mode"], "type": "blob", "sha": sha})
-        tree = github.request(http, "POST", f"{repo.path}/git/trees", json={"base_tree": base_tree, "tree": entries})
-        tree_sha = _expect(tree, 201, "store the changed files")["sha"]
-        if tree_sha == base_tree:
-            raise PublishError("The job's changes are already in the repository: there is nothing to push.")
-
-        message = f"{_identifier(job)}: {job.get_action_display()}\n\nCoding job {job.id}."
-        commit = github.request(
-            http,
-            "POST",
-            f"{repo.path}/git/commits",
-            json={"message": message, "tree": tree_sha, "parents": [changes.base_commit]},
-        )
-        commit_sha = _expect(commit, 201, "make the commit")["sha"]
-
-        # The job may have been cancelled meanwhile: nothing is pushed for an ended job.
-        if not CodingJob.all_objects.filter(pk=job.pk, outcome__isnull=True).exists():
-            raise PublishError("The job ended before its branch was pushed.")
+        commit_sha = _commit(http, job, changes, repo)
         # Created, never updated: a branch that exists already (the default branch included) is never moved.
         ref = github.request(
             http, "POST", f"{repo.path}/git/refs", json={"ref": f"refs/heads/{branch}", "sha": commit_sha}
@@ -336,6 +352,56 @@ def _push_and_open(job: CodingJob, changes: CodingJobChanges, data: dict, repo: 
                 f"{github._message(pull)}."
             )
         return Published(pr_url=_pull_request_url(repo, pull.json().get("html_url")), branch=branch)
+
+
+def _pull_number(repo: Repo, pr_url: str) -> int:
+    expected = f"{github.web_url()}/{repo.owner}/{repo.name}/pull/".lower()
+    if not pr_url.lower().startswith(expected) or not pr_url[len(expected) :].isdigit():
+        raise PublishError("The follow-up job's pull request is not in the project's repository.")
+    return int(pr_url[len(expected) :])
+
+
+def _push_follow_up(job: CodingJob, changes: CodingJobChanges, repo: Repo, default_branch: str) -> Published:
+    """A follow-up job's commit goes on its pull request's branch, fast-forward only.
+
+    The branch must be a job branch (never the default branch), the pull request must still be open with that branch
+    of this repository as its head, and the head must still be the commit the job started from. GitHub then moves
+    the branch only as a fast-forward (`force: false`), so a commit someone pushed meanwhile is never lost: the job
+    ends as a job error instead, and its changes stay on the machine.
+    """
+    _refuse_workflows(changes)
+    branch = job.pr_branch
+    number = _pull_number(repo, job.pr_url)
+    token = github.repo_token(repo, github.PUSH_PERMISSIONS)
+    with github.client(token.token) as http:
+        info = github.request(http, "GET", repo.path)
+        if info.status_code != 200:
+            raise PublishError(f"GitHub did not describe {repo.full_name}: {github._message(info)}.")
+        check_branch(branch, [default_branch, str(info.json().get("default_branch") or "")])
+
+        pull = _expect(github.request(http, "GET", f"{repo.path}/pulls/{number}"), 200, "show the pull request")
+        head = pull.get("head") or {}
+        if pull.get("state") != "open":
+            raise PublishError(f"The pull request #{number} is no longer open, so nothing was pushed.")
+        if head.get("ref") != branch or str((head.get("repo") or {}).get("full_name") or "").lower() != (
+            repo.full_name.lower()
+        ):
+            raise PublishError(f"The pull request #{number} no longer comes from the branch {branch}.")
+        if head.get("sha") != changes.base_commit:
+            raise PublishError(
+                f"The branch {branch} moved since the job started (someone pushed to it), so nothing was pushed."
+            )
+
+        commit_sha = _commit(http, job, changes, repo)
+        ref = github.request(
+            http, "PATCH", f"{repo.path}/git/refs/heads/{branch}", json={"sha": commit_sha, "force": False}
+        )
+        if ref.status_code == 422:
+            raise PublishError(
+                f"GitHub refused to move {branch}: it moved since the job started, and the CRM only fast-forwards it."
+            )
+        _expect(ref, 200, f"update the branch {branch}")
+    return Published(pr_url=job.pr_url, branch=branch)
 
 
 def _keep_orphan(job: CodingJob, published: Published) -> None:
@@ -394,7 +460,10 @@ def publish_job(job_id) -> str | None:
         # Shown on the work item while the push runs.
         CodingJob.all_objects.filter(pk=job.pk).update(progress="Opening a pull request.", progress_at=timezone.now())
         try:
-            published = _push_and_open(job, changes, data, repo, coding_settings.default_branch)
+            if job.is_follow_up:
+                published = _push_follow_up(job, changes, repo, coding_settings.default_branch)
+            else:
+                published = _push_and_open(job, changes, data, repo, coding_settings.default_branch)
         except GitHubError as error:
             raise PublishError(error.message) from error
         # Unlike the agent's fields, the pull request's link and branch are the CRM's own.
@@ -408,10 +477,8 @@ def publish_job(job_id) -> str | None:
         return published.pr_url
     except PublishError as error:
         machine = f" on {job.ran_on_name}" if job.ran_on_name else " on the machine"
-        _end_with_error(
-            job,
-            f"Could not open the pull request: {error.message} The changes stay in the job's folder{machine}.",
-        )
+        what = "update the pull request" if job.is_follow_up else "open the pull request"
+        _end_with_error(job, f"Could not {what}: {error.message} The changes stay in the job's folder{machine}.")
         return None
     except (Conflict, InvalidResult):
         return None

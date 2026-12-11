@@ -157,6 +157,50 @@
       "ready_public": "Zapnuto. CRM může v tomto veřejném repozitáři otevírat pull requesty.",
       "off": "Vypnuto. CRM zatím nemůže v tomto repozitáři otevírat pull requesty.",
       "install": "Nainstalovat GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Navazující úloha: oprava selhání CI",
+      "review": "Navazující úloha: zapracování revize"
+    },
+    "link_back": {
+      "title": "Zpětná vazba z GitHubu",
+      "description": "Co CRM udělá, když GitHub hlásí změny u pull requestů otevřených programovacími úlohami. Všechny změny provádí bot Coding agent.",
+      "done_state": "Sloupec Hotovo",
+      "done_state_hint": "Kam sloučený pull request přesune svou pracovní položku.",
+      "done_default": "První dokončený stav",
+      "done_first": "Nyní: {state} (první dokončený stav)",
+      "done_none": "Nyní: tento projekt nemá žádný dokončený stav, sloučené pracovní položky tedy zůstanou, kde jsou.",
+      "retry_on_ci_failure": "Opravovat neúspěšné kontroly",
+      "retry_on_ci_failure_description": "Když u pull requestu úlohy selže CI, spustí se navazující úloha, která chybu opraví ve stejném pull requestu, na strojích člověka, který spustil původní úlohu.",
+      "ci_retry_limit": "Opakování CI na pull request",
+      "follow_up_on_review": "Reagovat na revize",
+      "follow_up_on_review_description": "Když někdo s právem zápisu požádá u pull requestu úlohy o změny, spustí se navazující úloha s danou revizí.",
+      "follow_up_limit": "Navazující úlohy na pull request",
+      "follow_up_limit_hint": "Navazující úlohy pro CI i revize dohromady. Poté převezme práci člověk.",
+      "issue_sync": "Synchronizovat GitHub issues",
+      "issue_sync_description": "Issues otevřené v repozitáři přicházejí do Příjmu a dokončení pracovní položky issue uzavře. Vyžaduje zapnutý Příjem.",
+      "issue_sync_error": "Synchronizace issues: {error}"
+    },
+    "github_status": {
+      "title": "GitHub webhook",
+      "loading": "Načítání stavu webhooku...",
+      "load_failed": "Stav webhooku se nepodařilo načíst.",
+      "refresh": "Obnovit",
+      "not_configured": "Nenastaveno: správce instance musí CRM zadat webhook secret aplikace GitHub App.",
+      "url": "URL webhooku:",
+      "events": "Události: {events}",
+      "last_delivery": "Poslední doručení z repozitáře",
+      "last_project_delivery": "Poslední doručení, které se týkalo tohoto projektu",
+      "none": "Zatím žádné.",
+      "delivery": "{event} v {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "ve frontě",
+        "processed": "zpracováno",
+        "ignored": "ignorováno",
+        "failed": "selhalo"
+      },
+      "permission_missing": "GitHub App nemá pro tento repozitář oprávnění {permission}. Přidejte ho v nastavení aplikace a potvrďte ho v instalaci.",
+      "permission_unknown": "Oprávnění {permission} aplikace GitHub App se nepodařilo ověřit: {reason}"
     }
   },
   "coding_machines": {

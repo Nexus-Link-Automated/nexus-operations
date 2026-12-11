@@ -36,7 +36,25 @@ not be opened) is "Job did not finish" and leaves the work item where it is.
    (`https://github.com/<owner>/<repo>`) and the branch jobs start from, and check which columns mean Ready, Failed and
    In review (matched by name unless you choose). **Create Failed column** adds one if the project has none. The page
    says whether jobs can open pull requests, and links the App's install page when it is not installed.
-3. **AI provider** (optional, God mode → AI). With one set up, the CRM agent answers the coding agent's questions
+3. **GitHub link-back** (optional, instance admin once, then per project). So the CRM hears back from GitHub, give
+   the GitHub App a webhook: URL `https://<your CRM>/api/v1/github/webhook/`, a random secret that you also give the
+   server as `GITHUB_APP_WEBHOOK_SECRET`, the extra repository permissions **Checks: read** (and **Issues: read and
+   write** for issue sync), and the events **Check run**, **Check suite**, **Pull request**, **Pull request review**
+   (and **Issues**). Accept the new permissions on each installation. Then, in a project's coding settings:
+   - **Done column**: a merged job pull request moves its work item there (by default the first completed state)
+     and the Coding agent comments with the link; a pull request closed without merging gets a comment only.
+   - **Fix failed checks**: when CI fails on a job's pull request, a follow-up job fixes it on the same pull request.
+   - **Follow up on reviews**: when someone with write access requests changes, a follow-up job addresses the review.
+   - Follow-ups run as the person who started the original job, on their machines, and only while they are still a
+     member of the project; their commit goes on the same branch, only if nobody else pushed to it meanwhile. Each
+     pull request gets at most the limits you set (CI retries, follow-ups in all); after that a comment asks a
+     person to take over.
+   - **Sync GitHub issues** (needs Intake): new issues in the repository arrive in Intake; completing the work item
+     closes the issue.
+   - Project admins see the webhook's latest deliveries and any missing App permission below the settings.
+   Automation rules can react too: triggers "GitHub: pull request merged", "checks failed", "review requested
+   changes" and "issue opened".
+4. **AI provider** (optional, God mode → AI). With one set up, the CRM agent answers the coding agent's questions
    from the work item before anyone is asked.
 
 ## Your machine
@@ -94,3 +112,5 @@ Admins see who did what (jobs, answers, machines, settings, bot members) in the 
 | "No pull request: …" | The comment says why (no App, App not installed, changes too large). The changes are in `~/.local/share/nexus-machine/jobs/<job id>/changes.patch` on the machine for 7 days. |
 | "Could not open the pull request: …" | The job ended as "did not finish"; fix what it says (App permissions, a branch that exists) and Retry. |
 | A job error you did not expect | The machine's log: `journalctl --user -u nexus-machine`. |
+| "Could not update the pull request: … moved since the job started" | Someone pushed to the job's branch while a follow-up job ran; nothing was overwritten. Retry the follow-up, or take over by hand. |
+| Merged, but the work item did not move | Project admins: check "GitHub webhook" in the coding settings (secret set, latest delivery, permissions). |

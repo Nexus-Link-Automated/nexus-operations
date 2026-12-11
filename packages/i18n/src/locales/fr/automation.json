@@ -362,7 +362,11 @@
       "comment_added": "Commentaire ajouté",
       "customer_request_created": "Demande client créée",
       "schedule": "Selon une planification",
-      "manual": "Exécution manuelle"
+      "manual": "Exécution manuelle",
+      "github_pr_merged": "GitHub : pull request fusionnée",
+      "github_checks_failed": "GitHub : vérifications en échec",
+      "github_review_changes_requested": "GitHub : la revue demande des modifications",
+      "github_issue_opened": "GitHub : issue ouverte"
     },
     "actions": {
       "set_state": "Définir l'état",

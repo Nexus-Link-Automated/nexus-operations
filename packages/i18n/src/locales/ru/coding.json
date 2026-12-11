@@ -157,6 +157,50 @@
       "ready_public": "Включено. CRM может открывать pull request в этом публичном репозитории.",
       "off": "Выключено. CRM пока не может открывать pull request в этом репозитории.",
       "install": "Установить GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Доработка: исправить сбой CI",
+      "review": "Доработка: учесть ревью"
+    },
+    "link_back": {
+      "title": "Обратная связь с GitHub",
+      "description": "Что делает CRM, когда GitHub сообщает о pull request, открытых задачами программирования. Все изменения вносит бот Coding agent.",
+      "done_state": "Столбец завершённых",
+      "done_state_hint": "Куда слитый pull request перемещает свой рабочий элемент.",
+      "done_default": "Первое завершённое состояние",
+      "done_first": "Сейчас: {state} (первое завершённое состояние)",
+      "done_none": "Сейчас: в этом проекте нет завершённого состояния, поэтому слитые рабочие элементы остаются на месте.",
+      "retry_on_ci_failure": "Исправлять непройденные проверки",
+      "retry_on_ci_failure_description": "Если CI не проходит в pull request задачи, запускается задача доработки, которая исправляет это в том же pull request, на машинах человека, запустившего исходную задачу.",
+      "ci_retry_limit": "Повторов CI на pull request",
+      "follow_up_on_review": "Реагировать на ревью",
+      "follow_up_on_review_description": "Если кто-то с правом записи запрашивает изменения в pull request задачи, запускается задача доработки с этим ревью.",
+      "follow_up_limit": "Задач доработки на pull request",
+      "follow_up_limit_hint": "Доработки по CI и ревью вместе. После этого работу подхватывает человек.",
+      "issue_sync": "Синхронизировать issues GitHub",
+      "issue_sync_description": "Issues, открытые в репозитории, попадают в Приём, а завершение рабочего элемента закрывает issue. Нужен включённый Приём.",
+      "issue_sync_error": "Синхронизация issues: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Загрузка состояния webhook...",
+      "load_failed": "Не удалось загрузить состояние webhook.",
+      "refresh": "Обновить",
+      "not_configured": "Не настроено: администратор инстанса должен передать CRM секрет webhook для GitHub App.",
+      "url": "URL webhook:",
+      "events": "События: {events}",
+      "last_delivery": "Последняя доставка из репозитория",
+      "last_project_delivery": "Последняя доставка, затронувшая этот проект",
+      "none": "Пока нет.",
+      "delivery": "{event}, {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "в очереди",
+        "processed": "обработана",
+        "ignored": "проигнорирована",
+        "failed": "с ошибкой"
+      },
+      "permission_missing": "У GitHub App нет разрешения {permission} для этого репозитория. Добавьте его в настройках App и подтвердите в установке.",
+      "permission_unknown": "Не удалось проверить разрешение {permission} у GitHub App: {reason}"
     }
   },
   "coding_machines": {

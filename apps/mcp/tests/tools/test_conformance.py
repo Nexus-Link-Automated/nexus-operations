@@ -30,8 +30,9 @@ from plane_mcp.toolkit.spec import action_names
 # Raised from 73_500 for the message tool (Nexus Messages, 20 actions, ~2.7k): the one tool bot members chat through.
 # Raised from 73_500 for the automation tool (rules, runs, dry runs: ~2.1k with eleven actions kept terse), and from
 # 75_600 for its dry run of an unsaved rule (the web builder's "Test"), which the API has and MCP lacked.
-# December wave merges: re-measured after each merge and set to measured + ~1% (81_261 after #135).
-LISTING_BUDGET_CHARS = 82_100
+# Raised from 75_700 for the GitHub link-back: coding_job github_status and six link-back settings (~0.8k).
+# December wave merges: re-measured after each merge and set to measured + ~1% (82_044 after #142).
+LISTING_BUDGET_CHARS = 82_900
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape
