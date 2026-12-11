@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "もう一度試す",
+    "close": "閉じる",
+    "edit": "編集",
+    "delete": "削除",
+    "deleting": "削除中",
+    "no_match": "条件に一致する項目はありません。",
+    "no_description": "説明はまだありません。",
+    "not_set": "未設定",
+    "columns": {
+      "name": "名前",
+      "progress": "進捗"
+    },
+    "fields": {
+      "name": "名前",
+      "description": "説明",
+      "lead": "リード",
+      "no_lead": "リードなし",
+      "unknown_member": "元メンバー",
+      "start_date": "開始日",
+      "end_date": "終了日"
+    },
+    "form": {
+      "create": "作成",
+      "save": "変更を保存"
+    },
+    "validation": {
+      "name_required": "名前を入力してください。",
+      "title_required": "タイトルを入力してください。",
+      "end_before_start": "終了日を開始日より前にすることはできません。"
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "まずリリースに作業項目を追加してください。変更履歴は作業項目から作成されます。",
+      "forbidden": "この操作を行う権限がありません。",
+      "not_found": "すでに存在しないか、表示する権限がありません。",
+      "generic": "問題が発生しました。もう一度お試しください。"
+    },
+    "progress": {
+      "aria": "{percent}% 完了",
+      "empty": "作業項目はまだありません",
+      "summary": "{percent}% 完了（{done} / {total}）"
+    },
+    "state_groups": {
+      "backlog": "バックログ",
+      "unstarted": "未着手",
+      "started": "進行中",
+      "completed": "完了",
+      "cancelled": "キャンセル"
+    },
+    "rich_text": {
+      "edit": "編集",
+      "save": "保存",
+      "saving": "保存中",
+      "saved": "保存しました。",
+      "save_failed": "保存できませんでした。"
+    },
+    "work_items": {
+      "title": "作業項目",
+      "add": "作業項目を追加",
+      "remove": "削除",
+      "removing": "削除中",
+      "remove_aria": "{id} を削除",
+      "load_failed": "作業項目を読み込めませんでした。",
+      "columns": {
+        "name": "作業項目",
+        "state": "状態",
+        "priority": "優先度"
+      },
+      "remove_dialog": {
+        "title": "{id} を削除しますか？",
+        "description": "作業項目自体は残り、リンクのみが削除されます。"
+      },
+      "toasts": {
+        "added": "{count, plural, other {# 件の作業項目を追加しました}}。",
+        "add_failed": "作業項目を追加できませんでした。",
+        "removed": "作業項目を削除しました。",
+        "remove_failed": "作業項目を削除できませんでした。"
+      }
+    },
+    "panel": {
+      "title": "計画",
+      "none": "なし",
+      "no_milestone": "マイルストーンなし",
+      "add_to": "{name} に追加",
+      "remove_aria": "{name} から削除",
+      "added": "{name} に追加しました。",
+      "removed": "{name} から削除しました。",
+      "failed": "変更できませんでした。",
+      "load_failed": "読み込めませんでした。"
+    }
+  },
+  "initiatives": {
+    "title": "イニシアチブ",
+    "add": "新規イニシアチブ",
+    "search_placeholder": "イニシアチブを検索",
+    "load_failed": "イニシアチブを読み込めませんでした。",
+    "work_items_empty": "このイニシアチブにはまだ作業項目がありません。",
+    "columns": {
+      "dates": "日付"
+    },
+    "fields": {
+      "state": "状態"
+    },
+    "state": {
+      "DRAFT": "下書き",
+      "PLANNED": "計画済み",
+      "ACTIVE": "アクティブ",
+      "COMPLETED": "完了",
+      "CLOSED": "クローズ"
+    },
+    "filter": {
+      "state": "状態で絞り込み",
+      "all_states": "すべての状態"
+    },
+    "empty": {
+      "title": "イニシアチブはまだありません",
+      "description": "イニシアチブは、プロジェクトと作業項目を1つの目標のもとにまとめ、その進捗を示します。"
+    },
+    "form": {
+      "create_title": "新規イニシアチブ",
+      "edit_title": "{name} を編集"
+    },
+    "detail": {
+      "not_found": "このイニシアチブは存在しないか、表示する権限がありません。",
+      "back": "イニシアチブに戻る"
+    },
+    "projects": {
+      "title": "プロジェクト",
+      "add": "プロジェクトを追加",
+      "empty": "プロジェクトはまだありません。",
+      "load_failed": "プロジェクトを読み込めませんでした。",
+      "remove_aria": "{name} を削除",
+      "toasts": {
+        "added": "プロジェクトを追加しました。",
+        "add_failed": "プロジェクトを追加できませんでした。",
+        "removed": "プロジェクトを削除しました。",
+        "remove_failed": "プロジェクトを削除できませんでした。"
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} を削除しますか？",
+      "description": "イニシアチブが削除されます。プロジェクトと作業項目は残ります。"
+    },
+    "toasts": {
+      "created": "イニシアチブを作成しました。",
+      "create_failed": "イニシアチブを作成できませんでした。",
+      "updated": "イニシアチブを更新しました。",
+      "update_failed": "イニシアチブを更新できませんでした。",
+      "deleted": "イニシアチブを削除しました。",
+      "delete_failed": "イニシアチブを削除できませんでした。"
+    }
+  },
+  "releases": {
+    "title": "リリース",
+    "add": "新規リリース",
+    "search_placeholder": "名前またはバージョンで検索",
+    "load_failed": "リリースを読み込めませんでした。",
+    "latest": "最新",
+    "prerelease": "プレリリース",
+    "work_items_empty": "このリリースにはまだ作業項目がありません。",
+    "status": {
+      "unreleased": "未リリース",
+      "released": "リリース済み",
+      "cancelled": "キャンセル"
+    },
+    "fields": {
+      "status": "ステータス",
+      "release_date": "リリース日",
+      "tag": "バージョン",
+      "no_tag": "バージョンなし",
+      "labels": "ラベル",
+      "no_labels": "ラベルなし",
+      "is_prerelease": "プレリリース"
+    },
+    "filter": {
+      "status": "ステータスで絞り込み",
+      "all_statuses": "すべてのステータス",
+      "label": "ラベルで絞り込み",
+      "all_labels": "すべてのラベル"
+    },
+    "empty": {
+      "title": "リリースはまだありません",
+      "description": "リリースは、一緒に出荷される作業項目をまとめ、そこから変更履歴を作成します。"
+    },
+    "form": {
+      "create_title": "新規リリース",
+      "edit_title": "{name} を編集"
+    },
+    "detail": {
+      "not_found": "このリリースは存在しないか、表示する権限がありません。",
+      "back": "リリースに戻る"
+    },
+    "changelog": {
+      "title": "変更履歴",
+      "empty": "変更履歴はまだありません。自分で書くか、作業項目から生成してください。",
+      "load_failed": "変更履歴を読み込めませんでした。",
+      "generate": "作業項目から生成",
+      "generating": "生成中",
+      "generated": "{count, plural, other {# 件の作業項目から変更履歴を生成しました}}。",
+      "generate_failed": "変更履歴を生成できませんでした。",
+      "replace_dialog": {
+        "title": "変更履歴を置き換えますか？",
+        "description": "リリースの作業項目から変更履歴を再作成し、現在の内容を置き換えます。",
+        "confirm": "置き換える"
+      }
+    },
+    "palette": {
+      "title": "ラベルとバージョン",
+      "labels": "ラベル",
+      "tags": "バージョン",
+      "no_labels": "ラベルはまだありません。",
+      "no_tags": "バージョンはまだありません。",
+      "label_name": "ラベル名",
+      "label_color": "ラベルの色",
+      "add_label": "ラベルを追加",
+      "version": "バージョン（例: 1.4.0）",
+      "git_tag": "Git タグ（任意）",
+      "add_tag": "バージョンを追加",
+      "remove_label_aria": "ラベル「{name}」を削除",
+      "remove_tag_aria": "バージョン {version} を削除",
+      "toasts": {
+        "label_added": "ラベルを追加しました。",
+        "label_add_failed": "ラベルを追加できませんでした。",
+        "label_removed": "ラベルを削除しました。",
+        "label_remove_failed": "ラベルを削除できませんでした。",
+        "tag_added": "バージョンを追加しました。",
+        "tag_add_failed": "バージョンを追加できませんでした。",
+        "tag_removed": "バージョンを削除しました。",
+        "tag_remove_failed": "バージョンを削除できませんでした。"
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} を削除しますか？",
+      "description": "リリースと変更履歴が削除されます。作業項目は残ります。"
+    },
+    "toasts": {
+      "created": "リリースを作成しました。",
+      "create_failed": "リリースを作成できませんでした。",
+      "updated": "リリースを更新しました。",
+      "update_failed": "リリースを更新できませんでした。",
+      "deleted": "リリースを削除しました。",
+      "delete_failed": "リリースを削除できませんでした。"
+    }
+  },
+  "project_milestones": {
+    "title": "マイルストーン",
+    "single": "マイルストーン",
+    "add": "新規マイルストーン",
+    "load_failed": "マイルストーンを読み込めませんでした。",
+    "overdue": "期限超過",
+    "work_items_empty": "このマイルストーンにはまだ作業項目がありません。",
+    "fields": {
+      "title": "タイトル",
+      "target_date": "目標日"
+    },
+    "empty": {
+      "title": "マイルストーンはまだありません",
+      "description": "マイルストーンは、プロジェクトが目指す節目と、それぞれの期限までの作業項目を示します。"
+    },
+    "form": {
+      "create_title": "新規マイルストーン",
+      "edit_title": "{name} を編集"
+    },
+    "detail": {
+      "not_found": "このマイルストーンは存在しないか、表示する権限がありません。",
+      "back": "マイルストーンに戻る"
+    },
+    "delete_dialog": {
+      "title": "{name} を削除しますか？",
+      "description": "マイルストーンが削除されます。作業項目は残ります。"
+    },
+    "toasts": {
+      "created": "マイルストーンを作成しました。",
+      "create_failed": "マイルストーンを作成できませんでした。",
+      "updated": "マイルストーンを更新しました。",
+      "update_failed": "マイルストーンを更新できませんでした。",
+      "deleted": "マイルストーンを削除しました。",
+      "delete_failed": "マイルストーンを削除できませんでした。"
+    }
+  }
+}

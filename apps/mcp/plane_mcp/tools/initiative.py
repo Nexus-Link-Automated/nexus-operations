@@ -58,7 +58,13 @@ _WORKITEMS_NEED_NATIVE = (
 )
 
 ACTIONS = (
-    Action("list", (), note="returns every initiative; this endpoint does not paginate", read=True),
+    Action(
+        "list",
+        (),
+        ("workitem_id",),
+        note="returns every initiative; this endpoint does not paginate",
+        read=True,
+    ),
     Action("retrieve", ("initiative_id",), read=True),
     Action("create", ("name",), ("description_html", "start_date", "end_date", "state", "lead")),
     Action(
@@ -147,6 +153,7 @@ def register(mcp: FastMCP) -> None:
         project_ids: IdList = "",
         add_ids: IdList = "",
         remove_ids: IdList = "",
+        workitem_id: str = "",
         cursor: str = "",
         per_page: int = 0,
     ) -> Initiative | list[Initiative] | dict[str, Any] | str | None:
@@ -172,7 +179,9 @@ def register(mcp: FastMCP) -> None:
             # No cursor or per_page: PaginatedInitiativeResponse carries `results`
             # and nothing else, so a page size could only truncate the answer with
             # no way to ask for the rest.
-            response: PaginatedInitiativeResponse = client.initiatives.list(workspace_slug=workspace_slug)
+            response: PaginatedInitiativeResponse = client.initiatives.list(
+                workspace_slug=workspace_slug, params=page_params(work_item_id=workitem_id)
+            )
             return response.results
 
         if action == "create":

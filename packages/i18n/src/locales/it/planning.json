@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Riprova",
+    "close": "Chiudi",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleting": "Eliminazione in corso",
+    "no_match": "Nessun risultato corrisponde a questi filtri.",
+    "no_description": "Ancora nessuna descrizione.",
+    "not_set": "Non impostato",
+    "columns": {
+      "name": "Nome",
+      "progress": "Avanzamento"
+    },
+    "fields": {
+      "name": "Nome",
+      "description": "Descrizione",
+      "lead": "Responsabile",
+      "no_lead": "Nessun responsabile",
+      "unknown_member": "Ex membro",
+      "start_date": "Data di inizio",
+      "end_date": "Data di fine"
+    },
+    "form": {
+      "create": "Crea",
+      "save": "Salva modifiche"
+    },
+    "validation": {
+      "name_required": "Inserisci un nome.",
+      "title_required": "Inserisci un titolo.",
+      "end_before_start": "La data di fine non può essere precedente alla data di inizio."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Aggiungi prima degli elementi di lavoro alla release: il changelog viene redatto a partire da questi.",
+      "forbidden": "Non hai il permesso di farlo.",
+      "not_found": "Non esiste più, oppure non puoi vederlo.",
+      "generic": "Qualcosa è andato storto. Riprova."
+    },
+    "progress": {
+      "aria": "{percent}% completato",
+      "empty": "Ancora nessun elemento di lavoro",
+      "summary": "{percent}% completato ({done} di {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Non iniziato",
+      "started": "Iniziato",
+      "completed": "Completato",
+      "cancelled": "Annullato"
+    },
+    "rich_text": {
+      "edit": "Modifica",
+      "save": "Salva",
+      "saving": "Salvataggio in corso",
+      "saved": "Salvato.",
+      "save_failed": "Impossibile salvare."
+    },
+    "work_items": {
+      "title": "Elementi di lavoro",
+      "add": "Aggiungi elementi di lavoro",
+      "remove": "Rimuovi",
+      "removing": "Rimozione in corso",
+      "remove_aria": "Rimuovi {id}",
+      "load_failed": "Impossibile caricare gli elementi di lavoro.",
+      "columns": {
+        "name": "Elemento di lavoro",
+        "state": "Stato",
+        "priority": "Priorità"
+      },
+      "remove_dialog": {
+        "title": "Rimuovere {id}?",
+        "description": "L'elemento di lavoro viene conservato; viene rimosso solo il collegamento."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# elemento di lavoro aggiunto} other {# elementi di lavoro aggiunti}}.",
+        "add_failed": "Impossibile aggiungere gli elementi di lavoro.",
+        "removed": "Elemento di lavoro rimosso.",
+        "remove_failed": "Impossibile rimuovere l'elemento di lavoro."
+      }
+    },
+    "panel": {
+      "title": "Pianificazione",
+      "none": "Nessuno",
+      "no_milestone": "Nessuna milestone",
+      "add_to": "Aggiungi a {name}",
+      "remove_aria": "Rimuovi da {name}",
+      "added": "Aggiunto a {name}.",
+      "removed": "Rimosso da {name}.",
+      "failed": "Impossibile modificarlo.",
+      "load_failed": "Impossibile caricare."
+    }
+  },
+  "initiatives": {
+    "title": "Iniziative",
+    "add": "Nuova iniziativa",
+    "search_placeholder": "Cerca iniziative",
+    "load_failed": "Impossibile caricare le iniziative.",
+    "work_items_empty": "Ancora nessun elemento di lavoro in questa iniziativa.",
+    "columns": {
+      "dates": "Date"
+    },
+    "fields": {
+      "state": "Stato"
+    },
+    "state": {
+      "DRAFT": "Bozza",
+      "PLANNED": "Pianificata",
+      "ACTIVE": "Attiva",
+      "COMPLETED": "Completata",
+      "CLOSED": "Chiusa"
+    },
+    "filter": {
+      "state": "Filtra per stato",
+      "all_states": "Tutti gli stati"
+    },
+    "empty": {
+      "title": "Ancora nessuna iniziativa",
+      "description": "Le iniziative raggruppano progetti ed elementi di lavoro attorno a un obiettivo e mostrano a che punto è."
+    },
+    "form": {
+      "create_title": "Nuova iniziativa",
+      "edit_title": "Modifica {name}"
+    },
+    "detail": {
+      "not_found": "Questa iniziativa non esiste, oppure non puoi vederla.",
+      "back": "Torna alle iniziative"
+    },
+    "projects": {
+      "title": "Progetti",
+      "add": "Aggiungi un progetto",
+      "empty": "Ancora nessun progetto.",
+      "load_failed": "Impossibile caricare i progetti.",
+      "remove_aria": "Rimuovi {name}",
+      "toasts": {
+        "added": "Progetto aggiunto.",
+        "add_failed": "Impossibile aggiungere il progetto.",
+        "removed": "Progetto rimosso.",
+        "remove_failed": "Impossibile rimuovere il progetto."
+      }
+    },
+    "delete_dialog": {
+      "title": "Eliminare {name}?",
+      "description": "L'iniziativa viene eliminata. I suoi progetti ed elementi di lavoro vengono conservati."
+    },
+    "toasts": {
+      "created": "Iniziativa creata.",
+      "create_failed": "Impossibile creare l'iniziativa.",
+      "updated": "Iniziativa aggiornata.",
+      "update_failed": "Impossibile aggiornare l'iniziativa.",
+      "deleted": "Iniziativa eliminata.",
+      "delete_failed": "Impossibile eliminare l'iniziativa."
+    }
+  },
+  "releases": {
+    "title": "Release",
+    "add": "Nuova release",
+    "search_placeholder": "Cerca per nome o versione",
+    "load_failed": "Impossibile caricare le release.",
+    "latest": "Ultima",
+    "prerelease": "Pre-release",
+    "work_items_empty": "Ancora nessun elemento di lavoro in questa release.",
+    "status": {
+      "unreleased": "Non rilasciata",
+      "released": "Rilasciata",
+      "cancelled": "Annullata"
+    },
+    "fields": {
+      "status": "Stato",
+      "release_date": "Data di rilascio",
+      "tag": "Versione",
+      "no_tag": "Nessuna versione",
+      "labels": "Etichette",
+      "no_labels": "Nessuna etichetta",
+      "is_prerelease": "Pre-release"
+    },
+    "filter": {
+      "status": "Filtra per stato",
+      "all_statuses": "Tutti gli stati",
+      "label": "Filtra per etichetta",
+      "all_labels": "Tutte le etichette"
+    },
+    "empty": {
+      "title": "Ancora nessuna release",
+      "description": "Le release raccolgono gli elementi di lavoro che vengono rilasciati insieme, con un changelog redatto a partire da essi."
+    },
+    "form": {
+      "create_title": "Nuova release",
+      "edit_title": "Modifica {name}"
+    },
+    "detail": {
+      "not_found": "Questa release non esiste, oppure non puoi vederla.",
+      "back": "Torna alle release"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "empty": "Ancora nessun changelog. Scrivine uno, oppure generalo dagli elementi di lavoro.",
+      "load_failed": "Impossibile caricare il changelog.",
+      "generate": "Genera dagli elementi di lavoro",
+      "generating": "Generazione in corso",
+      "generated": "{count, plural, one {Changelog generato da # elemento di lavoro} other {Changelog generato da # elementi di lavoro}}.",
+      "generate_failed": "Impossibile generare il changelog.",
+      "replace_dialog": {
+        "title": "Sostituire il changelog?",
+        "description": "Il changelog viene ricostruito dagli elementi di lavoro della release e sostituisce quanto scritto ora.",
+        "confirm": "Sostituisci"
+      }
+    },
+    "palette": {
+      "title": "Etichette e versioni",
+      "labels": "Etichette",
+      "tags": "Versioni",
+      "no_labels": "Ancora nessuna etichetta.",
+      "no_tags": "Ancora nessuna versione.",
+      "label_name": "Nome dell'etichetta",
+      "label_color": "Colore dell'etichetta",
+      "add_label": "Aggiungi etichetta",
+      "version": "Versione, ad es. 1.4.0",
+      "git_tag": "Tag Git (facoltativo)",
+      "add_tag": "Aggiungi versione",
+      "remove_label_aria": "Rimuovi l'etichetta {name}",
+      "remove_tag_aria": "Rimuovi la versione {version}",
+      "toasts": {
+        "label_added": "Etichetta aggiunta.",
+        "label_add_failed": "Impossibile aggiungere l'etichetta.",
+        "label_removed": "Etichetta rimossa.",
+        "label_remove_failed": "Impossibile rimuovere l'etichetta.",
+        "tag_added": "Versione aggiunta.",
+        "tag_add_failed": "Impossibile aggiungere la versione.",
+        "tag_removed": "Versione rimossa.",
+        "tag_remove_failed": "Impossibile rimuovere la versione."
+      }
+    },
+    "delete_dialog": {
+      "title": "Eliminare {name}?",
+      "description": "La release e il suo changelog vengono eliminati. I suoi elementi di lavoro vengono conservati."
+    },
+    "toasts": {
+      "created": "Release creata.",
+      "create_failed": "Impossibile creare la release.",
+      "updated": "Release aggiornata.",
+      "update_failed": "Impossibile aggiornare la release.",
+      "deleted": "Release eliminata.",
+      "delete_failed": "Impossibile eliminare la release."
+    }
+  },
+  "project_milestones": {
+    "title": "Milestone",
+    "single": "Milestone",
+    "add": "Nuova milestone",
+    "load_failed": "Impossibile caricare le milestone.",
+    "overdue": "In ritardo",
+    "work_items_empty": "Ancora nessun elemento di lavoro in questa milestone.",
+    "fields": {
+      "title": "Titolo",
+      "target_date": "Data obiettivo"
+    },
+    "empty": {
+      "title": "Ancora nessuna milestone",
+      "description": "Le milestone segnano i traguardi verso cui lavora un progetto, con gli elementi di lavoro in scadenza per ciascuna."
+    },
+    "form": {
+      "create_title": "Nuova milestone",
+      "edit_title": "Modifica {name}"
+    },
+    "detail": {
+      "not_found": "Questa milestone non esiste, oppure non puoi vederla.",
+      "back": "Torna alle milestone"
+    },
+    "delete_dialog": {
+      "title": "Eliminare {name}?",
+      "description": "La milestone viene eliminata. I suoi elementi di lavoro vengono conservati."
+    },
+    "toasts": {
+      "created": "Milestone creata.",
+      "create_failed": "Impossibile creare la milestone.",
+      "updated": "Milestone aggiornata.",
+      "update_failed": "Impossibile aggiornare la milestone.",
+      "deleted": "Milestone eliminata.",
+      "delete_failed": "Impossibile eliminare la milestone."
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Spróbuj ponownie",
+    "close": "Zamknij",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleting": "Usuwanie",
+    "no_match": "Nic nie pasuje do tych filtrów.",
+    "no_description": "Brak opisu.",
+    "not_set": "Nie ustawiono",
+    "columns": {
+      "name": "Nazwa",
+      "progress": "Postęp"
+    },
+    "fields": {
+      "name": "Nazwa",
+      "description": "Opis",
+      "lead": "Lider",
+      "no_lead": "Brak lidera",
+      "unknown_member": "Były członek",
+      "start_date": "Data rozpoczęcia",
+      "end_date": "Data zakończenia"
+    },
+    "form": {
+      "create": "Utwórz",
+      "save": "Zapisz zmiany"
+    },
+    "validation": {
+      "name_required": "Wpisz nazwę.",
+      "title_required": "Wpisz tytuł.",
+      "end_before_start": "Data zakończenia nie może być wcześniejsza niż data rozpoczęcia."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Najpierw dodaj elementy pracy do wydania: z nich tworzony jest dziennik zmian.",
+      "forbidden": "Nie masz uprawnień do wykonania tej czynności.",
+      "not_found": "Już nie istnieje lub nie możesz tego zobaczyć.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "progress": {
+      "aria": "Ukończono {percent}%",
+      "empty": "Brak elementów pracy",
+      "summary": "Ukończono {percent}% ({done} z {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nierozpoczęte",
+      "started": "Rozpoczęte",
+      "completed": "Ukończone",
+      "cancelled": "Anulowane"
+    },
+    "rich_text": {
+      "edit": "Edytuj",
+      "save": "Zapisz",
+      "saving": "Zapisywanie",
+      "saved": "Zapisano.",
+      "save_failed": "Nie udało się zapisać."
+    },
+    "work_items": {
+      "title": "Elementy pracy",
+      "add": "Dodaj elementy pracy",
+      "remove": "Usuń",
+      "removing": "Usuwanie",
+      "remove_aria": "Usuń {id}",
+      "load_failed": "Nie udało się wczytać elementów pracy.",
+      "columns": {
+        "name": "Element pracy",
+        "state": "Stan",
+        "priority": "Priorytet"
+      },
+      "remove_dialog": {
+        "title": "Usunąć {id}?",
+        "description": "Sam element pracy zostaje zachowany; usuwane jest tylko powiązanie."
+      },
+      "toasts": {
+        "added": "{count, plural, one {Dodano # element pracy} few {Dodano # elementy pracy} many {Dodano # elementów pracy} other {Dodano # elementu pracy}}.",
+        "add_failed": "Nie udało się dodać elementów pracy.",
+        "removed": "Usunięto element pracy.",
+        "remove_failed": "Nie udało się usunąć elementu pracy."
+      }
+    },
+    "panel": {
+      "title": "Planowanie",
+      "none": "Brak",
+      "no_milestone": "Brak kamienia milowego",
+      "add_to": "Dodaj do: {name}",
+      "remove_aria": "Usuń z: {name}",
+      "added": "Dodano do: {name}.",
+      "removed": "Usunięto z: {name}.",
+      "failed": "Nie udało się zmienić.",
+      "load_failed": "Nie udało się wczytać."
+    }
+  },
+  "initiatives": {
+    "title": "Inicjatywy",
+    "add": "Nowa inicjatywa",
+    "search_placeholder": "Szukaj inicjatyw",
+    "load_failed": "Nie udało się wczytać inicjatyw.",
+    "work_items_empty": "Ta inicjatywa nie ma jeszcze elementów pracy.",
+    "columns": {
+      "dates": "Daty"
+    },
+    "fields": {
+      "state": "Stan"
+    },
+    "state": {
+      "DRAFT": "Szkic",
+      "PLANNED": "Zaplanowana",
+      "ACTIVE": "Aktywna",
+      "COMPLETED": "Ukończona",
+      "CLOSED": "Zamknięta"
+    },
+    "filter": {
+      "state": "Filtruj według stanu",
+      "all_states": "Wszystkie stany"
+    },
+    "empty": {
+      "title": "Brak inicjatyw",
+      "description": "Inicjatywy grupują projekty i elementy pracy wokół jednego celu i pokazują, jak daleko jest do jego osiągnięcia."
+    },
+    "form": {
+      "create_title": "Nowa inicjatywa",
+      "edit_title": "Edytuj: {name}"
+    },
+    "detail": {
+      "not_found": "Ta inicjatywa nie istnieje lub nie możesz jej zobaczyć.",
+      "back": "Wróć do inicjatyw"
+    },
+    "projects": {
+      "title": "Projekty",
+      "add": "Dodaj projekt",
+      "empty": "Brak projektów.",
+      "load_failed": "Nie udało się wczytać projektów.",
+      "remove_aria": "Usuń {name}",
+      "toasts": {
+        "added": "Dodano projekt.",
+        "add_failed": "Nie udało się dodać projektu.",
+        "removed": "Usunięto projekt.",
+        "remove_failed": "Nie udało się usunąć projektu."
+      }
+    },
+    "delete_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Inicjatywa zostanie usunięta. Jej projekty i elementy pracy zostają zachowane."
+    },
+    "toasts": {
+      "created": "Utworzono inicjatywę.",
+      "create_failed": "Nie udało się utworzyć inicjatywy.",
+      "updated": "Zaktualizowano inicjatywę.",
+      "update_failed": "Nie udało się zaktualizować inicjatywy.",
+      "deleted": "Usunięto inicjatywę.",
+      "delete_failed": "Nie udało się usunąć inicjatywy."
+    }
+  },
+  "releases": {
+    "title": "Wydania",
+    "add": "Nowe wydanie",
+    "search_placeholder": "Szukaj według nazwy lub wersji",
+    "load_failed": "Nie udało się wczytać wydań.",
+    "latest": "Najnowsze",
+    "prerelease": "Wersja wstępna",
+    "work_items_empty": "To wydanie nie ma jeszcze elementów pracy.",
+    "status": {
+      "unreleased": "Niewydane",
+      "released": "Wydane",
+      "cancelled": "Anulowane"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Data wydania",
+      "tag": "Wersja",
+      "no_tag": "Brak wersji",
+      "labels": "Etykiety",
+      "no_labels": "Brak etykiet",
+      "is_prerelease": "Wersja wstępna"
+    },
+    "filter": {
+      "status": "Filtruj według statusu",
+      "all_statuses": "Wszystkie statusy",
+      "label": "Filtruj według etykiety",
+      "all_labels": "Wszystkie etykiety"
+    },
+    "empty": {
+      "title": "Brak wydań",
+      "description": "Wydania zbierają elementy pracy, które są publikowane razem, wraz z dziennikiem zmian tworzonym na ich podstawie."
+    },
+    "form": {
+      "create_title": "Nowe wydanie",
+      "edit_title": "Edytuj: {name}"
+    },
+    "detail": {
+      "not_found": "To wydanie nie istnieje lub nie możesz go zobaczyć.",
+      "back": "Wróć do wydań"
+    },
+    "changelog": {
+      "title": "Dziennik zmian",
+      "empty": "Brak dziennika zmian. Napisz go lub wygeneruj z elementów pracy.",
+      "load_failed": "Nie udało się wczytać dziennika zmian.",
+      "generate": "Wygeneruj z elementów pracy",
+      "generating": "Generowanie",
+      "generated": "{count, plural, one {Wygenerowano dziennik zmian z # elementu pracy} few {Wygenerowano dziennik zmian z # elementów pracy} many {Wygenerowano dziennik zmian z # elementów pracy} other {Wygenerowano dziennik zmian z # elementu pracy}}.",
+      "generate_failed": "Nie udało się wygenerować dziennika zmian.",
+      "replace_dialog": {
+        "title": "Zastąpić dziennik zmian?",
+        "description": "Dziennik zmian zostanie utworzony ponownie z elementów pracy wydania i zastąpi obecną treść.",
+        "confirm": "Zastąp"
+      }
+    },
+    "palette": {
+      "title": "Etykiety i wersje",
+      "labels": "Etykiety",
+      "tags": "Wersje",
+      "no_labels": "Brak etykiet.",
+      "no_tags": "Brak wersji.",
+      "label_name": "Nazwa etykiety",
+      "label_color": "Kolor etykiety",
+      "add_label": "Dodaj etykietę",
+      "version": "Wersja, np. 1.4.0",
+      "git_tag": "Tag Git (opcjonalnie)",
+      "add_tag": "Dodaj wersję",
+      "remove_label_aria": "Usuń etykietę {name}",
+      "remove_tag_aria": "Usuń wersję {version}",
+      "toasts": {
+        "label_added": "Dodano etykietę.",
+        "label_add_failed": "Nie udało się dodać etykiety.",
+        "label_removed": "Usunięto etykietę.",
+        "label_remove_failed": "Nie udało się usunąć etykiety.",
+        "tag_added": "Dodano wersję.",
+        "tag_add_failed": "Nie udało się dodać wersji.",
+        "tag_removed": "Usunięto wersję.",
+        "tag_remove_failed": "Nie udało się usunąć wersji."
+      }
+    },
+    "delete_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Wydanie i jego dziennik zmian zostaną usunięte. Jego elementy pracy zostają zachowane."
+    },
+    "toasts": {
+      "created": "Utworzono wydanie.",
+      "create_failed": "Nie udało się utworzyć wydania.",
+      "updated": "Zaktualizowano wydanie.",
+      "update_failed": "Nie udało się zaktualizować wydania.",
+      "deleted": "Usunięto wydanie.",
+      "delete_failed": "Nie udało się usunąć wydania."
+    }
+  },
+  "project_milestones": {
+    "title": "Kamienie milowe",
+    "single": "Kamień milowy",
+    "add": "Nowy kamień milowy",
+    "load_failed": "Nie udało się wczytać kamieni milowych.",
+    "overdue": "Po terminie",
+    "work_items_empty": "Ten kamień milowy nie ma jeszcze elementów pracy.",
+    "fields": {
+      "title": "Tytuł",
+      "target_date": "Data docelowa"
+    },
+    "empty": {
+      "title": "Brak kamieni milowych",
+      "description": "Kamienie milowe wyznaczają punkty, do których zmierza projekt, wraz z elementami pracy do ukończenia na każdy z nich."
+    },
+    "form": {
+      "create_title": "Nowy kamień milowy",
+      "edit_title": "Edytuj: {name}"
+    },
+    "detail": {
+      "not_found": "Ten kamień milowy nie istnieje lub nie możesz go zobaczyć.",
+      "back": "Wróć do kamieni milowych"
+    },
+    "delete_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Kamień milowy zostanie usunięty. Jego elementy pracy zostają zachowane."
+    },
+    "toasts": {
+      "created": "Utworzono kamień milowy.",
+      "create_failed": "Nie udało się utworzyć kamienia milowego.",
+      "updated": "Zaktualizowano kamień milowy.",
+      "update_failed": "Nie udało się zaktualizować kamienia milowego.",
+      "deleted": "Usunięto kamień milowy.",
+      "delete_failed": "Nie udało się usunąć kamienia milowego."
+    }
+  }
+}

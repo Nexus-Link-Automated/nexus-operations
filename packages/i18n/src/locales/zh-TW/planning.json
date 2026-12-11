@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "重試",
+    "close": "關閉",
+    "edit": "編輯",
+    "delete": "刪除",
+    "deleting": "正在刪除",
+    "no_match": "沒有符合這些篩選條件的內容。",
+    "no_description": "尚無描述。",
+    "not_set": "未設定",
+    "columns": {
+      "name": "名稱",
+      "progress": "進度"
+    },
+    "fields": {
+      "name": "名稱",
+      "description": "描述",
+      "lead": "負責人",
+      "no_lead": "無負責人",
+      "unknown_member": "前成員",
+      "start_date": "開始日期",
+      "end_date": "結束日期"
+    },
+    "form": {
+      "create": "建立",
+      "save": "儲存變更"
+    },
+    "validation": {
+      "name_required": "請輸入名稱。",
+      "title_required": "請輸入標題。",
+      "end_before_start": "結束日期不能早於開始日期。"
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "請先將工作事項加入發布：更新日誌由這些工作事項產生。",
+      "forbidden": "你沒有執行此操作的權限。",
+      "not_found": "它已不存在，或你無權檢視。",
+      "generic": "發生了一些問題。請重試。"
+    },
+    "progress": {
+      "aria": "已完成 {percent}%",
+      "empty": "尚無工作事項",
+      "summary": "已完成 {percent}%（{done}/{total}）"
+    },
+    "state_groups": {
+      "backlog": "待辦",
+      "unstarted": "未開始",
+      "started": "進行中",
+      "completed": "已完成",
+      "cancelled": "已取消"
+    },
+    "rich_text": {
+      "edit": "編輯",
+      "save": "儲存",
+      "saving": "正在儲存",
+      "saved": "已儲存。",
+      "save_failed": "無法儲存。"
+    },
+    "work_items": {
+      "title": "工作事項",
+      "add": "新增工作事項",
+      "remove": "移除",
+      "removing": "正在移除",
+      "remove_aria": "移除 {id}",
+      "load_failed": "無法載入工作事項。",
+      "columns": {
+        "name": "工作事項",
+        "state": "狀態",
+        "priority": "優先順序"
+      },
+      "remove_dialog": {
+        "title": "移除 {id}？",
+        "description": "工作事項本身會保留，僅移除關聯。"
+      },
+      "toasts": {
+        "added": "{count, plural, other {已新增 # 個工作事項}}。",
+        "add_failed": "無法新增工作事項。",
+        "removed": "已移除工作事項。",
+        "remove_failed": "無法移除工作事項。"
+      }
+    },
+    "panel": {
+      "title": "規劃",
+      "none": "無",
+      "no_milestone": "無里程碑",
+      "add_to": "新增至 {name}",
+      "remove_aria": "從 {name} 移除",
+      "added": "已新增至 {name}。",
+      "removed": "已從 {name} 移除。",
+      "failed": "無法變更。",
+      "load_failed": "無法載入。"
+    }
+  },
+  "initiatives": {
+    "title": "倡議",
+    "add": "新增倡議",
+    "search_placeholder": "搜尋倡議",
+    "load_failed": "無法載入倡議。",
+    "work_items_empty": "此倡議中尚無工作事項。",
+    "columns": {
+      "dates": "日期"
+    },
+    "fields": {
+      "state": "狀態"
+    },
+    "state": {
+      "DRAFT": "草稿",
+      "PLANNED": "已規劃",
+      "ACTIVE": "進行中",
+      "COMPLETED": "已完成",
+      "CLOSED": "已關閉"
+    },
+    "filter": {
+      "state": "依狀態篩選",
+      "all_states": "所有狀態"
+    },
+    "empty": {
+      "title": "尚無倡議",
+      "description": "倡議將專案與工作事項歸集在同一個目標下，並顯示該目標的進展。"
+    },
+    "form": {
+      "create_title": "新增倡議",
+      "edit_title": "編輯 {name}"
+    },
+    "detail": {
+      "not_found": "此倡議不存在，或你無權檢視。",
+      "back": "返回倡議"
+    },
+    "projects": {
+      "title": "專案",
+      "add": "新增專案",
+      "empty": "尚無專案。",
+      "load_failed": "無法載入專案。",
+      "remove_aria": "移除 {name}",
+      "toasts": {
+        "added": "已新增專案。",
+        "add_failed": "無法新增專案。",
+        "removed": "已移除專案。",
+        "remove_failed": "無法移除專案。"
+      }
+    },
+    "delete_dialog": {
+      "title": "刪除 {name}？",
+      "description": "倡議將被刪除，其專案與工作事項會保留。"
+    },
+    "toasts": {
+      "created": "已建立倡議。",
+      "create_failed": "無法建立倡議。",
+      "updated": "已更新倡議。",
+      "update_failed": "無法更新倡議。",
+      "deleted": "已刪除倡議。",
+      "delete_failed": "無法刪除倡議。"
+    }
+  },
+  "releases": {
+    "title": "發布",
+    "add": "新增發布",
+    "search_placeholder": "依名稱或版本搜尋",
+    "load_failed": "無法載入發布。",
+    "latest": "最新",
+    "prerelease": "預發布",
+    "work_items_empty": "此發布中尚無工作事項。",
+    "status": {
+      "unreleased": "未發布",
+      "released": "已發布",
+      "cancelled": "已取消"
+    },
+    "fields": {
+      "status": "狀態",
+      "release_date": "發布日期",
+      "tag": "版本",
+      "no_tag": "無版本",
+      "labels": "標籤",
+      "no_labels": "無標籤",
+      "is_prerelease": "預發布"
+    },
+    "filter": {
+      "status": "依狀態篩選",
+      "all_statuses": "所有狀態",
+      "label": "依標籤篩選",
+      "all_labels": "所有標籤"
+    },
+    "empty": {
+      "title": "尚無發布",
+      "description": "發布彙集一同上線的工作事項，並附上由它們產生的更新日誌。"
+    },
+    "form": {
+      "create_title": "新增發布",
+      "edit_title": "編輯 {name}"
+    },
+    "detail": {
+      "not_found": "此發布不存在，或你無權檢視。",
+      "back": "返回發布"
+    },
+    "changelog": {
+      "title": "更新日誌",
+      "empty": "尚無更新日誌。請自行撰寫，或根據工作事項產生。",
+      "load_failed": "無法載入更新日誌。",
+      "generate": "根據工作事項產生",
+      "generating": "正在產生",
+      "generated": "{count, plural, other {已根據 # 個工作事項產生更新日誌}}。",
+      "generate_failed": "無法產生更新日誌。",
+      "replace_dialog": {
+        "title": "取代更新日誌？",
+        "description": "更新日誌將根據發布的工作事項重新產生，並取代目前的內容。",
+        "confirm": "取代"
+      }
+    },
+    "palette": {
+      "title": "標籤與版本",
+      "labels": "標籤",
+      "tags": "版本",
+      "no_labels": "尚無標籤。",
+      "no_tags": "尚無版本。",
+      "label_name": "標籤名稱",
+      "label_color": "標籤顏色",
+      "add_label": "新增標籤",
+      "version": "版本，例如 1.4.0",
+      "git_tag": "Git 標籤（選填）",
+      "add_tag": "新增版本",
+      "remove_label_aria": "移除標籤 {name}",
+      "remove_tag_aria": "移除版本 {version}",
+      "toasts": {
+        "label_added": "已新增標籤。",
+        "label_add_failed": "無法新增標籤。",
+        "label_removed": "已移除標籤。",
+        "label_remove_failed": "無法移除標籤。",
+        "tag_added": "已新增版本。",
+        "tag_add_failed": "無法新增版本。",
+        "tag_removed": "已移除版本。",
+        "tag_remove_failed": "無法移除版本。"
+      }
+    },
+    "delete_dialog": {
+      "title": "刪除 {name}？",
+      "description": "發布及其更新日誌將被刪除，工作事項會保留。"
+    },
+    "toasts": {
+      "created": "已建立發布。",
+      "create_failed": "無法建立發布。",
+      "updated": "已更新發布。",
+      "update_failed": "無法更新發布。",
+      "deleted": "已刪除發布。",
+      "delete_failed": "無法刪除發布。"
+    }
+  },
+  "project_milestones": {
+    "title": "里程碑",
+    "single": "里程碑",
+    "add": "新增里程碑",
+    "load_failed": "無法載入里程碑。",
+    "overdue": "已逾期",
+    "work_items_empty": "此里程碑中尚無工作事項。",
+    "fields": {
+      "title": "標題",
+      "target_date": "目標日期"
+    },
+    "empty": {
+      "title": "尚無里程碑",
+      "description": "里程碑標記專案努力達成的節點，以及每個節點前到期的工作事項。"
+    },
+    "form": {
+      "create_title": "新增里程碑",
+      "edit_title": "編輯 {name}"
+    },
+    "detail": {
+      "not_found": "此里程碑不存在，或你無權檢視。",
+      "back": "返回里程碑"
+    },
+    "delete_dialog": {
+      "title": "刪除 {name}？",
+      "description": "里程碑將被刪除，其工作事項會保留。"
+    },
+    "toasts": {
+      "created": "已建立里程碑。",
+      "create_failed": "無法建立里程碑。",
+      "updated": "已更新里程碑。",
+      "update_failed": "無法更新里程碑。",
+      "deleted": "已刪除里程碑。",
+      "delete_failed": "無法刪除里程碑。"
+    }
+  }
+}
