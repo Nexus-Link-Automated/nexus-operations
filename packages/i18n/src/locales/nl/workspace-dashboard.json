@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Dashboard",
+    "description": "Je eigen dashboard. Het telt alleen projecten waarvan je lid bent.",
+    "add_widget": "Widget toevoegen",
+    "reset_layout": "Indeling resetten",
+    "reset_confirm": "Terug naar het standaarddashboard? Je widgets en hun instellingen worden vervangen.",
+    "no_widgets": "Nog geen widgets. Voeg er een toe om te beginnen.",
+    "widgets": {
+      "throughput": {
+        "title": "Doorvoer",
+        "description": "Werkitems voltooid per week."
+      },
+      "cycle_time": {
+        "title": "Doorlooptijd",
+        "description": "Dagen van start tot voltooiing: mediaan en 85e percentiel."
+      },
+      "work_aging": {
+        "title": "Veroudering van werk",
+        "description": "Openstaande werkitems naar leeftijd sinds ze zijn aangemaakt."
+      },
+      "time_logged": {
+        "title": "Geregistreerde tijd",
+        "description": "Geregistreerde tijd per week van iedereen in je projecten, op de werkitems die je kunt zien."
+      },
+      "customer_health": {
+        "title": "Klantgezondheid",
+        "description": "Klanten met de meeste openstaande verzoeken, het oudste openstaande verzoek en gekoppelde werkitems."
+      },
+      "coding_activity": {
+        "title": "Codeeractiviteit",
+        "description": "Codeertaken per week, slagingspercentage en looptijd per agent."
+      }
+    },
+    "actions": {
+      "refresh": "Vernieuwen",
+      "move_up": "Omhoog",
+      "move_down": "Omlaag",
+      "remove": "Widget verwijderen",
+      "size": "Grootte",
+      "show_table": "Weergeven als tabel",
+      "show_chart": "Weergeven als grafiek",
+      "retry": "Opnieuw proberen",
+      "settings": "Widgetinstellingen"
+    },
+    "sizes": {
+      "S": "Klein",
+      "M": "Gemiddeld",
+      "L": "Groot"
+    },
+    "params": {
+      "range": "Bereik",
+      "project": "Project",
+      "all_projects": "Al mijn projecten",
+      "group_by": "Groeperen op",
+      "limit": "Tonen",
+      "ranges": {
+        "4w": "Laatste 4 weken",
+        "12w": "Laatste 12 weken",
+        "26w": "Laatste 26 weken",
+        "52w": "Laatste 52 weken"
+      },
+      "group_by_options": {
+        "project": "Project",
+        "priority": "Prioriteit",
+        "state_group": "Statusgroep",
+        "member": "Lid",
+        "status": "Status",
+        "agent": "Agent",
+        "action": "Actie",
+        "outcome": "Resultaat"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Laden…",
+      "empty": "Niets om te tonen voor dit bereik.",
+      "error": "Deze widget kon niet worden geladen.",
+      "save_failed": "Je dashboard kon niet worden opgeslagen.",
+      "load_failed": "Het dashboard kon niet worden geladen."
+    },
+    "summary": {
+      "total": "Voltooid",
+      "weekly_average": "Per week",
+      "median": "Mediaan",
+      "p85": "85e percentiel",
+      "lead_median": "Mediane doorlooptijd (lead time)",
+      "without_start": "Nooit gestart",
+      "open": "Open",
+      "median_age": "Mediane leeftijd",
+      "oldest_age": "Oudste",
+      "total_time": "Totaal",
+      "includes_others": "De tijd van iedereen op de werkitems die je kunt zien, zoals in het tijdrapport van het project.",
+      "customers": "Klanten",
+      "with_open_requests": "Met openstaande verzoeken",
+      "open_requests": "Openstaande verzoeken",
+      "jobs": "Taken",
+      "success_rate": "Slagingspercentage",
+      "median_run": "Mediane looptijd",
+      "day_field_note": "Geteld op de dag waarop elke registratie is geschreven."
+    },
+    "table": {
+      "category": "Categorie",
+      "week": "Week",
+      "age": "Leeftijd",
+      "group": "Groep",
+      "customer": "Klant",
+      "open_requests": "Openstaande verzoeken",
+      "oldest_open": "Oudste openstaande verzoek",
+      "items_open": "Gekoppeld open",
+      "items_done": "Gekoppeld afgerond",
+      "agent": "Agent",
+      "jobs": "Taken",
+      "ended": "Beëindigd",
+      "succeeded": "Geslaagd",
+      "success_rate": "Slagingspercentage",
+      "median_run": "Mediane looptijd",
+      "completed": "Voltooid",
+      "median": "Mediaan",
+      "p85": "85e percentiel",
+      "caption": "{title}, als tabel"
+    },
+    "units": {
+      "items": "Werkitems",
+      "days": "Dagen",
+      "hours": "Uren",
+      "jobs": "Taken"
+    },
+    "age_buckets": {
+      "0-7d": "Minder dan 7 dagen",
+      "7-30d": "7–30 dagen",
+      "30-90d": "30–90 dagen",
+      "90d+": "90 dagen of meer"
+    },
+    "days_value": "{count} d",
+    "other": "Overig",
+    "unknown_member": "Verwijderd lid",
+    "none": "Geen",
+    "chart_label": "Grafiek {title}. Dezelfde gegevens staan in de tabel hieronder.",
+    "updated": "Bijgewerkt {time}"
+  }
+}

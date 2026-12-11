@@ -45,6 +45,9 @@ urlpatterns = [
     # Usage and caps for coding jobs and agent turns: the same two mounts.
     path("api/v1/", include("plane.usage.urls.api")),
     path("api/", include("plane.usage.urls.app")),
+    # Workspace dashboards: the public API and the web app's routes.
+    path("api/v1/", include("plane.dashboards.urls.api")),
+    path("api/", include("plane.dashboards.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     # ...and on the public API, for bot members and scripts.

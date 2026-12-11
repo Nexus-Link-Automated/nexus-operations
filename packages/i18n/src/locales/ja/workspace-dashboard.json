@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "ダッシュボード",
+    "description": "あなた専用のダッシュボードです。参加しているプロジェクトのみが集計されます。",
+    "add_widget": "ウィジェットを追加",
+    "reset_layout": "レイアウトをリセット",
+    "reset_confirm": "デフォルトのダッシュボードに戻しますか？ ウィジェットとその設定は置き換えられます。",
+    "no_widgets": "ウィジェットはまだありません。追加して始めましょう。",
+    "widgets": {
+      "throughput": {
+        "title": "スループット",
+        "description": "週ごとの完了した作業項目。"
+      },
+      "cycle_time": {
+        "title": "サイクルタイム",
+        "description": "開始から完了までの日数：中央値と85パーセンタイル。"
+      },
+      "work_aging": {
+        "title": "作業の経過期間",
+        "description": "作成からの経過期間別の未完了の作業項目。"
+      },
+      "time_logged": {
+        "title": "記録した時間",
+        "description": "あなたのプロジェクトの全員が、あなたが閲覧できる作業項目に記録した週ごとの時間。"
+      },
+      "customer_health": {
+        "title": "顧客の状況",
+        "description": "未対応のリクエストが最も多い顧客、最も古い未対応のリクエスト、リンクされた作業項目。"
+      },
+      "coding_activity": {
+        "title": "コーディング活動",
+        "description": "週ごとのコーディングジョブ数、成功率、エージェント別の実行時間。"
+      }
+    },
+    "actions": {
+      "refresh": "更新",
+      "move_up": "上へ移動",
+      "move_down": "下へ移動",
+      "remove": "ウィジェットを削除",
+      "size": "サイズ",
+      "show_table": "表として表示",
+      "show_chart": "グラフとして表示",
+      "retry": "再試行",
+      "settings": "ウィジェット設定"
+    },
+    "sizes": {
+      "S": "小",
+      "M": "中",
+      "L": "大"
+    },
+    "params": {
+      "range": "期間",
+      "project": "プロジェクト",
+      "all_projects": "自分のすべてのプロジェクト",
+      "group_by": "グループ化",
+      "limit": "表示件数",
+      "ranges": {
+        "4w": "過去4週間",
+        "12w": "過去12週間",
+        "26w": "過去26週間",
+        "52w": "過去52週間"
+      },
+      "group_by_options": {
+        "project": "プロジェクト",
+        "priority": "優先度",
+        "state_group": "ステートグループ",
+        "member": "メンバー",
+        "status": "ステータス",
+        "agent": "エージェント",
+        "action": "アクション",
+        "outcome": "結果"
+      },
+      "limit_value": "上位{count}件"
+    },
+    "states": {
+      "loading": "読み込み中…",
+      "empty": "この期間に表示するものはありません。",
+      "error": "このウィジェットを読み込めませんでした。",
+      "save_failed": "ダッシュボードを保存できませんでした。",
+      "load_failed": "ダッシュボードを読み込めませんでした。"
+    },
+    "summary": {
+      "total": "完了",
+      "weekly_average": "週あたり",
+      "median": "中央値",
+      "p85": "85パーセンタイル",
+      "lead_median": "リードタイム中央値",
+      "without_start": "未着手",
+      "open": "未完了",
+      "median_age": "経過期間の中央値",
+      "oldest_age": "最古",
+      "total_time": "合計",
+      "includes_others": "閲覧できる作業項目に記録された全員の時間（プロジェクトの時間レポートと同じ）。",
+      "customers": "顧客",
+      "with_open_requests": "未対応のリクエストあり",
+      "open_requests": "未対応のリクエスト",
+      "jobs": "ジョブ",
+      "success_rate": "成功率",
+      "median_run": "実行時間の中央値",
+      "day_field_note": "各ログが書き込まれた日で集計されます。"
+    },
+    "table": {
+      "category": "カテゴリ",
+      "week": "週",
+      "age": "経過期間",
+      "group": "グループ",
+      "customer": "顧客",
+      "open_requests": "未対応のリクエスト",
+      "oldest_open": "最も古い未対応のリクエスト",
+      "items_open": "リンク済み（未完了）",
+      "items_done": "リンク済み（完了）",
+      "agent": "エージェント",
+      "jobs": "ジョブ",
+      "ended": "終了",
+      "succeeded": "成功",
+      "success_rate": "成功率",
+      "median_run": "実行時間の中央値",
+      "completed": "完了",
+      "median": "中央値",
+      "p85": "85パーセンタイル",
+      "caption": "{title}（表形式）"
+    },
+    "units": {
+      "items": "作業項目",
+      "days": "日",
+      "hours": "時間",
+      "jobs": "ジョブ"
+    },
+    "age_buckets": {
+      "0-7d": "7日未満",
+      "7-30d": "7〜30日",
+      "30-90d": "30〜90日",
+      "90d+": "90日以上"
+    },
+    "days_value": "{count}日",
+    "other": "その他",
+    "unknown_member": "削除されたメンバー",
+    "none": "なし",
+    "chart_label": "{title}のグラフ。同じデータは下の表にあります。",
+    "updated": "{time}に更新"
+  }
+}
