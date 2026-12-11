@@ -34,6 +34,8 @@ urlpatterns = [
     path("api/", include("plane.portal.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
+    # ...and on the public API, for bot members and scripts.
+    path("api/v1/workspaces/<str:slug>/chat/", include("plane.chat.urls_api")),
     path("auth/", include("plane.authentication.urls")),
     path("", include("plane.web.urls")),
 ]
