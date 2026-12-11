@@ -25,7 +25,7 @@ from plane.chat.serializers import (
     ChannelMemberSerializer,
     MarkReadSerializer,
 )
-from plane.chat.views.base import ChatBaseEndpoint
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint
 from plane.chat.views.channel import ChannelPayloadMixin
 from plane.db.models import WorkspaceMember
 
@@ -62,7 +62,7 @@ def _leave(channel):
     return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class ChannelJoinEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class ChannelJoinMixin(ChannelPayloadMixin):
     def post(self, request, slug, channel_id):
         """Join a public channel. A channel you can see without being in it is always public."""
         channel = self.get_channel(channel_id)
@@ -81,12 +81,12 @@ class ChannelJoinEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
         return Response(self.channel_payload(channel.id), status=status.HTTP_201_CREATED)
 
 
-class ChannelLeaveEndpoint(ChatBaseEndpoint):
+class ChannelLeaveMixin:
     def post(self, request, slug, channel_id):
         return _leave(self.get_channel(channel_id))
 
 
-class ChannelMemberEndpoint(ChatBaseEndpoint):
+class ChannelMemberMixin:
     def get(self, request, slug, channel_id):
         """Everyone in a channel the caller can see."""
         channel = self.get_channel(channel_id)
@@ -128,7 +128,7 @@ class ChannelMemberEndpoint(ChatBaseEndpoint):
         )
 
 
-class ChannelMemberDetailEndpoint(ChatBaseEndpoint):
+class ChannelMemberDetailMixin:
     def _target(self, channel, user_id):
         member = ChannelMember.objects.filter(channel=channel, user_id=user_id).first()
         if member is None:
@@ -171,7 +171,7 @@ class ChannelMemberDetailEndpoint(ChatBaseEndpoint):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class ChannelReadEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class ChannelReadMixin(ChannelPayloadMixin):
     rate_limits = {"POST": "read"}
 
     def post(self, request, slug, channel_id):
@@ -198,3 +198,43 @@ class ChannelReadEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
                 membership.save(update_fields=["last_read_message", "updated_at", "updated_by"])
                 publish_on_commit(read_event(membership))
         return Response(self.channel_payload(channel.id))
+
+
+class ChannelJoinEndpoint(ChannelJoinMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelJoinAPIEndpoint(ChannelJoinMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelLeaveEndpoint(ChannelLeaveMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelLeaveAPIEndpoint(ChannelLeaveMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelMemberEndpoint(ChannelMemberMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelMemberAPIEndpoint(ChannelMemberMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelMemberDetailEndpoint(ChannelMemberDetailMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelMemberDetailAPIEndpoint(ChannelMemberDetailMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelReadEndpoint(ChannelReadMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelReadAPIEndpoint(ChannelReadMixin, ChatPublicEndpoint):
+    pass
