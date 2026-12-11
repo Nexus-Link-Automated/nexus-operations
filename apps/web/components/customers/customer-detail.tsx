@@ -158,7 +158,7 @@ export const CustomerDetail = observer(function CustomerDetail(props: Props) {
             {tab === "requests" && (
               <CustomerRequestsPortalNotice workspaceSlug={workspaceSlug} customerId={customer.id} />
             )}
-            <CustomerRequests workspaceSlug={workspaceSlug} customerId={customer.id} />
+            <CustomerRequests workspaceSlug={workspaceSlug} customerId={customer.id} showSla={canManageProperties} />
           </div>
         </TabsPanel>
         <TabsPanel value="work_items">

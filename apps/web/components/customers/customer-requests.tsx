@@ -19,6 +19,8 @@ import type { TCustomerRequest } from "@plane/types";
 import { calculateTimeAgo } from "@plane/utils";
 // hooks
 import { useCustomer } from "@/hooks/store/use-customer";
+import { CustomerRequestSlaBadge } from "@/components/sla/customer-request-sla-badge";
+import { useCustomerRequestTimers } from "@/components/sla/use-customer-request-timers";
 // local imports
 import { ConvertRequestDialog } from "./convert-request-dialog";
 import { customerErrorMessage, isValidUrl } from "./helpers";
@@ -28,6 +30,8 @@ import { CustomerRequestFormDialog } from "./request-form-dialog";
 type Props = {
   workspaceSlug: string;
   customerId: string;
+  /** Show each request's SLA status (workspace admins, who may read the timers). */
+  showSla?: boolean;
 };
 
 type TDialog = { kind: "create" } | { kind: "edit" | "delete" | "convert" | "link"; request: TCustomerRequest };
@@ -35,9 +39,13 @@ type TDialog = { kind: "create" } | { kind: "edit" | "delete" | "convert" | "lin
 /**
  * A customer's requests, newest first: each with its link, description and the work items made or linked for it.
  * Members and admins add, change and delete requests, turn one into a new work item in a project, link existing work
- * items to it and unlink them.
+ * items to it and unlink them. With `showSla`, each request shows its SLA timer's most urgent clock.
  */
-export const CustomerRequests = observer(function CustomerRequests({ workspaceSlug, customerId }: Props) {
+export const CustomerRequests = observer(function CustomerRequests({
+  workspaceSlug,
+  customerId,
+  showSla = false,
+}: Props) {
   const { t } = useTranslation();
   const {
     requestsMap,
@@ -56,6 +64,12 @@ export const CustomerRequests = observer(function CustomerRequests({ workspaceSl
   const [isDeleting, setIsDeleting] = useState(false);
   const requests = requestsMap[customerId];
   const workItems = workItemsMap[customerId] ?? [];
+  const slaTimers = useCustomerRequestTimers(
+    workspaceSlug,
+    customerId,
+    showSla,
+    (requests ?? []).map((request) => request.id).join(",")
+  );
 
   const load = useCallback(() => {
     setLoadFailed(false);
@@ -145,7 +159,10 @@ export const CustomerRequests = observer(function CustomerRequests({ workspaceSl
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="truncate text-body-sm-medium text-primary">{request.name}</span>
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-body-sm-medium text-primary">{request.name}</span>
+                      {slaTimers[request.id] && <CustomerRequestSlaBadge timer={slaTimers[request.id]} />}
+                    </div>
                     <span className="text-caption-sm-regular text-tertiary">
                       {t("customers.requests.added", { time: calculateTimeAgo(request.created_at) })}
                     </span>
