@@ -32,7 +32,7 @@ NAME = "milestone"
 TITLE = "Milestones"
 
 ACTIONS = (
-    Action("list", ("project_id",), ("cursor", "per_page"), read=True),
+    Action("list", ("project_id",), ("workitem_id", "cursor", "per_page"), read=True),
     Action("retrieve", ("project_id", "milestone_id"), read=True),
     Action("create", ("project_id", "title"), ("target_date", "external_source", "external_id")),
     Action(
@@ -89,6 +89,7 @@ def register(mcp: FastMCP) -> None:
         target_date: str = "",
         add_ids: IdList = "",
         remove_ids: IdList = "",
+        workitem_id: str = "",
         external_source: str = "",
         external_id: str = "",
         cursor: str = "",
@@ -103,7 +104,7 @@ def register(mcp: FastMCP) -> None:
             response: PaginatedMilestoneResponse = client.milestones.list(
                 workspace_slug=workspace_slug,
                 project_id=project_id,
-                params=page_params(cursor, per_page or DEFAULT_PAGE_SIZE),
+                params=page_params(cursor, per_page or DEFAULT_PAGE_SIZE, work_item_id=workitem_id),
             )
             return envelope(response)
 

@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Skúsiť znova",
+    "close": "Zavrieť",
+    "edit": "Upraviť",
+    "delete": "Odstrániť",
+    "deleting": "Odstraňuje sa",
+    "no_match": "Týmto filtrom nič nezodpovedá.",
+    "no_description": "Zatiaľ bez popisu.",
+    "not_set": "Nenastavené",
+    "columns": {
+      "name": "Názov",
+      "progress": "Priebeh"
+    },
+    "fields": {
+      "name": "Názov",
+      "description": "Popis",
+      "lead": "Vedúci",
+      "no_lead": "Bez vedúceho",
+      "unknown_member": "Bývalý člen",
+      "start_date": "Dátum začiatku",
+      "end_date": "Dátum ukončenia"
+    },
+    "form": {
+      "create": "Vytvoriť",
+      "save": "Uložiť zmeny"
+    },
+    "validation": {
+      "name_required": "Zadajte názov.",
+      "title_required": "Zadajte nadpis.",
+      "end_before_start": "Dátum ukončenia nemôže byť pred dátumom začiatku."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Najprv pridajte do vydania pracovné položky: zoznam zmien sa vytvára z nich.",
+      "forbidden": "Na túto akciu nemáte oprávnenie.",
+      "not_found": "Už neexistuje alebo ho nevidíte.",
+      "generic": "Niečo sa pokazilo. Skúste to znova."
+    },
+    "progress": {
+      "aria": "Dokončené na {percent} %",
+      "empty": "Zatiaľ žiadne pracovné položky",
+      "summary": "Dokončené na {percent} % ({done} z {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nezačaté",
+      "started": "Začaté",
+      "completed": "Dokončené",
+      "cancelled": "Zrušené"
+    },
+    "rich_text": {
+      "edit": "Upraviť",
+      "save": "Uložiť",
+      "saving": "Ukladá sa",
+      "saved": "Uložené.",
+      "save_failed": "Nepodarilo sa uložiť."
+    },
+    "work_items": {
+      "title": "Pracovné položky",
+      "add": "Pridať pracovné položky",
+      "remove": "Odobrať",
+      "removing": "Odoberá sa",
+      "remove_aria": "Odobrať {id}",
+      "load_failed": "Nepodarilo sa načítať pracovné položky.",
+      "columns": {
+        "name": "Pracovná položka",
+        "state": "Stav",
+        "priority": "Priorita"
+      },
+      "remove_dialog": {
+        "title": "Odobrať {id}?",
+        "description": "Samotná pracovná položka sa zachová; odstráni sa iba prepojenie."
+      },
+      "toasts": {
+        "added": "{count, plural, one {Pridaná # pracovná položka} few {Pridané # pracovné položky} many {Pridaných # pracovných položiek} other {Pridaných # pracovných položiek}}.",
+        "add_failed": "Nepodarilo sa pridať pracovné položky.",
+        "removed": "Pracovná položka bola odobratá.",
+        "remove_failed": "Nepodarilo sa odobrať pracovnú položku."
+      }
+    },
+    "panel": {
+      "title": "Plánovanie",
+      "none": "Žiadne",
+      "no_milestone": "Bez míľnika",
+      "add_to": "Pridať do {name}",
+      "remove_aria": "Odobrať z {name}",
+      "added": "Pridané do {name}.",
+      "removed": "Odobrané z {name}.",
+      "failed": "Zmenu sa nepodarilo vykonať.",
+      "load_failed": "Nepodarilo sa načítať."
+    }
+  },
+  "initiatives": {
+    "title": "Iniciatívy",
+    "add": "Nová iniciatíva",
+    "search_placeholder": "Hľadať iniciatívy",
+    "load_failed": "Nepodarilo sa načítať iniciatívy.",
+    "work_items_empty": "V tejto iniciatíve zatiaľ nie sú žiadne pracovné položky.",
+    "columns": {
+      "dates": "Dátumy"
+    },
+    "fields": {
+      "state": "Stav"
+    },
+    "state": {
+      "DRAFT": "Koncept",
+      "PLANNED": "Plánovaná",
+      "ACTIVE": "Aktívna",
+      "COMPLETED": "Dokončená",
+      "CLOSED": "Uzavretá"
+    },
+    "filter": {
+      "state": "Filtrovať podľa stavu",
+      "all_states": "Všetky stavy"
+    },
+    "empty": {
+      "title": "Zatiaľ žiadne iniciatívy",
+      "description": "Iniciatívy zoskupujú projekty a pracovné položky okolo jedného cieľa a ukazujú, ako ďaleko je jeho plnenie."
+    },
+    "form": {
+      "create_title": "Nová iniciatíva",
+      "edit_title": "Upraviť {name}"
+    },
+    "detail": {
+      "not_found": "Táto iniciatíva neexistuje alebo ju nevidíte.",
+      "back": "Späť na iniciatívy"
+    },
+    "projects": {
+      "title": "Projekty",
+      "add": "Pridať projekt",
+      "empty": "Zatiaľ žiadne projekty.",
+      "load_failed": "Nepodarilo sa načítať projekty.",
+      "remove_aria": "Odobrať {name}",
+      "toasts": {
+        "added": "Projekt bol pridaný.",
+        "add_failed": "Nepodarilo sa pridať projekt.",
+        "removed": "Projekt bol odobratý.",
+        "remove_failed": "Nepodarilo sa odobrať projekt."
+      }
+    },
+    "delete_dialog": {
+      "title": "Odstrániť {name}?",
+      "description": "Iniciatíva sa odstráni. Jej projekty a pracovné položky sa zachovajú."
+    },
+    "toasts": {
+      "created": "Iniciatíva bola vytvorená.",
+      "create_failed": "Nepodarilo sa vytvoriť iniciatívu.",
+      "updated": "Iniciatíva bola aktualizovaná.",
+      "update_failed": "Nepodarilo sa aktualizovať iniciatívu.",
+      "deleted": "Iniciatíva bola odstránená.",
+      "delete_failed": "Nepodarilo sa odstrániť iniciatívu."
+    }
+  },
+  "releases": {
+    "title": "Vydania",
+    "add": "Nové vydanie",
+    "search_placeholder": "Hľadať podľa názvu alebo verzie",
+    "load_failed": "Nepodarilo sa načítať vydania.",
+    "latest": "Najnovšie",
+    "prerelease": "Predbežné vydanie",
+    "work_items_empty": "V tomto vydaní zatiaľ nie sú žiadne pracovné položky.",
+    "status": {
+      "unreleased": "Nevydané",
+      "released": "Vydané",
+      "cancelled": "Zrušené"
+    },
+    "fields": {
+      "status": "Stav",
+      "release_date": "Dátum vydania",
+      "tag": "Verzia",
+      "no_tag": "Bez verzie",
+      "labels": "Štítky",
+      "no_labels": "Bez štítkov",
+      "is_prerelease": "Predbežné vydanie"
+    },
+    "filter": {
+      "status": "Filtrovať podľa stavu",
+      "all_statuses": "Všetky stavy",
+      "label": "Filtrovať podľa štítka",
+      "all_labels": "Všetky štítky"
+    },
+    "empty": {
+      "title": "Zatiaľ žiadne vydania",
+      "description": "Vydania zhromažďujú pracovné položky, ktoré sa dodávajú spolu, so zoznamom zmien vytvoreným z nich."
+    },
+    "form": {
+      "create_title": "Nové vydanie",
+      "edit_title": "Upraviť {name}"
+    },
+    "detail": {
+      "not_found": "Toto vydanie neexistuje alebo ho nevidíte.",
+      "back": "Späť na vydania"
+    },
+    "changelog": {
+      "title": "Zoznam zmien",
+      "empty": "Zatiaľ žiadny zoznam zmien. Napíšte ho alebo ho vygenerujte z pracovných položiek.",
+      "load_failed": "Nepodarilo sa načítať zoznam zmien.",
+      "generate": "Vygenerovať z pracovných položiek",
+      "generating": "Generuje sa",
+      "generated": "{count, plural, one {Zoznam zmien bol vygenerovaný z # pracovnej položky} few {Zoznam zmien bol vygenerovaný z # pracovných položiek} many {Zoznam zmien bol vygenerovaný z # pracovných položiek} other {Zoznam zmien bol vygenerovaný z # pracovných položiek}}.",
+      "generate_failed": "Nepodarilo sa vygenerovať zoznam zmien.",
+      "replace_dialog": {
+        "title": "Nahradiť zoznam zmien?",
+        "description": "Zoznam zmien sa znovu vytvorí z pracovných položiek vydania a nahradí aktuálny text.",
+        "confirm": "Nahradiť"
+      }
+    },
+    "palette": {
+      "title": "Štítky a verzie",
+      "labels": "Štítky",
+      "tags": "Verzie",
+      "no_labels": "Zatiaľ žiadne štítky.",
+      "no_tags": "Zatiaľ žiadne verzie.",
+      "label_name": "Názov štítka",
+      "label_color": "Farba štítka",
+      "add_label": "Pridať štítok",
+      "version": "Verzia, napr. 1.4.0",
+      "git_tag": "Git tag (voliteľné)",
+      "add_tag": "Pridať verziu",
+      "remove_label_aria": "Odstrániť štítok {name}",
+      "remove_tag_aria": "Odstrániť verziu {version}",
+      "toasts": {
+        "label_added": "Štítok bol pridaný.",
+        "label_add_failed": "Nepodarilo sa pridať štítok.",
+        "label_removed": "Štítok bol odstránený.",
+        "label_remove_failed": "Nepodarilo sa odstrániť štítok.",
+        "tag_added": "Verzia bola pridaná.",
+        "tag_add_failed": "Nepodarilo sa pridať verziu.",
+        "tag_removed": "Verzia bola odstránená.",
+        "tag_remove_failed": "Nepodarilo sa odstrániť verziu."
+      }
+    },
+    "delete_dialog": {
+      "title": "Odstrániť {name}?",
+      "description": "Vydanie a jeho zoznam zmien sa odstránia. Pracovné položky sa zachovajú."
+    },
+    "toasts": {
+      "created": "Vydanie bolo vytvorené.",
+      "create_failed": "Nepodarilo sa vytvoriť vydanie.",
+      "updated": "Vydanie bolo aktualizované.",
+      "update_failed": "Nepodarilo sa aktualizovať vydanie.",
+      "deleted": "Vydanie bolo odstránené.",
+      "delete_failed": "Nepodarilo sa odstrániť vydanie."
+    }
+  },
+  "project_milestones": {
+    "title": "Míľniky",
+    "single": "Míľnik",
+    "add": "Nový míľnik",
+    "load_failed": "Nepodarilo sa načítať míľniky.",
+    "overdue": "Po termíne",
+    "work_items_empty": "V tomto míľniku zatiaľ nie sú žiadne pracovné položky.",
+    "fields": {
+      "title": "Názov",
+      "target_date": "Cieľový dátum"
+    },
+    "empty": {
+      "title": "Zatiaľ žiadne míľniky",
+      "description": "Míľniky označujú body, ku ktorým projekt smeruje, spolu s pracovnými položkami, ktoré sa majú dokončiť do každého z nich."
+    },
+    "form": {
+      "create_title": "Nový míľnik",
+      "edit_title": "Upraviť {name}"
+    },
+    "detail": {
+      "not_found": "Tento míľnik neexistuje alebo ho nevidíte.",
+      "back": "Späť na míľniky"
+    },
+    "delete_dialog": {
+      "title": "Odstrániť {name}?",
+      "description": "Míľnik sa odstráni. Jeho pracovné položky sa zachovajú."
+    },
+    "toasts": {
+      "created": "Míľnik bol vytvorený.",
+      "create_failed": "Nepodarilo sa vytvoriť míľnik.",
+      "updated": "Míľnik bol aktualizovaný.",
+      "update_failed": "Nepodarilo sa aktualizovať míľnik.",
+      "deleted": "Míľnik bol odstránený.",
+      "delete_failed": "Nepodarilo sa odstrániť míľnik."
+    }
+  }
+}

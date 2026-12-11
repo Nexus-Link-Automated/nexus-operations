@@ -26,6 +26,7 @@ import { WorkItemCustomersPanel } from "@/components/customers/work-item-custome
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 import { WorkItemPropertiesPanel } from "@/components/work-item-schema/work-item-properties-panel";
+import { WorkItemPlanningPanel } from "@/components/planning/work-item-planning-panel";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -193,6 +194,13 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
       <WorkItemCustomersPanel workspaceSlug={workspaceSlug} issueId={issueId} />
 
       <CodingJobsPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
+
+      <WorkItemPlanningPanel
+        workspaceSlug={workspaceSlug}
+        projectId={projectId}
+        issueId={issueId}
+        disabled={disabled}
+      />
 
       {auditRows.length > 0 && (
         <div className={cn("flex flex-col gap-1 py-6", { "opacity-60": disabled })}>

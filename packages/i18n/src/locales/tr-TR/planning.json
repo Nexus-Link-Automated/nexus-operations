@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Tekrar dene",
+    "close": "Kapat",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleting": "Siliniyor",
+    "no_match": "Bu filtrelerle eşleşen bir şey yok.",
+    "no_description": "Henüz açıklama yok.",
+    "not_set": "Ayarlanmadı",
+    "columns": {
+      "name": "Ad",
+      "progress": "İlerleme"
+    },
+    "fields": {
+      "name": "Ad",
+      "description": "Açıklama",
+      "lead": "Lider",
+      "no_lead": "Lider yok",
+      "unknown_member": "Eski üye",
+      "start_date": "Başlangıç tarihi",
+      "end_date": "Bitiş tarihi"
+    },
+    "form": {
+      "create": "Oluştur",
+      "save": "Değişiklikleri kaydet"
+    },
+    "validation": {
+      "name_required": "Bir ad girin.",
+      "title_required": "Bir başlık girin.",
+      "end_before_start": "Bitiş tarihi başlangıç tarihinden önce olamaz."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Önce sürüme iş öğeleri ekleyin: değişiklik günlüğü bunlardan hazırlanır.",
+      "forbidden": "Bunu yapmaya yetkiniz yok.",
+      "not_found": "Artık mevcut değil ya da göremiyorsunuz.",
+      "generic": "Bir şeyler ters gitti. Tekrar deneyin."
+    },
+    "progress": {
+      "aria": "%{percent} tamamlandı",
+      "empty": "Henüz iş öğesi yok",
+      "summary": "%{percent} tamamlandı ({done}/{total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Başlamadı",
+      "started": "Başladı",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal edildi"
+    },
+    "rich_text": {
+      "edit": "Düzenle",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor",
+      "saved": "Kaydedildi.",
+      "save_failed": "Kaydedilemedi."
+    },
+    "work_items": {
+      "title": "İş öğeleri",
+      "add": "İş öğeleri ekle",
+      "remove": "Kaldır",
+      "removing": "Kaldırılıyor",
+      "remove_aria": "{id} öğesini kaldır",
+      "load_failed": "İş öğeleri yüklenemedi.",
+      "columns": {
+        "name": "İş öğesi",
+        "state": "Durum",
+        "priority": "Öncelik"
+      },
+      "remove_dialog": {
+        "title": "{id} kaldırılsın mı?",
+        "description": "İş öğesinin kendisi korunur; yalnızca bağlantı kaldırılır."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# iş öğesi eklendi} other {# iş öğesi eklendi}}.",
+        "add_failed": "İş öğeleri eklenemedi.",
+        "removed": "İş öğesi kaldırıldı.",
+        "remove_failed": "İş öğesi kaldırılamadı."
+      }
+    },
+    "panel": {
+      "title": "Planlama",
+      "none": "Yok",
+      "no_milestone": "Kilometre taşı yok",
+      "add_to": "{name} öğesine ekle",
+      "remove_aria": "{name} öğesinden kaldır",
+      "added": "{name} öğesine eklendi.",
+      "removed": "{name} öğesinden kaldırıldı.",
+      "failed": "Değiştirilemedi.",
+      "load_failed": "Yüklenemedi."
+    }
+  },
+  "initiatives": {
+    "title": "Girişimler",
+    "add": "Yeni girişim",
+    "search_placeholder": "Girişim ara",
+    "load_failed": "Girişimler yüklenemedi.",
+    "work_items_empty": "Bu girişimde henüz iş öğesi yok.",
+    "columns": {
+      "dates": "Tarihler"
+    },
+    "fields": {
+      "state": "Durum"
+    },
+    "state": {
+      "DRAFT": "Taslak",
+      "PLANNED": "Planlandı",
+      "ACTIVE": "Aktif",
+      "COMPLETED": "Tamamlandı",
+      "CLOSED": "Kapatıldı"
+    },
+    "filter": {
+      "state": "Duruma göre filtrele",
+      "all_states": "Tüm durumlar"
+    },
+    "empty": {
+      "title": "Henüz girişim yok",
+      "description": "Girişimler, projeleri ve iş öğelerini tek bir hedef etrafında toplar ve hedefin ne kadar ilerlediğini gösterir."
+    },
+    "form": {
+      "create_title": "Yeni girişim",
+      "edit_title": "{name} öğesini düzenle"
+    },
+    "detail": {
+      "not_found": "Bu girişim mevcut değil ya da göremiyorsunuz.",
+      "back": "Girişimlere dön"
+    },
+    "projects": {
+      "title": "Projeler",
+      "add": "Proje ekle",
+      "empty": "Henüz proje yok.",
+      "load_failed": "Projeler yüklenemedi.",
+      "remove_aria": "{name} öğesini kaldır",
+      "toasts": {
+        "added": "Proje eklendi.",
+        "add_failed": "Proje eklenemedi.",
+        "removed": "Proje kaldırıldı.",
+        "remove_failed": "Proje kaldırılamadı."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} silinsin mi?",
+      "description": "Girişim silinir. Projeleri ve iş öğeleri korunur."
+    },
+    "toasts": {
+      "created": "Girişim oluşturuldu.",
+      "create_failed": "Girişim oluşturulamadı.",
+      "updated": "Girişim güncellendi.",
+      "update_failed": "Girişim güncellenemedi.",
+      "deleted": "Girişim silindi.",
+      "delete_failed": "Girişim silinemedi."
+    }
+  },
+  "releases": {
+    "title": "Sürümler",
+    "add": "Yeni sürüm",
+    "search_placeholder": "Ada veya sürüm numarasına göre ara",
+    "load_failed": "Sürümler yüklenemedi.",
+    "latest": "En son",
+    "prerelease": "Ön sürüm",
+    "work_items_empty": "Bu sürümde henüz iş öğesi yok.",
+    "status": {
+      "unreleased": "Yayımlanmadı",
+      "released": "Yayımlandı",
+      "cancelled": "İptal edildi"
+    },
+    "fields": {
+      "status": "Durum",
+      "release_date": "Yayın tarihi",
+      "tag": "Sürüm numarası",
+      "no_tag": "Sürüm numarası yok",
+      "labels": "Etiketler",
+      "no_labels": "Etiket yok",
+      "is_prerelease": "Ön sürüm"
+    },
+    "filter": {
+      "status": "Duruma göre filtrele",
+      "all_statuses": "Tüm durumlar",
+      "label": "Etikete göre filtrele",
+      "all_labels": "Tüm etiketler"
+    },
+    "empty": {
+      "title": "Henüz sürüm yok",
+      "description": "Sürümler, birlikte yayımlanan iş öğelerini ve bunlardan hazırlanan bir değişiklik günlüğünü bir araya getirir."
+    },
+    "form": {
+      "create_title": "Yeni sürüm",
+      "edit_title": "{name} öğesini düzenle"
+    },
+    "detail": {
+      "not_found": "Bu sürüm mevcut değil ya da göremiyorsunuz.",
+      "back": "Sürümlere dön"
+    },
+    "changelog": {
+      "title": "Değişiklik günlüğü",
+      "empty": "Henüz değişiklik günlüğü yok. Bir tane yazın ya da iş öğelerinden oluşturun.",
+      "load_failed": "Değişiklik günlüğü yüklenemedi.",
+      "generate": "İş öğelerinden oluştur",
+      "generating": "Oluşturuluyor",
+      "generated": "{count, plural, one {Değişiklik günlüğü # iş öğesinden oluşturuldu} other {Değişiklik günlüğü # iş öğesinden oluşturuldu}}.",
+      "generate_failed": "Değişiklik günlüğü oluşturulamadı.",
+      "replace_dialog": {
+        "title": "Değişiklik günlüğü değiştirilsin mi?",
+        "description": "Değişiklik günlüğü, sürümün iş öğelerinden yeniden oluşturulur ve şu an yazılı olanın yerini alır.",
+        "confirm": "Değiştir"
+      }
+    },
+    "palette": {
+      "title": "Etiketler ve sürüm numaraları",
+      "labels": "Etiketler",
+      "tags": "Sürüm numaraları",
+      "no_labels": "Henüz etiket yok.",
+      "no_tags": "Henüz sürüm numarası yok.",
+      "label_name": "Etiket adı",
+      "label_color": "Etiket rengi",
+      "add_label": "Etiket ekle",
+      "version": "Sürüm numarası, ör. 1.4.0",
+      "git_tag": "Git etiketi (isteğe bağlı)",
+      "add_tag": "Sürüm numarası ekle",
+      "remove_label_aria": "{name} etiketini kaldır",
+      "remove_tag_aria": "{version} sürüm numarasını kaldır",
+      "toasts": {
+        "label_added": "Etiket eklendi.",
+        "label_add_failed": "Etiket eklenemedi.",
+        "label_removed": "Etiket kaldırıldı.",
+        "label_remove_failed": "Etiket kaldırılamadı.",
+        "tag_added": "Sürüm numarası eklendi.",
+        "tag_add_failed": "Sürüm numarası eklenemedi.",
+        "tag_removed": "Sürüm numarası kaldırıldı.",
+        "tag_remove_failed": "Sürüm numarası kaldırılamadı."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} silinsin mi?",
+      "description": "Sürüm ve değişiklik günlüğü silinir. İş öğeleri korunur."
+    },
+    "toasts": {
+      "created": "Sürüm oluşturuldu.",
+      "create_failed": "Sürüm oluşturulamadı.",
+      "updated": "Sürüm güncellendi.",
+      "update_failed": "Sürüm güncellenemedi.",
+      "deleted": "Sürüm silindi.",
+      "delete_failed": "Sürüm silinemedi."
+    }
+  },
+  "project_milestones": {
+    "title": "Kilometre taşları",
+    "single": "Kilometre taşı",
+    "add": "Yeni kilometre taşı",
+    "load_failed": "Kilometre taşları yüklenemedi.",
+    "overdue": "Gecikmiş",
+    "work_items_empty": "Bu kilometre taşında henüz iş öğesi yok.",
+    "fields": {
+      "title": "Başlık",
+      "target_date": "Hedef tarih"
+    },
+    "empty": {
+      "title": "Henüz kilometre taşı yok",
+      "description": "Kilometre taşları, bir projenin ilerlediği noktaları ve her birine kadar tamamlanması gereken iş öğelerini işaretler."
+    },
+    "form": {
+      "create_title": "Yeni kilometre taşı",
+      "edit_title": "{name} öğesini düzenle"
+    },
+    "detail": {
+      "not_found": "Bu kilometre taşı mevcut değil ya da göremiyorsunuz.",
+      "back": "Kilometre taşlarına dön"
+    },
+    "delete_dialog": {
+      "title": "{name} silinsin mi?",
+      "description": "Kilometre taşı silinir. İş öğeleri korunur."
+    },
+    "toasts": {
+      "created": "Kilometre taşı oluşturuldu.",
+      "create_failed": "Kilometre taşı oluşturulamadı.",
+      "updated": "Kilometre taşı güncellendi.",
+      "update_failed": "Kilometre taşı güncellenemedi.",
+      "deleted": "Kilometre taşı silindi.",
+      "delete_failed": "Kilometre taşı silinemedi."
+    }
+  }
+}
