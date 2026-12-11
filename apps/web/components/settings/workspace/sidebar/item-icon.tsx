@@ -7,6 +7,7 @@
 import type { IconGlyph } from "@makeplane/propel/components/icon";
 import {
   AgentOutline,
+  AnalyticsOutline,
   BillingsOutline,
   BuildingOutline,
   ClockOutline,
@@ -34,4 +35,5 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   "customer-properties": CustomersOutline,
   "customer-portal": GlobeOutline,
   "sla-policies": ClockOutline,
+  usage: AnalyticsOutline,
 };

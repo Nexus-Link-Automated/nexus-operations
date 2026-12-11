@@ -301,7 +301,8 @@
         "empty": "Am terminat fără să am ceva de spus. Încercați să întrebați din nou, cu mai multe detalii.",
         "rate_limited": "Am fost întrebat prea des într-un timp scurt. Încercați din nou peste câteva minute.",
         "still_working": "Încă lucrez la ultima cerere din acest fir. Întrebați din nou după ce răspund.",
-        "stopped": "Ați oprit acest răspuns."
+        "stopped": "Ați oprit acest răspuns.",
+        "usage_cap_reached": "Nu pot răspunde: a fost atinsă o limită lunară de utilizare pentru agenți. Se resetează la începutul lunii viitoare; un administrator al spațiului de lucru poate modifica limitele în Setări spațiu de lucru → Utilizare."
       }
     },
     "agent_picker": {

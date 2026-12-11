@@ -138,6 +138,7 @@
         "idle_timeout": "La conversación se cerró tras un período de inactividad.",
         "session_expired": "La sesión de conversación expiró.",
         "too_many_chats": "Tiene demasiadas conversaciones abiertas. Cierre una en otra pestaña e inténtelo de nuevo.",
+        "usage_cap_reached": "Se ha alcanzado un límite mensual de uso de agentes. Se restablece al inicio del próximo mes; un administrador del espacio de trabajo puede cambiar los límites en Configuración del espacio de trabajo → Uso.",
         "agent_unavailable": "El agente no está disponible en este momento. Inténtelo de nuevo en breve.",
         "agent_busy": "El servicio de agentes está ocupado en este momento. Inténtelo de nuevo en unos minutos.",
         "unknown": "La conexión de la conversación se cerró inesperadamente."

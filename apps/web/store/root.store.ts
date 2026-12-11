@@ -54,6 +54,8 @@ import type { ICodingMachineStore } from "./coding-machine.store";
 import { CodingMachineStore } from "./coding-machine.store";
 import type { IInboundChannelStore } from "./inbound-channel.store";
 import { InboundChannelStore } from "./inbound-channel.store";
+import type { IUsageStore } from "./usage.store";
+import { UsageStore } from "./usage.store";
 import type { ICycleStore } from "./cycle.store";
 import { CycleStore } from "./cycle.store";
 import type { ICycleFilterStore } from "./cycle_filter.store";
@@ -151,6 +153,7 @@ export class CoreRootStore {
   portal: IPortalStore;
   automationRule: IAutomationRuleStore;
   slaPolicy: ISlaPolicyStore;
+  usage: IUsageStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -199,6 +202,7 @@ export class CoreRootStore {
     this.portal = new PortalStore();
     this.automationRule = new AutomationRuleStore();
     this.slaPolicy = new SlaPolicyStore();
+    this.usage = new UsageStore();
   }
 
   resetOnSignOut() {
@@ -253,6 +257,7 @@ export class CoreRootStore {
     this.portal = new PortalStore();
     this.automationRule = new AutomationRuleStore();
     this.slaPolicy = new SlaPolicyStore();
+    this.usage = new UsageStore();
   }
 }
 

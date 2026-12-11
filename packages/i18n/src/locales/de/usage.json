@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Nutzung",
+      "title": "Nutzung",
+      "description": "Was Coding-Jobs und Agenten in diesem Arbeitsbereich verbraucht haben: Tokens, geschätzte Kosten und Zeit, nach Monat und pro Person, Agent, Projekt oder Modell. Legen Sie unten monatliche Limits fest."
+    },
+    "profile_tab": "Nutzung",
+    "chart": {
+      "title": "Nach Monat",
+      "tokens": "Tokens"
+    },
+    "breakdown": "Aufschlüsselung",
+    "period": "{from} bis {to} ({timezone})",
+    "range": {
+      "label": "Zeitraum",
+      "1": "Dieser Monat",
+      "3": "Letzte 3 Monate",
+      "6": "Letzte 6 Monate",
+      "12": "Letzte 12 Monate"
+    },
+    "group_by": {
+      "label": "Gruppieren nach",
+      "member": "Person oder Bot",
+      "agent": "Agent",
+      "project": "Projekt",
+      "model": "Modell",
+      "month": "Monat"
+    },
+    "columns": {
+      "runs": "Ausführungen",
+      "runs_hint": "{coding_jobs} Coding-Jobs, {agent_turns} Agent-Runden",
+      "tokens": "Tokens",
+      "tokens_hint": "{input} Eingabe ({cached} aus Cache), {output} Ausgabe",
+      "cost": "Gesch. Kosten",
+      "duration": "Zeit"
+    },
+    "totals": {
+      "coding_jobs": "Coding-Jobs",
+      "agent_turns": "Agent-Runden",
+      "tokens": "Tokens",
+      "cost": "Geschätzte Kosten",
+      "duration": "Zeit"
+    },
+    "measure": {
+      "tokens": "Tokens",
+      "cost_usd": "Geschätzte Kosten",
+      "coding_jobs": "Coding-Jobs"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# Ausführung hat} other {# Ausführungen haben}} keine Token-Zahlen: Dieser Agent meldet keine Tokens. Nur die Zeit ist bekannt.",
+      "unpriced": "{count, plural, one {# Ausführung hat} other {# Ausführungen haben}} Tokens, aber keinen Preis für ihr Modell, daher werden die Kosten als – angezeigt, bis ein Instanzadministrator im God-Mode → Nutzungspreise einen Preis festlegt."
+    },
+    "not_reported": "Tokens werden von diesem Agenten nicht gemeldet",
+    "unknown": "Unbekannt",
+    "bot": "Bot",
+    "empty": "Keine Nutzung in diesem Zeitraum.",
+    "load_failed": "Die Nutzung konnte nicht geladen werden. Versuchen Sie es später erneut.",
+    "caps": {
+      "title": "Monatliche Limits",
+      "description": "Ist ein Limit überschritten, wird der Start eines Coding-Jobs oder einer Agent-Runde bis zum Monatsende abgelehnt (in der Zeitzone des Arbeitsbereichs). Limits werden beim Start geprüft, nie während einer Ausführung. Bots zählen gegen ihre eigenen Limits.",
+      "empty": "Keine Limits: Coding-Jobs und Agenten können ohne monatliche Begrenzung genutzt werden.",
+      "applies_to": "Gilt für",
+      "scope": {
+        "workspace": "Gesamter Arbeitsbereich",
+        "everyone": "Jedes Mitglied (Standard)"
+      },
+      "max_tokens": "Max. Tokens pro Monat",
+      "max_cost_usd": "Max. geschätzte Kosten pro Monat (USD)",
+      "max_coding_jobs": "Max. Coding-Jobs pro Monat",
+      "no_limit": "Kein Limit",
+      "cost_hint": "Es zählt nur Nutzung, für deren Modell ein Preis festgelegt ist.",
+      "limit_tokens": "{value} Tokens",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} Coding-Jobs",
+      "save": "Limit speichern",
+      "saved": "Limit gespeichert",
+      "save_failed": "Das Limit konnte nicht gespeichert werden",
+      "remove": "Entfernen",
+      "removed": "Limit entfernt",
+      "remove_failed": "Das Limit konnte nicht entfernt werden",
+      "invalid_number": "Geben Sie eine ganze Zahl ein oder lassen Sie das Feld für kein Limit leer.",
+      "invalid_cost": "Geben Sie einen Betrag wie 25 oder 12.50 ein oder lassen Sie das Feld für kein Limit leer.",
+      "need_one": "Legen Sie mindestens ein Limit fest."
+    },
+    "my": {
+      "title": "Meine Nutzung",
+      "description": "Was Ihre Coding-Jobs und Agent-Chats in diesem Arbeitsbereich verbraucht haben. Nur Sie und Administratoren des Arbeitsbereichs können dies sehen.",
+      "caps_title": "Ihre Limits in diesem Monat",
+      "no_caps": "Für Sie gelten keine Limits.",
+      "yours": "Ihre",
+      "used_of": "{used} von {limit}",
+      "reached": "Limit erreicht",
+      "resets": "Wird am {date} zurückgesetzt"
+    },
+    "job": {
+      "label": "Nutzung",
+      "summary": "{tokens} Tokens · {cost} · {duration}",
+      "not_reported": "Tokens von diesem Agenten nicht gemeldet · {duration}",
+      "model": "Modell: {model}"
+    },
+    "prices": {
+      "title": "Nutzungspreise",
+      "description": "Was jedes Modell kostet, in US-Dollar pro Million Tokens. Damit wird die Nutzung bepreist, um die Kosten zu schätzen; ein Modell ohne Preis zeigt keine Kosten. Nichts ist vorausgefüllt: Legen Sie die Preise fest, die Ihr Anbieter berechnet.",
+      "add": "Preis hinzufügen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "delete_title": "Diesen Preis löschen?",
+      "delete_description": "Bereits damit bepreiste Nutzung behält ihre Kosten. Neue Nutzung von {model} erhält keine Kosten, bis wieder ein Preis festgelegt ist.",
+      "empty": "Noch keine Preise, daher zeigt die Nutzung keine Kosten.",
+      "model": "Modell",
+      "model_hint": "Die Modell-ID genau so, wie Agenten sie melden, z. B. claude-opus-5-5.",
+      "input": "Eingabe",
+      "cached_input": "Eingabe aus Cache",
+      "cached_input_hint": "Leer: Cache-Lesezugriffe kosten den Eingabepreis.",
+      "output": "Ausgabe",
+      "per_million": "pro 1 Mio. Tokens",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saved": "Preis gespeichert",
+      "save_failed": "Der Preis konnte nicht gespeichert werden",
+      "deleted": "Preis gelöscht",
+      "delete_failed": "Der Preis konnte nicht gelöscht werden",
+      "seen_title": "Von Agenten gemeldete Modelle",
+      "seen_description": "Modelle in Nutzungsdatensätzen. Die Nutzung eines Modells ohne Preis hat keine Kosten, bis Sie einen hinzufügen; damit wird auch diese Nutzung bepreist.",
+      "seen_unpriced": "{count, plural, one {# Datensatz} other {# Datensätze}} ohne Kosten",
+      "set_price": "Preis festlegen",
+      "load_failed": "Die Preise konnten nicht geladen werden.",
+      "invalid": "Geben Sie einen Preis wie 3 oder 0.75 ein."
+    }
+  }
+}

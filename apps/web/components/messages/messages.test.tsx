@@ -2091,6 +2091,12 @@ describe("agents answering mentions", () => {
     expect(within(answer!).queryByRole("note")).toBeNull();
     expect(within(answer!).getByText("Two items are left.")).toBeTruthy();
   });
+
+  it("says a monthly usage cap stopped the agent in the reader's words", async () => {
+    await view([fromMaia("m1", "I can't reply (English body)", 0, { agent_notice: "usage_cap_reached" })]);
+    const [note] = within(screen.getByRole("log", { name: "Messages" })).getAllByRole("article");
+    expect(within(note!).getByRole("note").textContent).toContain("a monthly usage cap for agents is reached");
+  });
 });
 
 describe("agent DMs", () => {

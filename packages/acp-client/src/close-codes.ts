@@ -15,6 +15,8 @@ export const AgentCloseCode = {
   badRequest: 4400,
   unauthenticated: 4401,
   forbidden: 4403,
+  /** A monthly usage cap stops the user starting agent turns; it resets next month or when an admin raises it. */
+  usageCapReached: 4402,
   agentNotFound: 4404,
   idleTimeout: 4408,
   sessionExpired: 4410,
@@ -37,6 +39,7 @@ export type AgentCloseReason =
   | "idle_timeout"
   | "session_expired"
   | "too_many_chats"
+  | "usage_cap_reached"
   | "agent_unavailable"
   | "agent_busy"
   | "unknown";
@@ -65,6 +68,7 @@ const DESCRIPTIONS: Record<number, CloseDescription> = {
   [AgentCloseCode.badRequest]: { reason: "bad_request", canReconnect: false, autoReconnect: false },
   [AgentCloseCode.unauthenticated]: { reason: "unauthenticated", canReconnect: false, autoReconnect: false },
   [AgentCloseCode.forbidden]: { reason: "forbidden", canReconnect: false, autoReconnect: false },
+  [AgentCloseCode.usageCapReached]: { reason: "usage_cap_reached", canReconnect: false, autoReconnect: false },
   [AgentCloseCode.agentNotFound]: { reason: "agent_not_found", canReconnect: false, autoReconnect: false },
   [AgentCloseCode.idleTimeout]: { reason: "idle_timeout", canReconnect: true, autoReconnect: false },
   [AgentCloseCode.sessionExpired]: { reason: "session_expired", canReconnect: true, autoReconnect: true },

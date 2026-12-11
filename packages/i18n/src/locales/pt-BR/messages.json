@@ -301,7 +301,8 @@
         "empty": "Terminei sem nada a dizer. Tente perguntar de novo com mais detalhes.",
         "rate_limited": "Fui acionado vezes demais em pouco tempo. Tente novamente em alguns minutos.",
         "still_working": "Ainda estou trabalhando no último pedido desta conversa. Pergunte de novo depois que eu responder.",
-        "stopped": "Você parou esta resposta."
+        "stopped": "Você parou esta resposta.",
+        "usage_cap_reached": "Não posso responder: um limite mensal de uso de agentes foi atingido. Ele é redefinido no início do próximo mês; um administrador do espaço de trabalho pode alterar os limites em Configurações do espaço de trabalho → Uso."
       }
     },
     "agent_picker": {

@@ -301,7 +301,8 @@
         "empty": "Bitirdim ama söyleyecek bir şeyim yok. Daha ayrıntılı olarak tekrar sormayı deneyin.",
         "rate_limited": "Kısa sürede çok sık soruldum. Birkaç dakika sonra tekrar deneyin.",
         "still_working": "Bu konudaki son istek üzerinde hâlâ çalışıyorum. Yanıt verdikten sonra tekrar sorun.",
-        "stopped": "Bu yanıtı durdurdunuz."
+        "stopped": "Bu yanıtı durdurdunuz.",
+        "usage_cap_reached": "Yanıt veremiyorum: ajanlar için aylık kullanım sınırına ulaşıldı. Sınır gelecek ayın başında sıfırlanır; bir çalışma alanı yöneticisi sınırları Çalışma alanı ayarları → Kullanım bölümünden değiştirebilir."
       }
     },
     "agent_picker": {

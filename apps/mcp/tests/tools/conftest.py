@@ -13,7 +13,17 @@ os.environ.setdefault("PLANE_WORKSPACE_SLUG", "test")
 
 from plane import PlaneClient  # noqa: E402
 
-from plane_mcp.tools import automation, bot_member, coding_job, coding_machine, customer, intake_channel, message, sla  # noqa: E402
+from plane_mcp.tools import (  # noqa: E402
+    automation,
+    bot_member,
+    coding_job,
+    coding_machine,
+    customer,
+    intake_channel,
+    message,
+    sla,
+    usage,
+)
 from plane_mcp.tools import register_tools as register_v2  # noqa: E402
 from plane_mcp.tools.registry import RESOURCES, alias_table, unmapped_table  # noqa: E402
 
@@ -115,6 +125,8 @@ def spy(monkeypatch):
     monkeypatch.setattr(
         intake_channel, "intake_channels", lambda _client: _Namespace(client, channels, "intake_channels")
     )
+    usage_resource = usage.Usage(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(usage, "usage_api", lambda _client: _Namespace(client, usage_resource, "usage"))
     return client
 
 

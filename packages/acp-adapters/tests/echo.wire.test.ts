@@ -68,9 +68,22 @@ describe("plane-acp-echo over stdio", () => {
       sessionId: fromMeta.sessionId,
       prompt: [{ type: "text", text: "/plan" }],
     });
-    await client.agent.request("session/prompt", {
+    const plain = await client.agent.request("session/prompt", {
+      sessionId: fromMeta.sessionId,
+      prompt: [{ type: "text", text: "hi" }],
+    });
+    // A turn whose provider reports no tokens has no usage key.
+    expect(plain._meta?.["plane/usage"]).toBeUndefined();
+    const usage = await client.agent.request("session/prompt", {
       sessionId: fromMeta.sessionId,
       prompt: [{ type: "text", text: "/usage" }],
+    });
+    expect(usage._meta?.["plane/usage"]).toEqual({
+      model: "echo",
+      inputTokens: 30,
+      outputTokens: 12,
+      cachedReadTokens: 10,
+      cachedWriteTokens: 0,
     });
     expect(updatesOfKind(client.updates, "plan")[0]?.entries).toHaveLength(2);
     expect(updatesOfKind(client.updates, "usage_update")[0]).toMatchObject({ used: 42, size: 1000 });

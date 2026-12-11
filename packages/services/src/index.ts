@@ -13,6 +13,7 @@ export * from "./coding";
 export * from "./customer";
 export * from "./portal";
 export * from "./inbound";
+export * from "./usage";
 export * from "./cycle";
 export * from "./dashboard";
 export * from "./instance";

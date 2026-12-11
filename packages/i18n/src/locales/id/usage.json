@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Penggunaan",
+      "title": "Penggunaan",
+      "description": "Apa yang digunakan tugas coding dan agen di ruang kerja ini: token, perkiraan biaya, dan waktu, per bulan dan per orang, agen, proyek, atau model. Atur batas bulanan di bawah."
+    },
+    "profile_tab": "Penggunaan",
+    "chart": {
+      "title": "Per bulan",
+      "tokens": "Token"
+    },
+    "breakdown": "Rincian",
+    "period": "{from} sampai {to} ({timezone})",
+    "range": {
+      "label": "Periode",
+      "1": "Bulan ini",
+      "3": "3 bulan terakhir",
+      "6": "6 bulan terakhir",
+      "12": "12 bulan terakhir"
+    },
+    "group_by": {
+      "label": "Kelompokkan menurut",
+      "member": "Orang atau bot",
+      "agent": "Agen",
+      "project": "Proyek",
+      "model": "Model",
+      "month": "Bulan"
+    },
+    "columns": {
+      "runs": "Eksekusi",
+      "runs_hint": "{coding_jobs} tugas coding, {agent_turns} giliran agen",
+      "tokens": "Token",
+      "tokens_hint": "{input} masuk ({cached} dari cache), {output} keluar",
+      "cost": "Perk. biaya",
+      "duration": "Waktu"
+    },
+    "totals": {
+      "coding_jobs": "Tugas coding",
+      "agent_turns": "Giliran agen",
+      "tokens": "Token",
+      "cost": "Perkiraan biaya",
+      "duration": "Waktu"
+    },
+    "measure": {
+      "tokens": "Token",
+      "cost_usd": "Perkiraan biaya",
+      "coding_jobs": "Tugas coding"
+    },
+    "notes": {
+      "untracked": "{count, plural, other {# eksekusi tidak memiliki}} jumlah token: token tidak dilaporkan oleh agen ini. Hanya waktunya yang diketahui.",
+      "unpriced": "{count, plural, other {# eksekusi memiliki}} token tetapi tidak ada harga untuk modelnya, sehingga biaya ditampilkan sebagai – sampai admin instansi menetapkannya di mode dewa → Harga penggunaan."
+    },
+    "not_reported": "Token tidak dilaporkan oleh agen ini",
+    "unknown": "Tidak diketahui",
+    "bot": "Bot",
+    "empty": "Tidak ada penggunaan pada periode ini.",
+    "load_failed": "Tidak dapat memuat penggunaan. Coba lagi nanti.",
+    "caps": {
+      "title": "Batas bulanan",
+      "description": "Jika batas terlampaui, memulai tugas coding atau giliran agen ditolak hingga akhir bulan (menurut zona waktu ruang kerja). Batas diperiksa saat mulai, tidak pernah di tengah eksekusi. Bot dihitung terhadap batasnya sendiri.",
+      "empty": "Tidak ada batas: tugas coding dan agen dapat digunakan tanpa batas bulanan.",
+      "applies_to": "Berlaku untuk",
+      "scope": {
+        "workspace": "Seluruh ruang kerja",
+        "everyone": "Setiap anggota (default)"
+      },
+      "max_tokens": "Maks. token per bulan",
+      "max_cost_usd": "Maks. perkiraan biaya per bulan (USD)",
+      "max_coding_jobs": "Maks. tugas coding per bulan",
+      "no_limit": "Tanpa batas",
+      "cost_hint": "Hanya penggunaan yang modelnya memiliki harga yang dihitung.",
+      "limit_tokens": "{value} token",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} tugas coding",
+      "save": "Simpan batas",
+      "saved": "Batas disimpan",
+      "save_failed": "Tidak dapat menyimpan batas",
+      "remove": "Hapus",
+      "removed": "Batas dihapus",
+      "remove_failed": "Tidak dapat menghapus batas",
+      "invalid_number": "Masukkan bilangan bulat, atau biarkan kosong untuk tanpa batas.",
+      "invalid_cost": "Masukkan jumlah seperti 25 atau 12.50, atau biarkan kosong untuk tanpa batas.",
+      "need_one": "Tetapkan setidaknya satu batas."
+    },
+    "my": {
+      "title": "Penggunaan saya",
+      "description": "Apa yang digunakan tugas coding dan obrolan agen Anda di ruang kerja ini. Hanya Anda dan admin ruang kerja yang dapat melihatnya.",
+      "caps_title": "Batas Anda bulan ini",
+      "no_caps": "Tidak ada batas yang berlaku untuk Anda.",
+      "yours": "Milik Anda",
+      "used_of": "{used} dari {limit}",
+      "reached": "Batas tercapai",
+      "resets": "Direset {date}"
+    },
+    "job": {
+      "label": "Penggunaan",
+      "summary": "{tokens} token · {cost} · {duration}",
+      "not_reported": "token tidak dilaporkan oleh agen ini · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Harga penggunaan",
+      "description": "Biaya setiap model, dalam dolar AS per sejuta token. Penggunaan dihargai dengan ini untuk memperkirakan biaya; model tanpa harga tidak menampilkan biaya. Tidak ada yang diisi otomatis: tetapkan harga yang dikenakan penyedia Anda.",
+      "add": "Tambah harga",
+      "edit": "Edit",
+      "delete": "Hapus",
+      "delete_title": "Hapus harga ini?",
+      "delete_description": "Penggunaan yang sudah dihargai dengannya tetap mempertahankan biayanya. Penggunaan baru {model} tidak mendapat biaya sampai memiliki harga lagi.",
+      "empty": "Belum ada harga, sehingga penggunaan tidak menampilkan biaya.",
+      "model": "Model",
+      "model_hint": "ID model persis seperti yang dilaporkan agen, mis. claude-opus-5-5.",
+      "input": "Input",
+      "cached_input": "Input dari cache",
+      "cached_input_hint": "Kosong: pembacaan cache dikenai harga input.",
+      "output": "Output",
+      "per_million": "per 1 jt token",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "saved": "Harga disimpan",
+      "save_failed": "Tidak dapat menyimpan harga",
+      "deleted": "Harga dihapus",
+      "delete_failed": "Tidak dapat menghapus harga",
+      "seen_title": "Model yang dilaporkan agen",
+      "seen_description": "Model dalam catatan penggunaan. Penggunaan model tanpa harga tidak memiliki biaya sampai Anda menambahkannya; menambahkannya juga menghargai penggunaan tersebut.",
+      "seen_unpriced": "{count, plural, other {# catatan}} tanpa biaya",
+      "set_price": "Tetapkan harga",
+      "load_failed": "Tidak dapat memuat harga.",
+      "invalid": "Masukkan harga seperti 3 atau 0.75."
+    }
+  }
+}

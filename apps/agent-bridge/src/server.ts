@@ -32,6 +32,7 @@ import { SessionPolicy } from "./policy.ts";
 import { CloseCode, PolicyProxy } from "./proxy.ts";
 import { RunnerLoginClient, type LoginRunner, type MemberRunner } from "./runner-login.ts";
 import { RunnerBusyError, RunnerTransport, type AgentChannel, type AgentTransport } from "./transport.ts";
+import { turnUsage } from "./usage.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SLUG = /^[A-Za-z0-9_-]{1,64}$/;
@@ -77,6 +78,7 @@ interface ChannelRun {
 
 /** What a refusal while opening an agent means for a channel session. */
 const CHANNEL_ERRORS: Partial<Record<number, ChannelSessionError>> = {
+  [CloseCode.usageCapReached]: "usage_cap",
   [CloseCode.tooManyConnections]: "busy",
   [CloseCode.agentUnavailable]: "unavailable",
   [CloseCode.agentBusy]: "busy",
@@ -421,6 +423,9 @@ export class AgentBridge {
         this.#log.error("agent-bridge: the API rejected AGENT_BRIDGE_SECRET; check it matches the API's", { status });
         return refuse(CloseCode.internalError, "The agent service is misconfigured");
       }
+      if (error instanceof PlaneApiError && error.isUsageCapReached) {
+        return refuse(CloseCode.usageCapReached, "Monthly usage cap reached");
+      }
       if (status === 400) return refuse(CloseCode.badRequest, "Invalid agent request");
       if (status === 403) return refuse(CloseCode.forbidden, "Not a member of this workspace");
       if (status === 404) return refuse(CloseCode.agentNotFound, "Agent not found or disabled");
@@ -521,7 +526,12 @@ export class AgentBridge {
         await this.#api.reportChannelReply(
           request.runId,
           outcome.status === "ok"
-            ? { status: "ok", text: outcome.text, permissionRequests: outcome.permissionRequests }
+            ? {
+                status: "ok",
+                text: outcome.text,
+                permissionRequests: outcome.permissionRequests,
+                ...(outcome.usage ? { usage: outcome.usage } : {}),
+              }
             : { status: "failed", error: outcome.error }
         );
       } catch (error) {
@@ -610,6 +620,19 @@ export class AgentBridge {
       initializeTimeoutMs: this.#initializeTimeoutMs,
       expiresAt: grant.expiresAt,
       closeClient: (code, reason) => ws.close(code, reason),
+      // Each turn's usage goes to the API's usage records (channel and DM turns send theirs with the reply).
+      onPromptResult: (result, durationMs) => {
+        const input = {
+          userId: grant.user.id,
+          workspaceSlug: grant.workspace.slug,
+          agentId: grant.agent.id,
+          usage: turnUsage(result, durationMs),
+        };
+        void this.#api.reportAgentUsage(input).catch((error: unknown) => {
+          const status = error instanceof PlaneApiError ? error.status : 0;
+          log.warn("agent-bridge: the API did not take a turn's usage", { status });
+        });
+      },
     });
 
     const openedAt = Date.now();

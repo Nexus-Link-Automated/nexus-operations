@@ -42,6 +42,7 @@ import { classifyMcpCall, toolKindForCategory, type PermissionModeId, type ToolC
 import { PATH_REFUSED_MESSAGE, gateFileRead, urlHost, type FileTarget } from "../core/paths.ts";
 import { fileMemory, shellCommandMemory, type MemoryScope, type PermissionDecision } from "../core/permission.ts";
 import { promptToText } from "../core/turn.ts";
+import { ClaudeUsageMeter } from "./usage.ts";
 
 export const CLAUDE_ENV = {
   apiKey: "ANTHROPIC_API_KEY",
@@ -267,6 +268,8 @@ class ClaudeSession implements AdapterSession {
   #claudeSessionId: string;
   #started: boolean;
   #active: Query | undefined;
+  /** Each turn's tokens, from the `result` of its query. */
+  readonly #usage = new ClaudeUsageMeter();
   /** This turn's MCP config, while the CLI has yet to load it. */
   #mcpConfigFile: string | undefined;
 
@@ -358,6 +361,8 @@ class ClaudeSession implements AdapterSession {
     };
 
     const streamed = new Set<string>();
+    // A query that starts the session: its `result`'s totals are this turn alone.
+    const fresh = !this.#started;
     let stopReason: StopReason = "end_turn";
     let authFailed = false;
     try {
@@ -368,7 +373,7 @@ class ClaudeSession implements AdapterSession {
       this.#active = activeQuery;
       for await (const message of activeQuery) {
         if (message.type === "assistant" && message.error === "authentication_failed") authFailed = true;
-        const result = await this.#handle(message, turn, streamed, planToolIds);
+        const result = await this.#handle(message, turn, streamed, planToolIds, fresh);
         if (result) stopReason = result;
       }
       this.#started = true;
@@ -421,7 +426,8 @@ class ClaudeSession implements AdapterSession {
     message: SDKMessage,
     turn: TurnContext,
     streamed: Set<string>,
-    planToolIds: Set<string>
+    planToolIds: Set<string>,
+    fresh: boolean
   ): Promise<StopReason | undefined> {
     const host = this.#host;
     const { messages } = turn;
@@ -502,6 +508,8 @@ class ClaudeSession implements AdapterSession {
           (numberValue(usage.cache_creation_input_tokens) ?? 0) +
           (numberValue(usage.output_tokens) ?? 0);
         const size = numberValue(modelUsage.contextWindow) ?? 1_000_000;
+        // Subagents and compaction included, each turn once (see `ClaudeUsageMeter`).
+        turn.usage.add(this.#usage.turn(message, fresh), host.model());
         await host.emit({
           sessionUpdate: "usage_update",
           used,

@@ -304,7 +304,7 @@ class TestRights:
             run = run_manually(rule, admin[0], eager)
         assert run.status == RunStatus.FAILED
         assert run.action_results[0]["error"] == "The monthly agent budget is spent. (AGENT_BUDGET_EXCEEDED)"
-        assert agent_task.check_agent_budget(admin[0], project.workspace) is None  # allows everything today
+        assert agent_task.check_agent_budget(admin[0], project.workspace) is None  # no usage cap set
 
 
 # --------------------------------------------------------------------------- the bridge
@@ -958,3 +958,91 @@ class TestWhoReadsTheAnswer:
         Message.objects.filter(pk=answer.pk).update(parent=parent)
         assert "acquire Foo" in reply_body(reader)
         assert "acquire Foo" not in reply_body(other)
+
+
+# --------------------------------------------------------------------------- usage and caps (plane.usage)
+
+
+def spend(workspace, member, tokens=50, scope="workspace"):
+    """A monthly cap of `tokens` tokens (the workspace's, or `member`'s own), already used up by `member`."""
+    from plane.usage.models import UsageCap, UsageKind, UsageRecord, UsageSource
+
+    UsageCap.objects.create(
+        workspace=workspace, scope=scope, member=member if scope == "member" else None, max_tokens=tokens
+    )
+    UsageRecord.objects.create(
+        workspace=workspace,
+        member=member,
+        kind=UsageKind.AGENT_TURN,
+        source=UsageSource.AGENT_CHANNEL,
+        tokens_reported=True,
+        output_tokens=tokens,
+        started_at=timezone.now(),
+    )
+
+
+@pytest.mark.contract
+class TestUsage:
+    """The agent tasks' budget hook is the monthly usage caps, and each session is recorded as the owner's turn."""
+
+    def test_no_cap_allows(self, admin, project):
+        assert agent_task.check_agent_budget(admin[0], project.workspace) is None
+
+    @pytest.mark.parametrize("scope", ["workspace", "member"])
+    def test_a_reached_cap_refuses_the_task(self, admin, project, agent, channel, eager, scope):
+        spend(project.workspace, admin[0], scope=scope)
+        refusal = agent_task.check_agent_budget(admin[0], project.workspace)
+        assert refusal and "monthly usage cap is reached" in refusal
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=[task_action(agent, channel=channel)])
+        run = run_manually(rule, admin[0], eager)
+        assert run.status == RunStatus.FAILED
+        error = run.action_results[0]["error"]
+        assert "monthly usage cap is reached" in error and error.endswith("(AGENT_BUDGET_EXCEEDED)")
+        assert not AutomationAgentTask.objects.filter(run=run).exists()
+
+    def test_another_members_cap_does_not_refuse(self, admin, make_user, workspace, project):
+        other, _ = make_user(workspace=workspace, project=project)
+        spend(workspace, other, scope="member")
+        assert agent_task.check_agent_budget(admin[0], workspace) is None
+
+    def test_a_cap_reached_before_the_attempt_fails_it(self, admin, project, agent, channel, bridge, eager):
+        rule = make_rule(project, owner=admin[0], trigger_type="manual", actions=[task_action(agent, channel=channel)])
+        with mock.patch.object(tasks.start_agent_task, "delay"):
+            run = run_manually(rule, admin[0], eager)
+        task = the_task(run)
+        spend(project.workspace, admin[0])
+        assert agent_task.start(task.id) == "refused"
+        task.refresh_from_db()
+        assert task.status == AgentTaskStatus.FAILED and "monthly usage cap is reached" in task.error
+        assert bridge.calls == []
+
+    def test_a_session_is_recorded_as_the_owners_agent_turn(self, report, running, admin, workspace, agent):
+        from plane.usage.models import UsageKind, UsageRecord, UsageSource
+
+        _, task = running()
+        task.refresh_from_db()
+        usage = {"model": "claude-sonnet-5-5", "input_tokens": 40, "output_tokens": 2, "duration_ms": 900}
+        assert report(task.session_id, status="ok", text="Done", usage=usage).status_code == 201
+        record = UsageRecord.objects.get()
+        assert (record.workspace_id, record.member_id, record.agent_id) == (workspace.id, admin[0].id, agent.id)
+        assert (record.kind, record.source) == (UsageKind.AGENT_TURN, UsageSource.AGENT_CHANNEL)
+        assert (record.input_tokens, record.output_tokens, record.duration_ms) == (40, 2, 900)
+        assert record.started_at == task.started_at
+        # A second report of the same session is unknown and records nothing more.
+        assert report(task.session_id, status="ok", text="Again", usage=usage).status_code == 404
+        assert UsageRecord.objects.count() == 1
+
+    def test_a_timed_out_session_records_its_duration(self, report, running):
+        from plane.usage.models import UsageRecord
+
+        _, task = running()
+        report(task.session_id, status="failed", error="timeout")
+        record = UsageRecord.objects.get()
+        assert record.tokens_reported is False and record.duration_ms is not None
+
+    def test_a_session_the_bridge_could_not_open_records_nothing(self, report, running):
+        from plane.usage.models import UsageRecord
+
+        _, task = running()
+        report(task.session_id, status="failed", error="unavailable")
+        assert not UsageRecord.objects.exists()

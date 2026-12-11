@@ -157,9 +157,9 @@ async function runPrompt(msg) {
     .filter((block) => block.type === "text")
     .map((block) => block.text)
     .join("");
-  const done = (stopReason) => {
+  const done = (stopReason, extra = {}) => {
     active.delete(sessionId);
-    send({ id: msg.id, result: { stopReason } });
+    send({ id: msg.id, result: { stopReason, ...extra } });
   };
   if (text.trim().startsWith("/")) {
     message(sessionId, "COMMAND RAN");
@@ -177,7 +177,16 @@ async function runPrompt(msg) {
       message(sessionId, "there");
       update(sessionId, { sessionUpdate: "usage_update", used: 15, size: 1048576 });
       remember(sessionId, [{ type: "gemini", text: "Hi there" }]);
-      return done("end_turn");
+      // Gemini CLI 0.65's prompt response (its `buildPromptResponse`): the draft ACP `usage` plus `_meta.quota`.
+      return done("end_turn", {
+        usage: { inputTokens: 10, outputTokens: 5, cachedReadTokens: 4, thoughtTokens: 2, totalTokens: 15 },
+        _meta: {
+          quota: {
+            token_count: { input_tokens: 10, output_tokens: 5 },
+            model_usage: [{ model: "gemini-test", token_count: { input_tokens: 10, output_tokens: 5 } }],
+          },
+        },
+      });
     case "run":
       message(
         sessionId,

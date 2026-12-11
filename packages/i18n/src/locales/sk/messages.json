@@ -301,7 +301,8 @@
         "empty": "Skončil som bez toho, aby som mal čo povedať. Skúste sa opýtať znova a podrobnejšie.",
         "rate_limited": "V krátkom čase sa ma pýtate príliš často. Skúste to o pár minút.",
         "still_working": "Stále pracujem na poslednej požiadavke v tomto vlákne. Opýtajte sa znova, keď odpoviem.",
-        "stopped": "Túto odpoveď ste zastavili."
+        "stopped": "Túto odpoveď ste zastavili.",
+        "usage_cap_reached": "Nemôžem odpovedať: bol dosiahnutý mesačný limit využitia agentov. Obnoví sa na začiatku budúceho mesiaca; správca pracovného priestoru môže limity zmeniť v Nastaveniach pracovného priestoru → Využitie."
       }
     },
     "agent_picker": {

@@ -71,6 +71,9 @@ _ERRORS = {
     "JOB_ACTIVE": "the work item already has an active job for this action",
     "WORK_ITEM_NOT_ELIGIBLE": "the work item is archived, a draft or waiting in intake",
     "CODING_NOT_CONFIGURED": "coding jobs are not set up for this project",
+    # `start_job` checks the monthly usage caps (`plane.usage`) of the person the follow-up runs as.
+    "USAGE_CAP_REACHED": "a monthly usage cap is reached for the person who started the original job (a workspace "
+    "admin can change the caps in Workspace settings → Usage)",
 }
 
 

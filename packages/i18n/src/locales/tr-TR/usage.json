@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Kullanım",
+      "title": "Kullanım",
+      "description": "Bu çalışma alanında kodlama görevlerinin ve ajanların kullandıkları: token, tahmini maliyet ve süre; aya göre ve kişi, ajan, proje veya model başına. Aylık limitleri aşağıda belirleyin."
+    },
+    "profile_tab": "Kullanım",
+    "chart": {
+      "title": "Aya göre",
+      "tokens": "Token"
+    },
+    "breakdown": "Döküm",
+    "period": "{from} ile {to} arası ({timezone})",
+    "range": {
+      "label": "Dönem",
+      "1": "Bu ay",
+      "3": "Son 3 ay",
+      "6": "Son 6 ay",
+      "12": "Son 12 ay"
+    },
+    "group_by": {
+      "label": "Gruplandır",
+      "member": "Kişi veya bot",
+      "agent": "Ajan",
+      "project": "Proje",
+      "model": "Model",
+      "month": "Ay"
+    },
+    "columns": {
+      "runs": "Çalıştırmalar",
+      "runs_hint": "{coding_jobs} kodlama görevi, {agent_turns} ajan turu",
+      "tokens": "Token",
+      "tokens_hint": "{input} girdi ({cached} önbellekten), {output} çıktı",
+      "cost": "Tahm. maliyet",
+      "duration": "Süre"
+    },
+    "totals": {
+      "coding_jobs": "Kodlama görevleri",
+      "agent_turns": "Ajan turları",
+      "tokens": "Token",
+      "cost": "Tahmini maliyet",
+      "duration": "Süre"
+    },
+    "measure": {
+      "tokens": "Token",
+      "cost_usd": "Tahmini maliyet",
+      "coding_jobs": "Kodlama görevleri"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# çalıştırmanın} other {# çalıştırmanın}} token sayısı yok: bu ajan token bildirmiyor. Yalnızca süre biliniyor.",
+      "unpriced": "{count, plural, one {# çalıştırmanın} other {# çalıştırmanın}} tokenları var ancak modeli için fiyat yok; bu yüzden bir örnek yöneticisi Yönetici Modu → Kullanım fiyatları bölümünde fiyat belirleyene kadar maliyet – olarak gösterilir."
+    },
+    "not_reported": "Bu ajan token bildirmiyor",
+    "unknown": "Bilinmiyor",
+    "bot": "Bot",
+    "empty": "Bu dönemde kullanım yok.",
+    "load_failed": "Kullanım yüklenemedi. Daha sonra tekrar deneyin.",
+    "caps": {
+      "title": "Aylık limitler",
+      "description": "Bir limit aşıldığında, kodlama görevi veya ajan turu başlatma isteği ay sonuna kadar reddedilir (çalışma alanının saat diliminde). Limitler yalnızca başlangıçta kontrol edilir, çalışma sırasında asla. Botlar kendi limitlerine tabidir.",
+      "empty": "Limit yok: kodlama görevleri ve ajanlar aylık sınır olmadan kullanılabilir.",
+      "applies_to": "Uygulandığı yer",
+      "scope": {
+        "workspace": "Tüm çalışma alanı",
+        "everyone": "Her üye (varsayılan)"
+      },
+      "max_tokens": "Aylık maks. token",
+      "max_cost_usd": "Aylık maks. tahmini maliyet (USD)",
+      "max_coding_jobs": "Aylık maks. kodlama görevi",
+      "no_limit": "Limit yok",
+      "cost_hint": "Yalnızca modelinin fiyatı olan kullanım sayılır.",
+      "limit_tokens": "{value} token",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} kodlama görevi",
+      "save": "Limiti kaydet",
+      "saved": "Limit kaydedildi",
+      "save_failed": "Limit kaydedilemedi",
+      "remove": "Kaldır",
+      "removed": "Limit kaldırıldı",
+      "remove_failed": "Limit kaldırılamadı",
+      "invalid_number": "Bir tam sayı girin veya limit olmaması için boş bırakın.",
+      "invalid_cost": "25 veya 12.50 gibi bir tutar girin ya da limit olmaması için boş bırakın.",
+      "need_one": "En az bir limit belirleyin."
+    },
+    "my": {
+      "title": "Kullanımım",
+      "description": "Bu çalışma alanında kodlama görevlerinizin ve ajan sohbetlerinizin kullandıkları. Bunu yalnızca siz ve çalışma alanı yöneticileri görebilir.",
+      "caps_title": "Bu ayki limitleriniz",
+      "no_caps": "Size uygulanan bir limit yok.",
+      "yours": "Sizin",
+      "used_of": "{used} / {limit}",
+      "reached": "Limite ulaşıldı",
+      "resets": "{date} tarihinde sıfırlanır"
+    },
+    "job": {
+      "label": "Kullanım",
+      "summary": "{tokens} token · {cost} · {duration}",
+      "not_reported": "bu ajan token bildirmiyor · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Kullanım fiyatları",
+      "description": "Her modelin maliyeti, milyon token başına ABD doları cinsinden. Maliyeti tahmin etmek için kullanım bu fiyatlarla hesaplanır; fiyatı olmayan bir model maliyet göstermez. Hiçbir şey sizin için doldurulmaz: sağlayıcınızın uyguladığı fiyatları girin.",
+      "add": "Fiyat ekle",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "delete_title": "Bu fiyat silinsin mi?",
+      "delete_description": "Bu fiyatla hesaplanmış kullanım maliyetini korur. {model} modelinin yeni kullanımı, yeniden bir fiyatı olana kadar maliyet almaz.",
+      "empty": "Henüz fiyat yok, bu yüzden kullanım maliyet göstermiyor.",
+      "model": "Model",
+      "model_hint": "Ajanların bildirdiği şekliyle model kimliği, ör. claude-opus-5-5.",
+      "input": "Girdi",
+      "cached_input": "Önbellekten girdi",
+      "cached_input_hint": "Boş: önbellek okumaları girdi fiyatından ücretlendirilir.",
+      "output": "Çıktı",
+      "per_million": "1 milyon token başına",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "saved": "Fiyat kaydedildi",
+      "save_failed": "Fiyat kaydedilemedi",
+      "deleted": "Fiyat silindi",
+      "delete_failed": "Fiyat silinemedi",
+      "seen_title": "Ajanların bildirdiği modeller",
+      "seen_description": "Kullanım kayıtlarındaki modeller. Fiyatı olmayan bir modelin kullanımı, siz fiyat ekleyene kadar maliyetsizdir; fiyat eklemek o kullanımı da fiyatlandırır.",
+      "seen_unpriced": "{count, plural, one {# kayıt} other {# kayıt}} maliyetsiz",
+      "set_price": "Fiyat belirle",
+      "load_failed": "Fiyatlar yüklenemedi.",
+      "invalid": "3 veya 0.75 gibi bir fiyat girin."
+    }
+  }
+}

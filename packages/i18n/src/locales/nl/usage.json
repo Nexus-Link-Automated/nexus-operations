@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Gebruik",
+      "title": "Gebruik",
+      "description": "Wat codeertaken en agenten in deze werkruimte hebben verbruikt: tokens, geschatte kosten en tijd, per maand en per persoon, agent, project of model. Stel hieronder maandlimieten in."
+    },
+    "profile_tab": "Gebruik",
+    "chart": {
+      "title": "Per maand",
+      "tokens": "Tokens"
+    },
+    "breakdown": "Uitsplitsing",
+    "period": "{from} tot {to} ({timezone})",
+    "range": {
+      "label": "Periode",
+      "1": "Deze maand",
+      "3": "Afgelopen 3 maanden",
+      "6": "Afgelopen 6 maanden",
+      "12": "Afgelopen 12 maanden"
+    },
+    "group_by": {
+      "label": "Groeperen op",
+      "member": "Persoon of bot",
+      "agent": "Agent",
+      "project": "Project",
+      "model": "Model",
+      "month": "Maand"
+    },
+    "columns": {
+      "runs": "Uitvoeringen",
+      "runs_hint": "{coding_jobs} codeertaken, {agent_turns} agentbeurten",
+      "tokens": "Tokens",
+      "tokens_hint": "{input} invoer ({cached} uit cache), {output} uitvoer",
+      "cost": "Geschatte kosten",
+      "duration": "Tijd"
+    },
+    "totals": {
+      "coding_jobs": "Codeertaken",
+      "agent_turns": "Agentbeurten",
+      "tokens": "Tokens",
+      "cost": "Geschatte kosten",
+      "duration": "Tijd"
+    },
+    "measure": {
+      "tokens": "Tokens",
+      "cost_usd": "Geschatte kosten",
+      "coding_jobs": "Codeertaken"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# uitvoering heeft} other {# uitvoeringen hebben}} geen tokenaantallen: deze agent rapporteert geen tokens. Alleen de tijd is bekend.",
+      "unpriced": "{count, plural, one {# uitvoering heeft} other {# uitvoeringen hebben}} tokens maar geen prijs voor het model, dus de kosten worden als – weergegeven totdat een instantiebeheerder er een instelt in God-modus → Gebruiksprijzen."
+    },
+    "not_reported": "Tokens niet gerapporteerd door deze agent",
+    "unknown": "Onbekend",
+    "bot": "Bot",
+    "empty": "Geen gebruik in deze periode.",
+    "load_failed": "Kan gebruik niet laden. Probeer het later opnieuw.",
+    "caps": {
+      "title": "Maandlimieten",
+      "description": "Boven een limiet wordt het starten van een codeertaak of agentbeurt geweigerd tot het einde van de maand (in de tijdzone van de werkruimte). Limieten worden bij de start gecontroleerd, nooit tijdens een uitvoering. Bots tellen mee voor hun eigen limieten.",
+      "empty": "Geen limieten: codeertaken en agenten kunnen zonder maandlimiet worden gebruikt.",
+      "applies_to": "Geldt voor",
+      "scope": {
+        "workspace": "Hele werkruimte",
+        "everyone": "Elk lid (standaard)"
+      },
+      "max_tokens": "Max. tokens per maand",
+      "max_cost_usd": "Max. geschatte kosten per maand (USD)",
+      "max_coding_jobs": "Max. codeertaken per maand",
+      "no_limit": "Geen limiet",
+      "cost_hint": "Alleen gebruik waarvan het model een prijs heeft, telt mee.",
+      "limit_tokens": "{value} tokens",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} codeertaken",
+      "save": "Limiet opslaan",
+      "saved": "Limiet opgeslagen",
+      "save_failed": "Kan de limiet niet opslaan",
+      "remove": "Verwijderen",
+      "removed": "Limiet verwijderd",
+      "remove_failed": "Kan de limiet niet verwijderen",
+      "invalid_number": "Voer een geheel getal in, of laat het leeg voor geen limiet.",
+      "invalid_cost": "Voer een bedrag in zoals 25 of 12.50, of laat het leeg voor geen limiet.",
+      "need_one": "Stel minstens één limiet in."
+    },
+    "my": {
+      "title": "Mijn gebruik",
+      "description": "Wat je codeertaken en agentchats in deze werkruimte hebben verbruikt. Alleen jij en werkruimtebeheerders kunnen dit zien.",
+      "caps_title": "Jouw limieten deze maand",
+      "no_caps": "Er gelden geen limieten voor jou.",
+      "yours": "Van jou",
+      "used_of": "{used} van {limit}",
+      "reached": "Limiet bereikt",
+      "resets": "Wordt gereset op {date}"
+    },
+    "job": {
+      "label": "Gebruik",
+      "summary": "{tokens} tokens · {cost} · {duration}",
+      "not_reported": "tokens niet gerapporteerd door deze agent · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Gebruiksprijzen",
+      "description": "Wat elk model kost, in Amerikaanse dollars per miljoen tokens. Het gebruik wordt hiermee geprijsd om de kosten te schatten; een model zonder prijs toont geen kosten. Er wordt niets voor je ingevuld: stel de prijzen in die je provider rekent.",
+      "add": "Prijs toevoegen",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "delete_title": "Deze prijs verwijderen?",
+      "delete_description": "Gebruik dat er al mee is geprijsd, behoudt zijn kosten. Nieuw gebruik van {model} krijgt geen kosten totdat het weer een prijs heeft.",
+      "empty": "Nog geen prijzen, dus het gebruik toont geen kosten.",
+      "model": "Model",
+      "model_hint": "De model-ID precies zoals agenten die rapporteren, bijv. claude-opus-5-5.",
+      "input": "Invoer",
+      "cached_input": "Invoer uit cache",
+      "cached_input_hint": "Leeg: cache-lezingen kosten de invoerprijs.",
+      "output": "Uitvoer",
+      "per_million": "per 1 mln. tokens",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "saved": "Prijs opgeslagen",
+      "save_failed": "Kan de prijs niet opslaan",
+      "deleted": "Prijs verwijderd",
+      "delete_failed": "Kan de prijs niet verwijderen",
+      "seen_title": "Door agenten gerapporteerde modellen",
+      "seen_description": "Modellen in gebruiksrecords. Gebruik van een model zonder prijs heeft geen kosten totdat je er een toevoegt; door die toe te voegen wordt ook dat gebruik geprijsd.",
+      "seen_unpriced": "{count, plural, one {# record} other {# records}} zonder kosten",
+      "set_price": "Prijs instellen",
+      "load_failed": "Kan de prijzen niet laden.",
+      "invalid": "Voer een prijs in zoals 3 of 0.75."
+    }
+  }
+}

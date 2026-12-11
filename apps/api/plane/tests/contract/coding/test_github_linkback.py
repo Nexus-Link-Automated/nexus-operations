@@ -469,6 +469,36 @@ class TestChecksFailed:
         assert not CodingJob.objects.filter(follow_up_of=job).exists()
         assert "can no longer run coding jobs" in comments(issue)[-1]
 
+    def test_a_requester_over_a_usage_cap_gets_no_follow_up(self, hook, opened, failing, project, issue, member):
+        """Follow-ups start through `start_job`, which checks the requester's monthly caps (`plane.usage`)."""
+        from plane.usage.models import UsageCap
+
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        # The original job is this month's one coding job the requester may run.
+        UsageCap.objects.create(workspace=project.workspace, scope="member", member=member[0], max_coding_jobs=1)
+        failing(head)
+        hook("check_suite", check_suite_completed(head_sha=head))
+        assert not CodingJob.objects.filter(follow_up_of=job).exists()
+        assert "monthly usage cap is reached for the person who started the original job" in comments(issue)[-1]
+
+    def test_a_retried_follow_up_over_a_usage_cap_is_refused(self, hook, opened, failing, project, member):
+        from plane.coding.outcomes import apply_result
+        from plane.usage.exceptions import UsageCapReached
+        from plane.usage.models import UsageCap
+
+        set_settings(project, retry_on_ci_failure=True)
+        job, _, head = opened()
+        failing(head)
+        hook("check_suite", check_suite_completed(head_sha=head))
+        follow_up = CodingJob.objects.get(follow_up_of=job)
+        apply_result(follow_up, {"outcome": "job_error", "reason": "machine crashed"})
+        follow_up.refresh_from_db()
+        UsageCap.objects.create(workspace=project.workspace, scope="workspace", max_coding_jobs=2)
+        with pytest.raises(UsageCapReached):
+            retry_job(follow_up, member[0])
+        assert CodingJob.objects.filter(follow_up_of=job).count() == 1
+
     def test_waits_for_the_last_check_and_acts_once(self, hook, opened, failing, project, issue):
         set_settings(project, retry_on_ci_failure=True)
         job, _, head = opened()

@@ -287,6 +287,15 @@ class DeepSeekSession implements AdapterSession {
       });
     }
     if (usage) {
+      // DeepSeek counts cache hits inside `prompt_tokens`, and reasoning inside `completion_tokens`.
+      turn.usage.add(
+        {
+          inputTokens: numberValue(usage.prompt_tokens),
+          outputTokens: numberValue(usage.completion_tokens),
+          cachedReadTokens: numberValue(usage.prompt_cache_hit_tokens),
+        },
+        this.#host.model()
+      );
       const used = (numberValue(usage.prompt_tokens) ?? 0) + (numberValue(usage.completion_tokens) ?? 0);
       await this.#host.emit({ sessionUpdate: "usage_update", used, size: CONTEXT_WINDOW });
     }

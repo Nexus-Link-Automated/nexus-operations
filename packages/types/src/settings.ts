@@ -21,7 +21,8 @@ export type TWorkspaceSettingsTabs =
   | "bot-members"
   | "customer-properties"
   | "customer-portal"
-  | "sla-policies";
+  | "sla-policies"
+  | "usage";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
   i18n_label: string;

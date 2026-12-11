@@ -135,17 +135,14 @@ def check_agent_budget(owner, workspace) -> str | None:
     """Whether `owner` may spend on one more agent session in `workspace`: None when they may, otherwise why not (it
     is logged on the run, with the code `AGENT_BUDGET_EXCEEDED`).
 
-    The hook for usage caps: nothing is capped yet, so it always allows. Checked before a task is recorded and again
-    before each attempt is handed to the bridge.
-
-    Once usage caps (`plane.usage`) are merged, the one-line change is (with `from plane.usage.services import
-    cap_refusal` and `from plane.usage.models import UsageKind`):
-
-        refusal = cap_refusal(workspace, owner, UsageKind.AGENT_TURN)
-
-    and then `return str(refusal) if refusal else None`.
+    The monthly usage caps (`plane.usage`): the workspace's and the owner's own, as for a mention or a DM turn. Checked
+    before a task is recorded and again before each attempt is handed to the bridge.
     """
-    return None
+    from plane.usage.models import UsageKind
+    from plane.usage.services import cap_refusal
+
+    refusal = cap_refusal(workspace, owner, UsageKind.AGENT_TURN)
+    return str(refusal) if refusal else None
 
 
 def owner_refusal(owner, workspace, project=None) -> str | None:
@@ -459,6 +456,8 @@ def finish_agent_session(session_id: str, outcome: dict | None):
         if task is None:
             return None, "unknown"
         outcome = outcome or {"status": "failed", "error": "failed"}
+        # The session's usage, as the owner's agent turn (`plane.usage`): once, when this report ends it.
+        transaction.on_commit(lambda: record_session_usage(task, outcome))
         if outcome.get("status") != "ok":
             error = outcome.get("error") if outcome.get("error") in FAILURE_TEXT else "failed"
             if error in RETRYABLE:
@@ -487,6 +486,23 @@ def finish_agent_session(session_id: str, outcome: dict | None):
             return None, "failed"
         complete(task, AgentTaskStatus.SUCCEEDED, output_ref=_output_ref(task, posted))
         return posted, None
+
+
+def record_session_usage(task: AutomationAgentTask, outcome: dict) -> None:
+    """Record the usage of an agent task's session the way a channel mention's is (`record_run_usage`): who asked
+    (the rule's owner), in which workspace, with which agent, since when. Nothing for a session the bridge could not
+    start (`unavailable`, `busy`, `credentials`), which is retried or failed without using anything."""
+    from plane.chat.agent_replies import record_run_usage
+
+    record_run_usage(
+        {
+            "workspace_id": str(task.workspace_id),
+            "member_id": str(task.owner_id),
+            "agent_id": str(task.agent_id) if task.agent_id else None,
+            "started_at": task.started_at.isoformat() if task.started_at else None,
+        },
+        outcome,
+    )
 
 
 def answer_markdown(task: AutomationAgentTask, text: str) -> str:

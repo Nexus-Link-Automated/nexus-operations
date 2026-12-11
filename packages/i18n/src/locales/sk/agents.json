@@ -138,6 +138,7 @@
         "idle_timeout": "Chat bol zatvorený po určitom čase nečinnosti.",
         "session_expired": "Platnosť relácie chatu vypršala.",
         "too_many_chats": "Máte otvorených príliš veľa chatov. Jeden z nich zatvorte na inej karte a skúste to znova.",
+        "usage_cap_reached": "Bol dosiahnutý mesačný limit využitia agentov. Obnoví sa na začiatku budúceho mesiaca; správca pracovného priestoru môže limity zmeniť v Nastaveniach pracovného priestoru → Využitie.",
         "agent_unavailable": "Agent je momentálne nedostupný. Skúste to o chvíľu znova.",
         "agent_busy": "Služba agentov je momentálne vyťažená. Skúste to znova o niekoľko minút.",
         "unknown": "Pripojenie k chatu bolo neočakávane ukončené."
