@@ -22,7 +22,7 @@ interface LinkBackSettings {
 const uniqueRepo = () => `https://github.com/example/${uniqueName("repo").replace(/\W+/g, "-")}`;
 
 test("an admin turns on CI retries and review follow-ups, and sees the webhook status", async ({ page, api, seed }) => {
-  const project = await api.createProject(uniqueName("Link-back"));
+  const project = await api.createProject(uniqueName("Linkback"));
   await api.configureCodingJobs(project.id, uniqueRepo());
 
   await page.goto(`/${seed.workspace.slug}/settings/projects/${project.id}/coding-jobs`);
@@ -64,7 +64,7 @@ test("a project member reads the link-back settings but cannot change them or se
   api,
   seed,
 }) => {
-  const project = await api.createProject(uniqueName("Link-back member"), [{ id: seed.users.member.id, role: 15 }]);
+  const project = await api.createProject(uniqueName("Linkback member"), [{ id: seed.users.member.id, role: 15 }]);
   await api.configureCodingJobs(project.id, uniqueRepo());
 
   const page = await pageAs("member");

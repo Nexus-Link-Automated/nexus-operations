@@ -49,7 +49,7 @@ test("full-text search finds a new work item, marks the match and opens it", asy
   await page.goto(`/${seed.workspace.slug}/search`);
   await expect(page.getByText("Type at least 2 characters to search.")).toBeVisible();
   await page.getByRole("searchbox", { name: "Search work items, pages and messages" }).fill(word);
-  await expect(page).toHaveURL(new RegExp(`/${seed.workspace.slug}/search\\?q=${word}$`));
+  await expect(page).toHaveURL(new RegExp(`/${seed.workspace.slug}/search/?\\?q=${word}$`));
 
   const results = page.getByTestId("workspace-search-result");
   await expect(results).toHaveCount(1);
