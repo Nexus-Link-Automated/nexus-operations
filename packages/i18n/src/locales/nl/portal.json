@@ -1,0 +1,215 @@
+{
+  "portal": {
+    "loading": "Portaal laden…",
+    "not_found": "Dit portaal bestaat niet of is gesloten.",
+    "load_failed": "Kan het portaal niet laden.",
+    "retry": "Opnieuw proberen",
+    "cancel": "Annuleren",
+    "sign_out": "Uitloggen",
+    "sign_out_failed": "Afmelden is mislukt. Controleer je verbinding en probeer het opnieuw.",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Ontvangen",
+      "in_progress": "In behandeling",
+      "done": "Klaar",
+      "closed": "Gesloten"
+    },
+    "sign_in": {
+      "title": "Inloggen bij {name}",
+      "description": "Voer je e-mailadres in en we sturen je een inloglink.",
+      "email": "E-mailadres",
+      "email_invalid": "Voer een geldig e-mailadres in.",
+      "submit": "Stuur me een inloglink",
+      "sending": "Verzenden…",
+      "sent": "Als dit adres is geregistreerd, hebben we er een inloglink naartoe gestuurd. De link werkt één keer en verloopt na 15 minuten.",
+      "failed": "Kan de link niet verzenden. Probeer het opnieuw.",
+      "too_many": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+      "needed": "Log in om dit verzoek te zien."
+    },
+    "verify": {
+      "signing_in": "Je wordt ingelogd…",
+      "failed": "Deze link is niet meer geldig: hij is al gebruikt, er is een nieuwere link verstuurd of hij is na 15 minuten verlopen.",
+      "new_link": "Nieuwe link aanvragen"
+    },
+    "requests": {
+      "title": "Je verzoeken",
+      "new": "Nieuw verzoek",
+      "empty": "Nog geen verzoeken.",
+      "load_failed": "Kan je verzoeken niet laden.",
+      "not_found": "Dit verzoek bestaat niet of is niet van jou.",
+      "more": "Meer tonen",
+      "back": "Alle verzoeken",
+      "opened_on": "Geopend op {date}",
+      "fields": {
+        "title": "Titel",
+        "description": "Beschrijving"
+      },
+      "problems": {
+        "title_required": "Geef je verzoek een titel.",
+        "title_too_long": "De titel mag maximaal 255 tekens lang zijn.",
+        "description_too_long": "De beschrijving mag maximaal 20.000 tekens lang zijn."
+      },
+      "submit": "Verzoek verzenden",
+      "sending": "Verzenden…",
+      "create_failed": "Kan je verzoek niet verzenden."
+    },
+    "comments": {
+      "title": "Gesprek",
+      "none": "Nog geen berichten.",
+      "add": "Bericht toevoegen",
+      "placeholder": "Schrijf een bericht aan het team",
+      "send": "Verzenden",
+      "sending": "Verzenden…",
+      "empty_body": "Schrijf eerst een bericht.",
+      "failed": "Kan je bericht niet verzenden.",
+      "not_yet": "Je kunt het team schrijven zodra het dit verzoek heeft opgepakt.",
+      "you": "Jij",
+      "author": "Portaal: {name}",
+      "customer": "Klant",
+      "from_portal": "Vanuit het portaal",
+      "shared": "Gedeeld met de klant ({request})",
+      "visible_help": "De contactpersonen van de klant lezen dit bij het verzoek \"{request}\" in het portaal.",
+      "share": "Reageren naar klant: {customer}, {request}",
+      "unshare": "Niet meer delen met de klant",
+      "share_dialog": {
+        "title": "Deze opmerking delen met {customer}?",
+        "content": "De contactpersonen lezen haar bij de aanvraag ‘{request}’ in het portaal en krijgen een e-mail. Latere wijzigingen aan de opmerking zijn daar ook zichtbaar.",
+        "confirm": "Delen met de klant",
+        "confirming": "Delen…"
+      },
+      "reply_to": "Reageren naar klant ({customer}: {request})",
+      "reply_to_customer": "Reageren naar klant",
+      "reply_request": "Verzoek van klant",
+      "reply_help": "De contactpersonen van de klant zien deze reactie en krijgen een e-mail.",
+      "toasts": {
+        "shared": "Gedeeld met de klant.",
+        "unshared": "Niet meer gedeeld met de klant.",
+        "failed": "Kan niet wijzigen wie deze reactie ziet.",
+        "not_shared": "De reactie is geplaatst, maar kon niet met de klant worden gedeeld."
+      }
+    },
+    "customer": {
+      "tab": "Portaal",
+      "title": "Klantenportaal",
+      "enable": "Portaaltoegang voor deze klant",
+      "enable_help": "De contactpersonen hieronder kunnen inloggen met een link per e-mail en de verzoeken van deze klant, hun status en de met hen gedeelde reacties zien. Alles op het tabblad Verzoeken is voor hen zichtbaar.",
+      "requests_visible": "Het portaal van deze klant staat aan: de contactpersonen kunnen elke aanvraag hier lezen, met titel, beschrijving en status.",
+      "address": "Portaaladres:",
+      "workspace_off": "Het workspaceportaal staat uit, dus niemand kan nog inloggen.",
+      "open_settings": "Portaalinstellingen openen",
+      "email_off": "E-mail is niet ingesteld op deze instantie, dus er kunnen geen inloglinks worden verzonden.",
+      "load_failed": "Kan het portaal voor deze klant niet laden.",
+      "loading": "Portaal van de klant laden…",
+      "toasts": {
+        "enabled": "Portaal ingeschakeld voor deze klant.",
+        "disabled": "Portaal uitgeschakeld voor deze klant. De contactpersonen zijn uitgelogd.",
+        "update_failed": "Kan het portaal voor deze klant niet wijzigen."
+      }
+    },
+    "contacts": {
+      "title": "Contactpersonen",
+      "empty": "Nog geen contactpersonen. Voeg de mensen bij deze klant toe die toegang moeten hebben.",
+      "columns": {
+        "name": "Contactpersoon",
+        "status": "Status",
+        "last_login": "Laatste login"
+      },
+      "active": "Actief",
+      "deactivated": "Gedeactiveerd",
+      "never": "Nooit",
+      "invited_on": "Uitgenodigd op {date}",
+      "invite": "Inloglink verzenden",
+      "invite_aria": "Een inloglink naar {name} verzenden",
+      "deactivate": "Deactiveren",
+      "deactivate_aria": "{name} deactiveren",
+      "activate": "Activeren",
+      "activate_aria": "{name} activeren",
+      "remove": "Verwijderen",
+      "removing": "Verwijderen…",
+      "remove_aria": "{name} verwijderen",
+      "remove_dialog": {
+        "title": "{name} verwijderen?",
+        "description": "De persoon wordt direct uitgelogd en kan niet meer inloggen. Reacties blijven staan."
+      },
+      "add_title": "Contactpersoon toevoegen",
+      "add": "Contactpersoon toevoegen",
+      "send_invite": "Nu een inloglink per e-mail sturen",
+      "not_added": "Het contact is niet toegevoegd.",
+      "fields": {
+        "email": "E-mail",
+        "name": "Naam"
+      },
+      "errors": {
+        "email_required": "Voer een e-mailadres in.",
+        "email_invalid": "Voer een geldig e-mailadres in.",
+        "name_too_long": "De naam mag maximaal 255 tekens lang zijn."
+      },
+      "toasts": {
+        "added": "Contactpersoon toegevoegd.",
+        "added_invited": "Contactpersoon toegevoegd en inloglink verzonden.",
+        "add_failed": "Kan de contactpersoon niet toevoegen.",
+        "invited": "Inloglink verzonden naar {email}.",
+        "invite_failed": "Kan de inloglink niet verzenden.",
+        "update_failed": "Kan de contactpersoon niet wijzigen.",
+        "remove_failed": "Kan de contactpersoon niet verwijderen."
+      }
+    },
+    "settings": {
+      "title": "Klantenportaal",
+      "description": "Laat de contactpersonen van je klanten inloggen om hun verzoeken te volgen, nieuwe in te dienen en met je team te praten.",
+      "enable": "Klantenportaal",
+      "enable_help": "Schakel het portaal in voor de workspace en daarna voor elke klant op het tabblad Portaal. Uitschakelen logt alle contactpersonen uit.",
+      "address": "Portaaladres:",
+      "email_off": "E-mail is niet ingesteld op deze instantie: contactpersonen krijgen geen inloglinks totdat dat is gedaan.",
+      "branding": "Huisstijl en verzoeken",
+      "fields": {
+        "display_name": "Portaalnaam",
+        "display_name_placeholder": "Standaard de naam van de workspace",
+        "logo_url": "Logo-adres (https, optioneel)",
+        "intake_project": "Project voor nieuwe verzoeken",
+        "no_project": "Geen project",
+        "intake_project_help": "Een verzoek dat een contactpersoon indient, wordt hier een werkitem (in de intake, als het project er een heeft), zodat je team het ziet. Zonder project kunnen contactpersonen pas reageren zodra iemand een werkitem aan het verzoek koppelt."
+      },
+      "errors": {
+        "logo_https": "Gebruik een https-adres."
+      },
+      "save": "Opslaan",
+      "load_failed": "Kan de portaalinstellingen niet laden.",
+      "loading": "Portaalinstellingen laden…",
+      "toasts": {
+        "enabled": "Klantenportaal ingeschakeld.",
+        "disabled": "Klantenportaal uitgeschakeld. Alle contactpersonen zijn uitgelogd.",
+        "saved": "Portaalinstellingen opgeslagen.",
+        "failed": "Kan de portaalinstellingen niet opslaan."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Dit adres is al een portaalcontactpersoon in deze workspace.",
+      "INVALID_EMAIL": "Voer een geldig e-mailadres in.",
+      "PORTAL_DISABLED": "Schakel eerst het workspaceportaal in.",
+      "CUSTOMER_DISABLED": "Schakel eerst het portaal in voor deze klant.",
+      "CONTACT_INACTIVE": "Deze contactpersoon is gedeactiveerd.",
+      "EMAIL_NOT_CONFIGURED": "E-mail is niet ingesteld op deze instantie.",
+      "INVITE_TOO_SOON": "Er is net een link verzonden. Wacht een minuut voordat je er nog een verzendt.",
+      "INVITE_LIMIT": "Deze werkruimte heeft dit uur het maximale aantal uitnodigingen verstuurd. Probeer het later opnieuw.",
+      "NO_BASE_URL": "Het webadres van Plane is niet geconfigureerd, dus er kan geen link worden gemaakt.",
+      "INVALID_LOGO_URL": "Gebruik een https-adres voor het logo.",
+      "PROJECT_NOT_FOUND": "Dat project staat niet meer in deze workspace.",
+      "ALREADY_SHARED": "Deze reactie is al gedeeld met een klant.",
+      "BOT_COMMENT": "Reacties van bots kunnen niet met een klant worden gedeeld.",
+      "FORBIDDEN": "Je hebt hier geen toestemming voor.",
+      "network": "Er is iets misgegaan. Controleer je verbinding en probeer het opnieuw.",
+      "too_many_requests": "Te veel verzoeken in korte tijd. Wacht een minuut en probeer het opnieuw."
+    },
+    "attachments": {
+      "title": "Bestanden",
+      "add": "Bestand bijvoegen",
+      "uploading": "Uploaden…",
+      "failed": "Kan het bestand niet bijvoegen.",
+      "upload_unavailable": "Bestanden kunnen nu niet worden toegevoegd. Probeer het later opnieuw.",
+      "file_unavailable": "Dit bestand kan nu niet worden gedownload. Probeer het later opnieuw.",
+      "download_failed": "Het bestand kon niet worden gedownload.",
+      "load_failed": "Kan de bestanden niet laden."
+    }
+  }
+}

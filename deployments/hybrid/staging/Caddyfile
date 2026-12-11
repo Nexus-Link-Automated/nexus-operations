@@ -1,0 +1,146 @@
+# Staging gateway: the only public entry point of a staging host. Unlike production's
+# gateway (vps/Caddyfile), which sits behind Railway's router on the tailnet, this one
+# terminates TLS itself and also serves the web bundle and Mailpit.
+#
+#   https://$APP_DOMAIN     everyone in STAGING_ALLOWED_CIDRS; anyone else gets 403
+#   http://$APP_DOMAIN      redirects to https (and answers Let's Encrypt's challenge)
+#   :8081                   internal only (not published): the MCP server calls Plane
+#                           through it, and the healthcheck uses it
+#
+# The path list must stay in step with vps/Caddyfile and railway/router/Caddyfile.
+
+{
+	admin off
+	persist_config off
+}
+
+# Django and MinIO must see the public hostname: Plane builds and verifies signed upload
+# URLs, OAuth callbacks and same-origin checks from it.
+(public_request) {
+	header_up Host {$APP_DOMAIN}
+	header_up X-Forwarded-Host {$APP_DOMAIN}
+	header_up X-Forwarded-Proto https
+}
+
+# Everything production's VPS gateway serves.
+(backend) {
+	request_body {
+		max_size {$FILE_SIZE_LIMIT:5242880}
+	}
+
+	redir /spaces /spaces/ permanent
+	redir /god-mode /god-mode/ permanent
+
+	handle /spaces/* {
+		reverse_proxy space:3000 {
+			import public_request
+		}
+	}
+
+	handle /god-mode/* {
+		reverse_proxy admin:3000 {
+			import public_request
+		}
+	}
+
+	handle /live/* {
+		reverse_proxy live:3000 {
+			import public_request
+		}
+	}
+
+	@internal path /api/internal /api/internal/*
+	handle @internal {
+		respond 404
+	}
+
+	@api path /api/* /auth/* /static/*
+	handle @api {
+		reverse_proxy api:8000 {
+			import public_request
+		}
+	}
+
+	@mcp path /mcp /mcp/
+	handle @mcp {
+		rewrite * /mcp
+		reverse_proxy mcp:8211 {
+			flush_interval -1
+		}
+	}
+
+	@agents path /agents /agents/*
+	handle @agents {
+		reverse_proxy agent-bridge:3400 {
+			import public_request
+		}
+	}
+
+	@chat path /chat /chat/*
+	handle @chat {
+		reverse_proxy chat-gateway:3420 {
+			import public_request
+		}
+	}
+
+	@uploads path /{$BUCKET_NAME:uploads} /{$BUCKET_NAME:uploads}/*
+	handle @uploads {
+		reverse_proxy plane-minio:9000 {
+			import public_request
+		}
+	}
+}
+
+{$APP_DOMAIN} {
+	# "internal" or an ACME account email; see docker-compose.staging.yml.
+	tls {$STAGING_TLS}
+
+	# Staging holds production's content, so only the listed networks may see it. Caddy
+	# puts this handle before the path-matched ones below; only the trailing-slash
+	# redirects run earlier. test/staging-config-test.sh checks both. Loopback is for
+	# staging-deploy.sh's smoke check, which runs in this container's network namespace.
+	@outsider not remote_ip {$STAGING_ALLOWED_CIDRS} 127.0.0.1/32 ::1/128
+	handle @outsider {
+		respond "Forbidden" 403
+	}
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000"
+	}
+
+	import backend
+
+	# Every email staging sent. Mailpit itself has no login, so the password is here.
+	redir /__mailpit /__mailpit/
+	handle /__mailpit/* {
+		basic_auth {
+			{$MAILPIT_UI_USER:staging} {$MAILPIT_UI_PASSWORD_HASH}
+		}
+		reverse_proxy mailpit:8025
+	}
+
+	# The web bundle (Railway's job in production).
+	handle {
+		reverse_proxy web:3000
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
+
+# The MCP server reaches Plane here (PLANE_INTERNAL_BASE_URL=http://gateway:8081), as it
+# reaches production's gateway on port 80. Compose does not publish this port.
+:8081 {
+	handle /__gateway/health {
+		respond "ok" 200
+	}
+
+	import backend
+
+	handle {
+		respond 404
+	}
+}

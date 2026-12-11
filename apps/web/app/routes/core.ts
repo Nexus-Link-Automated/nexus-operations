@@ -109,6 +109,15 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Customers (Nexus CRM)
+        layout("./(all)/[workspaceSlug]/(projects)/customers/layout.tsx", [
+          route(":workspaceSlug/customers", "./(all)/[workspaceSlug]/(projects)/customers/page.tsx"),
+          route(
+            ":workspaceSlug/customers/:customerId",
+            "./(all)/[workspaceSlug]/(projects)/customers/[customerId]/page.tsx"
+          ),
+        ]),
+
         // Agents (in-app agent chat)
         layout("./(all)/[workspaceSlug]/(projects)/agents/layout.tsx", [
           route(":workspaceSlug/agents", "./(all)/[workspaceSlug]/(projects)/agents/page.tsx"),
@@ -335,6 +344,14 @@ export const coreRoutes: RouteConfigEntry[] = [
             ":workspaceSlug/settings/bot-members",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/bot-members/page.tsx"
           ),
+          route(
+            ":workspaceSlug/settings/customer-properties",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-properties/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/customer-portal",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-portal/page.tsx"
+          ),
         ]),
 
         // --------------------------------------------------------------------
@@ -390,6 +407,19 @@ export const coreRoutes: RouteConfigEntry[] = [
             route(
               ":workspaceSlug/settings/projects/:projectId/estimates",
               "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/estimates/page.tsx"
+            ),
+            // Project work item types, templates and relation types
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-types/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/work-item-templates",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/work-item-templates/page.tsx"
+            ),
+            route(
+              ":workspaceSlug/settings/projects/:projectId/relation-types",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/relation-types/page.tsx"
             ),
             // Project Coding jobs
             route(

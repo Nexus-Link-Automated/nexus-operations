@@ -1,0 +1,215 @@
+{
+  "portal": {
+    "loading": "Portal wird geladen…",
+    "not_found": "Dieses Portal existiert nicht oder ist geschlossen.",
+    "load_failed": "Das Portal konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "sign_out": "Abmelden",
+    "sign_out_failed": "Abmelden fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Eingegangen",
+      "in_progress": "In Bearbeitung",
+      "done": "Erledigt",
+      "closed": "Geschlossen"
+    },
+    "sign_in": {
+      "title": "Bei {name} anmelden",
+      "description": "Geben Sie Ihre E-Mail-Adresse ein, dann senden wir Ihnen einen Anmeldelink.",
+      "email": "E-Mail-Adresse",
+      "email_invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "submit": "Anmeldelink senden",
+      "sending": "Wird gesendet…",
+      "sent": "Wenn diese Adresse registriert ist, haben wir ihr einen Anmeldelink gesendet. Der Link ist einmal gültig und läuft in 15 Minuten ab.",
+      "failed": "Der Link konnte nicht gesendet werden. Versuchen Sie es erneut.",
+      "too_many": "Zu viele Versuche. Warten Sie ein paar Minuten und versuchen Sie es erneut.",
+      "needed": "Melden Sie sich an, um diese Anfrage zu sehen."
+    },
+    "verify": {
+      "signing_in": "Sie werden angemeldet…",
+      "failed": "Dieser Link ist nicht mehr gültig: Er wurde bereits verwendet, ein neuerer Link wurde gesendet, oder er ist nach 15 Minuten abgelaufen.",
+      "new_link": "Neuen Link anfordern"
+    },
+    "requests": {
+      "title": "Ihre Anfragen",
+      "new": "Neue Anfrage",
+      "empty": "Noch keine Anfragen.",
+      "load_failed": "Ihre Anfragen konnten nicht geladen werden.",
+      "not_found": "Diese Anfrage existiert nicht oder gehört nicht Ihnen.",
+      "more": "Mehr anzeigen",
+      "back": "Alle Anfragen",
+      "opened_on": "Geöffnet am {date}",
+      "fields": {
+        "title": "Titel",
+        "description": "Beschreibung"
+      },
+      "problems": {
+        "title_required": "Geben Sie Ihrer Anfrage einen Titel.",
+        "title_too_long": "Der Titel darf höchstens 255 Zeichen lang sein.",
+        "description_too_long": "Die Beschreibung darf höchstens 20.000 Zeichen lang sein."
+      },
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "create_failed": "Ihre Anfrage konnte nicht gesendet werden."
+    },
+    "comments": {
+      "title": "Unterhaltung",
+      "none": "Noch keine Nachrichten.",
+      "add": "Nachricht hinzufügen",
+      "placeholder": "Schreiben Sie eine Nachricht an das Team",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "empty_body": "Schreiben Sie zuerst eine Nachricht.",
+      "failed": "Ihre Nachricht konnte nicht gesendet werden.",
+      "not_yet": "Sie können dem Team schreiben, sobald es diese Anfrage übernommen hat.",
+      "you": "Sie",
+      "author": "Portal: {name}",
+      "customer": "Kunde",
+      "from_portal": "Aus dem Portal",
+      "shared": "Mit dem Kunden geteilt ({request})",
+      "visible_help": "Die Kontakte des Kunden lesen dies im Portal bei der Anfrage „{request}“.",
+      "share": "Dem Kunden antworten: {customer}, {request}",
+      "unshare": "Nicht mehr mit dem Kunden teilen",
+      "share_dialog": {
+        "title": "Diesen Kommentar mit {customer} teilen?",
+        "content": "Die Kontakte lesen ihn bei der Anfrage „{request}“ im Portal und erhalten eine E-Mail. Spätere Änderungen am Kommentar erscheinen dort ebenfalls.",
+        "confirm": "Mit dem Kunden teilen",
+        "confirming": "Wird geteilt…"
+      },
+      "reply_to": "Dem Kunden antworten ({customer}: {request})",
+      "reply_to_customer": "Dem Kunden antworten",
+      "reply_request": "Kundenanfrage",
+      "reply_help": "Die Kontakte des Kunden sehen diesen Kommentar und erhalten eine E-Mail.",
+      "toasts": {
+        "shared": "Mit dem Kunden geteilt.",
+        "unshared": "Nicht mehr mit dem Kunden geteilt.",
+        "failed": "Die Sichtbarkeit dieses Kommentars konnte nicht geändert werden.",
+        "not_shared": "Der Kommentar wurde gepostet, konnte aber nicht mit dem Kunden geteilt werden."
+      }
+    },
+    "customer": {
+      "tab": "Portal",
+      "title": "Kundenportal",
+      "enable": "Portalzugang für diesen Kunden",
+      "enable_help": "Die unten aufgeführten Kontakte können sich per E-Mail-Link anmelden und die Anfragen dieses Kunden, deren Status und die mit ihnen geteilten Kommentare sehen. Alles im Tab „Anfragen“ ist für sie sichtbar.",
+      "requests_visible": "Das Portal dieses Kunden ist aktiv: Seine Kontakte sehen jede hier aufgeführte Anfrage mit Titel, Beschreibung und Status.",
+      "address": "Portaladresse:",
+      "workspace_off": "Das Workspace-Portal ist deaktiviert, daher kann sich noch niemand anmelden.",
+      "open_settings": "Portaleinstellungen öffnen",
+      "email_off": "E-Mail ist auf dieser Instanz nicht eingerichtet, daher können keine Anmeldelinks gesendet werden.",
+      "load_failed": "Das Portal für diesen Kunden konnte nicht geladen werden.",
+      "loading": "Portal des Kunden wird geladen…",
+      "toasts": {
+        "enabled": "Portal für diesen Kunden aktiviert.",
+        "disabled": "Portal für diesen Kunden deaktiviert. Seine Kontakte wurden abgemeldet.",
+        "update_failed": "Das Portal für diesen Kunden konnte nicht geändert werden."
+      }
+    },
+    "contacts": {
+      "title": "Kontakte",
+      "empty": "Noch keine Kontakte. Fügen Sie die Personen bei diesem Kunden hinzu, die Zugang haben sollen.",
+      "columns": {
+        "name": "Kontakt",
+        "status": "Status",
+        "last_login": "Letzte Anmeldung"
+      },
+      "active": "Aktiv",
+      "deactivated": "Deaktiviert",
+      "never": "Nie",
+      "invited_on": "Eingeladen am {date}",
+      "invite": "Anmeldelink senden",
+      "invite_aria": "Anmeldelink an {name} senden",
+      "deactivate": "Deaktivieren",
+      "deactivate_aria": "{name} deaktivieren",
+      "activate": "Aktivieren",
+      "activate_aria": "{name} aktivieren",
+      "remove": "Entfernen",
+      "removing": "Wird entfernt…",
+      "remove_aria": "{name} entfernen",
+      "remove_dialog": {
+        "title": "{name} entfernen?",
+        "description": "Die Person wird sofort abgemeldet und kann sich nicht erneut anmelden. Ihre Kommentare bleiben erhalten."
+      },
+      "add_title": "Kontakt hinzufügen",
+      "add": "Kontakt hinzufügen",
+      "send_invite": "Jetzt einen Anmeldelink per E-Mail senden",
+      "not_added": "Der Kontakt wurde nicht hinzugefügt.",
+      "fields": {
+        "email": "E-Mail",
+        "name": "Name"
+      },
+      "errors": {
+        "email_required": "Geben Sie eine E-Mail-Adresse ein.",
+        "email_invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "name_too_long": "Der Name darf höchstens 255 Zeichen lang sein."
+      },
+      "toasts": {
+        "added": "Kontakt hinzugefügt.",
+        "added_invited": "Kontakt hinzugefügt und Anmeldelink gesendet.",
+        "add_failed": "Der Kontakt konnte nicht hinzugefügt werden.",
+        "invited": "Anmeldelink an {email} gesendet.",
+        "invite_failed": "Der Anmeldelink konnte nicht gesendet werden.",
+        "update_failed": "Der Kontakt konnte nicht geändert werden.",
+        "remove_failed": "Der Kontakt konnte nicht entfernt werden."
+      }
+    },
+    "settings": {
+      "title": "Kundenportal",
+      "description": "Lassen Sie die Kontakte Ihrer Kunden sich anmelden, um ihre Anfragen zu verfolgen, neue hinzuzufügen und mit Ihrem Team zu sprechen.",
+      "enable": "Kundenportal",
+      "enable_help": "Aktivieren Sie das Portal für den Workspace und dann für jeden Kunden im Tab „Portal“. Beim Deaktivieren werden alle Kontakte abgemeldet.",
+      "address": "Portaladresse:",
+      "email_off": "E-Mail ist auf dieser Instanz nicht eingerichtet: Kontakte erhalten keine Anmeldelinks, bis dies erfolgt ist.",
+      "branding": "Branding und Anfragen",
+      "fields": {
+        "display_name": "Portalname",
+        "display_name_placeholder": "Standardmäßig der Workspace-Name",
+        "logo_url": "Logo-Adresse (https, optional)",
+        "intake_project": "Projekt für neue Anfragen",
+        "no_project": "Kein Projekt",
+        "intake_project_help": "Eine Anfrage, die ein Kontakt hinzufügt, wird hier zu einem Arbeitselement (im Intake, falls das Projekt einen hat), damit Ihr Team sie sieht. Ohne Projekt können Kontakte erst kommentieren, wenn jemand ein Arbeitselement mit der Anfrage verknüpft."
+      },
+      "errors": {
+        "logo_https": "Verwenden Sie eine https-Adresse."
+      },
+      "save": "Speichern",
+      "load_failed": "Die Portaleinstellungen konnten nicht geladen werden.",
+      "loading": "Portaleinstellungen werden geladen…",
+      "toasts": {
+        "enabled": "Kundenportal aktiviert.",
+        "disabled": "Kundenportal deaktiviert. Alle Kontakte wurden abgemeldet.",
+        "saved": "Portaleinstellungen gespeichert.",
+        "failed": "Die Portaleinstellungen konnten nicht gespeichert werden."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Diese Adresse ist in diesem Workspace bereits ein Portalkontakt.",
+      "INVALID_EMAIL": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "PORTAL_DISABLED": "Aktivieren Sie zuerst das Workspace-Portal.",
+      "CUSTOMER_DISABLED": "Aktivieren Sie zuerst das Portal für diesen Kunden.",
+      "CONTACT_INACTIVE": "Dieser Kontakt ist deaktiviert.",
+      "EMAIL_NOT_CONFIGURED": "E-Mail ist auf dieser Instanz nicht eingerichtet.",
+      "INVITE_TOO_SOON": "Ein Link wurde gerade gesendet. Warten Sie eine Minute, bevor Sie einen weiteren senden.",
+      "INVITE_LIMIT": "Dieser Workspace hat in dieser Stunde so viele Einladungen gesendet wie möglich. Versuchen Sie es später erneut.",
+      "NO_BASE_URL": "Die Webadresse von Plane ist nicht konfiguriert, daher kann kein Link erstellt werden.",
+      "INVALID_LOGO_URL": "Verwenden Sie für das Logo eine https-Adresse.",
+      "PROJECT_NOT_FOUND": "Dieses Projekt befindet sich nicht mehr in diesem Workspace.",
+      "ALREADY_SHARED": "Dieser Kommentar ist bereits mit einem Kunden geteilt.",
+      "BOT_COMMENT": "Kommentare von Bots können nicht mit einem Kunden geteilt werden.",
+      "FORBIDDEN": "Dafür fehlt Ihnen die Berechtigung.",
+      "network": "Etwas ist schiefgelaufen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "too_many_requests": "Zu viele Anfragen in kurzer Zeit. Warten Sie eine Minute und versuchen Sie es erneut."
+    },
+    "attachments": {
+      "title": "Dateien",
+      "add": "Datei anhängen",
+      "uploading": "Wird hochgeladen…",
+      "failed": "Die Datei konnte nicht angehängt werden.",
+      "upload_unavailable": "Dateien können gerade nicht hinzugefügt werden. Versuchen Sie es später erneut.",
+      "file_unavailable": "Diese Datei kann gerade nicht heruntergeladen werden. Versuchen Sie es später erneut.",
+      "download_failed": "Die Datei konnte nicht heruntergeladen werden.",
+      "load_failed": "Die Dateien konnten nicht geladen werden."
+    }
+  }
+}

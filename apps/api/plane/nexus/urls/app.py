@@ -10,8 +10,18 @@ Only the feature groups the web app has screens for are mounted here; each serve
 
 from plane.nexus.views.base import session_view
 
+from .customer import routes as customer_routes
+from .features import project_feature_routes
 from .release import routes as release_routes
+from .work_item import relation_routes
+from .work_item_type import app_routes as work_item_type_routes
 
 urlpatterns = [
+    *customer_routes(session_view, prefix="nexus-app"),
+    # Work item types, custom properties and values, templates and relation definitions.
+    *work_item_type_routes(session_view),
+    *relation_routes(session_view, prefix="nexus-app"),
+    *project_feature_routes(session_view, prefix="nexus-app"),
+    # Initiatives, releases and milestones.
     *release_routes(session_view, prefix="nexus-app"),
 ]

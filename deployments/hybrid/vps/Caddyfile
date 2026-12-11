@@ -6,6 +6,8 @@
 # signed upload URLs, OAuth callbacks and same-origin checks from it. A signed URL
 # issued for one host fails signature verification on another. Setting it here means
 # the result does not depend on what the router sent.
+#
+# ../staging/Caddyfile repeats these routes for a staging host: change both together.
 
 {
 	admin off

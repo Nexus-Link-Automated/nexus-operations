@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""URL routes for the work_item feature group, mounted under /api/v1/."""
+"""URL routes for the work_item feature group, mounted under /api/v1/.
+
+The relation routes are also mounted for the web app's session (`plane.nexus.urls.app`).
+"""
 
 from django.urls import path
 
@@ -23,6 +26,24 @@ from plane.nexus.views.work_item import (
 WS = "workspaces/<str:slug>/"
 PROJECT = WS + "projects/<uuid:project_id>/"
 WORK_ITEM = PROJECT + "work-items/<uuid:issue_id>/"
+
+
+def relation_routes(wrap=lambda view: view, prefix="nexus") -> list:
+    """Relations typed by CE's relates_to/duplicate or a workspace relation definition."""
+    view = wrap(WorkItemRelationEndpoint)
+    return [
+        path(
+            WORK_ITEM + "work-item-relations/",
+            view.as_view(http_method_names=["get", "post"]),
+            name=f"{prefix}-work-item-relations",
+        ),
+        path(
+            WORK_ITEM + "work-item-relations/<uuid:related_issue_id>/",
+            view.as_view(http_method_names=["delete"]),
+            name=f"{prefix}-work-item-relation",
+        ),
+    ]
+
 
 urlpatterns = [
     path(WS + "work-items/", WorkspaceWorkItemListEndpoint.as_view(http_method_names=["get"]), name="nexus-work-items"),
@@ -56,16 +77,7 @@ urlpatterns = [
         WorkItemDependencyEndpoint.as_view(http_method_names=["delete"]),
         name="nexus-work-item-dependency",
     ),
-    path(
-        WORK_ITEM + "work-item-relations/",
-        WorkItemRelationEndpoint.as_view(http_method_names=["get", "post"]),
-        name="nexus-work-item-relations",
-    ),
-    path(
-        WORK_ITEM + "work-item-relations/<uuid:related_issue_id>/",
-        WorkItemRelationEndpoint.as_view(http_method_names=["delete"]),
-        name="nexus-work-item-relation",
-    ),
+    *relation_routes(),
     path(
         WORK_ITEM + "worklogs/",
         WorkLogEndpoint.as_view(http_method_names=["get", "post"]),
