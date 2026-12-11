@@ -203,6 +203,12 @@ class CodexSession implements AdapterSession {
   #threadHasTurns = false;
   #catalog: ModelCatalog | undefined;
   #turn: TurnState | undefined;
+  /**
+   * The thread and its token total in the last usage notification, to skip a repeat. Kept across turns: Codex
+   * re-sends its last count (e.g. on a rate-limit update while compacting before a turn's first model call), and
+   * that count belongs to the turn before.
+   */
+  #lastUsageTotal = "";
   /** Turns the adapter gave up on: Codex still reports their end, maybe during the next turn. */
   readonly #abandonedTurns = new Set<string>();
   /** Approved MCP calls waiting for their `mcpToolCall` item, by `server:tool`. */
@@ -512,7 +518,26 @@ class CodexSession implements AdapterSession {
       case "thread/tokenUsage/updated": {
         const usage = objectValue(params.tokenUsage);
         const size = numberValue(usage.modelContextWindow);
-        const used = numberValue(objectValue(usage.last).totalTokens);
+        const last = objectValue(usage.last);
+        const used = numberValue(last.totalTokens);
+        // One notification per model call, `last` being that call. The same thread total again (in this turn
+        // or since the last one) is a repeat, not another call: Codex sends its count again on rate-limit
+        // updates and after pending tools, with `last` still the earlier call.
+        const total = numberValue(objectValue(usage.total).totalTokens);
+        const totalKey = total === undefined ? "" : `${this.#threadId}:${total}`;
+        if (!totalKey || totalKey !== this.#lastUsageTotal) {
+          this.#lastUsageTotal = totalKey;
+          state.context.usage.add(
+            {
+              // Codex counts cached input inside `inputTokens`, and reasoning inside `outputTokens`.
+              inputTokens: numberValue(last.inputTokens),
+              outputTokens: numberValue(last.outputTokens),
+              cachedReadTokens: numberValue(last.cachedInputTokens),
+              cachedWriteTokens: numberValue(last.cacheWriteInputTokens),
+            },
+            host.model()
+          );
+        }
         if (size && used !== undefined) await host.emit({ sessionUpdate: "usage_update", used, size });
         return;
       }

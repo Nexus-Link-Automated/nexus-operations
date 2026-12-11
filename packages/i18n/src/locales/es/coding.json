@@ -157,6 +157,50 @@
       "ready_public": "Activado. El CRM puede abrir pull requests en este repositorio público.",
       "off": "Desactivado. El CRM aún no puede abrir pull requests en este repositorio.",
       "install": "Instalar la GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Seguimiento: corregir fallo de CI",
+      "review": "Seguimiento: atender la revisión"
+    },
+    "link_back": {
+      "title": "Respuesta de GitHub",
+      "description": "Qué hace el CRM cuando GitHub informa sobre pull requests abiertas por tareas de programación. El bot Coding agent hace todos los cambios.",
+      "done_state": "Columna de terminado",
+      "done_state_hint": "Adónde mueve una pull request fusionada su elemento de trabajo.",
+      "done_default": "Primer estado completado",
+      "done_first": "Ahora: {state} (el primer estado completado)",
+      "done_none": "Ahora: este proyecto no tiene ningún estado completado, así que los elementos de trabajo fusionados se quedan donde están.",
+      "retry_on_ci_failure": "Corregir comprobaciones fallidas",
+      "retry_on_ci_failure_description": "Cuando la CI falla en la pull request de una tarea, inicia una tarea de seguimiento que lo corrige en la misma pull request, en las máquinas de la persona que inició la tarea original.",
+      "ci_retry_limit": "Reintentos de CI por pull request",
+      "follow_up_on_review": "Dar seguimiento a las revisiones",
+      "follow_up_on_review_description": "Cuando alguien con acceso de escritura pide cambios en la pull request de una tarea, inicia una tarea de seguimiento con la revisión.",
+      "follow_up_limit": "Tareas de seguimiento por pull request",
+      "follow_up_limit_hint": "Seguimientos de CI y de revisión en total. Después, se encarga una persona.",
+      "issue_sync": "Sincronizar issues de GitHub",
+      "issue_sync_description": "Los issues abiertos en el repositorio llegan a Recepción, y completar el elemento de trabajo cierra el issue. Requiere tener Recepción activada.",
+      "issue_sync_error": "Sincronización de issues: {error}"
+    },
+    "github_status": {
+      "title": "Webhook de GitHub",
+      "loading": "Cargando el estado del webhook...",
+      "load_failed": "No se pudo cargar el estado del webhook.",
+      "refresh": "Actualizar",
+      "not_configured": "Sin configurar: el administrador de la instancia debe darle al CRM el secreto del webhook de la GitHub App.",
+      "url": "URL del webhook:",
+      "events": "Eventos: {events}",
+      "last_delivery": "Última entrega del repositorio",
+      "last_project_delivery": "Última entrega que afectó a este proyecto",
+      "none": "Ninguna todavía.",
+      "delivery": "{event} el {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "en cola",
+        "processed": "procesada",
+        "ignored": "ignorada",
+        "failed": "fallida"
+      },
+      "permission_missing": "A la GitHub App le falta el permiso {permission} en este repositorio. Agrégalo en la configuración de la App y acéptalo en la instalación.",
+      "permission_unknown": "No se pudo comprobar el permiso {permission} de la GitHub App: {reason}"
     }
   },
   "coding_machines": {

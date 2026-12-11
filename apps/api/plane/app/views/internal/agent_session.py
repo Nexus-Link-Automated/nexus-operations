@@ -22,6 +22,9 @@ from plane.db.models.api import AGENT_SESSION_TOKEN_LABEL
 from plane.license.models import AgentDefinition
 from plane.license.utils.encryption import EncryptionError
 from plane.utils.agent_credentials import build_agent_env, resolve_agent_credential
+from plane.usage.exceptions import UsageCapReached
+from plane.usage.models import UsageKind
+from plane.usage.services import check_caps
 from plane.utils.exception_logger import log_exception
 
 
@@ -79,6 +82,12 @@ class AgentSessionEndpoint(BaseAPIView):
         agent = AgentDefinition.objects.filter(pk=agent_id, is_enabled=True).first()
         if agent is None:
             return Response({"error": "Agent not found or disabled."}, status=status.HTTP_404_NOT_FOUND)
+
+        # A session starts the user's turns: refused over a monthly usage cap (the bridge tells the browser why).
+        try:
+            check_caps(workspace, user, UsageKind.AGENT_TURN)
+        except UsageCapReached as refusal:
+            return Response(refusal.body(), status=refusal.http_status)
 
         # Decrypt before minting so a broken config never leaves a live token behind.
         try:

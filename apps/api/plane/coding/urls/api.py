@@ -20,6 +20,7 @@ urlpatterns = routes(
         "answer": views.CodingJobAnswerAPIEndpoint,
         "settings": views.ProjectCodingSettingsAPIEndpoint,
         "repository": views.ProjectCodingRepositoryAPIEndpoint,
+        "github_status": views.ProjectGitHubStatusAPIEndpoint,
         "machines": views.CodingMachineListAPIEndpoint,
         "machines_all": views.CodingMachineAllAPIEndpoint,
         "machine": views.CodingMachineDetailAPIEndpoint,
@@ -42,6 +43,8 @@ urlpatterns += [
     ),
     path("coding-machines/a2a/", views.MachineA2AEndpoint.as_view(), name="api-coding-machine-a2a"),
     path("coding-machines/a2a/agent-card/", views.A2AAgentCardEndpoint.as_view(), name="api-coding-a2a-agent-card"),
+    # The GitHub App's webhook: authenticated by the delivery's signature only.
+    path("github/webhook/", views.GitHubWebhookEndpoint.as_view(), name="api-github-webhook"),
     path(
         "coding-machines/jobs/<uuid:job_id>/result/",
         views.MachineJobResultEndpoint.as_view(),

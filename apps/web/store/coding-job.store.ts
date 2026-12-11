@@ -12,6 +12,7 @@ import type {
   TCodingJob,
   TCodingJobEvent,
   TCodingJobStatus,
+  TCodingGitHubStatus,
   TCodingRepositoryAccess,
   TProjectCodingSettings,
   TProjectCodingSettingsUpdate,
@@ -20,7 +21,16 @@ import type {
 /** The REST calls the store makes. `CodingJobService` in the app; a fake in tests. */
 export type TCodingJobStoreService = Pick<
   CodingJobService,
-  "list" | "start" | "cancel" | "retry" | "answer" | "getSettings" | "getRepository" | "updateSettings" | "listEvents"
+  | "list"
+  | "start"
+  | "cancel"
+  | "retry"
+  | "answer"
+  | "getSettings"
+  | "getRepository"
+  | "getGitHubStatus"
+  | "updateSettings"
+  | "listEvents"
 >;
 
 /** How often a shown work item's jobs, and an open job's progress, reload while a job is queued or running. */
@@ -61,6 +71,11 @@ export interface ICodingJobStore {
   getJobs: (workItemId: string | null | undefined) => TCodingJob[] | undefined;
   getEvents: (jobId: string | null | undefined) => TCodingJobEvent[] | undefined;
   getRepository: (projectId: string | null | undefined) => TCodingRepositoryAccess | undefined;
+  /** Project id → the GitHub link-back's webhook status, once loaded (project admins only). */
+  githubStatusMap: Record<string, TCodingGitHubStatus>;
+  getGitHubStatus: (projectId: string | null | undefined) => TCodingGitHubStatus | undefined;
+  /** Loads the GitHub webhook status. Project admins only: others get 403. One request per project at a time. */
+  fetchGitHubStatus: (workspaceSlug: string, projectId: string) => Promise<TCodingGitHubStatus>;
   /** Loads the project's settings. Members and admins only: a guest's 403 is thrown. */
   fetchSettings: (workspaceSlug: string, projectId: string) => Promise<TProjectCodingSettings>;
   /** Project admins only. */
@@ -125,6 +140,7 @@ export class CodingJobStore implements ICodingJobStore {
   jobsMap: Record<string, TCodingJob[]> = {};
   eventsMap: Record<string, TCodingJobEvent[]> = {};
   repositoryMap: Record<string, TCodingRepositoryAccess> = {};
+  githubStatusMap: Record<string, TCodingGitHubStatus> = {};
 
   private service: TCodingJobStoreService;
   // Bumped on every change this store makes to a work item's jobs, so a list request that was already in flight
@@ -138,6 +154,7 @@ export class CodingJobStore implements ICodingJobStore {
   private eventsInFlight: Record<string, Promise<TCodingJobEvent[]>> = {};
   private repositoryInFlight: Record<string, Promise<TCodingRepositoryAccess>> = {};
   private repositoryLatest: Record<string, Promise<TCodingRepositoryAccess>> = {};
+  private githubStatusInFlight: Record<string, Promise<TCodingGitHubStatus>> = {};
   // Polling key → how many watchers share it and how to stop it.
   private watchers: Record<string, { count: number; stop: () => void }> = {};
 
@@ -147,6 +164,7 @@ export class CodingJobStore implements ICodingJobStore {
       jobsMap: observable,
       eventsMap: observable,
       repositoryMap: observable,
+      githubStatusMap: observable,
       fetchSettings: action,
       updateSettings: action,
       fetchJobs: action,
@@ -210,6 +228,26 @@ export class CodingJobStore implements ICodingJobStore {
       });
     this.repositoryInFlight[key] = request;
     this.repositoryLatest[projectId] = request;
+    return request;
+  };
+
+  getGitHubStatus = (projectId: string | null | undefined) => (projectId ? this.githubStatusMap[projectId] : undefined);
+
+  fetchGitHubStatus = (workspaceSlug: string, projectId: string) => {
+    const inFlight = this.githubStatusInFlight[projectId];
+    if (inFlight) return inFlight;
+    const request = this.service
+      .getGitHubStatus(workspaceSlug, projectId)
+      .then((status) => {
+        runInAction(() => {
+          this.githubStatusMap[projectId] = status;
+        });
+        return status;
+      })
+      .finally(() => {
+        if (this.githubStatusInFlight[projectId] === request) delete this.githubStatusInFlight[projectId];
+      });
+    this.githubStatusInFlight[projectId] = request;
     return request;
   };
 

@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Talep kanalları",
+    "description": "E-postaları ve web formu gönderimlerini talep öğelerine dönüştürün. Gönderenler müşterilerle eşleştirilir, yanıtlar yoruma dönüşür ve hiçbir zaman geri bir şey gönderilmez.",
+    "ai_unavailable": "AI önceliklendirme önerileri, bu örnek için bir AI sağlayıcısı ayarlandığında görünür.",
+    "intake_off": "Kanal eklemek için yukarıdan Talep'i açın.",
+    "empty": "Henüz kanal yok.",
+    "load_failed": "Talep kanalları yüklenemedi.",
+    "add": {
+      "imap": "IMAP posta kutusu ekle",
+      "webhook": "E-posta webhook'u ekle",
+      "form": "Web formu ekle"
+    },
+    "kinds": {
+      "imap": "IMAP posta kutusu",
+      "webhook": "E-posta webhook'u",
+      "form": "Web formu"
+    },
+    "kinds_hint": {
+      "imap": "Birkaç dakikada bir TLS üzerinden posta kutusundaki okunmamış e-postaları okur. İşlenen iletiler okundu olarak işaretlenir veya taşınır.",
+      "webhook": "E-posta sağlayıcınız gelen her e-postayı gizli bir adrese gönderir. Genel JSON, Postmark ve Mailgun desteklenir.",
+      "form": "Herkesin doldurabileceği, spam korumalı herkese açık bir sayfa. Her gönderim bir talep öğesine dönüşür."
+    },
+    "status": {
+      "ok": "Çalışıyor",
+      "error": "Hata",
+      "new": "Henüz kullanılmadı",
+      "disabled": "Kapalı"
+    },
+    "auto_apply_badge": "AI önerilerini uygular",
+    "last_error": "Son hata: {error} ({count, plural, one{art arda # başarısızlık} other{art arda # başarısızlık}})",
+    "form_url": "Herkese açık form adresi",
+    "copy": "Kopyala",
+    "copied": "Panoya kopyalandı",
+    "actions": {
+      "edit": "Düzenle",
+      "enable": "Aç",
+      "disable": "Kapat",
+      "test": "Bağlantıyı test et",
+      "poll": "Şimdi kontrol et",
+      "rotate_webhook": "Yeni token",
+      "rotate_form": "Yeni adres",
+      "messages": "Son e-postalar",
+      "hide_messages": "Son e-postaları gizle",
+      "remove": "Kaldır"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "IMAP posta kutusu ekle",
+        "webhook": "E-posta webhook'u ekle",
+        "form": "Web formu ekle"
+      },
+      "edit_title": "Kanalı düzenle",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor..."
+    },
+    "fields": {
+      "name": "Ad",
+      "imap_host": "IMAP sunucusu",
+      "imap_port": "Bağlantı noktası",
+      "imap_security": "Güvenlik",
+      "imap_username": "Kullanıcı adı",
+      "imap_password": "Parola",
+      "imap_folder": "Klasör",
+      "imap_processed_folder": "İşlenen e-postaları taşı",
+      "processed_folder_hint": "Okundu olarak işaretlemek için boş bırakın",
+      "poll_interval_seconds": "Kontrol aralığı (saniye)",
+      "secret_kept": "Kaydedildi. Değiştirmek için yazın.",
+      "webhook_format": "Yük biçimi",
+      "mailgun_signing_key": "Mailgun imzalama anahtarı",
+      "form_title": "Form başlığı",
+      "form_description": "Form açıklaması",
+      "form_success_message": "Gönderimden sonraki mesaj",
+      "is_enabled": "Açık",
+      "match_customers": "Gönderenleri müşterilere bağla",
+      "match_customers_hint": "Müşterinin e-postasına, yoksa e-posta veya web sitesi alan adına göre. Bir müşteri talebi açılır.",
+      "ai_triage": "AI önceliklendirme önerileri",
+      "ai_triage_hint": "Bir AI sağlayıcısı ayarlandığında etiketler, bir öncelik ve olası kopyalar önerir.",
+      "auto_apply_suggestions": "Önerileri otomatik uygula",
+      "auto_apply_hint": "Yalnızca etiketler ve öncelik. Olası kopyalar her zaman bir kişiyi bekler."
+    },
+    "security": {
+      "ssl": "TLS (bağlantı noktası 993)",
+      "starttls": "STARTTLS (bağlantı noktası 143)"
+    },
+    "formats": {
+      "generic": "Genel JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Alanlar",
+      "field_label": "Etiket",
+      "field_type": "Tür",
+      "maps_to": "Hedef",
+      "options": "Seçenekler",
+      "options_placeholder": "Virgülle ayrılmış",
+      "required": "Zorunlu",
+      "move_up": "Yukarı",
+      "move_down": "Aşağı",
+      "remove_field": "Kaldır",
+      "add_field": "Alan ekle",
+      "types": {
+        "text": "Kısa metin",
+        "textarea": "Uzun metin",
+        "email": "E-posta",
+        "select": "Seçim",
+        "checkbox": "Onay kutusu"
+      },
+      "mapping": {
+        "none": "Açıklamada listelenir",
+        "title": "Başlık",
+        "description": "Açıklama",
+        "email": "Gönderen e-postası",
+        "property": "Özel özellik"
+      },
+      "errors": {
+        "no_fields": "En az bir alan ekleyin.",
+        "too_many_fields": "Bir formda en fazla 20 alan olur.",
+        "label_required": "Bu alana bir etiket verin.",
+        "options_required": "Bir seçim en az bir seçenek gerektirir.",
+        "too_many_options": "Bir seçimde en fazla 50 seçenek olur.",
+        "options_unique": "Her seçenek farklı olmalıdır.",
+        "mapping_taken": "Oraya zaten başka bir alan gidiyor."
+      }
+    },
+    "token_dialog": {
+      "title": "{name} için webhook token'ı",
+      "description": "Bu adresi şimdi e-posta sağlayıcınıza verin. Token yalnızca bir kez gösterilir ve saklanmaz; kaybolursa yenisini oluşturun.",
+      "token": "Token",
+      "done": "Bitti",
+      "basic_url": "Önerilen adres (belirteç paroladır)",
+      "basic_hint": "Postmark, Mailgun ve çoğu sağlayıcı bu biçimi kabul eder. Belirteç böylece sunucu erişim günlüklerine girmez.",
+      "path_url": "Yedek: belirteç yolun sonunda"
+    },
+    "remove_dialog": {
+      "title": "{name} kaldırılsın mı?",
+      "description": "Bu kanal üzerinden e-posta ve gönderim gelmesi durur. Saklanan parola veya anahtarlar silinir. Daha önce oluşturulan talep öğeleri kalır.",
+      "confirm": "Kaldır",
+      "confirming": "Kaldırılıyor..."
+    },
+    "messages": {
+      "empty": "Henüz hiçbir şey gelmedi."
+    },
+    "results": {
+      "created": "Yeni talep öğesi",
+      "commented": "Yorum olarak eklendi",
+      "auto_reply": "Otomatik yanıt, yok sayıldı",
+      "rate_limited": "Gönderen limiti aştı",
+      "too_large": "Çok büyük",
+      "no_sender": "Gönderen yok",
+      "failed": "Başarısız"
+    },
+    "customer_match": {
+      "email": "Müşteri e-postayla eşleşti",
+      "domain": "Müşteri alan adıyla eşleşti",
+      "ambiguous": "Bu alan adını birden fazla müşteri paylaşıyor",
+      "none": "Müşteri yok"
+    },
+    "toasts": {
+      "added": "Kanal eklendi",
+      "saved": "Kanal kaydedildi",
+      "save_failed": "Kanal kaydedilemedi",
+      "removed": "Kanal kaldırıldı",
+      "rotated": "Yeni adres oluşturuldu; eskisi artık çalışmıyor",
+      "failed": "Bu işe yaramadı",
+      "test_ok": "Bağlandı. {count, plural, one{# okunmamış ileti} other{# okunmamış ileti}} bekliyor.",
+      "test_failed": "Bağlanılamadı",
+      "poll_queued": "Posta kutusu birazdan kontrol edilecek"
+    },
+    "errors": {
+      "generic": "Bir şeyler ters gitti. Tekrar deneyin.",
+      "required": "Zorunlu"
+    },
+    "next_try": "Sonraki deneme: {time}",
+    "rotate_dialog": {
+      "title_webhook": "{name} için yeni bir belirteç oluşturulsun mu?",
+      "title_form": "{name} için yeni bir adres verilsin mi?",
+      "description_webhook": "Mevcut belirteç hemen çalışmayı bırakır. E-posta sağlayıcınız yeni adresi alana kadar bu belirteçle gönderilen postalar reddedilir.",
+      "description_form": "Mevcut adres hemen çalışmayı bırakır. Açan herkes formun kapalı olduğunu görür.",
+      "confirm": "Yeni oluştur",
+      "confirming": "Oluşturuluyor..."
+    },
+    "webhook_address": "Webhook adresi. Belirteci sağlayıcınıza parola olarak verin (https://inbound:TOKEN@host/...) ya da yolun sonuna ekleyin."
+  },
+  "intake_suggestions": {
+    "title": "AI önerileri",
+    "none": "Açık öneri yok.",
+    "label": "{name} etiketini ekle",
+    "priority": "Önceliği {priority} olarak ayarla",
+    "duplicate": "{key} {name} öğesinin olası kopyası",
+    "priorities": {
+      "urgent": "Acil",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük",
+      "none": "Yok"
+    },
+    "apply": "Uygula",
+    "dismiss": "Yok say",
+    "applied": "Öneri uygulandı",
+    "failed": "Öneri güncellenemedi",
+    "ask_again": "Tekrar sor",
+    "asked": "AI'a tekrar soruldu. Birazdan yenileyin.",
+    "refresh": "Yenile",
+    "decided": "{applied} uygulandı, {dismissed} yok sayıldı",
+    "load_failed": "Yapay zekâ önerileri yüklenemedi.",
+    "retry": "Tekrar dene",
+    "duplicate_dialog": {
+      "title": "Kopya olarak işaretlensin mi?",
+      "description": "Bu gelen öğe {key} öğesinin kopyası olarak işaretlenir ve açık gelenler listesinden çıkar.",
+      "confirm": "Kopya olarak işaretle",
+      "confirming": "İşaretleniyor..."
+    },
+    "admin_only": "Bir öğeyi yalnızca proje yöneticileri kopya olarak işaretleyebilir.",
+    "budget_used_title": "Yapay zekâ önerileri duraklatıldı",
+    "budget_used": "Bu proje bu saatlik yapay zekâ önerilerini kullandı. Daha sonra tekrar deneyin."
+  },
+  "public_intake_form": {
+    "loading": "Form yükleniyor...",
+    "not_found": "Bu form mevcut değil veya kapalı.",
+    "send": "Gönder",
+    "sending": "Gönderiliyor...",
+    "sent_title": "Gönderildi",
+    "send_another": "Bir tane daha gönder",
+    "failed": "Form gönderilemedi. Tekrar deneyin.",
+    "honeypot_label": "Bunu boş bırakın",
+    "load_failed": "Form yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "retry": "Tekrar dene",
+    "problems": {
+      "too_fast": "Çok hızlıydı. Birkaç saniye bekleyip formu tekrar gönderin.",
+      "expired": "Form yenilendi. Yanıtlarınızı kontrol edip tekrar gönderin.",
+      "rate_limited": "Şu anda çok fazla gönderim var. Daha sonra tekrar deneyin.",
+      "invalid": "Bazı yanıtlar dikkatinizi gerektiriyor."
+    },
+    "answer_problems": {
+      "required": "Bu alan zorunludur.",
+      "email": "Geçerli bir e-posta adresi girin."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Doğrulanmamış gönderen",
+    "unverified_tooltip": "Bu adres doğrulanmadı. Bir e-postanın veya web formunun göndereni sahte olabilir.",
+    "from": "Gönderen: {email}",
+    "via_email": "E-postayla alındı",
+    "via_form": "Web formuyla gönderildi"
+  }
+}

@@ -7,7 +7,9 @@
 //   <command>" asks to run that command; "cat etc" / "cat creds" ask to read a file outside the cwd /
 //   a sign-in file; "patch <file>..." starts a file change and asks to apply it; "plane" / "plane
 //   list" ask to call a Plane MCP tool; "wait" streams one delta then waits for turn/interrupt;
-//   "wait tool" starts a command then waits for turn/interrupt; anything else answers "ok".
+//   "wait tool" starts a command then waits for turn/interrupt; "compact" re-sends the last token count,
+//   counts a compaction call and re-sends it, before its own call; anything else answers "ok". Token
+//   counts add up per thread, as Codex's `total` does.
 // Every message it receives is appended to $FAKE_CODEX_LOG (JSONL) so tests can assert on
 // thread/start params, approval replies and approval policies; the first line of each run is
 // `{ start: { codexHome, apiKeyInEnv }, argv }`.
@@ -58,29 +60,41 @@ function message(itemId, text) {
   notify("item/completed", { turnId: activeTurn, item: { type: "agentMessage", id: itemId, text } });
 }
 
-function complete(status = "completed") {
+// Each thread's token count, as Codex keeps it: `total` adds up every model call, `last` is the latest one.
+const tokenInfo = new Map();
+const DEFAULT_CALL = {
+  inputTokens: 100,
+  cachedInputTokens: 0,
+  cacheWriteInputTokens: 0,
+  outputTokens: 20,
+  reasoningOutputTokens: 5,
+};
+
+function withTotal(counts) {
+  return { totalTokens: counts.inputTokens + counts.outputTokens, ...counts };
+}
+
+/** Codex's `TokenCount` after a model call: the call's usage added to the thread's total. */
+function modelCall(call = DEFAULT_CALL) {
+  const previous = tokenInfo.get(currentThread);
+  const total = {};
+  for (const key of Object.keys(DEFAULT_CALL)) total[key] = (previous ? previous.total[key] : 0) + call[key];
+  tokenInfo.set(currentThread, { total, last: call });
+  repeatTokenCount();
+}
+
+/** Codex sends its count again, unchanged (on a rate-limit update, after pending tools, ...). */
+function repeatTokenCount() {
+  const info = tokenInfo.get(currentThread);
+  if (!info) return;
   notify("thread/tokenUsage/updated", {
     turnId: activeTurn,
-    tokenUsage: {
-      total: {
-        totalTokens: 120,
-        inputTokens: 100,
-        cachedInputTokens: 0,
-        cacheWriteInputTokens: 0,
-        outputTokens: 20,
-        reasoningOutputTokens: 5,
-      },
-      last: {
-        totalTokens: 120,
-        inputTokens: 100,
-        cachedInputTokens: 0,
-        cacheWriteInputTokens: 0,
-        outputTokens: 20,
-        reasoningOutputTokens: 5,
-      },
-      modelContextWindow: 400000,
-    },
+    tokenUsage: { total: withTotal(info.total), last: withTotal(info.last), modelContextWindow: 400000 },
   });
+}
+
+function complete(status = "completed") {
+  modelCall();
   notify("turn/completed", { turn: { id: activeTurn, status, error: null, items: [] } });
   activeTurn = undefined;
 }
@@ -242,6 +256,22 @@ async function runTurn(text) {
     } else {
       message(`m-${n}`, "not created");
     }
+    complete();
+    return;
+  }
+  if (text === "compact") {
+    // Compacting before the turn's own model call: Codex re-sends the count it had (the previous turn's last
+    // call) on the rate-limit update, then counts the compaction call, then re-sends that once tools settle.
+    repeatTokenCount();
+    modelCall({
+      inputTokens: 50,
+      cachedInputTokens: 30,
+      cacheWriteInputTokens: 0,
+      outputTokens: 10,
+      reasoningOutputTokens: 0,
+    });
+    repeatTokenCount();
+    message(`m-${n}`, "compacted");
     complete();
     return;
   }

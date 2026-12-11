@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "접수 채널",
+    "description": "이메일과 웹 양식 제출을 접수 항목으로 변환합니다. 발신자는 고객과 연결되고, 답장은 댓글이 되며, 회신은 절대 보내지 않습니다.",
+    "ai_unavailable": "이 인스턴스에 AI 제공자가 설정되면 AI 분류 제안이 표시됩니다.",
+    "intake_off": "채널을 추가하려면 위에서 접수를 켜세요.",
+    "empty": "아직 채널이 없습니다.",
+    "load_failed": "접수 채널을 불러오지 못했습니다.",
+    "add": {
+      "imap": "IMAP 메일함 추가",
+      "webhook": "이메일 웹훅 추가",
+      "form": "웹 양식 추가"
+    },
+    "kinds": {
+      "imap": "IMAP 메일함",
+      "webhook": "이메일 웹훅",
+      "form": "웹 양식"
+    },
+    "kinds_hint": {
+      "imap": "몇 분마다 TLS를 통해 메일함의 읽지 않은 메일을 읽습니다. 처리된 메시지는 읽음으로 표시되거나 이동됩니다.",
+      "webhook": "이메일 제공자가 수신 이메일을 하나씩 비밀 주소로 보냅니다. 일반 JSON, Postmark, Mailgun을 지원합니다.",
+      "form": "누구나 작성할 수 있는 스팸 방지 기능이 있는 공개 페이지입니다. 각 제출은 접수 항목이 됩니다."
+    },
+    "status": {
+      "ok": "정상",
+      "error": "오류",
+      "new": "아직 사용 안 함",
+      "disabled": "꺼짐"
+    },
+    "auto_apply_badge": "AI 제안 적용",
+    "last_error": "마지막 오류: {error} ({count, plural, one{#회 연속 실패} other{#회 연속 실패}})",
+    "form_url": "공개 양식 주소",
+    "copy": "복사",
+    "copied": "클립보드에 복사됨",
+    "actions": {
+      "edit": "편집",
+      "enable": "켜기",
+      "disable": "끄기",
+      "test": "연결 테스트",
+      "poll": "지금 확인",
+      "rotate_webhook": "새 토큰",
+      "rotate_form": "새 주소",
+      "messages": "최근 메일",
+      "hide_messages": "최근 메일 숨기기",
+      "remove": "제거"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "IMAP 메일함 추가",
+        "webhook": "이메일 웹훅 추가",
+        "form": "웹 양식 추가"
+      },
+      "edit_title": "채널 편집",
+      "save": "저장",
+      "saving": "저장 중..."
+    },
+    "fields": {
+      "name": "이름",
+      "imap_host": "IMAP 서버",
+      "imap_port": "포트",
+      "imap_security": "보안",
+      "imap_username": "사용자 이름",
+      "imap_password": "비밀번호",
+      "imap_folder": "폴더",
+      "imap_processed_folder": "처리된 메일 이동 위치",
+      "processed_folder_hint": "비워 두면 읽음으로 표시합니다",
+      "poll_interval_seconds": "확인 간격(초)",
+      "secret_kept": "저장됨. 바꾸려면 입력하세요.",
+      "webhook_format": "페이로드 형식",
+      "mailgun_signing_key": "Mailgun 서명 키",
+      "form_title": "양식 제목",
+      "form_description": "양식 설명",
+      "form_success_message": "제출 후 메시지",
+      "is_enabled": "켜짐",
+      "match_customers": "발신자를 고객과 연결",
+      "match_customers_hint": "고객의 이메일로, 없으면 이메일 또는 웹사이트 도메인으로 연결합니다. 고객 요청이 생성됩니다.",
+      "ai_triage": "AI 분류 제안",
+      "ai_triage_hint": "AI 제공자가 설정되면 레이블, 우선순위, 중복 가능 항목을 제안합니다.",
+      "auto_apply_suggestions": "제안 자동 적용",
+      "auto_apply_hint": "레이블과 우선순위만 적용됩니다. 중복 가능 항목은 항상 사람의 확인을 기다립니다."
+    },
+    "security": {
+      "ssl": "TLS (포트 993)",
+      "starttls": "STARTTLS (포트 143)"
+    },
+    "formats": {
+      "generic": "일반 JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "필드",
+      "field_label": "레이블",
+      "field_type": "유형",
+      "maps_to": "연결 대상",
+      "options": "옵션",
+      "options_placeholder": "쉼표로 구분",
+      "required": "필수",
+      "move_up": "위로",
+      "move_down": "아래로",
+      "remove_field": "제거",
+      "add_field": "필드 추가",
+      "types": {
+        "text": "짧은 텍스트",
+        "textarea": "긴 텍스트",
+        "email": "이메일",
+        "select": "선택",
+        "checkbox": "체크박스"
+      },
+      "mapping": {
+        "none": "설명에 표시",
+        "title": "제목",
+        "description": "설명",
+        "email": "발신자 이메일",
+        "property": "사용자 지정 속성"
+      },
+      "errors": {
+        "no_fields": "필드를 하나 이상 추가하세요.",
+        "too_many_fields": "양식의 필드는 최대 20개입니다.",
+        "label_required": "이 필드에 레이블을 지정하세요.",
+        "options_required": "선택 항목에는 옵션이 하나 이상 필요합니다.",
+        "too_many_options": "선택 항목의 옵션은 최대 50개입니다.",
+        "options_unique": "각 옵션은 서로 달라야 합니다.",
+        "mapping_taken": "다른 필드가 이미 그곳으로 연결되어 있습니다."
+      }
+    },
+    "token_dialog": {
+      "title": "{name}의 웹훅 토큰",
+      "description": "지금 이 주소를 이메일 제공자에 입력하세요. 토큰은 한 번만 표시되며 저장되지 않습니다. 잃어버리면 새로 만드세요.",
+      "token": "토큰",
+      "done": "완료",
+      "basic_url": "권장 주소 (토큰이 비밀번호)",
+      "basic_hint": "Postmark, Mailgun 등 대부분의 제공업체가 이 형식을 지원합니다. 토큰이 서버 접근 로그에 남지 않습니다.",
+      "path_url": "대안: 경로 끝에 토큰"
+    },
+    "remove_dialog": {
+      "title": "{name}을(를) 제거할까요?",
+      "description": "이 채널을 통한 메일과 제출이 더 이상 들어오지 않습니다. 저장된 비밀번호나 키는 삭제됩니다. 이미 만들어진 접수 항목은 유지됩니다.",
+      "confirm": "제거",
+      "confirming": "제거 중..."
+    },
+    "messages": {
+      "empty": "아직 들어온 것이 없습니다."
+    },
+    "results": {
+      "created": "새 접수 항목",
+      "commented": "댓글로 추가됨",
+      "auto_reply": "자동 응답, 무시됨",
+      "rate_limited": "발신자 한도 초과",
+      "too_large": "너무 큼",
+      "no_sender": "발신자 없음",
+      "failed": "실패"
+    },
+    "customer_match": {
+      "email": "이메일로 고객 연결됨",
+      "domain": "도메인으로 고객 연결됨",
+      "ambiguous": "여러 고객이 이 도메인을 공유합니다",
+      "none": "고객 없음"
+    },
+    "toasts": {
+      "added": "채널이 추가되었습니다",
+      "saved": "채널이 저장되었습니다",
+      "save_failed": "채널을 저장하지 못했습니다",
+      "removed": "채널이 제거되었습니다",
+      "rotated": "새 주소가 만들어졌습니다. 이전 주소는 더 이상 작동하지 않습니다",
+      "failed": "작업에 실패했습니다",
+      "test_ok": "연결되었습니다. {count, plural, one{읽지 않은 메시지 #개} other{읽지 않은 메시지 #개}}가 대기 중입니다.",
+      "test_failed": "연결할 수 없습니다",
+      "poll_queued": "곧 메일함을 확인합니다"
+    },
+    "errors": {
+      "generic": "문제가 발생했습니다. 다시 시도하세요.",
+      "required": "필수"
+    },
+    "next_try": "다음 시도: {time}",
+    "rotate_dialog": {
+      "title_webhook": "{name}의 새 토큰을 만들까요?",
+      "title_form": "{name}에 새 주소를 지정할까요?",
+      "description_webhook": "현재 토큰은 즉시 작동을 멈춥니다. 이메일 제공업체에 새 주소를 설정할 때까지 이 토큰으로 보낸 메일은 거부됩니다.",
+      "description_form": "현재 주소는 즉시 작동을 멈춥니다. 이 주소를 여는 사람에게는 양식이 닫혔다고 표시됩니다.",
+      "confirm": "새로 만들기",
+      "confirming": "만드는 중..."
+    },
+    "webhook_address": "웹훅 주소. 토큰을 비밀번호로 제공업체에 설정하거나(https://inbound:TOKEN@host/...) 경로 끝에 추가하세요."
+  },
+  "intake_suggestions": {
+    "title": "AI 제안",
+    "none": "열린 제안이 없습니다.",
+    "label": "레이블 {name} 추가",
+    "priority": "우선순위를 {priority}(으)로 설정",
+    "duplicate": "{key} {name}의 중복 가능성",
+    "priorities": {
+      "urgent": "긴급",
+      "high": "높음",
+      "medium": "중간",
+      "low": "낮음",
+      "none": "없음"
+    },
+    "apply": "적용",
+    "dismiss": "무시",
+    "applied": "제안이 적용되었습니다",
+    "failed": "제안을 업데이트하지 못했습니다",
+    "ask_again": "다시 요청",
+    "asked": "AI에 다시 요청했습니다. 잠시 후 새로 고치세요.",
+    "refresh": "새로 고침",
+    "decided": "{applied}개 적용, {dismissed}개 무시",
+    "load_failed": "AI 제안을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "duplicate_dialog": {
+      "title": "중복으로 표시할까요?",
+      "description": "이 인테이크 항목은 {key}의 중복으로 표시되고 열린 인테이크 목록에서 빠집니다.",
+      "confirm": "중복으로 표시",
+      "confirming": "표시하는 중..."
+    },
+    "admin_only": "프로젝트 관리자만 항목을 중복으로 표시할 수 있습니다.",
+    "budget_used_title": "AI 제안 일시 중지됨",
+    "budget_used": "이 프로젝트는 이번 시간의 AI 제안을 모두 사용했습니다. 나중에 다시 시도하세요."
+  },
+  "public_intake_form": {
+    "loading": "양식을 불러오는 중...",
+    "not_found": "이 양식은 존재하지 않거나 마감되었습니다.",
+    "send": "보내기",
+    "sending": "보내는 중...",
+    "sent_title": "보냄",
+    "send_another": "하나 더 보내기",
+    "failed": "양식을 보내지 못했습니다. 다시 시도하세요.",
+    "honeypot_label": "이 칸은 비워 두세요",
+    "load_failed": "양식을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    "retry": "다시 시도",
+    "problems": {
+      "too_fast": "너무 빨랐습니다. 몇 초 기다린 후 양식을 다시 보내세요.",
+      "expired": "양식이 새로 고쳐졌습니다. 답변을 확인하고 다시 보내세요.",
+      "rate_limited": "지금은 제출이 너무 많습니다. 나중에 다시 시도하세요.",
+      "invalid": "일부 답변을 확인해야 합니다."
+    },
+    "answer_problems": {
+      "required": "필수 항목입니다.",
+      "email": "올바른 이메일 주소를 입력하세요."
+    }
+  },
+  "intake_sender": {
+    "unverified": "확인되지 않은 발신자",
+    "unverified_tooltip": "이 주소는 확인되지 않았습니다. 이메일이나 웹 양식의 발신자는 위조될 수 있습니다.",
+    "from": "{email}에서",
+    "via_email": "이메일로 받음",
+    "via_form": "웹 양식으로 보냄"
+  }
+}

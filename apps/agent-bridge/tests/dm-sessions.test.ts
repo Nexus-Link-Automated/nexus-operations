@@ -101,6 +101,7 @@ describe("POST /internal/dm-turns", () => {
       tool_calls: [],
       session_ref: "fake-session-1",
       stop_reason: "end_turn",
+      usage: { duration_ms: expect.any(Number), turns: 1 },
     });
     expect(harness.bridge.dmSessionCount).toBe(1);
 

@@ -29,6 +29,7 @@ import { initialModeId, isPermissionModeId, sessionModeState, type PermissionMod
 import { PathPolicy } from "./paths.ts";
 import { PermissionGate } from "./permission.ts";
 import { MessageWriter, ToolCallTracker, type Emit } from "./turn.ts";
+import { TurnUsage, USAGE_META_KEY } from "./usage.ts";
 
 export const MODEL_CONFIG_ID = "model";
 /** The reasoning effort select, offered while the session's model takes one (ACP `thought_level`). */
@@ -86,6 +87,8 @@ export interface TurnContext {
   readonly signal: AbortSignal;
   readonly turn: number;
   readonly messages: MessageWriter;
+  /** What the provider says this turn used; the core returns it in the response's `_meta["plane/usage"]`. */
+  readonly usage: TurnUsage;
 }
 
 export interface AdapterSession {
@@ -379,6 +382,11 @@ export function createAgent(adapter: AgentAdapter, options: CreateAgentOptions =
           signal: controller.signal,
           turn: session.turns,
           messages: new MessageWriter(session.host.emit, session.turns),
+          usage: new TurnUsage(),
+        };
+        const withUsage = <T extends { stopReason: StopReason }>(response: T) => {
+          const usage = turn.usage.report(session.model);
+          return usage ? { ...response, _meta: { [USAGE_META_KEY]: usage } } : response;
         };
         try {
           let stopReason: StopReason;
@@ -396,9 +404,9 @@ export function createAgent(adapter: AgentAdapter, options: CreateAgentOptions =
             // `$/cancel_request` is transport-level: the request itself is cancelled (-32800).
             // `session/cancel` is the business stop: the turn ends normally with `cancelled`.
             if (controller.signal.reason !== SESSION_CANCEL) throw RequestError.requestCancelled();
-            return { stopReason: "cancelled" as const };
+            return withUsage({ stopReason: "cancelled" as const });
           }
-          return { stopReason };
+          return withUsage({ stopReason });
         } finally {
           signal.removeEventListener("abort", onRequestCancel);
           session.active = undefined;

@@ -69,6 +69,7 @@ class MessageSystemEvent(models.TextChoices):
 
     WORK_ITEM_STATE = "work_item_state", "Work item state changes"
     CODING_QUESTION = "coding_question", "A coding job's question"
+    AUTOMATION = "automation", "An automation rule's message"
 
 
 class AgentNotice(models.TextChoices):
@@ -82,6 +83,7 @@ class AgentNotice(models.TextChoices):
     RATE_LIMITED = "rate_limited", "Too many mentions"
     STILL_WORKING = "still_working", "Still working on an earlier mention in the thread"
     STOPPED = "stopped", "Stopped before replying"
+    USAGE_CAP_REACHED = "usage_cap_reached", "A monthly usage cap is reached"
 
 
 class Message(BaseModel):

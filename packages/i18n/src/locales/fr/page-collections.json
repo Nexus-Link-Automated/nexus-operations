@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Collection",
+      "all": "Toutes les collections",
+      "empty": "Aucune page de cet onglet n’est classée dans cette collection."
+    },
+    "privacy": {
+      "public": "Publique",
+      "private": "Privée"
+    },
+    "access": {
+      "view": "Peut consulter",
+      "comment": "Peut commenter",
+      "edit": "Peut modifier"
+    },
+    "picker": {
+      "none": "Aucune collection",
+      "aria": "Collection : {name}. La modifier",
+      "remove": "Retirer de la collection",
+      "moved": "Page déplacée vers {name}",
+      "removed": "Page retirée de sa collection",
+      "failed": "Impossible de modifier la collection de la page"
+    },
+    "manage": {
+      "open": "Collections",
+      "title": "Collections",
+      "create_title": "Nouvelle collection",
+      "name": "Nom",
+      "name_placeholder": "Spécifications, runbooks, comptes rendus de réunion…",
+      "name_required": "Donnez un nom à la collection.",
+      "privacy": "Confidentialité",
+      "privacy_hint": "La confidentialité est définie une seule fois, à la création de la collection. Une collection privée n’est visible que par ses membres. Les pages de projet qui y sont classées conservent les accès de leur projet.",
+      "create": "Créer",
+      "created": "Collection {name} créée",
+      "create_failed": "Impossible de créer la collection",
+      "renamed": "Collection renommée en {name}",
+      "rename_failed": "Impossible de renommer la collection",
+      "deleted": "Collection {name} supprimée",
+      "delete_failed": "Impossible de supprimer la collection",
+      "empty": "Aucune collection pour l’instant. Créez-en une pour regrouper des pages.",
+      "list": "Collections",
+      "page_count": "{count, plural, one {# page dans ce projet} other {# pages dans ce projet}}",
+      "members_aria": "Membres de {name}",
+      "rename_aria": "Renommer {name}",
+      "delete_aria": "Supprimer {name}",
+      "back": "Retour"
+    },
+    "delete": {
+      "description": "Supprimer la collection {name} ? Ses pages sont conservées ; elles en sont seulement retirées.",
+      "archive_pages": "Archiver aussi ses pages",
+      "private_note": "Les pages d’espace de travail d’une collection privée sont archivées dans tous les cas, afin qu’elles ne deviennent pas visibles par tous.",
+      "confirm": "Supprimer la collection"
+    },
+    "members": {
+      "title": "Membres de {name}",
+      "public_hint": "Tout le monde dans l’espace de travail peut modifier une collection publique, sauf si un membre a ici un niveau inférieur.",
+      "private_hint": "Seuls ces membres voient cette collection privée.",
+      "load_failed": "Impossible de charger les membres.",
+      "owner": "(propriétaire)",
+      "unknown": "Ancien membre",
+      "access_aria": "Niveau d’accès de {name}",
+      "remove_aria": "Retirer {name}",
+      "add_title": "Ajouter un membre",
+      "member": "Membre",
+      "pick": "Choisir un membre",
+      "access": "Accès",
+      "add": "Ajouter",
+      "add_failed": "Impossible d’ajouter le membre",
+      "update_failed": "Impossible de modifier le niveau d’accès",
+      "remove_failed": "Impossible de retirer le membre"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Pour classer une page de projet, vous devez être membre de son projet.",
+      "ALREADY_MEMBER": "Cette personne est déjà membre de cette collection.",
+      "PAGE_IN_OTHER_COLLECTION": "Cette page est déjà dans une autre collection.",
+      "forbidden": "Vous n’avez pas la permission de modifier cette collection.",
+      "generic": "Une erreur s’est produite. Veuillez réessayer."
+    }
+  },
+  "work_item_pages": {
+    "title": "Pages",
+    "add": "Lier une page",
+    "empty": "Aucune page liée.",
+    "load_failed": "Impossible de charger les pages liées.",
+    "search_placeholder": "Rechercher dans les pages de ce projet",
+    "results": "Pages",
+    "no_results": "Aucune page à lier.",
+    "linked": "{name} liée",
+    "unlinked": "{name} déliée",
+    "link_failed": "Impossible de lier la page",
+    "unlink_failed": "Impossible de délier la page",
+    "unlink_aria": "Délier {name}",
+    "workspace_page": "Page d’espace de travail"
+  }
+}

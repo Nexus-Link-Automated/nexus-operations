@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Thời gian",
+    "retry": "Thử lại",
+    "unknown_member": "Thành viên cũ",
+    "tabs": {
+      "mine": "Thời gian của tôi",
+      "report": "Báo cáo dự án"
+    },
+    "panel": {
+      "title": "Thời gian",
+      "log_time": "Ghi thời gian",
+      "total": "Đã ghi {logged}",
+      "total_of_estimate": "Đã ghi {logged} trên {estimate} ước tính",
+      "over_estimate": "(vượt {over})",
+      "entries": "Nhật ký thời gian",
+      "empty": "Chưa có thời gian nào được ghi.",
+      "load_failed": "Không thể tải nhật ký thời gian.",
+      "logged": "Đã ghi thời gian",
+      "updated": "Đã cập nhật bản ghi thời gian",
+      "deleted": "Đã xóa bản ghi thời gian",
+      "save_failed": "Không thể lưu bản ghi thời gian",
+      "delete_failed": "Không thể xóa bản ghi thời gian",
+      "edit_aria": "Chỉnh sửa bản ghi {duration}",
+      "delete_aria": "Xóa bản ghi {duration}"
+    },
+    "form": {
+      "create_title": "Ghi thời gian",
+      "edit_title": "Chỉnh sửa bản ghi thời gian",
+      "duration": "Thời gian đã dùng",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Ví dụ 1h 30m, 90m, 1.5h hoặc 1:30",
+      "duration_invalid": "Nhập thời gian như 1h 30m, 90m hoặc 1.5h.",
+      "day": "Ngày",
+      "day_required": "Chọn ngày thực hiện công việc.",
+      "day_future": "Ngày không được ở tương lai.",
+      "note": "Ghi chú",
+      "note_placeholder": "Bạn đã làm gì?",
+      "log": "Ghi thời gian",
+      "save": "Lưu"
+    },
+    "delete_dialog": {
+      "title": "Xóa bản ghi thời gian này?",
+      "description": "Bản ghi {duration} sẽ bị xóa khỏi mục công việc và khỏi mọi báo cáo.",
+      "confirm": "Xóa",
+      "confirming": "Đang xóa"
+    },
+    "range": {
+      "label": "Khoảng thời gian",
+      "this_week": "Tuần này",
+      "last_week": "Tuần trước",
+      "last_7_days": "7 ngày qua",
+      "this_month": "Tháng này",
+      "last_month": "Tháng trước",
+      "custom": "Tùy chỉnh",
+      "from": "Từ",
+      "to": "Đến",
+      "incomplete": "Chọn cả hai ngày.",
+      "reversed": "Ngày bắt đầu sau ngày kết thúc.",
+      "too_long": "Chọn khoảng thời gian không quá một năm."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Bạn chưa ghi thời gian nào trong khoảng này.",
+      "load_failed": "Không thể tải thời gian của bạn.",
+      "truncated": "Đang hiển thị {shown} bản ghi mới nhất trong số {total}. Tổng số vẫn tính tất cả."
+    },
+    "report": {
+      "project": "Dự án",
+      "no_projects": "Tham gia một dự án để xem báo cáo thời gian của dự án đó.",
+      "total": "Đã ghi {logged} trong {count, plural, one {# bản ghi} other {# bản ghi}}",
+      "empty": "Không có thời gian nào được ghi trong dự án này trong khoảng thời gian này.",
+      "load_failed": "Không thể tải báo cáo thời gian.",
+      "by_member": "Theo thành viên",
+      "by_work_item": "Theo mục công việc",
+      "member": "Thành viên",
+      "members": "Người thực hiện",
+      "work_item": "Mục công việc",
+      "entries": "Số bản ghi",
+      "time": "Thời gian",
+      "share": "Tỷ lệ",
+      "export": "Xuất CSV",
+      "export_failed": "Không thể xuất báo cáo thời gian",
+      "export_truncated": "Tệp CSV chứa {shown} bản ghi mới nhất trong số {total}. Hãy chọn khoảng thời gian ngắn hơn để lấy phần còn lại."
+    },
+    "errors": {
+      "forbidden": "Bạn không có quyền thực hiện thao tác đó trong dự án này.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
+  }
+}

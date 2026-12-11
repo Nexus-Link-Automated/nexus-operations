@@ -2,7 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # See the LICENSE file for details.
 
-"""URL routes for the work_item_type feature group, mounted under /api/v1/."""
+"""URL routes for the work_item_type feature group.
+
+Mounted under /api/v1/ for personal access tokens (`urlpatterns`), and the routes the web app's screens use again
+under /api/ for its session (`app_routes`, through `plane.nexus.urls.app`), as `plane.coding` does.
+"""
 
 from django.urls import path
 
@@ -11,12 +15,29 @@ from plane.nexus.views import work_item_type as v
 WS = "workspaces/<str:slug>/"
 PROJECT = WS + "projects/<uuid:project_id>/"
 
+# Routes the web app does not use: page and project templates, and the project-scoped writes to the
+# workspace catalogue (the web app writes the catalogue at the workspace).
+_API_ONLY = {
+    "project-work-item-type-properties",
+    "project-work-item-type-property",
+    "project-type-work-item-property",
+    "project-work-item-property",
+    "project-work-item-property-options",
+    "project-work-item-property-option",
+    "page-templates",
+    "page-template",
+    "project-page-templates",
+    "project-page-template",
+    "project-templates",
+    "project-template",
+}
+
 
 def _route(suffix, view, methods, name):
-    return path(suffix, view.as_view(http_method_names=[*methods, "options"]), name=f"nexus-{name}")
+    return suffix, view, methods, name
 
 
-urlpatterns = [
+_ROUTES = [
     # Work item types: the workspace catalogue, and the types imported into a project.
     _route(WS + "work-item-types/", v.WorkspaceWorkItemTypeListEndpoint, ["get", "post"], "work-item-types"),
     _route(
@@ -125,6 +146,13 @@ urlpatterns = [
         ["get", "post", "patch", "delete"],
         "work-item-property-values",
     ),
+    # Every property value on one work item, in one read.
+    _route(
+        PROJECT + "work-items/<uuid:issue_id>/work-item-property-values/",
+        v.WorkItemPropertyValueListEndpoint,
+        ["get"],
+        "work-item-all-property-values",
+    ),
     # Work item templates.
     _route(WS + "workitems/templates/", v.WorkspaceTemplateListEndpoint, ["get", "post"], "work-item-templates"),
     _route(
@@ -187,3 +215,19 @@ urlpatterns = [
         "work-item-relation-definition",
     ),
 ]
+
+
+def routes(wrap=lambda view: view, prefix="nexus", web_only=False) -> list:
+    """The routes, each view passed through `wrap`; `web_only` leaves out what the web app does not use."""
+    return [
+        path(suffix, wrap(view).as_view(http_method_names=[*methods, "options"]), name=f"{prefix}-{name}")
+        for suffix, view, methods, name in _ROUTES
+        if not (web_only and name in _API_ONLY)
+    ]
+
+
+def app_routes(wrap) -> list:
+    return routes(wrap, prefix="nexus-app", web_only=True)
+
+
+urlpatterns = routes()

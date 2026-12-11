@@ -4,6 +4,9 @@
 
 """Serializers for the work_item feature group (plane-sdk WorkItemWorkLog, WorkItemWithRelationType)."""
 
+from datetime import timedelta
+
+from django.utils import timezone
 from rest_framework import serializers
 
 from plane.api.serializers import IssueSerializer, LabelSerializer, UserLiteSerializer
@@ -13,7 +16,11 @@ from plane.nexus.models import WorkItemWorkLog
 
 
 class WorkItemWorkLogSerializer(serializers.ModelSerializer):
-    """plane-sdk WorkItemWorkLog. duration is in minutes."""
+    """plane-sdk WorkItemWorkLog. duration is in minutes.
+
+    `logged_on` (the day the work was done, YYYY-MM-DD) is ours: plane-sdk keeps it as an extra field. It defaults to
+    today and may be at most one day ahead, for a client in a time zone already on the next day.
+    """
 
     project_id = serializers.UUIDField(read_only=True)
     workspace_id = serializers.UUIDField(read_only=True)
@@ -23,6 +30,7 @@ class WorkItemWorkLogSerializer(serializers.ModelSerializer):
     updated_by = serializers.UUIDField(source="updated_by_id", read_only=True)
     description = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=10000)
     duration = serializers.IntegerField(min_value=1, max_value=60 * 24 * 365)
+    logged_on = serializers.DateField(required=False)
 
     class Meta:
         model = WorkItemWorkLog
@@ -30,6 +38,7 @@ class WorkItemWorkLogSerializer(serializers.ModelSerializer):
             "id",
             "description",
             "duration",
+            "logged_on",
             "logged_by",
             "issue_id",
             "project_id",
@@ -43,6 +52,11 @@ class WorkItemWorkLogSerializer(serializers.ModelSerializer):
 
     def validate_description(self, value):
         return value or ""
+
+    def validate_logged_on(self, value):
+        if value > timezone.now().date() + timedelta(days=1):
+            raise serializers.ValidationError("logged_on cannot be in the future.")
+        return value
 
 
 class IssuePageSerializer(IssueSerializer):

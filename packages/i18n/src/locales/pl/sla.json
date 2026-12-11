@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Zasady SLA",
+      "title": "Zasady SLA",
+      "description": "Jak szybko zgłoszenia klientów otrzymują odpowiedź i rozwiązanie. Każde zgłoszenie dostaje licznik z pierwszej pasującej zasady.",
+      "tab_policies": "Zasady",
+      "tab_report": "Raport"
+    },
+    "metric": {
+      "first_response": "Pierwsza odpowiedź",
+      "resolution": "Rozwiązanie"
+    },
+    "status": {
+      "none": "Niemierzone",
+      "running": "W toku",
+      "warning": "Wkrótce termin",
+      "paused": "Wstrzymane",
+      "met": "Dotrzymane",
+      "breached": "Przekroczone"
+    },
+    "filter": {
+      "open": "Otwarte",
+      "closed": "Rozwiązane",
+      "running": "W toku",
+      "warning": "Wkrótce termin",
+      "paused": "Wstrzymane",
+      "breached": "Przekroczone",
+      "met": "Dotrzymane"
+    },
+    "clock": {
+      "left": "Zostało {time}",
+      "paused_left": "Wstrzymane · zostało {time}",
+      "paused_overdue": "Wstrzymane · spóźnione o {time}",
+      "overdue": "Spóźnione o {time}",
+      "due": "Termin {time}",
+      "business_time": "Czasy w godzinach pracy zasady"
+    },
+    "priority": {
+      "urgent": "Pilny",
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski",
+      "none": "Bez priorytetu"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Nierozpoczęte",
+      "started": "Rozpoczęte",
+      "triage": "Selekcja"
+    },
+    "weekday": {
+      "0": "Poniedziałek",
+      "1": "Wtorek",
+      "2": "Środa",
+      "3": "Czwartek",
+      "4": "Piątek",
+      "5": "Sobota",
+      "6": "Niedziela"
+    },
+    "no_policy": "Brak zasady",
+    "reopened": "{count, plural, one {ponownie otwarte raz} few {ponownie otwarte # razy} many {ponownie otwarte # razy} other {ponownie otwarte # razy}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Zasady",
+      "description": "Sprawdzane od góry: do zgłoszenia stosuje się pierwszą włączoną zasadę, której warunki są spełnione.",
+      "new_policy": "Nowa zasada",
+      "loading": "Ładowanie zasad…",
+      "empty_title": "Brak zasad SLA",
+      "empty_admin": "Dodaj zasadę, aby mierzyć czas zgłoszeń klientów.",
+      "empty_member": "Zasady może dodać administrator przestrzeni roboczej.",
+      "every_request": "Każde zgłoszenie",
+      "projects": "{count, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}",
+      "customers": "{count, plural, one {# klient} few {# klientów} many {# klientów} other {# klienta}}",
+      "business_hours": "Godziny pracy ({timezone})",
+      "always": "24/7",
+      "off": "Wyłączona",
+      "move_up": "W górę",
+      "move_down": "W dół",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "enabled": "Zasada {name} włączona"
+    },
+    "delete_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Otwarte zgłoszenia przejdą do następnej pasującej zasady. Rozwiązane zachowają swój wynik.",
+      "confirm": "Usuń zasadę"
+    },
+    "form": {
+      "new_title": "Nowa zasada SLA",
+      "edit_title": "Edytuj zasadę SLA",
+      "description": "Cele liczone są w czasie pracy zasady. Zmiana zasady przelicza liczniki otwartych zgłoszeń.",
+      "name": "Nazwa",
+      "name_required": "Nadaj zasadzie nazwę.",
+      "policy_description": "Opis",
+      "targets": "Cele",
+      "hours": "Godziny",
+      "minutes": "Minuty",
+      "target_required": "Podaj cel pierwszej odpowiedzi, rozwiązania lub oba.",
+      "warning_percent": "Ostrzegaj przy (% celu)",
+      "match": "Dotyczy",
+      "match_hint": "Zostaw wszystko puste, aby dotyczyła każdego zgłoszenia. Priorytet i projekt pochodzą z powiązanego elementu pracy.",
+      "priorities": "Priorytety",
+      "projects": "Projekty",
+      "nothing_to_pick": "Nie ma czego wybrać.",
+      "customer_ids": "ID klientów",
+      "customer_ids_hint": "Oddziel ID przecinkami.",
+      "customer_properties": "Właściwości klienta",
+      "property_id": "ID właściwości",
+      "property_values": "Wartości (oddzielone przecinkami)",
+      "add_property": "Dodaj warunek właściwości",
+      "remove": "Usuń",
+      "open_time": "Czas pracy",
+      "use_business_hours": "Licz tylko godziny pracy",
+      "always_open": "Liczone 24/7.",
+      "timezone": "Strefa czasowa",
+      "business_hours": "Godziny pracy",
+      "weekday": "Dzień",
+      "start": "Od",
+      "end": "Do",
+      "end_hint": "GG:MM, do 24:00",
+      "add_hours": "Dodaj godziny",
+      "holidays": "Święta",
+      "holiday": "Data",
+      "add_holiday": "Dodaj święto",
+      "pause_states": "Wstrzymaj w stanach",
+      "pause_hint": "Oba liczniki stoją, gdy element pracy jest w jednym z tych stanów (po nazwie, w dowolnym projekcie).",
+      "state_name": "Nazwa stanu",
+      "state_group": "Grupa",
+      "any_group": "Dowolna grupa",
+      "state_by_id": "Stan {id}",
+      "add_pause_state": "Dodaj stan",
+      "escalation": "Eskalacja",
+      "escalation_hint": "Bez reguł automatyzacji: wpis na kanale i powiadomienie przypisanych. Reguły z wyzwalaczami SLA mogą więcej.",
+      "channel": "Publikuj na kanale",
+      "no_channel": "Bez kanału",
+      "current_channel": "Wcześniej wybrany kanał",
+      "notify_assignees": "Powiadamiaj przypisanych",
+      "on_warning": "Przy ostrzeżeniach",
+      "on_breach": "Przy przekroczeniach",
+      "save": "Zapisz",
+      "create": "Utwórz zasadę"
+    },
+    "report": {
+      "title": "Raport SLA",
+      "description": "Otwarte liczniki teraz i wyniki zgłoszeń rozpoczętych w okresie.",
+      "from": "Od",
+      "to": "Do",
+      "export": "Eksportuj CSV",
+      "open_now": "Otwarte teraz",
+      "breach_rate_period": "Odsetek przekroczeń w okresie",
+      "by_policy": "Zasada",
+      "by_customer": "Klient",
+      "by_month": "Miesiąc",
+      "total": "Razem",
+      "open": "Otwarte",
+      "breach_rate": "Odsetek przekroczeń",
+      "no_rows": "Nic w tym okresie.",
+      "timers": "Liczniki",
+      "status_filter": "Status",
+      "no_timers": "Brak liczników o tym statusie.",
+      "more": "Wczytaj więcej"
+    },
+    "toasts": {
+      "created": "Zasada utworzona",
+      "updated": "Zasada zapisana",
+      "deleted": "Zasada usunięta",
+      "delete_failed": "Nie udało się usunąć zasady",
+      "reorder_failed": "Nie udało się zapisać kolejności",
+      "save_failed": "Nie udało się zapisać zasady"
+    },
+    "errors": {
+      "invalid": "Niektóre pola są nieprawidłowe.",
+      "forbidden": "Nie masz do tego dostępu.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  }
+}

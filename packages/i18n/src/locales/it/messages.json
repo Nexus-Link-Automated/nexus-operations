@@ -301,7 +301,8 @@
         "empty": "Ho finito senza niente da dire. Prova a chiedere di nuovo con più dettagli.",
         "rate_limited": "Mi è stato chiesto troppe volte in poco tempo. Riprova tra qualche minuto.",
         "still_working": "Sto ancora lavorando all'ultima richiesta in questo thread. Chiedi di nuovo quando avrò risposto.",
-        "stopped": "Hai interrotto questa risposta."
+        "stopped": "Hai interrotto questa risposta.",
+        "usage_cap_reached": "Non posso rispondere: è stato raggiunto un limite mensile di utilizzo degli agenti. Si azzera all'inizio del mese prossimo; un amministratore dello spazio di lavoro può modificare i limiti in Impostazioni spazio di lavoro → Utilizzo."
       }
     },
     "agent_picker": {

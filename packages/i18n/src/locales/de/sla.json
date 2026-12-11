@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA-Richtlinien",
+      "title": "SLA-Richtlinien",
+      "description": "Wie schnell Kundenanfragen beantwortet und gelöst werden. Jede Anfrage erhält einen Timer von der ersten passenden Richtlinie.",
+      "tab_policies": "Richtlinien",
+      "tab_report": "Bericht"
+    },
+    "metric": {
+      "first_response": "Erste Antwort",
+      "resolution": "Lösung"
+    },
+    "status": {
+      "none": "Nicht gemessen",
+      "running": "Läuft",
+      "warning": "Bald fällig",
+      "paused": "Pausiert",
+      "met": "Eingehalten",
+      "breached": "Verletzt"
+    },
+    "filter": {
+      "open": "Offen",
+      "closed": "Gelöst",
+      "running": "Läuft",
+      "warning": "Bald fällig",
+      "paused": "Pausiert",
+      "breached": "Verletzt",
+      "met": "Eingehalten"
+    },
+    "clock": {
+      "left": "Noch {time}",
+      "paused_left": "Pausiert · noch {time}",
+      "paused_overdue": "Pausiert · überfällig seit {time}",
+      "overdue": "Überfällig seit {time}",
+      "due": "Fällig {time}",
+      "business_time": "Zeiten in Geschäftszeiten der Richtlinie"
+    },
+    "priority": {
+      "urgent": "Dringend",
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig",
+      "none": "Keine Priorität"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Nicht begonnen",
+      "started": "Begonnen",
+      "triage": "Triage"
+    },
+    "weekday": {
+      "0": "Montag",
+      "1": "Dienstag",
+      "2": "Mittwoch",
+      "3": "Donnerstag",
+      "4": "Freitag",
+      "5": "Samstag",
+      "6": "Sonntag"
+    },
+    "no_policy": "Keine Richtlinie",
+    "reopened": "{count, plural, one {einmal wieder geöffnet} other {# Mal wieder geöffnet}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Richtlinien",
+      "description": "Von oben geprüft: Die erste aktive Richtlinie, deren Bedingungen zutreffen, gilt für eine Anfrage.",
+      "new_policy": "Neue Richtlinie",
+      "loading": "Richtlinien werden geladen…",
+      "empty_title": "Noch keine SLA-Richtlinien",
+      "empty_admin": "Füge eine Richtlinie hinzu, um Kundenanfragen zu messen.",
+      "empty_member": "Ein Workspace-Admin kann Richtlinien hinzufügen.",
+      "every_request": "Jede Anfrage",
+      "projects": "{count, plural, one {# Projekt} other {# Projekte}}",
+      "customers": "{count, plural, one {# Kunde} other {# Kunden}}",
+      "business_hours": "Geschäftszeiten ({timezone})",
+      "always": "24/7",
+      "off": "Aus",
+      "move_up": "Nach oben",
+      "move_down": "Nach unten",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "enabled": "Richtlinie {name} an"
+    },
+    "delete_dialog": {
+      "title": "{name} löschen?",
+      "description": "Offene Anfragen wechseln zur nächsten passenden Richtlinie. Gelöste Anfragen behalten ihr Ergebnis.",
+      "confirm": "Richtlinie löschen"
+    },
+    "form": {
+      "new_title": "Neue SLA-Richtlinie",
+      "edit_title": "SLA-Richtlinie bearbeiten",
+      "description": "Ziele zählen in der Öffnungszeit der Richtlinie. Eine Änderung berechnet die Timer offener Anfragen neu.",
+      "name": "Name",
+      "name_required": "Gib der Richtlinie einen Namen.",
+      "policy_description": "Beschreibung",
+      "targets": "Ziele",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "target_required": "Gib ein Ziel für die erste Antwort, für die Lösung oder beide an.",
+      "warning_percent": "Warnen bei (% des Ziels)",
+      "match": "Gilt für",
+      "match_hint": "Alles leer lassen, um für jede Anfrage zu gelten. Priorität und Projekt sind die des verknüpften Arbeitselements.",
+      "priorities": "Prioritäten",
+      "projects": "Projekte",
+      "nothing_to_pick": "Nichts zur Auswahl.",
+      "customer_ids": "Kunden-IDs",
+      "customer_ids_hint": "IDs mit Kommas trennen.",
+      "customer_properties": "Kundeneigenschaften",
+      "property_id": "Eigenschafts-ID",
+      "property_values": "Werte (durch Kommas getrennt)",
+      "add_property": "Eigenschaftsbedingung hinzufügen",
+      "remove": "Entfernen",
+      "open_time": "Öffnungszeit",
+      "use_business_hours": "Nur Geschäftszeiten zählen",
+      "always_open": "Zählt 24/7.",
+      "timezone": "Zeitzone",
+      "business_hours": "Geschäftszeiten",
+      "weekday": "Tag",
+      "start": "Von",
+      "end": "Bis",
+      "end_hint": "HH:MM, bis 24:00",
+      "add_hours": "Zeiten hinzufügen",
+      "holidays": "Feiertage",
+      "holiday": "Datum",
+      "add_holiday": "Feiertag hinzufügen",
+      "pause_states": "In Status pausieren",
+      "pause_hint": "Beide Uhren stoppen, solange das Arbeitselement in einem dieser Status ist (nach Name, in jedem Projekt).",
+      "state_name": "Statusname",
+      "state_group": "Gruppe",
+      "any_group": "Jede Gruppe",
+      "state_by_id": "Status {id}",
+      "add_pause_state": "Status hinzufügen",
+      "escalation": "Eskalation",
+      "escalation_hint": "Ohne Automatisierungsregeln: in einem Kanal posten und die Zuständigen benachrichtigen. Regeln mit den SLA-Auslösern können mehr.",
+      "channel": "In Kanal posten",
+      "no_channel": "Kein Kanal",
+      "current_channel": "Der zuvor gewählte Kanal",
+      "notify_assignees": "Zuständige benachrichtigen",
+      "on_warning": "Bei Warnungen",
+      "on_breach": "Bei Verletzungen",
+      "save": "Speichern",
+      "create": "Richtlinie erstellen"
+    },
+    "report": {
+      "title": "SLA-Bericht",
+      "description": "Offene Timer jetzt und wie die im Zeitraum begonnenen Anfragen abgeschnitten haben.",
+      "from": "Von",
+      "to": "Bis",
+      "export": "CSV exportieren",
+      "open_now": "Jetzt offen",
+      "breach_rate_period": "Verletzungsquote im Zeitraum",
+      "by_policy": "Richtlinie",
+      "by_customer": "Kunde",
+      "by_month": "Monat",
+      "total": "Gesamt",
+      "open": "Offen",
+      "breach_rate": "Verletzungsquote",
+      "no_rows": "Nichts in diesem Zeitraum.",
+      "timers": "Timer",
+      "status_filter": "Status",
+      "no_timers": "Keine Timer mit diesem Status.",
+      "more": "Mehr laden"
+    },
+    "toasts": {
+      "created": "Richtlinie erstellt",
+      "updated": "Richtlinie gespeichert",
+      "deleted": "Richtlinie gelöscht",
+      "delete_failed": "Die Richtlinie konnte nicht gelöscht werden",
+      "reorder_failed": "Die Reihenfolge konnte nicht gespeichert werden",
+      "save_failed": "Die Richtlinie konnte nicht gespeichert werden"
+    },
+    "errors": {
+      "invalid": "Einige Felder sind ungültig.",
+      "forbidden": "Du hast hierauf keinen Zugriff.",
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
+    }
+  }
+}

@@ -25,7 +25,7 @@ from plane.chat.agent_replies import queue_agent_replies
 from plane.chat.agents import agents_by_slug
 from plane.chat.attachments import attachments_for, claim_attachments, has_attachments
 from plane.chat.events import EventType, message_event, publish_on_commit
-from plane.chat.exceptions import BadRequest, Conflict, Forbidden, NotFound
+from plane.chat.exceptions import BadRequest, Conflict, Forbidden, NotFound, UsageCapRefused
 from plane.chat.models import ChannelKind, Message, MessageReference, MessageSystemEvent
 from plane.chat.notifications import message_url, notify_mentions, refresh_mention_previews
 from plane.chat.pagination import paginate_messages
@@ -37,8 +37,11 @@ from plane.chat.serializers import (
     MessageWorkItemSerializer,
     MessageWriteSerializer,
 )
-from plane.chat.views.base import ChatBaseEndpoint, annotate_messages
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint, annotate_messages
 from plane.db.models import IssueLink
+from plane.usage.exceptions import UsageCapReached
+from plane.usage.models import UsageKind
+from plane.usage.services import check_caps
 from plane.utils.host import base_host
 
 
@@ -50,12 +53,25 @@ def require_agent_dm_writable(channel):
             raise Conflict(READ_ONLY_MESSAGES[reason])
 
 
+def require_agent_turn_allowed(channel, user):
+    """A new message in an agent DM starts the agent's turn: refused (403 `USAGE_CAP_REACHED`) over a monthly usage
+    cap (`plane.usage`), so the person learns it at once rather than from the agent's note."""
+    if channel.is_agent_dm:
+        try:
+            check_caps(channel.workspace, user, UsageKind.AGENT_TURN)
+        except UsageCapReached as refusal:
+            raise UsageCapRefused(refusal)
+
+
 def _serialized(messages, user, many):
+    from plane.automation.actions.notify import projects_readable_in
+
     ids = [message.id for message in messages]
     context = {
         "references": references_for(ids, user),
         "attachments": attachments_for(messages, user),
         "agents": agents_by_slug(message.sender_agent for message in messages),
+        "automation_projects": projects_readable_in(messages, user),
     }
     return MessageSerializer(messages if many else messages[0], many=many, context=context).data
 
@@ -69,7 +85,7 @@ def _payload(message_id, user):
     return _serialized([annotate_messages(Message.objects.filter(pk=message_id)).get()], user, many=False)
 
 
-class MessageEndpoint(ChatBaseEndpoint):
+class MessageMixin:
     rate_limits = {"POST": "send"}
 
     def get(self, request, slug, channel_id):
@@ -83,6 +99,7 @@ class MessageEndpoint(ChatBaseEndpoint):
         require_channel_member(channel)
         require_not_archived(channel)
         require_agent_dm_writable(channel)
+        require_agent_turn_allowed(channel, request.user)
         serializer = MessageWriteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
@@ -120,7 +137,7 @@ class MessageEndpoint(ChatBaseEndpoint):
         return Response(_payload(message.id, request.user), status=status.HTTP_201_CREATED)
 
 
-class MessageDetailEndpoint(ChatBaseEndpoint):
+class MessageDetailMixin:
     rate_limits = {"PATCH": "edit", "DELETE": "edit"}
 
     def _message(self, channel, message_id, lock=False):
@@ -189,7 +206,7 @@ class MessageDetailEndpoint(ChatBaseEndpoint):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class MessageReplyEndpoint(ChatBaseEndpoint):
+class MessageReplyMixin:
     def get(self, request, slug, channel_id, message_id):
         """A page of a thread's replies, with the same cursors as the channel's messages."""
         channel = self.get_channel(channel_id)
@@ -262,3 +279,27 @@ class MessageWorkItemEndpoint(ChatBaseEndpoint):
             },
             status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
+
+
+class MessageEndpoint(MessageMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageAPIEndpoint(MessageMixin, ChatPublicEndpoint):
+    pass
+
+
+class MessageDetailEndpoint(MessageDetailMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageDetailAPIEndpoint(MessageDetailMixin, ChatPublicEndpoint):
+    pass
+
+
+class MessageReplyEndpoint(MessageReplyMixin, ChatBaseEndpoint):
+    pass
+
+
+class MessageReplyAPIEndpoint(MessageReplyMixin, ChatPublicEndpoint):
+    pass

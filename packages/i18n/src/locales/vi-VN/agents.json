@@ -138,6 +138,7 @@
         "idle_timeout": "Cuộc trò chuyện đã bị đóng do không hoạt động trong một khoảng thời gian.",
         "session_expired": "Phiên trò chuyện đã hết hạn.",
         "too_many_chats": "Bạn đang mở quá nhiều cuộc trò chuyện. Hãy đóng một cuộc trò chuyện ở tab khác rồi thử lại.",
+        "usage_cap_reached": "Đã đạt giới hạn sử dụng hằng tháng cho tác nhân. Giới hạn được đặt lại vào đầu tháng sau; quản trị viên không gian làm việc có thể thay đổi giới hạn trong Cài đặt không gian làm việc → Mức sử dụng.",
         "agent_unavailable": "Tác nhân hiện không khả dụng. Vui lòng thử lại sau ít phút.",
         "agent_busy": "Dịch vụ tác nhân hiện đang bận. Vui lòng thử lại sau vài phút.",
         "unknown": "Kết nối trò chuyện bị đóng bất ngờ."

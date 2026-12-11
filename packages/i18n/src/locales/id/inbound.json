@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Saluran penerimaan",
+    "description": "Ubah email dan kiriman formulir web menjadi item penerimaan. Pengirim dicocokkan dengan pelanggan, balasan menjadi komentar, dan tidak ada yang pernah dikirim balik.",
+    "ai_unavailable": "Saran triase AI muncul setelah penyedia AI disiapkan untuk instans ini.",
+    "intake_off": "Aktifkan Penerimaan di atas untuk menambahkan saluran.",
+    "empty": "Belum ada saluran.",
+    "load_failed": "Tidak dapat memuat saluran penerimaan.",
+    "add": {
+      "imap": "Tambah kotak surat IMAP",
+      "webhook": "Tambah webhook email",
+      "form": "Tambah formulir web"
+    },
+    "kinds": {
+      "imap": "Kotak surat IMAP",
+      "webhook": "Webhook email",
+      "form": "Formulir web"
+    },
+    "kinds_hint": {
+      "imap": "Membaca email yang belum dibaca dari kotak surat melalui TLS setiap beberapa menit. Pesan yang sudah ditangani ditandai dibaca atau dipindahkan.",
+      "webhook": "Penyedia email Anda mengirim setiap email masuk ke alamat rahasia. JSON generik, Postmark, dan Mailgun didukung.",
+      "form": "Halaman publik yang dapat diisi siapa saja, dengan perlindungan spam. Setiap kiriman menjadi item penerimaan."
+    },
+    "status": {
+      "ok": "Berfungsi",
+      "error": "Galat",
+      "new": "Belum digunakan",
+      "disabled": "Nonaktif"
+    },
+    "auto_apply_badge": "Menerapkan saran AI",
+    "last_error": "Galat terakhir: {error} ({count, plural, one{# kegagalan berturut-turut} other{# kegagalan berturut-turut}})",
+    "form_url": "Alamat formulir publik",
+    "copy": "Salin",
+    "copied": "Disalin ke papan klip",
+    "actions": {
+      "edit": "Edit",
+      "enable": "Aktifkan",
+      "disable": "Nonaktifkan",
+      "test": "Uji koneksi",
+      "poll": "Periksa sekarang",
+      "rotate_webhook": "Token baru",
+      "rotate_form": "Alamat baru",
+      "messages": "Email terbaru",
+      "hide_messages": "Sembunyikan email terbaru",
+      "remove": "Hapus"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Tambah kotak surat IMAP",
+        "webhook": "Tambah webhook email",
+        "form": "Tambah formulir web"
+      },
+      "edit_title": "Edit saluran",
+      "save": "Simpan",
+      "saving": "Menyimpan..."
+    },
+    "fields": {
+      "name": "Nama",
+      "imap_host": "Server IMAP",
+      "imap_port": "Port",
+      "imap_security": "Keamanan",
+      "imap_username": "Nama pengguna",
+      "imap_password": "Kata sandi",
+      "imap_folder": "Folder",
+      "imap_processed_folder": "Pindahkan email yang ditangani ke",
+      "processed_folder_hint": "Biarkan kosong untuk menandainya dibaca",
+      "poll_interval_seconds": "Periksa setiap (detik)",
+      "secret_kept": "Tersimpan. Ketik untuk menggantinya.",
+      "webhook_format": "Format payload",
+      "mailgun_signing_key": "Kunci penandatanganan Mailgun",
+      "form_title": "Judul formulir",
+      "form_description": "Deskripsi formulir",
+      "form_success_message": "Pesan setelah mengirim",
+      "is_enabled": "Aktif",
+      "match_customers": "Tautkan pengirim ke pelanggan",
+      "match_customers_hint": "Berdasarkan email pelanggan, jika tidak berdasarkan domain email atau situs webnya. Permintaan pelanggan akan dibuka.",
+      "ai_triage": "Saran triase AI",
+      "ai_triage_hint": "Menyarankan label, prioritas, dan kemungkinan duplikat saat penyedia AI telah disiapkan.",
+      "auto_apply_suggestions": "Terapkan saran secara otomatis",
+      "auto_apply_hint": "Hanya label dan prioritas. Kemungkinan duplikat selalu menunggu keputusan seseorang."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "JSON generik",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Bidang",
+      "field_label": "Label",
+      "field_type": "Jenis",
+      "maps_to": "Masuk ke",
+      "options": "Opsi",
+      "options_placeholder": "Dipisahkan koma",
+      "required": "Wajib",
+      "move_up": "Naik",
+      "move_down": "Turun",
+      "remove_field": "Hapus",
+      "add_field": "Tambah bidang",
+      "types": {
+        "text": "Teks pendek",
+        "textarea": "Teks panjang",
+        "email": "Email",
+        "select": "Pilihan",
+        "checkbox": "Kotak centang"
+      },
+      "mapping": {
+        "none": "Dicantumkan di deskripsi",
+        "title": "Judul",
+        "description": "Deskripsi",
+        "email": "Email pengirim",
+        "property": "Properti kustom"
+      },
+      "errors": {
+        "no_fields": "Tambahkan setidaknya satu kolom.",
+        "too_many_fields": "Formulir memiliki paling banyak 20 kolom.",
+        "label_required": "Beri label pada kolom ini.",
+        "options_required": "Pilihan memerlukan setidaknya satu opsi.",
+        "too_many_options": "Pilihan memiliki paling banyak 50 opsi.",
+        "options_unique": "Setiap opsi harus berbeda.",
+        "mapping_taken": "Kolom lain sudah mengarah ke sana."
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhook untuk {name}",
+      "description": "Berikan alamat ini ke penyedia email Anda sekarang. Token hanya ditampilkan sekali dan tidak disimpan; buat yang baru jika hilang.",
+      "token": "Token",
+      "done": "Selesai",
+      "basic_url": "Alamat yang disarankan (token adalah kata sandinya)",
+      "basic_hint": "Postmark, Mailgun, dan sebagian besar penyedia menerima bentuk ini. Token jadi tidak masuk ke log akses server.",
+      "path_url": "Cadangan: token di akhir path"
+    },
+    "remove_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Email dan kiriman tidak lagi masuk melalui saluran ini. Kata sandi atau kunci yang tersimpan akan dihapus. Item penerimaan yang sudah dibuat tetap ada.",
+      "confirm": "Hapus",
+      "confirming": "Menghapus..."
+    },
+    "messages": {
+      "empty": "Belum ada yang masuk."
+    },
+    "results": {
+      "created": "Item penerimaan baru",
+      "commented": "Ditambahkan sebagai komentar",
+      "auto_reply": "Balasan otomatis, diabaikan",
+      "rate_limited": "Pengirim melebihi batas",
+      "too_large": "Terlalu besar",
+      "no_sender": "Tanpa pengirim",
+      "failed": "Gagal"
+    },
+    "customer_match": {
+      "email": "Pelanggan dicocokkan lewat email",
+      "domain": "Pelanggan dicocokkan lewat domain",
+      "ambiguous": "Beberapa pelanggan memakai domain ini",
+      "none": "Tanpa pelanggan"
+    },
+    "toasts": {
+      "added": "Saluran ditambahkan",
+      "saved": "Saluran disimpan",
+      "save_failed": "Tidak dapat menyimpan saluran",
+      "removed": "Saluran dihapus",
+      "rotated": "Alamat baru dibuat; alamat lama tidak berfungsi lagi",
+      "failed": "Tidak berhasil",
+      "test_ok": "Terhubung. {count, plural, one{# pesan belum dibaca} other{# pesan belum dibaca}} menunggu.",
+      "test_failed": "Tidak dapat terhubung",
+      "poll_queued": "Kotak surat akan diperiksa sebentar lagi"
+    },
+    "errors": {
+      "generic": "Terjadi kesalahan. Coba lagi.",
+      "required": "Wajib"
+    },
+    "next_try": "Percobaan berikutnya: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Buat token baru untuk {name}?",
+      "title_form": "Beri {name} alamat baru?",
+      "description_webhook": "Token saat ini langsung berhenti berfungsi. Email yang dikirim dengannya ditolak sampai penyedia email Anda memiliki alamat baru.",
+      "description_form": "Alamat saat ini langsung berhenti berfungsi. Siapa pun yang membukanya akan melihat bahwa formulir ditutup.",
+      "confirm": "Buat baru",
+      "confirming": "Membuat..."
+    },
+    "webhook_address": "Alamat webhook. Berikan token ke penyedia Anda sebagai kata sandi (https://inbound:TOKEN@host/...) atau tambahkan di akhir path."
+  },
+  "intake_suggestions": {
+    "title": "Saran AI",
+    "none": "Tidak ada saran terbuka.",
+    "label": "Tambah label {name}",
+    "priority": "Atur prioritas ke {priority}",
+    "duplicate": "Kemungkinan duplikat dari {key} {name}",
+    "priorities": {
+      "urgent": "Penting",
+      "high": "Tinggi",
+      "medium": "Sedang",
+      "low": "Rendah",
+      "none": "Tidak ada"
+    },
+    "apply": "Terapkan",
+    "dismiss": "Abaikan",
+    "applied": "Saran diterapkan",
+    "failed": "Tidak dapat memperbarui saran",
+    "ask_again": "Tanya lagi",
+    "asked": "AI ditanya lagi. Muat ulang sebentar lagi.",
+    "refresh": "Muat ulang",
+    "decided": "{applied} diterapkan, {dismissed} diabaikan",
+    "load_failed": "Tidak dapat memuat saran AI.",
+    "retry": "Coba lagi",
+    "duplicate_dialog": {
+      "title": "Tandai sebagai duplikat?",
+      "description": "Item intake ini ditandai sebagai duplikat dari {key} dan keluar dari daftar intake terbuka.",
+      "confirm": "Tandai sebagai duplikat",
+      "confirming": "Menandai..."
+    },
+    "admin_only": "Hanya admin proyek yang dapat menandai item sebagai duplikat.",
+    "budget_used_title": "Saran AI dijeda",
+    "budget_used": "Proyek ini telah memakai saran AI untuk jam ini. Coba lagi nanti."
+  },
+  "public_intake_form": {
+    "loading": "Memuat formulir...",
+    "not_found": "Formulir ini tidak ada atau sudah ditutup.",
+    "send": "Kirim",
+    "sending": "Mengirim...",
+    "sent_title": "Terkirim",
+    "send_another": "Kirim lagi",
+    "failed": "Tidak dapat mengirim formulir. Coba lagi.",
+    "honeypot_label": "Biarkan kosong",
+    "load_failed": "Tidak dapat memuat formulir. Periksa koneksi Anda dan coba lagi.",
+    "retry": "Coba lagi",
+    "problems": {
+      "too_fast": "Terlalu cepat. Tunggu beberapa detik lalu kirim formulir lagi.",
+      "expired": "Formulir telah dimuat ulang. Periksa jawaban Anda dan kirim lagi.",
+      "rate_limited": "Terlalu banyak kiriman saat ini. Coba lagi nanti.",
+      "invalid": "Beberapa jawaban perlu diperhatikan."
+    },
+    "answer_problems": {
+      "required": "Kolom ini wajib diisi.",
+      "email": "Masukkan alamat email yang valid."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Pengirim belum terverifikasi",
+    "unverified_tooltip": "Alamat ini tidak terverifikasi. Pengirim email atau formulir web dapat dipalsukan.",
+    "from": "Dari {email}",
+    "via_email": "Diterima lewat email",
+    "via_form": "Dikirim lewat formulir web"
+  }
+}

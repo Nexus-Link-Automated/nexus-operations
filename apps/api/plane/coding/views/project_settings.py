@@ -49,6 +49,9 @@ class ProjectCodingSettingsMixin(CodingEndpointMixin):
             coding_settings, _ = ProjectCodingSettings.objects.select_for_update().get_or_create(project=project)
             for field, value in serializer.validated_data.items():
                 setattr(coding_settings, field, value)
+            if serializer.validated_data.get("issue_sync") is False:
+                # What issue sync could not do no longer matters once it is off.
+                coding_settings.issue_sync_error, coding_settings.issue_sync_error_at = "", None
             coding_settings.save()
         record(
             project.workspace_id,

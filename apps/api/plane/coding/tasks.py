@@ -5,6 +5,7 @@
 """Celery tasks for coding jobs."""
 
 from celery import shared_task
+from django.db import InterfaceError, OperationalError
 
 from plane.coding.dispatch import expire_jobs
 from plane.coding.publish import publish_job
@@ -34,3 +35,19 @@ def publish_coding_job(job_id):
 def think_about_question(question_id):
     """The CRM agent answers a coding agent's question from the work item, or it goes to the people."""
     think(question_id)
+
+
+@shared_task(autoretry_for=(OperationalError, InterfaceError), retry_backoff=True, max_retries=3)
+def process_github_delivery(delivery_id):
+    """Act on one delivery from the GitHub App's webhook (`plane.coding.linkback`)."""
+    from plane.coding.linkback import process_delivery
+
+    return process_delivery(delivery_id)
+
+
+@shared_task(autoretry_for=(OperationalError, InterfaceError), retry_backoff=True, max_retries=3)
+def close_github_issues(issue_id):
+    """A synced work item was completed: close its GitHub issue (issue sync)."""
+    from plane.coding.linkback import close_synced_issues
+
+    return close_synced_issues(issue_id)

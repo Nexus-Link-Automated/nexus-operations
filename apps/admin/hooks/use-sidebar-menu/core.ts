@@ -7,6 +7,7 @@
 // plane imports
 import {
   AiStarFourOutline,
+  AnalyticsOutline,
   ChatOutline,
   ImageOutline,
   LockOutline,
@@ -26,6 +27,7 @@ export type TCoreSidebarMenuKey =
   | "ai"
   | "agents"
   | "messages"
+  | "usage-prices"
   | "search"
   | "image";
 
@@ -72,6 +74,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Messages",
     description: "Message retention, exports and rate limits.",
     href: `/messages/`,
+  },
+  "usage-prices": {
+    Icon: AnalyticsOutline,
+    name: "Usage prices",
+    description: "Prices per model for the cost of coding jobs and agents.",
+    href: `/usage-prices/`,
   },
   search: {
     Icon: SearchOutline,

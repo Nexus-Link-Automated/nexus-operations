@@ -34,6 +34,11 @@ export type TCodingJob = {
   questions: TCodingJobQuestion[];
   error_reason: string;
   retry_of: string | null;
+  /** The job whose pull request this follow-up works on (GitHub link-back); null for a job of its own. */
+  follow_up_of?: string | null;
+  /** Why the CRM started it: its pull request's checks failed, or a reviewer asked for changes. */
+  follow_up_reason?: TCodingFollowUpReason | "";
+  follow_up_depth?: number;
   comment: string | null;
   requested_by: string | null;
   /** The requester's machine the job was sent to; null is Auto. */
@@ -92,6 +97,8 @@ export type TCodingJobEventsPage = {
   has_more: boolean;
 };
 
+export type TCodingFollowUpReason = "ci_failure" | "review";
+
 /** The outcome columns a project maps to its states. */
 export type TCodingColumn = "ready" | "failed" | "in_review";
 
@@ -108,16 +115,74 @@ export type TProjectCodingSettings = {
   ready_state: string | null;
   failed_state: string | null;
   in_review_state: string | null;
-  columns: Record<TCodingColumn, TCodingResolvedColumn>;
+  /** GitHub link-back: where a merged pull request moves its work item; null = the first completed state. */
+  done_state: string | null;
+  /** A failed CI run on a job's pull request starts a "fix CI failure" follow-up job. */
+  retry_on_ci_failure: boolean;
+  /** CI follow-ups per pull request (1-5). */
+  ci_retry_limit: number;
+  /** A review asking for changes starts a follow-up job with the review. */
+  follow_up_on_review: boolean;
+  /** Follow-up jobs per pull request, CI and review together (1-10). */
+  follow_up_limit: number;
+  /** GitHub issues opened in the repository become intake items; completing one closes the issue. */
+  issue_sync: boolean;
+  /** What issue sync could not do last (a missing App permission, intake off); empty when fine. */
+  issue_sync_error: string;
+  issue_sync_error_at: string | null;
+  columns: Record<TCodingColumn | "done", TCodingResolvedColumn>;
   updated_at: string | null;
 };
 
 export type TProjectCodingSettingsUpdate = Partial<
   Pick<
     TProjectCodingSettings,
-    "enabled" | "repo_url" | "default_branch" | "ready_state" | "failed_state" | "in_review_state"
+    | "enabled"
+    | "repo_url"
+    | "default_branch"
+    | "ready_state"
+    | "failed_state"
+    | "in_review_state"
+    | "done_state"
+    | "retry_on_ci_failure"
+    | "ci_retry_limit"
+    | "follow_up_on_review"
+    | "follow_up_limit"
+    | "issue_sync"
   >
 >;
+
+/** One delivery from the GitHub App's webhook, as the status readout shows it. */
+export type TCodingGitHubDelivery = {
+  delivery_id: string;
+  event: string;
+  action: string;
+  status: "queued" | "processed" | "ignored" | "failed";
+  result: string;
+  received_at: string;
+  processed_at: string | null;
+};
+
+/** The GitHub link-back's status for a project (project admins only). */
+export type TCodingGitHubStatus = {
+  webhook_url: string;
+  /** The CRM has a webhook secret: deliveries can be taken. */
+  webhook_configured: boolean;
+  app_configured: boolean;
+  repo: string | null;
+  /** The webhook events the GitHub App should send. */
+  events: string[];
+  /** The latest delivery from the project's repository. */
+  last_delivery: TCodingGitHubDelivery | null;
+  /** The latest delivery that acted on this project. */
+  last_project_delivery: TCodingGitHubDelivery | null;
+  /** For each App permission the enabled settings need: whether the installation grants it. */
+  permissions: Partial<
+    Record<"checks" | "pull_requests" | "issues", { status: "ok" | "missing" | "unknown"; message: string }>
+  >;
+  issue_sync_error: string;
+  issue_sync_error_at: string | null;
+};
 
 /** Whether the CRM can open pull requests on the project's repository (it asks GitHub). */
 export type TCodingRepositoryAccess = {
@@ -146,4 +211,5 @@ export type TCodingErrorCode =
   | "JOB_NOT_RETRYABLE"
   | "JOB_LIMIT"
   | "NO_OPEN_QUESTION"
-  | "ANSWER_EMPTY";
+  | "ANSWER_EMPTY"
+  | "USAGE_CAP_REACHED";

@@ -301,7 +301,8 @@
         "empty": "Ich bin fertig, habe aber nichts zu sagen. Fragen Sie noch einmal mit mehr Details.",
         "rate_limited": "Ich wurde in kurzer Zeit zu oft gefragt. Versuchen Sie es in ein paar Minuten erneut.",
         "still_working": "Ich arbeite noch an der letzten Anfrage in diesem Thread. Fragen Sie erneut, sobald ich geantwortet habe.",
-        "stopped": "Sie haben diese Antwort gestoppt."
+        "stopped": "Sie haben diese Antwort gestoppt.",
+        "usage_cap_reached": "Ich kann nicht antworten: Ein monatliches Nutzungslimit für Agenten ist erreicht. Es wird zu Beginn des nächsten Monats zurückgesetzt; ein Workspace-Admin kann die Limits unter Workspace-Einstellungen → Nutzung ändern."
       }
     },
     "agent_picker": {

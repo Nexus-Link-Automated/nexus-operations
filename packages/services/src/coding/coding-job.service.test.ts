@@ -127,4 +127,25 @@ describe("CodingJobService", () => {
     expect(error.code).toBeNull();
     expect(error.fieldErrors).toEqual({ repo_url: ["Bad."] });
   });
+
+  it("reads the GitHub link-back status and sends its settings", async () => {
+    const { coding, get, patch } = service();
+    get.mockResolvedValue({ data: { webhook_configured: true, last_delivery: null } });
+    patch.mockResolvedValue({ data: { retry_on_ci_failure: true } });
+
+    expect(await coding.getGitHubStatus("acme", "p1")).toEqual({ webhook_configured: true, last_delivery: null });
+    expect(get).toHaveBeenLastCalledWith("/api/workspaces/acme/projects/p1/coding-settings/github/");
+    await coding.updateSettings("acme", "p1", { retry_on_ci_failure: true, ci_retry_limit: 2, done_state: null });
+    expect(patch).toHaveBeenLastCalledWith("/api/workspaces/acme/projects/p1/coding-settings/", {
+      retry_on_ci_failure: true,
+      ci_retry_limit: 2,
+      done_state: null,
+    });
+  });
+
+  it("turns a refused GitHub status into a coding error with its code", async () => {
+    const { coding, get } = service();
+    get.mockRejectedValue({ error: "Only project admins can see the GitHub webhook's status." });
+    await expect(coding.getGitHubStatus("acme", "p1")).rejects.toBeInstanceOf(CodingJobServiceError);
+  });
 });

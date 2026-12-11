@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Canaux Intake",
+    "description": "Transformez les e-mails et les envois de formulaires web en éléments Intake. Les expéditeurs sont associés aux clients, les réponses deviennent des commentaires et rien n'est jamais renvoyé.",
+    "ai_unavailable": "Les suggestions de tri AI apparaissent dès qu'un fournisseur AI est configuré pour cette instance.",
+    "intake_off": "Activez Intake ci-dessus pour ajouter des canaux.",
+    "empty": "Aucun canal pour l'instant.",
+    "load_failed": "Impossible de charger les canaux Intake.",
+    "add": {
+      "imap": "Ajouter une boîte IMAP",
+      "webhook": "Ajouter un webhook e-mail",
+      "form": "Ajouter un formulaire web"
+    },
+    "kinds": {
+      "imap": "Boîte IMAP",
+      "webhook": "Webhook e-mail",
+      "form": "Formulaire web"
+    },
+    "kinds_hint": {
+      "imap": "Lit les e-mails non lus d'une boîte via TLS toutes les quelques minutes. Les messages traités sont marqués comme lus ou déplacés.",
+      "webhook": "Votre fournisseur d'e-mail envoie chaque e-mail entrant à une adresse secrète. Les formats JSON générique, Postmark et Mailgun sont reconnus.",
+      "form": "Une page publique que tout le monde peut remplir, avec protection anti-spam. Chaque envoi devient un élément Intake."
+    },
+    "status": {
+      "ok": "Fonctionne",
+      "error": "Erreur",
+      "new": "Pas encore utilisé",
+      "disabled": "Désactivé"
+    },
+    "auto_apply_badge": "Applique les suggestions AI",
+    "last_error": "Dernière erreur : {error} ({count, plural, one{# échec consécutif} other{# échecs consécutifs}})",
+    "form_url": "Adresse publique du formulaire",
+    "copy": "Copier",
+    "copied": "Copié dans le presse-papiers",
+    "actions": {
+      "edit": "Modifier",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "test": "Tester la connexion",
+      "poll": "Vérifier maintenant",
+      "rotate_webhook": "Nouveau jeton",
+      "rotate_form": "Nouvelle adresse",
+      "messages": "E-mails récents",
+      "hide_messages": "Masquer les e-mails récents",
+      "remove": "Supprimer"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Ajouter une boîte IMAP",
+        "webhook": "Ajouter un webhook e-mail",
+        "form": "Ajouter un formulaire web"
+      },
+      "edit_title": "Modifier le canal",
+      "save": "Enregistrer",
+      "saving": "Enregistrement..."
+    },
+    "fields": {
+      "name": "Nom",
+      "imap_host": "Serveur IMAP",
+      "imap_port": "Port",
+      "imap_security": "Sécurité",
+      "imap_username": "Nom d'utilisateur",
+      "imap_password": "Mot de passe",
+      "imap_folder": "Dossier",
+      "imap_processed_folder": "Déplacer les e-mails traités vers",
+      "processed_folder_hint": "Laisser vide pour les marquer comme lus",
+      "poll_interval_seconds": "Vérifier toutes les (secondes)",
+      "secret_kept": "Enregistré. Saisissez une valeur pour le remplacer.",
+      "webhook_format": "Format de la charge utile",
+      "mailgun_signing_key": "Clé de signature Mailgun",
+      "form_title": "Titre du formulaire",
+      "form_description": "Description du formulaire",
+      "form_success_message": "Message après l'envoi",
+      "is_enabled": "Activé",
+      "match_customers": "Associer les expéditeurs aux clients",
+      "match_customers_hint": "Par l'e-mail du client, sinon par son domaine e-mail ou de site web. Une demande client est ouverte.",
+      "ai_triage": "Suggestions de tri AI",
+      "ai_triage_hint": "Suggère des étiquettes, une priorité et d'éventuels doublons lorsqu'un fournisseur AI est configuré.",
+      "auto_apply_suggestions": "Appliquer les suggestions automatiquement",
+      "auto_apply_hint": "Étiquettes et priorité uniquement. Les doublons possibles attendent toujours une personne."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "JSON générique",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Champs",
+      "field_label": "Libellé",
+      "field_type": "Type",
+      "maps_to": "Va vers",
+      "options": "Options",
+      "options_placeholder": "Séparées par des virgules",
+      "required": "Obligatoire",
+      "move_up": "Monter",
+      "move_down": "Descendre",
+      "remove_field": "Supprimer",
+      "add_field": "Ajouter un champ",
+      "types": {
+        "text": "Texte court",
+        "textarea": "Texte long",
+        "email": "E-mail",
+        "select": "Choix",
+        "checkbox": "Case à cocher"
+      },
+      "mapping": {
+        "none": "Indiqué dans la description",
+        "title": "Titre",
+        "description": "Description",
+        "email": "E-mail de l'expéditeur",
+        "property": "Propriété personnalisée"
+      },
+      "errors": {
+        "no_fields": "Ajoutez au moins un champ.",
+        "too_many_fields": "Un formulaire a au plus 20 champs.",
+        "label_required": "Donnez un libellé à ce champ.",
+        "options_required": "Un choix a besoin d’au moins une option.",
+        "too_many_options": "Un choix a au plus 50 options.",
+        "options_unique": "Chaque option doit être différente.",
+        "mapping_taken": "Un autre champ va déjà à cet endroit."
+      }
+    },
+    "token_dialog": {
+      "title": "Jeton de webhook pour {name}",
+      "description": "Donnez cette adresse à votre fournisseur d'e-mail maintenant. Le jeton n'est affiché qu'une seule fois et n'est pas stocké ; créez-en un nouveau s'il est perdu.",
+      "token": "Jeton",
+      "done": "Terminé",
+      "basic_url": "Adresse recommandée (le jeton est le mot de passe)",
+      "basic_hint": "Postmark, Mailgun et la plupart des fournisseurs acceptent cette forme. Le jeton reste ainsi hors des journaux d’accès du serveur.",
+      "path_url": "Solution de repli : le jeton à la fin du chemin"
+    },
+    "remove_dialog": {
+      "title": "Supprimer {name} ?",
+      "description": "Les e-mails et envois n'arriveront plus par ce canal. Le mot de passe ou les clés stockés sont supprimés. Les éléments Intake déjà créés sont conservés.",
+      "confirm": "Supprimer",
+      "confirming": "Suppression..."
+    },
+    "messages": {
+      "empty": "Rien n'est encore arrivé."
+    },
+    "results": {
+      "created": "Nouvel élément Intake",
+      "commented": "Ajouté en commentaire",
+      "auto_reply": "Réponse automatique, ignorée",
+      "rate_limited": "Expéditeur au-delà de la limite",
+      "too_large": "Trop volumineux",
+      "no_sender": "Aucun expéditeur",
+      "failed": "Échec"
+    },
+    "customer_match": {
+      "email": "Client associé par e-mail",
+      "domain": "Client associé par domaine",
+      "ambiguous": "Plusieurs clients partagent ce domaine",
+      "none": "Aucun client"
+    },
+    "toasts": {
+      "added": "Canal ajouté",
+      "saved": "Canal enregistré",
+      "save_failed": "Impossible d'enregistrer le canal",
+      "removed": "Canal supprimé",
+      "rotated": "Nouvelle adresse créée ; l'ancienne ne fonctionne plus",
+      "failed": "Cela n'a pas fonctionné",
+      "test_ok": "Connecté. {count, plural, one{# message non lu} other{# messages non lus}} en attente.",
+      "test_failed": "Connexion impossible",
+      "poll_queued": "La boîte sera vérifiée dans un instant"
+    },
+    "errors": {
+      "generic": "Une erreur s'est produite. Réessayez.",
+      "required": "Obligatoire"
+    },
+    "next_try": "Prochaine tentative : {time}",
+    "rotate_dialog": {
+      "title_webhook": "Créer un nouveau jeton pour {name} ?",
+      "title_form": "Donner une nouvelle adresse à {name} ?",
+      "description_webhook": "Le jeton actuel cesse de fonctionner immédiatement. Les e-mails envoyés avec lui sont refusés tant que votre fournisseur n’a pas la nouvelle adresse.",
+      "description_form": "L’adresse actuelle cesse de fonctionner immédiatement. Quiconque l’ouvre voit que le formulaire est fermé.",
+      "confirm": "Créer",
+      "confirming": "Création..."
+    },
+    "webhook_address": "Adresse du webhook. Donnez le jeton à votre fournisseur comme mot de passe (https://inbound:TOKEN@host/...) ou ajoutez-le à la fin du chemin."
+  },
+  "intake_suggestions": {
+    "title": "Suggestions AI",
+    "none": "Aucune suggestion en attente.",
+    "label": "Ajouter l'étiquette {name}",
+    "priority": "Définir la priorité sur {priority}",
+    "duplicate": "Doublon possible de {key} {name}",
+    "priorities": {
+      "urgent": "Urgente",
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Basse",
+      "none": "Aucune"
+    },
+    "apply": "Appliquer",
+    "dismiss": "Ignorer",
+    "applied": "Suggestion appliquée",
+    "failed": "Impossible de mettre à jour la suggestion",
+    "ask_again": "Redemander",
+    "asked": "L'AI a été sollicitée à nouveau. Actualisez dans un instant.",
+    "refresh": "Actualiser",
+    "decided": "{applied} appliquées, {dismissed} ignorées",
+    "load_failed": "Impossible de charger les suggestions de l’IA.",
+    "retry": "Réessayer",
+    "duplicate_dialog": {
+      "title": "Marquer comme doublon ?",
+      "description": "Cet élément d’entrée est marqué comme doublon de {key} et quitte la liste des entrées ouvertes.",
+      "confirm": "Marquer comme doublon",
+      "confirming": "Marquage..."
+    },
+    "admin_only": "Seuls les administrateurs du projet peuvent marquer un élément comme doublon.",
+    "budget_used_title": "Suggestions de l’IA en pause",
+    "budget_used": "Ce projet a utilisé ses suggestions d’IA pour cette heure. Réessayez plus tard."
+  },
+  "public_intake_form": {
+    "loading": "Chargement du formulaire...",
+    "not_found": "Ce formulaire n'existe pas ou est fermé.",
+    "send": "Envoyer",
+    "sending": "Envoi...",
+    "sent_title": "Envoyé",
+    "send_another": "Envoyer un autre",
+    "failed": "Impossible d'envoyer le formulaire. Réessayez.",
+    "honeypot_label": "Laissez ce champ vide",
+    "load_failed": "Impossible de charger le formulaire. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "problems": {
+      "too_fast": "C’était rapide. Attendez quelques secondes et renvoyez le formulaire.",
+      "expired": "Le formulaire a été actualisé. Vérifiez vos réponses et renvoyez-le.",
+      "rate_limited": "Trop d’envois en ce moment. Réessayez plus tard.",
+      "invalid": "Certaines réponses demandent votre attention."
+    },
+    "answer_problems": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Expéditeur non vérifié",
+    "unverified_tooltip": "Cette adresse n’est pas vérifiée. L’expéditeur d’un e-mail ou d’un formulaire web peut être falsifié.",
+    "from": "De {email}",
+    "via_email": "Reçu par e-mail",
+    "via_form": "Envoyé via un formulaire web"
+  }
+}

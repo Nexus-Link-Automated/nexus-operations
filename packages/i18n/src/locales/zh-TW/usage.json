@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "用量",
+      "title": "用量",
+      "description": "此工作區中編碼工作和代理的用量：token、預估費用和時間，可依月份以及依人員、代理、專案或模型檢視。可在下方設定每月上限。"
+    },
+    "profile_tab": "用量",
+    "chart": {
+      "title": "依月份",
+      "tokens": "Token"
+    },
+    "breakdown": "明細",
+    "period": "{from} 至 {to}（{timezone}）",
+    "range": {
+      "label": "期間",
+      "1": "本月",
+      "3": "最近 3 個月",
+      "6": "最近 6 個月",
+      "12": "最近 12 個月"
+    },
+    "group_by": {
+      "label": "分組依據",
+      "member": "人員或機器人",
+      "agent": "代理",
+      "project": "專案",
+      "model": "模型",
+      "month": "月份"
+    },
+    "columns": {
+      "runs": "執行次數",
+      "runs_hint": "{coding_jobs} 個編碼工作，{agent_turns} 個代理輪次",
+      "tokens": "Token",
+      "tokens_hint": "輸入 {input}（快取 {cached}），輸出 {output}",
+      "cost": "預估費用",
+      "duration": "時間"
+    },
+    "totals": {
+      "coding_jobs": "編碼工作",
+      "agent_turns": "代理輪次",
+      "tokens": "Token",
+      "cost": "預估費用",
+      "duration": "時間"
+    },
+    "measure": {
+      "tokens": "Token",
+      "cost_usd": "預估費用",
+      "coding_jobs": "編碼工作"
+    },
+    "notes": {
+      "untracked": "{count, plural, other {# 次執行}}沒有 token 計數：此代理不回報 token。僅知道時間。",
+      "unpriced": "{count, plural, other {# 次執行}}有 token，但其模型沒有價格，因此費用顯示為 –，直到實例管理員在管理員模式 → 用量價格中設定價格。"
+    },
+    "not_reported": "此代理不回報 token",
+    "unknown": "未知",
+    "bot": "機器人",
+    "empty": "此期間內沒有用量。",
+    "load_failed": "無法載入用量。請稍後再試。",
+    "caps": {
+      "title": "每月上限",
+      "description": "超出上限後，啟動編碼工作或代理輪次會遭到拒絕，直到本月結束（依工作區時區計算）。上限僅在啟動時檢查，不會在執行中途檢查。機器人依其自身的上限計算。",
+      "empty": "沒有上限：編碼工作和代理可以不受每月限制地使用。",
+      "applies_to": "適用於",
+      "scope": {
+        "workspace": "整個工作區",
+        "everyone": "每位成員（預設）"
+      },
+      "max_tokens": "每月最多 token 數",
+      "max_cost_usd": "每月最高預估費用（USD）",
+      "max_coding_jobs": "每月最多編碼工作數",
+      "no_limit": "無限制",
+      "cost_hint": "僅計算其模型有價格的用量。",
+      "limit_tokens": "{value} token",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} 個編碼工作",
+      "save": "儲存上限",
+      "saved": "上限已儲存",
+      "save_failed": "無法儲存上限",
+      "remove": "移除",
+      "removed": "上限已移除",
+      "remove_failed": "無法移除上限",
+      "invalid_number": "請輸入整數，或留空表示無限制。",
+      "invalid_cost": "請輸入金額，例如 25 或 12.50，或留空表示無限制。",
+      "need_one": "請至少設定一項限制。"
+    },
+    "my": {
+      "title": "我的用量",
+      "description": "你的編碼工作和代理聊天在此工作區中的用量。只有你和工作區管理員可以檢視。",
+      "caps_title": "你本月的上限",
+      "no_caps": "沒有適用於你的上限。",
+      "yours": "你的",
+      "used_of": "{used} / {limit}",
+      "reached": "已達上限",
+      "resets": "{date} 重設"
+    },
+    "job": {
+      "label": "用量",
+      "summary": "{tokens} token · {cost} · {duration}",
+      "not_reported": "此代理不回報 token · {duration}",
+      "model": "模型：{model}"
+    },
+    "prices": {
+      "title": "用量價格",
+      "description": "每個模型的費用，單位為美元/百萬 token。用量依這些價格計算以預估費用；沒有價格的模型不顯示費用。系統不會自動填入任何價格：請設定你的供應商收取的價格。",
+      "add": "新增價格",
+      "edit": "編輯",
+      "delete": "刪除",
+      "delete_title": "刪除此價格？",
+      "delete_description": "已依此價格計費的用量會保留其費用。{model} 的新用量在重新設定價格之前不計費用。",
+      "empty": "尚無價格，因此用量不顯示費用。",
+      "model": "模型",
+      "model_hint": "與代理回報完全一致的模型 ID，例如 claude-opus-5-5。",
+      "input": "輸入",
+      "cached_input": "快取輸入",
+      "cached_input_hint": "留空：快取讀取依輸入價格計費。",
+      "output": "輸出",
+      "per_million": "每 100 萬 token",
+      "save": "儲存",
+      "cancel": "取消",
+      "saved": "價格已儲存",
+      "save_failed": "無法儲存價格",
+      "deleted": "價格已刪除",
+      "delete_failed": "無法刪除價格",
+      "seen_title": "代理回報的模型",
+      "seen_description": "用量記錄中的模型。沒有價格的模型的用量在你新增價格之前沒有費用；新增價格後，這些用量也會依該價格計費。",
+      "seen_unpriced": "{count, plural, other {# 筆記錄}}沒有費用",
+      "set_price": "設定價格",
+      "load_failed": "無法載入價格。",
+      "invalid": "請輸入價格，例如 3 或 0.75。"
+    }
+  }
+}

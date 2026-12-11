@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Utilisation",
+      "title": "Utilisation",
+      "description": "Ce que les tâches de codage et les agents ont consommé dans cet espace de travail : jetons, coût estimé et temps, par mois et par personne, agent, projet ou modèle. Définissez des plafonds mensuels ci-dessous."
+    },
+    "profile_tab": "Utilisation",
+    "chart": {
+      "title": "Par mois",
+      "tokens": "Jetons"
+    },
+    "breakdown": "Répartition",
+    "period": "Du {from} au {to} ({timezone})",
+    "range": {
+      "label": "Période",
+      "1": "Ce mois-ci",
+      "3": "3 derniers mois",
+      "6": "6 derniers mois",
+      "12": "12 derniers mois"
+    },
+    "group_by": {
+      "label": "Regrouper par",
+      "member": "Personne ou bot",
+      "agent": "Agent",
+      "project": "Projet",
+      "model": "Modèle",
+      "month": "Mois"
+    },
+    "columns": {
+      "runs": "Exécutions",
+      "runs_hint": "{coding_jobs} tâches de codage, {agent_turns} tours d’agent",
+      "tokens": "Jetons",
+      "tokens_hint": "{input} en entrée ({cached} en cache), {output} en sortie",
+      "cost": "Coût est.",
+      "duration": "Temps"
+    },
+    "totals": {
+      "coding_jobs": "Tâches de codage",
+      "agent_turns": "Tours d’agent",
+      "tokens": "Jetons",
+      "cost": "Coût estimé",
+      "duration": "Temps"
+    },
+    "measure": {
+      "tokens": "Jetons",
+      "cost_usd": "Coût estimé",
+      "coding_jobs": "Tâches de codage"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# exécution n’a} other {# exécutions n’ont}} aucun décompte de jetons : cet agent ne signale pas les jetons. Seul le temps est connu.",
+      "unpriced": "{count, plural, one {# exécution a} other {# exécutions ont}} des jetons mais aucun prix pour leur modèle, le coût s’affiche donc – jusqu’à ce qu’un administrateur de l’instance en définisse un dans le mode dieu → Prix d’utilisation."
+    },
+    "not_reported": "Jetons non signalés par cet agent",
+    "unknown": "Inconnu",
+    "bot": "Bot",
+    "empty": "Aucune utilisation sur cette période.",
+    "load_failed": "Impossible de charger l’utilisation. Réessayez plus tard.",
+    "caps": {
+      "title": "Plafonds mensuels",
+      "description": "Au-delà d’un plafond, le démarrage d’une tâche de codage ou d’un tour d’agent est refusé jusqu’à la fin du mois (dans le fuseau horaire de l’espace de travail). Les plafonds sont vérifiés au démarrage, jamais en cours d’exécution. Les bots sont soumis à leurs propres plafonds.",
+      "empty": "Aucun plafond : les tâches de codage et les agents peuvent être utilisés sans limite mensuelle.",
+      "applies_to": "S’applique à",
+      "scope": {
+        "workspace": "Tout l’espace de travail",
+        "everyone": "Chaque membre (par défaut)"
+      },
+      "max_tokens": "Jetons max. par mois",
+      "max_cost_usd": "Coût estimé max. par mois (USD)",
+      "max_coding_jobs": "Tâches de codage max. par mois",
+      "no_limit": "Aucune limite",
+      "cost_hint": "Seule l’utilisation dont le modèle a un prix est comptée.",
+      "limit_tokens": "{value} jetons",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} tâches de codage",
+      "save": "Enregistrer le plafond",
+      "saved": "Plafond enregistré",
+      "save_failed": "Impossible d’enregistrer le plafond",
+      "remove": "Supprimer",
+      "removed": "Plafond supprimé",
+      "remove_failed": "Impossible de supprimer le plafond",
+      "invalid_number": "Saisissez un nombre entier, ou laissez vide pour aucune limite.",
+      "invalid_cost": "Saisissez un montant comme 25 ou 12.50, ou laissez vide pour aucune limite.",
+      "need_one": "Définissez au moins une limite."
+    },
+    "my": {
+      "title": "Mon utilisation",
+      "description": "Ce que vos tâches de codage et vos conversations avec les agents ont consommé dans cet espace de travail. Seuls vous et les administrateurs de l’espace de travail pouvez le voir.",
+      "caps_title": "Vos plafonds ce mois-ci",
+      "no_caps": "Aucun plafond ne s’applique à vous.",
+      "yours": "Les vôtres",
+      "used_of": "{used} sur {limit}",
+      "reached": "Plafond atteint",
+      "resets": "Réinitialisation le {date}"
+    },
+    "job": {
+      "label": "Utilisation",
+      "summary": "{tokens} jetons · {cost} · {duration}",
+      "not_reported": "jetons non signalés par cet agent · {duration}",
+      "model": "Modèle : {model}"
+    },
+    "prices": {
+      "title": "Prix d’utilisation",
+      "description": "Le coût de chaque modèle, en dollars US par million de jetons. L’utilisation est valorisée avec ces prix pour estimer le coût ; un modèle sans prix n’affiche aucun coût. Rien n’est prérempli : définissez les prix facturés par votre fournisseur.",
+      "add": "Ajouter un prix",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "delete_title": "Supprimer ce prix ?",
+      "delete_description": "L’utilisation déjà valorisée avec ce prix conserve son coût. La nouvelle utilisation de {model} n’aura aucun coût tant qu’un prix ne sera pas redéfini.",
+      "empty": "Aucun prix pour le moment, l’utilisation n’affiche donc aucun coût.",
+      "model": "Modèle",
+      "model_hint": "L’ID du modèle exactement tel que les agents le signalent, par ex. claude-opus-5-5.",
+      "input": "Entrée",
+      "cached_input": "Entrée en cache",
+      "cached_input_hint": "Vide : les lectures du cache coûtent le prix d’entrée.",
+      "output": "Sortie",
+      "per_million": "pour 1 M de jetons",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "saved": "Prix enregistré",
+      "save_failed": "Impossible d’enregistrer le prix",
+      "deleted": "Prix supprimé",
+      "delete_failed": "Impossible de supprimer le prix",
+      "seen_title": "Modèles signalés par les agents",
+      "seen_description": "Modèles présents dans les enregistrements d’utilisation. L’utilisation d’un modèle sans prix n’a aucun coût tant que vous n’en ajoutez pas ; l’ajout valorise aussi cette utilisation.",
+      "seen_unpriced": "{count, plural, one {# enregistrement} other {# enregistrements}} sans coût",
+      "set_price": "Définir le prix",
+      "load_failed": "Impossible de charger les prix.",
+      "invalid": "Saisissez un prix comme 3 ou 0.75."
+    }
+  }
+}

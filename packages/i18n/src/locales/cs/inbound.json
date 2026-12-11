@@ -1,0 +1,248 @@
+{
+  "intake_channels": {
+    "title": "Kanály příjmu",
+    "description": "Převádí e-maily a odeslané webové formuláře na přijaté položky. Odesílatelé se párují se zákazníky, odpovědi se stávají komentáři a nic se nikdy neposílá zpět.",
+    "ai_unavailable": "Návrhy AI pro třídění se zobrazí, jakmile bude pro tuto instanci nastaven poskytovatel AI.",
+    "intake_off": "Pro přidání kanálů zapněte Příjem výše.",
+    "empty": "Zatím žádné kanály.",
+    "load_failed": "Kanály příjmu se nepodařilo načíst.",
+    "add": {
+      "imap": "Přidat schránku IMAP",
+      "webhook": "Přidat e-mailový webhook",
+      "form": "Přidat webový formulář"
+    },
+    "kinds": {
+      "imap": "Schránka IMAP",
+      "webhook": "E-mailový webhook",
+      "form": "Webový formulář"
+    },
+    "kinds_hint": {
+      "imap": "Každých několik minut čte nepřečtenou poštu ze schránky přes TLS. Zpracované zprávy se označí jako přečtené nebo se přesunou.",
+      "webhook": "Váš poskytovatel e-mailu posílá každý příchozí e-mail na tajnou adresu. Podporován je obecný JSON, Postmark a Mailgun.",
+      "form": "Veřejná stránka, kterou může vyplnit kdokoli, s ochranou proti spamu. Každé odeslání se stane přijatou položkou."
+    },
+    "status": {
+      "ok": "Funguje",
+      "error": "Chyba",
+      "new": "Zatím nepoužito",
+      "disabled": "Vypnuto"
+    },
+    "auto_apply_badge": "Používá návrhy AI",
+    "last_error": "Poslední chyba: {error} ({count, plural, one{# selhání v řadě} few{# selhání v řadě} many{# selhání v řadě} other{# selhání v řadě}})",
+    "form_url": "Veřejná adresa formuláře",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno do schránky",
+    "actions": {
+      "edit": "Upravit",
+      "enable": "Zapnout",
+      "disable": "Vypnout",
+      "test": "Otestovat připojení",
+      "poll": "Zkontrolovat nyní",
+      "rotate_webhook": "Nový token",
+      "rotate_form": "Nová adresa",
+      "messages": "Nedávná pošta",
+      "hide_messages": "Skrýt nedávnou poštu",
+      "remove": "Odebrat"
+    },
+    "dialog": {
+      "add_title": {
+        "imap": "Přidat schránku IMAP",
+        "webhook": "Přidat e-mailový webhook",
+        "form": "Přidat webový formulář"
+      },
+      "edit_title": "Upravit kanál",
+      "save": "Uložit",
+      "saving": "Ukládání..."
+    },
+    "fields": {
+      "name": "Název",
+      "imap_host": "Server IMAP",
+      "imap_port": "Port",
+      "imap_security": "Zabezpečení",
+      "imap_username": "Uživatelské jméno",
+      "imap_password": "Heslo",
+      "imap_folder": "Složka",
+      "imap_processed_folder": "Přesunout zpracovanou poštu do",
+      "processed_folder_hint": "Ponechte prázdné pro označení jako přečtené",
+      "poll_interval_seconds": "Kontrolovat každých (sekund)",
+      "secret_kept": "Uloženo. Pro nahrazení zadejte novou hodnotu.",
+      "webhook_format": "Formát dat",
+      "mailgun_signing_key": "Podpisový klíč Mailgun",
+      "form_title": "Název formuláře",
+      "form_description": "Popis formuláře",
+      "form_success_message": "Zpráva po odeslání",
+      "is_enabled": "Zapnuto",
+      "match_customers": "Propojit odesílatele se zákazníky",
+      "match_customers_hint": "Podle e-mailu zákazníka, jinak podle domény jeho e-mailu nebo webu. Otevře se požadavek zákazníka.",
+      "ai_triage": "Návrhy AI pro třídění",
+      "ai_triage_hint": "Navrhuje štítky, prioritu a možné duplikáty, pokud je nastaven poskytovatel AI.",
+      "auto_apply_suggestions": "Automaticky použít návrhy",
+      "auto_apply_hint": "Pouze štítky a priorita. Možné duplikáty vždy čekají na člověka."
+    },
+    "security": {
+      "ssl": "TLS (port 993)",
+      "starttls": "STARTTLS (port 143)"
+    },
+    "formats": {
+      "generic": "Obecný JSON",
+      "postmark": "Postmark",
+      "mailgun": "Mailgun"
+    },
+    "form": {
+      "fields": "Pole",
+      "field_label": "Popisek",
+      "field_type": "Typ",
+      "maps_to": "Kam",
+      "options": "Možnosti",
+      "options_placeholder": "Oddělené čárkami",
+      "required": "Povinné",
+      "move_up": "Nahoru",
+      "move_down": "Dolů",
+      "remove_field": "Odebrat",
+      "add_field": "Přidat pole",
+      "types": {
+        "text": "Krátký text",
+        "textarea": "Dlouhý text",
+        "email": "E-mail",
+        "select": "Výběr",
+        "checkbox": "Zaškrtávací políčko"
+      },
+      "mapping": {
+        "none": "Uvedeno v popisu",
+        "title": "Název",
+        "description": "Popis",
+        "email": "E-mail odesílatele",
+        "property": "Vlastní vlastnost"
+      },
+      "errors": {
+        "no_fields": "Přidejte alespoň jedno pole.",
+        "too_many_fields": "Formulář má nejvýše 20 polí.",
+        "label_required": "Dejte tomuto poli popisek.",
+        "options_required": "Výběr potřebuje alespoň jednu možnost.",
+        "too_many_options": "Výběr má nejvýše 50 možností.",
+        "options_unique": "Každá možnost musí být jiná.",
+        "mapping_taken": "Tam už vede jiné pole."
+      }
+    },
+    "token_dialog": {
+      "title": "Token webhooku pro {name}",
+      "description": "Předejte tuto adresu svému poskytovateli e-mailu hned teď. Token se zobrazí jen jednou a neukládá se; pokud jej ztratíte, vytvořte nový.",
+      "token": "Token",
+      "done": "Hotovo",
+      "basic_url": "Doporučená adresa (token je heslo)",
+      "basic_hint": "Postmark, Mailgun a většina poskytovatelů tuto podobu přijímá. Token tak nebude v přístupových protokolech serveru.",
+      "path_url": "Záloha: token na konci cesty"
+    },
+    "remove_dialog": {
+      "title": "Odebrat {name}?",
+      "description": "Pošta a odeslané formuláře přestanou tímto kanálem přicházet. Uložené heslo nebo klíče budou smazány. Již vytvořené přijaté položky zůstanou.",
+      "confirm": "Odebrat",
+      "confirming": "Odebírání..."
+    },
+    "messages": {
+      "empty": "Zatím nic nepřišlo."
+    },
+    "results": {
+      "created": "Nová přijatá položka",
+      "commented": "Přidáno jako komentář",
+      "auto_reply": "Automatická odpověď, ignorováno",
+      "rate_limited": "Odesílatel překročil limit",
+      "too_large": "Příliš velké",
+      "no_sender": "Bez odesílatele",
+      "failed": "Selhalo"
+    },
+    "customer_match": {
+      "email": "Zákazník spárován podle e-mailu",
+      "domain": "Zákazník spárován podle domény",
+      "ambiguous": "Tuto doménu sdílí více zákazníků",
+      "none": "Žádný zákazník"
+    },
+    "toasts": {
+      "added": "Kanál přidán",
+      "saved": "Kanál uložen",
+      "save_failed": "Kanál se nepodařilo uložit",
+      "removed": "Kanál odebrán",
+      "rotated": "Vytvořena nová adresa; stará již nefunguje",
+      "failed": "To nefungovalo",
+      "test_ok": "Připojeno. {count, plural, one{Čeká # nepřečtená zpráva} few{Čekají # nepřečtené zprávy} many{Čeká # nepřečtené zprávy} other{Čeká # nepřečtených zpráv}}.",
+      "test_failed": "Nepodařilo se připojit",
+      "poll_queued": "Schránka bude za chvíli zkontrolována"
+    },
+    "errors": {
+      "generic": "Něco se pokazilo. Zkuste to znovu.",
+      "required": "Povinné"
+    },
+    "next_try": "Další pokus: {time}",
+    "rotate_dialog": {
+      "title_webhook": "Vytvořit pro {name} nový token?",
+      "title_form": "Dát {name} novou adresu?",
+      "description_webhook": "Současný token okamžitě přestane fungovat. Pošta odeslaná s ním bude odmítnuta, dokud váš poskytovatel e-mailu nebude mít novou adresu.",
+      "description_form": "Současná adresa okamžitě přestane fungovat. Kdo ji otevře, uvidí, že formulář je uzavřen.",
+      "confirm": "Vytvořit nový",
+      "confirming": "Vytváření..."
+    },
+    "webhook_address": "Adresa webhooku. Dejte poskytovateli token jako heslo (https://inbound:TOKEN@host/...) nebo jej přidejte na konec cesty."
+  },
+  "intake_suggestions": {
+    "title": "Návrhy AI",
+    "none": "Žádné otevřené návrhy.",
+    "label": "Přidat štítek {name}",
+    "priority": "Nastavit prioritu na {priority}",
+    "duplicate": "Možný duplikát {key} {name}",
+    "priorities": {
+      "urgent": "Naléhavá",
+      "high": "Vysoká",
+      "medium": "Střední",
+      "low": "Nízká",
+      "none": "Žádná"
+    },
+    "apply": "Použít",
+    "dismiss": "Zamítnout",
+    "applied": "Návrh použit",
+    "failed": "Návrh se nepodařilo aktualizovat",
+    "ask_again": "Zeptat se znovu",
+    "asked": "AI byla dotázána znovu. Za chvíli obnovte.",
+    "refresh": "Obnovit",
+    "decided": "Použito: {applied}, zamítnuto: {dismissed}",
+    "load_failed": "Návrhy AI se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "duplicate_dialog": {
+      "title": "Označit jako duplikát?",
+      "description": "Tato položka příjmu bude označena jako duplikát {key} a zmizí ze seznamu otevřeného příjmu.",
+      "confirm": "Označit jako duplikát",
+      "confirming": "Označování..."
+    },
+    "admin_only": "Jako duplikát mohou položku označit jen správci projektu.",
+    "budget_used_title": "Návrhy AI pozastaveny",
+    "budget_used": "Tento projekt vyčerpal návrhy AI pro tuto hodinu. Zkuste to později."
+  },
+  "public_intake_form": {
+    "loading": "Načítání formuláře...",
+    "not_found": "Tento formulář neexistuje nebo je uzavřen.",
+    "send": "Odeslat",
+    "sending": "Odesílání...",
+    "sent_title": "Odesláno",
+    "send_another": "Odeslat další",
+    "failed": "Formulář se nepodařilo odeslat. Zkuste to znovu.",
+    "honeypot_label": "Toto pole nechte prázdné",
+    "load_failed": "Formulář se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "retry": "Zkusit znovu",
+    "problems": {
+      "too_fast": "To bylo rychlé. Počkejte pár sekund a odešlete formulář znovu.",
+      "expired": "Formulář byl obnoven. Zkontrolujte odpovědi a odešlete jej znovu.",
+      "rate_limited": "Příliš mnoho odeslání. Zkuste to později.",
+      "invalid": "Některé odpovědi vyžadují pozornost."
+    },
+    "answer_problems": {
+      "required": "Toto pole je povinné.",
+      "email": "Zadejte platnou e-mailovou adresu."
+    }
+  },
+  "intake_sender": {
+    "unverified": "Neověřený odesílatel",
+    "unverified_tooltip": "Tato adresa není ověřená. Odesílatele e-mailu nebo webového formuláře lze podvrhnout.",
+    "from": "Od {email}",
+    "via_email": "Přijato e-mailem",
+    "via_form": "Odesláno webovým formulářem"
+  }
+}

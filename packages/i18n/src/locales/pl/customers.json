@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Klienci",
+    "add": "Dodaj klienta",
+    "search_placeholder": "Szukaj po nazwie, e-mailu, stronie WWW lub branży",
+    "load_failed": "Nie udało się wczytać klientów.",
+    "retry": "Spróbuj ponownie",
+    "sort": {
+      "label": "Sortuj klientów",
+      "newest": "Najpierw najnowsi",
+      "oldest": "Najpierw najstarsi",
+      "name_asc": "Nazwa (A–Z)",
+      "name_desc": "Nazwa (Z–A)",
+      "updated": "Ostatnio zaktualizowani",
+      "requests": "Najwięcej próśb",
+      "employees": "Najwięcej pracowników"
+    },
+    "filter": {
+      "property": "Filtruj według właściwości",
+      "value": "Wartość",
+      "clear": "Wyczyść filtry"
+    },
+    "columns": {
+      "name": "Nazwa",
+      "stage": "Etap",
+      "contract_status": "Umowa",
+      "domain": "Branża",
+      "employees": "Pracownicy",
+      "requests": "Prośby",
+      "updated": "Zaktualizowano"
+    },
+    "fields": {
+      "name": "Nazwa",
+      "email": "E-mail",
+      "website_url": "Strona WWW",
+      "domain": "Branża",
+      "employees": "Pracownicy",
+      "stage": "Etap",
+      "contract_status": "Status umowy",
+      "revenue": "Roczny przychód",
+      "description": "Opis"
+    },
+    "stage": {
+      "lead": "Lead",
+      "sales_qualified_lead": "Lead zakwalifikowany sprzedażowo",
+      "contract_negotiation": "Negocjacja umowy",
+      "closed_won": "Zamknięty – wygrany",
+      "closed_lost": "Zamknięty – przegrany"
+    },
+    "contract_status": {
+      "active": "Aktywna",
+      "pre_contract": "Przed umową",
+      "signed": "Podpisana",
+      "inactive": "Nieaktywna"
+    },
+    "empty": {
+      "title": "Brak klientów",
+      "description": "Dodaj firmy, z którymi współpracujesz, aby śledzić, o co proszą, i elementy pracy, które dla nich realizujesz.",
+      "no_match": "Żaden klient nie pasuje do wyszukiwania lub filtra."
+    },
+    "pagination": {
+      "summary": "{from}–{to} z {total}"
+    },
+    "form": {
+      "create_title": "Dodaj klienta",
+      "edit_title": "Edytuj {name}",
+      "create": "Dodaj klienta",
+      "creating": "Dodawanie...",
+      "save": "Zapisz",
+      "saving": "Zapisywanie...",
+      "custom_properties": "Właściwości niestandardowe",
+      "validation": {
+        "name_required": "Podaj nazwę klienta.",
+        "email_invalid": "Wpisz prawidłowy adres e-mail.",
+        "url_invalid": "Wpisz prawidłowy adres internetowy.",
+        "employees_invalid": "Wpisz liczbę całkowitą pracowników.",
+        "number_invalid": "{name} musi być liczbą.",
+        "required": "{name} jest wymagane."
+      }
+    },
+    "value": {
+      "yes": "Tak",
+      "no": "Nie",
+      "not_set": "Nie ustawiono",
+      "select": "Wybierz",
+      "comma_separated": "Oddziel kilka wartości przecinkami.",
+      "unsupported": "Ustawiane przez API lub agenta."
+    },
+    "toasts": {
+      "created": "Klient dodany",
+      "create_failed": "Nie udało się dodać klienta",
+      "updated": "Klient zapisany",
+      "update_failed": "Nie udało się zapisać klienta",
+      "values_failed": "Klient został zapisany, ale jego właściwości niestandardowe nie",
+      "deleted": "Klient usunięty",
+      "delete_failed": "Nie udało się usunąć klienta"
+    },
+    "delete_dialog": {
+      "title": "Usunąć {name}?",
+      "description": "Jego prośby, wartości właściwości niestandardowych i powiązania z elementami pracy również zostaną usunięte. Same elementy pracy pozostaną.",
+      "confirm": "Usuń",
+      "confirming": "Usuwanie..."
+    },
+    "detail": {
+      "back": "Wszyscy klienci",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "not_found": "Ten klient nie istnieje lub został usunięty.",
+      "tabs": {
+        "overview": "Przegląd",
+        "requests": "Prośby",
+        "work_items": "Elementy pracy"
+      },
+      "overview": {
+        "details": "Szczegóły",
+        "added": "Dodano",
+        "custom_properties": "Właściwości niestandardowe",
+        "no_properties": "Brak właściwości niestandardowych.",
+        "manage_properties": "Zarządzaj właściwościami"
+      }
+    },
+    "requests": {
+      "add": "Dodaj prośbę",
+      "empty": "Ten klient nie ma jeszcze próśb.",
+      "load_failed": "Nie udało się wczytać próśb.",
+      "added": "Dodano {time}",
+      "linked_items": "Elementy pracy",
+      "no_items": "Brak elementów pracy.",
+      "actions": {
+        "convert": "Utwórz element pracy",
+        "link_items": "Powiąż elementy pracy",
+        "edit": "Edytuj",
+        "delete": "Usuń"
+      },
+      "form": {
+        "create_title": "Dodaj prośbę",
+        "edit_title": "Edytuj {name}",
+        "name": "Prośba",
+        "name_placeholder": "O co prosił klient",
+        "name_required": "Podaj nazwę prośby.",
+        "link": "Link",
+        "description": "Szczegóły"
+      },
+      "convert_dialog": {
+        "title": "Utwórz element pracy z „{name}”",
+        "description": "Element pracy zostanie powiązany z klientem przez tę prośbę.",
+        "project": "Projekt",
+        "project_placeholder": "Wybierz projekt",
+        "project_required": "Wybierz projekt, w którym ma powstać element pracy.",
+        "no_projects": "Nie jesteś członkiem żadnego projektu, do którego możesz dodawać elementy pracy.",
+        "name": "Tytuł elementu pracy",
+        "create": "Utwórz element pracy",
+        "creating": "Tworzenie..."
+      },
+      "toasts": {
+        "created": "Prośba dodana",
+        "create_failed": "Nie udało się dodać prośby",
+        "updated": "Prośba zapisana",
+        "update_failed": "Nie udało się zapisać prośby",
+        "deleted": "Prośba usunięta",
+        "delete_failed": "Nie udało się usunąć prośby",
+        "converted": "Utworzono element pracy {id}",
+        "convert_failed": "Nie udało się utworzyć elementu pracy",
+        "linked": "Elementy pracy powiązane z prośbą",
+        "link_failed": "Nie udało się powiązać elementów pracy",
+        "unlinked": "Element pracy odłączony od prośby",
+        "unlink_failed": "Nie udało się odłączyć elementu pracy"
+      },
+      "delete_dialog": {
+        "title": "Usunąć prośbę „{name}”?",
+        "description": "Elementy pracy powiązane przez nią zostaną odłączone od klienta, ale nie usunięte.",
+        "confirm": "Usuń",
+        "confirming": "Usuwanie..."
+      }
+    },
+    "work_items": {
+      "empty": "Z tym klientem nie powiązano jeszcze żadnych elementów pracy.",
+      "load_failed": "Nie udało się wczytać powiązanych elementów pracy.",
+      "link": "Powiąż elementy pracy",
+      "unlink": "Odłącz",
+      "unlinking": "Odłączanie...",
+      "unlink_aria": "Odłącz {id}",
+      "columns": {
+        "name": "Element pracy",
+        "state": "Stan",
+        "priority": "Priorytet"
+      },
+      "unlink_dialog": {
+        "title": "Odłączyć {id}?",
+        "description": "Element pracy zostanie odłączony od klienta i od wszystkich jego próśb. Sam element pracy pozostanie."
+      },
+      "toasts": {
+        "linked": "Elementy pracy powiązane",
+        "link_failed": "Nie udało się powiązać elementów pracy",
+        "unlinked": "Element pracy odłączony",
+        "unlink_failed": "Nie udało się odłączyć elementu pracy"
+      }
+    },
+    "properties": {
+      "title": "Właściwości klientów",
+      "description": "Pola niestandardowe, które ma każdy klient, np. plan, poziom lub opiekun konta.",
+      "add": "Dodaj właściwość",
+      "empty": "Brak właściwości klientów.",
+      "load_failed": "Nie udało się wczytać właściwości klientów.",
+      "options_count": "{count, plural, one{# opcja} few{# opcje} many{# opcji} other{# opcji}}",
+      "columns": {
+        "name": "Właściwość",
+        "type": "Typ",
+        "required": "Wymagane",
+        "multi": "Wiele wartości",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Widoczna",
+        "inactive": "Ukryta"
+      },
+      "actions": {
+        "edit": "Edytuj",
+        "delete": "Usuń"
+      },
+      "type": {
+        "TEXT": "Tekst",
+        "DECIMAL": "Liczba",
+        "BOOLEAN": "Tak lub nie",
+        "DATETIME": "Data",
+        "OPTION": "Opcje",
+        "RELATION": "Relacja",
+        "URL": "Adres internetowy",
+        "EMAIL": "E-mail",
+        "FILE": "Plik"
+      },
+      "relation_type": {
+        "USER": "Członek przestrzeni roboczej",
+        "ISSUE": "Element pracy"
+      },
+      "form": {
+        "create_title": "Dodaj właściwość klienta",
+        "edit_title": "Edytuj {name}",
+        "display_name": "Nazwa",
+        "display_name_placeholder": "Na przykład: Plan",
+        "name_required": "Podaj nazwę właściwości.",
+        "description": "Opis",
+        "type": "Typ",
+        "type_locked": "Typu nie można zmienić po utworzeniu właściwości.",
+        "relation_type": "Odnosi się do",
+        "options": "Opcje",
+        "option_label": "Opcja {number}",
+        "option_placeholder": "Nazwa opcji",
+        "add_option": "Dodaj opcję",
+        "remove_option": "Usuń opcję {name}",
+        "options_required": "Dodaj co najmniej jedną opcję.",
+        "duplicate_option": "Dwie opcje mają tę samą nazwę.",
+        "required": "Wymagane",
+        "multi": "Zezwalaj na wiele wartości",
+        "active": "Widoczna u klientów",
+        "active_hint": "Ukryta właściwość zachowuje wartości, ale nie jest wyświetlana ani edytowana."
+      },
+      "option_dialog": {
+        "title": "Usunąć opcję {name}?",
+        "description": "Klienci, którzy wybrali „{name}”, utracą tę wartość. Tej operacji nie można cofnąć.",
+        "confirm": "Usuń opcję"
+      },
+      "toasts": {
+        "created": "Właściwość dodana",
+        "create_failed": "Nie udało się dodać właściwości",
+        "updated": "Właściwość zapisana",
+        "update_failed": "Nie udało się zapisać właściwości",
+        "deleted": "Właściwość usunięta",
+        "delete_failed": "Nie udało się usunąć właściwości",
+        "option_removed": "Opcja usunięta",
+        "option_remove_failed": "Nie udało się usunąć opcji"
+      },
+      "delete_dialog": {
+        "title": "Usunąć właściwość {name}?",
+        "description": "Wartości tej właściwości u wszystkich klientów również zostaną usunięte. Tej operacji nie można cofnąć.",
+        "confirm": "Usuń",
+        "confirming": "Usuwanie..."
+      }
+    },
+    "panel": {
+      "title": "Klienci",
+      "add": "Powiąż klienta",
+      "empty": "Brak powiązanych klientów.",
+      "load_failed": "Nie udało się wczytać klientów.",
+      "search_placeholder": "Szukaj klientów",
+      "results": "Klienci do powiązania",
+      "no_results": "Nie znaleziono klientów.",
+      "unlink_aria": "Odłącz {name}",
+      "linked": "Powiązano z {name}",
+      "link_failed": "Nie udało się powiązać klienta",
+      "unlinked": "Odłączono od {name}",
+      "unlink_failed": "Nie udało się odłączyć klienta"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Klient o tej nazwie już istnieje.",
+      "PROPERTY_NAME_EXISTS": "Właściwość klienta o tej nazwie już istnieje.",
+      "PROJECT_FORBIDDEN": "Tylko członkowie tego projektu mogą tworzyć w nim elementy pracy.",
+      "PROJECT_NOT_FOUND": "Ten projekt nie istnieje lub został zarchiwizowany.",
+      "LINK_NOT_FOUND": "Ten element pracy nie jest powiązany z klientem.",
+      "forbidden": "Nie masz uprawnień do wykonania tej czynności.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  }
+}

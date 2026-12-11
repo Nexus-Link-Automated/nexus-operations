@@ -272,6 +272,30 @@ describe("plane-acp-codex over stdio (fake app-server)", () => {
     expect(codexEfforts({ supportedReasoningEfforts: [] })).toEqual({});
   });
 
+  it("counts each model call of a turn once, even when Codex re-sends the last turn's count", async () => {
+    const fake = fakeCodexEnv();
+    client = spawnClient("codex", fake.env);
+    await client.agent.request("initialize", { protocolVersion: 1 });
+    const { sessionId } = await client.agent.request("session/new", { cwd: tempDir(), mcpServers: [] });
+    const usageOf = async (text: string) =>
+      (await client!.agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text }] }))._meta?.[
+        "plane/usage"
+      ];
+
+    expect(await usageOf("hello")).toMatchObject({ inputTokens: 100, outputTokens: 20 });
+    // The thread's total grows; `last` is the turn's one call.
+    expect(await usageOf("hello")).toMatchObject({ inputTokens: 100, outputTokens: 20 });
+    // Before its own call the turn compacts: Codex first re-sends the previous turn's count (not this turn's),
+    // then counts the compaction call and re-sends that one too.
+    expect(await usageOf("compact")).toEqual({
+      model: "gpt-test",
+      inputTokens: 150,
+      outputTokens: 30,
+      cachedReadTokens: 30,
+      cachedWriteTokens: 0,
+    });
+  });
+
   it("gates Plane MCP calls through elicitation and streams thoughts, plans and usage", async () => {
     const fake = fakeCodexEnv();
     client = spawnClient("codex", fake.env);
@@ -283,8 +307,19 @@ describe("plane-acp-codex over stdio (fake app-server)", () => {
     expect(configOptions?.[0]).toMatchObject({ currentValue: "gpt-test" });
     expect((configOptions?.[0] as any)?.options.map((option: any) => option.value)).toEqual(["gpt-test", "gpt-mini"]);
 
-    await client.agent.request("session/prompt", { sessionId, prompt: [{ type: "text", text: "hello" }] });
+    const hello = await client.agent.request("session/prompt", {
+      sessionId,
+      prompt: [{ type: "text", text: "hello" }],
+    });
     expect(textOf(client.updates, "agent_thought_chunk")).toBe("Thinking.");
+    // The turn's tokens, from `thread/tokenUsage/updated` `last` (cached input is inside Codex's input count).
+    expect(hello._meta?.["plane/usage"]).toEqual({
+      model: "gpt-test",
+      inputTokens: 100,
+      outputTokens: 20,
+      cachedReadTokens: 0,
+      cachedWriteTokens: 0,
+    });
     expect(updatesOfKind(client.updates, "usage_update")[0]).toMatchObject({ used: 120, size: 400000 });
 
     client.answers.push("reject_once");

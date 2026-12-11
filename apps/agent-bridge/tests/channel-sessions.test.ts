@@ -69,6 +69,8 @@ describe("POST /internal/channel-sessions", () => {
       status: "ok",
       text: "Two items \n\nare left: **WEB-1** and **WEB-2**.",
       permission_requests: [],
+      // The fake agent reports no tokens: the turn's time only.
+      usage: { duration_ms: expect.any(Number), turns: 1 },
     });
     // The token was minted for the person who mentioned the agent, and revoked once the turn ended.
     const [minted] = harness.api.minted;

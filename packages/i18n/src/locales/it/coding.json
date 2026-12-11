@@ -157,6 +157,50 @@
       "ready_public": "Attivo. Il CRM può aprire pull request su questo repository pubblico.",
       "off": "Non attivo. Il CRM non può ancora aprire pull request su questo repository.",
       "install": "Installa la GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Seguito: correggi l'errore della CI",
+      "review": "Seguito: gestisci la revisione"
+    },
+    "link_back": {
+      "title": "Ritorno da GitHub",
+      "description": "Cosa fa il CRM quando GitHub segnala novità sulle pull request aperte dalle attività di coding. Tutte le modifiche le fa il bot Coding agent.",
+      "done_state": "Colonna Completato",
+      "done_state_hint": "Dove una pull request unita sposta il suo elemento di lavoro.",
+      "done_default": "Primo stato completato",
+      "done_first": "Ora: {state} (il primo stato completato)",
+      "done_none": "Ora: questo progetto non ha uno stato completato, quindi gli elementi di lavoro uniti restano dove sono.",
+      "retry_on_ci_failure": "Correggi i controlli non riusciti",
+      "retry_on_ci_failure_description": "Quando la CI fallisce sulla pull request di un'attività, avvia un'attività di seguito che corregge il problema sulla stessa pull request, sulle macchine della persona che ha avviato l'attività originale.",
+      "ci_retry_limit": "Tentativi CI per pull request",
+      "follow_up_on_review": "Dai seguito alle revisioni",
+      "follow_up_on_review_description": "Quando qualcuno con accesso in scrittura chiede modifiche sulla pull request di un'attività, avvia un'attività di seguito con la revisione.",
+      "follow_up_limit": "Attività di seguito per pull request",
+      "follow_up_limit_hint": "Seguiti per CI e revisioni insieme. Dopo, subentra una persona.",
+      "issue_sync": "Sincronizza le issue di GitHub",
+      "issue_sync_description": "Le issue aperte nel repository arrivano in Ricezione e completare l'elemento di lavoro chiude la issue. Richiede che Ricezione sia attiva.",
+      "issue_sync_error": "Sincronizzazione issue: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Caricamento dello stato del webhook...",
+      "load_failed": "Impossibile caricare lo stato del webhook.",
+      "refresh": "Aggiorna",
+      "not_configured": "Non configurato: l'amministratore dell'istanza deve fornire al CRM il secret del webhook della GitHub App.",
+      "url": "URL del webhook:",
+      "events": "Eventi: {events}",
+      "last_delivery": "Ultima consegna dal repository",
+      "last_project_delivery": "Ultima consegna che ha agito su questo progetto",
+      "none": "Ancora nessuna.",
+      "delivery": "{event} il {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "in coda",
+        "processed": "elaborata",
+        "ignored": "ignorata",
+        "failed": "non riuscita"
+      },
+      "permission_missing": "Alla GitHub App manca il permesso {permission} su questo repository. Aggiungilo nelle impostazioni dell'App e accettalo nell'installazione.",
+      "permission_unknown": "Impossibile verificare il permesso {permission} della GitHub App: {reason}"
     }
   },
   "coding_machines": {

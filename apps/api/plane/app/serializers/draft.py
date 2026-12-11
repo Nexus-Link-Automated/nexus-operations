@@ -25,6 +25,7 @@ from plane.db.models import (
     Module,
     EstimatePoint,
 )
+from plane.db.models.issue_type import ProjectIssueType
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
@@ -140,6 +141,20 @@ class DraftIssueCreateSerializer(BaseSerializer):
             ).exists()
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
+
+        # A type must be one imported into the draft's project: the model field's queryset is every
+        # workspace's types, so without this any type id was stored.
+        if attrs.get("type") is not None:
+            type_project_id = self.instance.project_id if self.instance else self.context.get("project_id")
+            if (
+                not type_project_id
+                or not ProjectIssueType.objects.filter(
+                    issue_type_id=attrs["type"].pk,
+                    project_id=type_project_id,
+                    issue_type__deleted_at__isnull=True,
+                ).exists()
+            ):
+                raise serializers.ValidationError({"type": "This work item type is not enabled in this project."})
 
         # Cycle and modules must belong to the draft's own project
         if self.instance:

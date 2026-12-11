@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Painel",
+    "description": "Seu próprio painel. Conta apenas os projetos dos quais você é membro.",
+    "add_widget": "Adicionar widget",
+    "reset_layout": "Redefinir layout",
+    "reset_confirm": "Voltar ao painel padrão? Seus widgets e as configurações deles serão substituídos.",
+    "no_widgets": "Nenhum widget ainda. Adicione um para começar.",
+    "widgets": {
+      "throughput": {
+        "title": "Vazão",
+        "description": "Itens de trabalho concluídos por semana."
+      },
+      "cycle_time": {
+        "title": "Tempo de ciclo",
+        "description": "Dias do início à conclusão: mediana e percentil 85."
+      },
+      "work_aging": {
+        "title": "Idade do trabalho",
+        "description": "Itens de trabalho abertos por idade desde a criação."
+      },
+      "time_logged": {
+        "title": "Tempo registrado",
+        "description": "Tempo registrado por semana por todos nos seus projetos, nos itens de trabalho que você pode ver."
+      },
+      "customer_health": {
+        "title": "Saúde dos clientes",
+        "description": "Clientes com mais solicitações abertas, a solicitação aberta mais antiga e itens de trabalho vinculados."
+      },
+      "coding_activity": {
+        "title": "Atividade de codificação",
+        "description": "Tarefas de codificação por semana, taxa de sucesso e tempo de execução por agente."
+      }
+    },
+    "actions": {
+      "refresh": "Atualizar",
+      "move_up": "Mover para cima",
+      "move_down": "Mover para baixo",
+      "remove": "Remover widget",
+      "size": "Tamanho",
+      "show_table": "Mostrar como tabela",
+      "show_chart": "Mostrar como gráfico",
+      "retry": "Tentar novamente",
+      "settings": "Configurações do widget"
+    },
+    "sizes": {
+      "S": "Pequeno",
+      "M": "Médio",
+      "L": "Grande"
+    },
+    "params": {
+      "range": "Período",
+      "project": "Projeto",
+      "all_projects": "Todos os meus projetos",
+      "group_by": "Agrupar por",
+      "limit": "Mostrar",
+      "ranges": {
+        "4w": "Últimas 4 semanas",
+        "12w": "Últimas 12 semanas",
+        "26w": "Últimas 26 semanas",
+        "52w": "Últimas 52 semanas"
+      },
+      "group_by_options": {
+        "project": "Projeto",
+        "priority": "Prioridade",
+        "state_group": "Grupo de estado",
+        "member": "Membro",
+        "status": "Status",
+        "agent": "Agente",
+        "action": "Ação",
+        "outcome": "Resultado"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Carregando…",
+      "empty": "Nada para mostrar neste período.",
+      "error": "Não foi possível carregar este widget.",
+      "save_failed": "Não foi possível salvar seu painel.",
+      "load_failed": "Não foi possível carregar o painel."
+    },
+    "summary": {
+      "total": "Concluídos",
+      "weekly_average": "Por semana",
+      "median": "Mediana",
+      "p85": "Percentil 85",
+      "lead_median": "Lead time mediano",
+      "without_start": "Nunca iniciados",
+      "open": "Abertos",
+      "median_age": "Idade mediana",
+      "oldest_age": "Mais antigo",
+      "total_time": "Total",
+      "includes_others": "O tempo de todos nos itens de trabalho que você pode ver, como no relatório de tempo do projeto.",
+      "customers": "Clientes",
+      "with_open_requests": "Com solicitações abertas",
+      "open_requests": "Solicitações abertas",
+      "jobs": "Tarefas",
+      "success_rate": "Taxa de sucesso",
+      "median_run": "Tempo de execução mediano",
+      "day_field_note": "Contado pelo dia em que cada registro foi escrito."
+    },
+    "table": {
+      "category": "Categoria",
+      "week": "Semana",
+      "age": "Idade",
+      "group": "Grupo",
+      "customer": "Cliente",
+      "open_requests": "Solicitações abertas",
+      "oldest_open": "Solicitação aberta mais antiga",
+      "items_open": "Vinculados abertos",
+      "items_done": "Vinculados concluídos",
+      "agent": "Agente",
+      "jobs": "Tarefas",
+      "ended": "Encerradas",
+      "succeeded": "Bem-sucedidas",
+      "success_rate": "Taxa de sucesso",
+      "median_run": "Tempo de execução mediano",
+      "completed": "Concluídos",
+      "median": "Mediana",
+      "p85": "Percentil 85",
+      "caption": "{title}, como tabela"
+    },
+    "units": {
+      "items": "Itens de trabalho",
+      "days": "Dias",
+      "hours": "Horas",
+      "jobs": "Tarefas"
+    },
+    "age_buckets": {
+      "0-7d": "Menos de 7 dias",
+      "7-30d": "7–30 dias",
+      "30-90d": "30–90 dias",
+      "90d+": "90 dias ou mais"
+    },
+    "days_value": "{count} d",
+    "other": "Outros",
+    "unknown_member": "Membro removido",
+    "none": "Nenhum",
+    "chart_label": "Gráfico de {title}. Os mesmos dados estão na tabela abaixo.",
+    "updated": "Atualizado {time}"
+  }
+}

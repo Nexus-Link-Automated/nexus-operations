@@ -1,0 +1,142 @@
+{
+  "workspace_dashboard": {
+    "title": "Přehled",
+    "description": "Váš vlastní přehled. Počítá pouze projekty, jejichž jste členem.",
+    "add_widget": "Přidat widget",
+    "reset_layout": "Obnovit rozložení",
+    "reset_confirm": "Vrátit se k výchozímu přehledu? Vaše widgety a jejich nastavení budou nahrazeny.",
+    "no_widgets": "Zatím žádné widgety. Přidejte jeden a začněte.",
+    "widgets": {
+      "throughput": {
+        "title": "Propustnost",
+        "description": "Pracovní položky dokončené za týden."
+      },
+      "cycle_time": {
+        "title": "Doba cyklu",
+        "description": "Dny od zahájení do dokončení: medián a 85. percentil."
+      },
+      "work_aging": {
+        "title": "Stáří práce",
+        "description": "Otevřené pracovní položky podle stáří od vytvoření."
+      },
+      "time_logged": {
+        "title": "Zaznamenaný čas",
+        "description": "Čas zaznamenaný za týden všemi ve vašich projektech, u pracovních položek, které vidíte."
+      },
+      "customer_health": {
+        "title": "Zdraví zákazníků",
+        "description": "Zákazníci s nejvíce otevřenými požadavky, nejstarší otevřený požadavek a propojené pracovní položky."
+      },
+      "coding_activity": {
+        "title": "Aktivita kódování",
+        "description": "Úlohy kódování za týden, úspěšnost a doba běhu podle agenta."
+      }
+    },
+    "actions": {
+      "refresh": "Obnovit",
+      "move_up": "Posunout nahoru",
+      "move_down": "Posunout dolů",
+      "remove": "Odebrat widget",
+      "size": "Velikost",
+      "show_table": "Zobrazit jako tabulku",
+      "show_chart": "Zobrazit jako graf",
+      "retry": "Zkusit znovu",
+      "settings": "Nastavení widgetu"
+    },
+    "sizes": {
+      "S": "Malý",
+      "M": "Střední",
+      "L": "Velký"
+    },
+    "params": {
+      "range": "Rozsah",
+      "project": "Projekt",
+      "all_projects": "Všechny mé projekty",
+      "group_by": "Seskupit podle",
+      "limit": "Zobrazit",
+      "ranges": {
+        "4w": "Poslední 4 týdny",
+        "12w": "Posledních 12 týdnů",
+        "26w": "Posledních 26 týdnů",
+        "52w": "Posledních 52 týdnů"
+      },
+      "group_by_options": {
+        "project": "Projekt",
+        "priority": "Priorita",
+        "state_group": "Skupina stavů",
+        "member": "Člen",
+        "status": "Stav",
+        "agent": "Agent",
+        "action": "Akce",
+        "outcome": "Výsledek"
+      },
+      "limit_value": "Top {count}"
+    },
+    "states": {
+      "loading": "Načítání…",
+      "empty": "Pro tento rozsah není co zobrazit.",
+      "error": "Tento widget se nepodařilo načíst.",
+      "save_failed": "Váš přehled se nepodařilo uložit.",
+      "load_failed": "Přehled se nepodařilo načíst."
+    },
+    "summary": {
+      "total": "Dokončeno",
+      "weekly_average": "Za týden",
+      "median": "Medián",
+      "p85": "85. percentil",
+      "lead_median": "Medián průběžné doby",
+      "without_start": "Nikdy nezahájeno",
+      "open": "Otevřeno",
+      "median_age": "Medián stáří",
+      "oldest_age": "Nejstarší",
+      "total_time": "Celkem",
+      "includes_others": "Čas všech u pracovních položek, které vidíte, stejně jako v časovém přehledu projektu.",
+      "customers": "Zákazníci",
+      "with_open_requests": "S otevřenými požadavky",
+      "open_requests": "Otevřené požadavky",
+      "jobs": "Úlohy",
+      "success_rate": "Úspěšnost",
+      "median_run": "Medián doby běhu",
+      "day_field_note": "Počítáno podle dne, kdy byl každý záznam zapsán."
+    },
+    "table": {
+      "category": "Kategorie",
+      "week": "Týden",
+      "age": "Stáří",
+      "group": "Skupina",
+      "customer": "Zákazník",
+      "open_requests": "Otevřené požadavky",
+      "oldest_open": "Nejstarší otevřený požadavek",
+      "items_open": "Propojené otevřené",
+      "items_done": "Propojené dokončené",
+      "agent": "Agent",
+      "jobs": "Úlohy",
+      "ended": "Ukončeno",
+      "succeeded": "Úspěšné",
+      "success_rate": "Úspěšnost",
+      "median_run": "Medián doby běhu",
+      "completed": "Dokončeno",
+      "median": "Medián",
+      "p85": "85. percentil",
+      "caption": "{title}, jako tabulka"
+    },
+    "units": {
+      "items": "Pracovní položky",
+      "days": "Dny",
+      "hours": "Hodiny",
+      "jobs": "Úlohy"
+    },
+    "age_buckets": {
+      "0-7d": "Méně než 7 dní",
+      "7-30d": "7–30 dní",
+      "30-90d": "30–90 dní",
+      "90d+": "90 dní nebo více"
+    },
+    "days_value": "{count} d",
+    "other": "Ostatní",
+    "unknown_member": "Odebraný člen",
+    "none": "Žádné",
+    "chart_label": "Graf {title}. Stejná data jsou v tabulce níže.",
+    "updated": "Aktualizováno {time}"
+  }
+}

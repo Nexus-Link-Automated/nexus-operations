@@ -535,6 +535,52 @@ async def scenario(c: Client) -> None:
         {"action": "update", "bot_id": "$bot", "description": "e2e, renamed"},
         check=lambda d: same(d["description"], "e2e, renamed", "description"),
     )
+    # Messages, with the bot as the other person in the channel and the DM.
+    await s("message", {"action": "me"}, check=lambda d: same(d["can_create_channels"], True, "can create"))
+    await s("message", {"action": "create_channel", "name": f"e2e-{SUFFIX.lower()}"}, {"channel": "id"})
+    C = {"channel_id": "$channel"}
+    await s(
+        "message",
+        {"action": "list_channels", "member": True},
+        check=lambda d: same(V["channel"] in [c["id"] for c in d], True, "listed"),
+    )
+    await s("message", {"action": "get_channel", **C}, check=lambda d: same(d["my_role"], "admin", "role"))
+    await s(
+        "message",
+        {"action": "update_channel", **C, "description": "e2e"},
+        check=lambda d: same(d["description"], "e2e", "description"),
+    )
+    await s("message", {"action": "add_members", **C, "user_ids": ["$bot"]})
+    await s("message", {"action": "list_members", **C}, check=lambda d: same(len(d), 2, "members"))
+    await s(
+        "message",
+        {"action": "set_role", **C, "user_id": "$bot", "role": "admin"},
+        check=lambda d: same(d["role"], "admin", "role"),
+    )
+    word = f"zebra{SUFFIX.lower()}"
+    await s(
+        "message",
+        {"action": "send", **C, "body_html": f"<p>{word} @[{V['bot']}]</p>"},
+        {"msg": "id"},
+        check=lambda d: same(f"@[{V['bot']}]" in d["body_html"], True, "mention"),
+    )
+    await s("message", {"action": "send", **C, "body_html": "<p>reply</p>", "thread_id": "$msg"}, {"reply": "id"})
+    await s("message", {"action": "list", **C}, check=lambda d: same(first(d), V["msg"], "listed"))
+    await s(
+        "message", {"action": "list", **C, "thread_id": "$msg"}, check=lambda d: same(first(d), V["reply"], "reply")
+    )
+    await s("message", {"action": "get", **C, "message_id": "$msg"})
+    await s("message", {"action": "edit", **C, "message_id": "$reply", "body_html": "<p>edited</p>"})
+    await s("message", {"action": "mark_read", **C, "message_id": "$msg"})
+    await s("message", {"action": "search", "query": word}, check=lambda d: same(len(d["results"]), 1, "found"))
+    await s("message", {"action": "delete", **C, "message_id": "$reply"})
+    await s("message", {"action": "remove_member", **C, "user_id": "$bot"})
+    await s("message", {"action": "open_dm", "user_ids": ["$bot"]}, check=lambda d: same(d["kind"], "dm", "kind"))
+    await s("message", {"action": "leave", **C})
+    await s("message", {"action": "join", **C})
+    await s("message", {"action": "archive_channel", **C})
+    await s("message", {"action": "unarchive_channel", **C})
+    await s("message", {"action": "archive_channel", **C}, label="cleanup")
     await s(
         "coding_machine",
         {"action": "add", "name": f"E2E bot box {SUFFIX}", "owner": "$bot"},
@@ -555,6 +601,89 @@ async def scenario(c: Client) -> None:
         check=lambda d: same("bot.removed" in [e["action"] for e in d["results"]], True, "audited"),
     )
     await s("coding_job", {"action": "settings_update", "project_id": P, "enabled": False}, label="off again")
+
+    # Automation rules: a manual rule run on the work item, its dry run, run log, switch off and delete.
+    await s(
+        "automation",
+        {"action": "types"},
+        check=lambda d: same("schedule" in [t["key"] for t in d["triggers"]], True, "types"),
+    )
+    await s(
+        "automation",
+        {"action": "types"},
+        check=lambda d: same(
+            ("run_agent_task" in [a["key"] for a in d["actions"]], len(d["recipes"])), (True, 3), "agent recipes"
+        ),
+        label="agent task and recipes",
+    )
+    await s(
+        "automation",
+        {
+            "action": "create",
+            "project_id": P,
+            "name": f"E2E rule {SUFFIX}",
+            "trigger_type": "manual",
+            "actions": '[{"type": "add_comment", "config": {"text": "Seen by {{rule.name}}"}}]',
+        },
+        {"rule": "id"},
+        check=lambda d: same((d["scope"], d["enabled"]), ("project", True), "new rule"),
+    )
+    await s(
+        "automation",
+        {
+            "action": "create",
+            "project_id": P,
+            "name": "bad",
+            "trigger_type": "manual",
+            "actions": '[{"type": "call_webhook", "config": {"url": "http://127.0.0.1/x", "secret": "'
+            + "0123456789abcdef"
+            + '"}}]',
+        },
+        expect_error="INVALID_RULE",
+        label="internal webhook",
+    )
+    await s(
+        "automation", {"action": "list", "project_id": P}, check=lambda d: same(V["rule"] in ids(d), True, "listed")
+    )
+    await s(
+        "automation",
+        {"action": "test", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"},
+        check=lambda d: same(d["would_run"], True, "dry run"),
+    )
+    await s(
+        "automation",
+        {
+            "action": "test",
+            "project_id": P,
+            "trigger_type": "manual",
+            "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
+            "workitem_id": "$w1",
+        },
+        check=lambda d: same(d["would_run"], True, "draft dry run"),
+        label="unsaved rule",
+    )
+    await s("automation", {"action": "run", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"}, {"run": "id"})
+    await s(
+        "automation",
+        {"action": "runs", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(V["run"] in ids(d), True, "run logged"),
+    )
+    await s("automation", {"action": "runs", "project_id": P, "rule_id": "$rule", "run_id": "$run"})
+    await s(
+        "automation",
+        {"action": "disable", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(d["enabled"], False, "off"),
+    )
+    await s(
+        "automation",
+        {"action": "enable", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(d["enabled"], True, "on"),
+    )
+    await s(
+        "automation", {"action": "update", "project_id": P, "rule_id": "$rule", "name": f"E2E rule {SUFFIX} renamed"}
+    )
+    await s("automation", {"action": "get", "project_id": P, "rule_id": "$rule"})
+    await s("automation", {"action": "delete", "project_id": P, "rule_id": "$rule"})
 
     # Cycles
     start, end = TODAY.isoformat(), (TODAY + timedelta(days=14)).isoformat()
@@ -710,6 +839,7 @@ async def scenario(c: Client) -> None:
     )
     await s("workitem_property", {"action": "set_value", **W, "property_id": "$prop", "value": "$option"})
     await s("workitem_property", {"action": "get_value", **W, "property_id": "$prop"})
+    await s("workitem_property", {"action": "list_values", **W})
     V["cf_pql"] = f'cf["{V.get("prop")}"] = "{V.get("option")}"'
     await s("workitem", {"action": "list", "project_id": P, "pql": "$cf_pql"})
     await s("workitem_property", {"action": "delete_value", **W, "property_id": "$prop"})
@@ -800,10 +930,54 @@ async def scenario(c: Client) -> None:
     await s("customer_property", {"action": "get_values", "customer_id": "$customer", "property_id": "$cprop"})
     await s("customer", {"action": "manage_workitems", "customer_id": "$customer", "link_ids": "$w1"})
     await s("customer", {"action": "list_workitems", "customer_id": "$customer"})
+    # SLA policies: made before the request, so the request gets a timer.
+    sla_policy = {
+        "name": f"E2E SLA {SUFFIX}",
+        "first_response_minutes": 60,
+        "resolution_minutes": 480,
+        "use_business_hours": True,
+        "timezone": "Europe/Berlin",
+        "business_hours": [{"weekday": day, "start": "09:00", "end": "17:00"} for day in range(5)],
+        "holidays": ["2026-12-25"],
+        "pause_states": [{"name": "Waiting on customer"}],
+    }
+    await s(
+        "sla",
+        {"action": "create_policy", "policy": json.dumps(sla_policy)},
+        {"slap": "id"},
+        check=lambda d: same((d["version"], d["warning_percent"]), (1, 80), "new policy"),
+    )
+    await s(
+        "sla",
+        {
+            "action": "create_policy",
+            "policy": json.dumps({"name": "bad", "first_response_minutes": 60, "timezone": "Mars"}),
+        },
+        expect_error="INVALID_SLA_POLICY",
+        label="bad time zone",
+    )
+    await s("sla", {"action": "policies"}, check=lambda d: same(V["slap"] in [p["id"] for p in d], True, "listed"))
+    await s("sla", {"action": "get_policy", "policy_id": "$slap"})
+    await s(
+        "sla",
+        {"action": "update_policy", "policy_id": "$slap", "policy": '{"warning_percent": 70}'},
+        check=lambda d: same((d["warning_percent"], d["version"]), (70, 2), "changed"),
+    )
+    V["slap_order"] = json.dumps([V.get("slap")])
+    await s("sla", {"action": "reorder", "policy_ids": "$slap_order"})
     await s(
         "customer_request",
         {"action": "create", "customer_id": "$customer", "name": "SSO", "workitem_ids": "$w2"},
         {"creq": "id"},
+    )
+    await s("sla", {"action": "timers", "customer_request_id": "$creq"})
+    await s("sla", {"action": "item_timers", "project_id": P, "workitem_id": "$w2"})
+    await s("sla", {"action": "report"}, check=lambda d: same("open_by_status" in d, True, "report"))
+    await s(
+        "sla",
+        {"action": "timer", "timer_id": "00000000-0000-0000-0000-000000000000"},
+        expect_error="not found",
+        label="unknown timer",
     )
     await s("customer_request", {"action": "list", "customer_id": "$customer"})
     await s("customer_request", {"action": "retrieve", "customer_id": "$customer", "request_id": "$creq"})
@@ -812,6 +986,7 @@ async def scenario(c: Client) -> None:
         {"action": "update", "customer_id": "$customer", "request_id": "$creq", "link": "https://x.example"},
     )
     await s("customer_request", {"action": "delete", "customer_id": "$customer", "request_id": "$creq"})
+    await s("sla", {"action": "delete_policy", "policy_id": "$slap"})
     await s("customer", {"action": "manage_workitems", "customer_id": "$customer", "unlink_ids": "$w1"})
     await s("customer", {"action": "delete", "customer_id": "$customer"})
     await s("customer_property", {"action": "delete", "property_id": "$cprop"})

@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Customers",
+    "add": "Add customer",
+    "search_placeholder": "Search by name, email, website or industry",
+    "load_failed": "Couldn't load customers.",
+    "retry": "Try again",
+    "sort": {
+      "label": "Sort customers",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "name_asc": "Name (A to Z)",
+      "name_desc": "Name (Z to A)",
+      "updated": "Recently updated",
+      "requests": "Most requests",
+      "employees": "Most employees"
+    },
+    "filter": {
+      "property": "Filter by property",
+      "value": "Value",
+      "clear": "Clear filters"
+    },
+    "columns": {
+      "name": "Name",
+      "stage": "Stage",
+      "contract_status": "Contract",
+      "domain": "Industry",
+      "employees": "Employees",
+      "requests": "Requests",
+      "updated": "Updated"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "website_url": "Website",
+      "domain": "Industry",
+      "employees": "Employees",
+      "stage": "Stage",
+      "contract_status": "Contract status",
+      "revenue": "Annual revenue",
+      "description": "Description"
+    },
+    "stage": {
+      "lead": "Lead",
+      "sales_qualified_lead": "Sales qualified lead",
+      "contract_negotiation": "Contract negotiation",
+      "closed_won": "Closed won",
+      "closed_lost": "Closed lost"
+    },
+    "contract_status": {
+      "active": "Active",
+      "pre_contract": "Pre-contract",
+      "signed": "Signed",
+      "inactive": "Inactive"
+    },
+    "empty": {
+      "title": "No customers yet",
+      "description": "Add the companies you work with to track what they ask for and the work items you do for them.",
+      "no_match": "No customers match this search or filter."
+    },
+    "pagination": {
+      "summary": "{from}-{to} of {total}"
+    },
+    "form": {
+      "create_title": "Add a customer",
+      "edit_title": "Edit {name}",
+      "create": "Add customer",
+      "creating": "Adding...",
+      "save": "Save",
+      "saving": "Saving...",
+      "custom_properties": "Custom properties",
+      "validation": {
+        "name_required": "Give the customer a name.",
+        "email_invalid": "Enter a valid email address.",
+        "url_invalid": "Enter a valid web address.",
+        "employees_invalid": "Enter a whole number of employees.",
+        "number_invalid": "{name} must be a number.",
+        "required": "{name} is required."
+      }
+    },
+    "value": {
+      "yes": "Yes",
+      "no": "No",
+      "not_set": "Not set",
+      "select": "Select",
+      "comma_separated": "Separate several values with commas.",
+      "unsupported": "Set through the API or an agent."
+    },
+    "toasts": {
+      "created": "Customer added",
+      "create_failed": "Couldn't add the customer",
+      "updated": "Customer saved",
+      "update_failed": "Couldn't save the customer",
+      "values_failed": "The customer was saved, but its custom properties were not",
+      "deleted": "Customer deleted",
+      "delete_failed": "Couldn't delete the customer"
+    },
+    "delete_dialog": {
+      "title": "Delete {name}?",
+      "description": "Its requests, custom property values and work item links are deleted too. The work items themselves stay.",
+      "confirm": "Delete",
+      "confirming": "Deleting..."
+    },
+    "detail": {
+      "back": "All customers",
+      "edit": "Edit",
+      "delete": "Delete",
+      "not_found": "This customer doesn't exist or was deleted.",
+      "tabs": {
+        "overview": "Overview",
+        "requests": "Requests",
+        "work_items": "Work items"
+      },
+      "overview": {
+        "details": "Details",
+        "added": "Added",
+        "custom_properties": "Custom properties",
+        "no_properties": "No custom properties yet.",
+        "manage_properties": "Manage properties"
+      }
+    },
+    "requests": {
+      "add": "Add request",
+      "empty": "No requests from this customer yet.",
+      "load_failed": "Couldn't load the requests.",
+      "added": "Added {time}",
+      "linked_items": "Work items",
+      "no_items": "No work items yet.",
+      "actions": {
+        "convert": "Create work item",
+        "link_items": "Link work items",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "form": {
+        "create_title": "Add a request",
+        "edit_title": "Edit {name}",
+        "name": "Request",
+        "name_placeholder": "What the customer asked for",
+        "name_required": "Give the request a name.",
+        "link": "Link",
+        "description": "Details"
+      },
+      "convert_dialog": {
+        "title": "Create a work item from \"{name}\"",
+        "description": "The work item is linked to the customer through this request.",
+        "project": "Project",
+        "project_placeholder": "Choose a project",
+        "project_required": "Choose the project to create the work item in.",
+        "no_projects": "You're not a member of any project you can add work items to.",
+        "name": "Work item title",
+        "create": "Create work item",
+        "creating": "Creating..."
+      },
+      "toasts": {
+        "created": "Request added",
+        "create_failed": "Couldn't add the request",
+        "updated": "Request saved",
+        "update_failed": "Couldn't save the request",
+        "deleted": "Request deleted",
+        "delete_failed": "Couldn't delete the request",
+        "converted": "Work item {id} created",
+        "convert_failed": "Couldn't create the work item",
+        "linked": "Work items linked to the request",
+        "link_failed": "Couldn't link the work items",
+        "unlinked": "Work item unlinked from the request",
+        "unlink_failed": "Couldn't unlink the work item"
+      },
+      "delete_dialog": {
+        "title": "Delete the request \"{name}\"?",
+        "description": "The work items linked through it are unlinked from the customer, but not deleted.",
+        "confirm": "Delete",
+        "confirming": "Deleting..."
+      }
+    },
+    "work_items": {
+      "empty": "No work items are linked to this customer yet.",
+      "load_failed": "Couldn't load the linked work items.",
+      "link": "Link work items",
+      "unlink": "Unlink",
+      "unlinking": "Unlinking...",
+      "unlink_aria": "Unlink {id}",
+      "columns": {
+        "name": "Work item",
+        "state": "State",
+        "priority": "Priority"
+      },
+      "unlink_dialog": {
+        "title": "Unlink {id}?",
+        "description": "The work item is unlinked from the customer and from all of its requests. The work item itself stays."
+      },
+      "toasts": {
+        "linked": "Work items linked",
+        "link_failed": "Couldn't link the work items",
+        "unlinked": "Work item unlinked",
+        "unlink_failed": "Couldn't unlink the work item"
+      }
+    },
+    "properties": {
+      "title": "Customer properties",
+      "description": "Custom fields every customer has, such as plan, tier or account manager.",
+      "add": "Add property",
+      "empty": "No customer properties yet.",
+      "load_failed": "Couldn't load the customer properties.",
+      "options_count": "{count, plural, one{# option} other{# options}}",
+      "columns": {
+        "name": "Property",
+        "type": "Type",
+        "required": "Required",
+        "multi": "Several values",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Shown",
+        "inactive": "Hidden"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "type": {
+        "TEXT": "Text",
+        "DECIMAL": "Number",
+        "BOOLEAN": "Yes or no",
+        "DATETIME": "Date",
+        "OPTION": "Options",
+        "RELATION": "Relation",
+        "URL": "Web address",
+        "EMAIL": "Email",
+        "FILE": "File"
+      },
+      "relation_type": {
+        "USER": "Workspace member",
+        "ISSUE": "Work item"
+      },
+      "form": {
+        "create_title": "Add a customer property",
+        "edit_title": "Edit {name}",
+        "display_name": "Name",
+        "display_name_placeholder": "For example: Plan",
+        "name_required": "Give the property a name.",
+        "description": "Description",
+        "type": "Type",
+        "type_locked": "The type can't change after the property is created.",
+        "relation_type": "Relates to",
+        "options": "Options",
+        "option_label": "Option {number}",
+        "option_placeholder": "Option name",
+        "add_option": "Add option",
+        "remove_option": "Remove option {name}",
+        "options_required": "Add at least one option.",
+        "duplicate_option": "Two options have the same name.",
+        "required": "Required",
+        "multi": "Allow several values",
+        "active": "Shown on customers",
+        "active_hint": "A hidden property keeps its values but isn't shown or edited."
+      },
+      "option_dialog": {
+        "title": "Remove the option {name}?",
+        "description": "Customers that picked \"{name}\" lose that value. This can't be undone.",
+        "confirm": "Remove option"
+      },
+      "toasts": {
+        "created": "Property added",
+        "create_failed": "Couldn't add the property",
+        "updated": "Property saved",
+        "update_failed": "Couldn't save the property",
+        "deleted": "Property deleted",
+        "delete_failed": "Couldn't delete the property",
+        "option_removed": "Option removed",
+        "option_remove_failed": "Couldn't remove the option"
+      },
+      "delete_dialog": {
+        "title": "Delete the property {name}?",
+        "description": "Every customer's value for it is deleted too. This can't be undone.",
+        "confirm": "Delete",
+        "confirming": "Deleting..."
+      }
+    },
+    "panel": {
+      "title": "Customers",
+      "add": "Link customer",
+      "empty": "No customers linked.",
+      "load_failed": "Couldn't load the customers.",
+      "search_placeholder": "Search customers",
+      "results": "Customers to link",
+      "no_results": "No customers found.",
+      "unlink_aria": "Unlink {name}",
+      "linked": "Linked to {name}",
+      "link_failed": "Couldn't link the customer",
+      "unlinked": "Unlinked from {name}",
+      "unlink_failed": "Couldn't unlink the customer"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "A customer with this name already exists.",
+      "PROPERTY_NAME_EXISTS": "A customer property with this name already exists.",
+      "PROJECT_FORBIDDEN": "Only members of that project can create work items in it.",
+      "PROJECT_NOT_FOUND": "That project doesn't exist or was archived.",
+      "LINK_NOT_FOUND": "That work item isn't linked to the customer.",
+      "forbidden": "You don't have permission to do this.",
+      "generic": "Something went wrong. Try again."
+    }
+  }
+}
