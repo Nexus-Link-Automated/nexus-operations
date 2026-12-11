@@ -139,6 +139,7 @@ export class JobManager {
             result: end.result,
             ...(end.changes ? { changes: end.changes } : {}),
             ...(end.changesNote ? { changes_note: end.changesNote } : {}),
+            ...(end.usage ? { usage: end.usage } : {}),
           },
           stop.signal
         );
@@ -232,6 +233,12 @@ export class JobManager {
       if (stop.aborted) return;
       const answer = await this.#options.client.result(this.#options.key, id, body);
       if (answer.kind === "ok") return;
+      // A CRM from before usage tracking refuses the field it does not know: the result still counts without it.
+      if (answer.kind === "http" && answer.status === 400 && body.usage && refusesField(answer.errors, "usage")) {
+        const { usage: _usage, ...withoutUsage } = body;
+        body = withoutUsage;
+        continue;
+      }
       // INVALID_RESULT is about the agent's result; any other 400 with changes is about the changed files.
       const refusedChanges =
         (answer.kind === "http" && answer.status === 400 && answer.code !== "INVALID_RESULT") ||
@@ -242,7 +249,11 @@ export class JobManager {
           job: id,
           errors: answer.errors ?? null,
         });
-        body = { result: body.result, changes_note: "the CRM did not accept the changed files" };
+        body = {
+          result: body.result,
+          changes_note: "the CRM did not accept the changed files",
+          ...(body.usage ? { usage: body.usage } : {}),
+        };
         continue;
       }
       if (answer.kind === "http" && answer.status === 400 && body.result.outcome !== "job_error") {
@@ -251,7 +262,10 @@ export class JobManager {
           job: id,
           errors: answer.errors ?? null,
         });
-        body = { result: jobError(`The agent's result was not accepted by the CRM: ${summarize(answer.errors)}`) };
+        body = {
+          result: jobError(`The agent's result was not accepted by the CRM: ${summarize(answer.errors)}`),
+          ...(body.usage ? { usage: body.usage } : {}),
+        };
         continue;
       }
       if (answer.kind === "http" && answer.status !== 429 && answer.status < 500) {
@@ -310,4 +324,9 @@ function summarize(errors: unknown): string {
   } catch {
     return "invalid result";
   }
+}
+
+/** Whether a 400's `errors` names `field` (the CRM's serializers key their errors by field). */
+function refusesField(errors: unknown, field: string): boolean {
+  return typeof errors === "object" && errors !== null && !Array.isArray(errors) && field in errors;
 }

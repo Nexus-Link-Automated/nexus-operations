@@ -41,11 +41,16 @@ describe("DeepSeek tool loop (fetch-stubbed SSE)", () => {
 
   it("streams reasoning as thoughts and sends every reasoning_content back once tools are in play", async () => {
     const { api, prompt } = await open();
-    expect((await prompt("hello")).stopReason).toBe("end_turn");
+    const hello = await prompt("hello");
+    expect(hello.stopReason).toBe("end_turn");
+    expect(hello._meta?.["plane/usage"]).toMatchObject({ inputTokens: 100, outputTokens: 20, cachedReadTokens: 0 });
     expect(textOf(client!.updates, "agent_thought_chunk")).toBe("The user greets me.");
     expect(textOf(client!.updates, "agent_message_chunk")).toBe("Hi there");
 
-    expect((await prompt("write")).stopReason).toBe("end_turn");
+    const write = await prompt("write");
+    expect(write.stopReason).toBe("end_turn");
+    // Two model calls in the turn: both count.
+    expect(write._meta?.["plane/usage"]).toMatchObject({ inputTokens: 200, outputTokens: 40 });
     // Request 2 is the tool-calling turn, request 3 follows the tool result.
     const followUp = api.requests[2]!.body.messages;
     const assistants = followUp.filter((message: any) => message.role === "assistant");

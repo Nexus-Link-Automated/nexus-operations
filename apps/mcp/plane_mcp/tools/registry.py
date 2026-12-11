@@ -44,6 +44,7 @@ from plane_mcp.tools import (
     sla,
     state,
     template,
+    usage,
     work_log,
     workitem,
     workitem_activity,
@@ -94,6 +95,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     automation,
     sla,
     intake_channel,
+    usage,
 )
 
 

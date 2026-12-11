@@ -23,6 +23,7 @@ import type { AgentSessionGrant, MemberRef } from "./plane-api.ts";
 import type { SessionPolicy } from "./policy.ts";
 import { PolicyProxy } from "./proxy.ts";
 import type { AgentChannel } from "./transport.ts";
+import { turnUsage, type TurnUsage } from "./usage.ts";
 
 /** A turn the API asks for when the person writes in an agent DM in Nexus Messages. */
 export interface DmTurnRequest {
@@ -65,6 +66,8 @@ export type DmTurnOutcome =
       readonly toolCalls: readonly DmToolCall[];
       readonly sessionRef: string | null;
       readonly stopReason: string;
+      /** What the turn used, for the API's usage records. */
+      readonly usage?: TurnUsage;
     }
   | {
       readonly status: "failed";
@@ -219,6 +222,8 @@ class Turn {
   refused = false;
   ended = false;
   streamer: DraftStreamer | undefined;
+  /** Set when the prompt answers: what the turn used. */
+  usage: TurnUsage | undefined;
   readonly runId: string;
   readonly #onRefused: () => void;
 
@@ -434,7 +439,12 @@ export class HeldDmSession {
         return { status: "failed", error: "failed", ...partial() };
       }
       keep = true;
-      return { status: "ok", stopReason: turn.cancelled ? "cancelled" : first, ...partial() };
+      return {
+        status: "ok",
+        stopReason: turn.cancelled ? "cancelled" : first,
+        ...partial(),
+        ...(turn.usage ? { usage: turn.usage } : {}),
+      };
     } catch (error) {
       const code = (error as { code?: unknown }).code;
       const message = (error as Error)?.message ?? String(error);
@@ -498,10 +508,12 @@ export class HeldDmSession {
       this.#level = level;
     }
     if (turn.cancelled) return "cancelled";
+    const promptedAt = Date.now();
     const result = (await agent.request("session/prompt", {
       sessionId: this.#sessionId,
       prompt: [{ type: "text", text }],
     } as never)) as { stopReason: string };
+    turn.usage = turnUsage(result, Date.now() - promptedAt);
     return result.stopReason;
   }
 

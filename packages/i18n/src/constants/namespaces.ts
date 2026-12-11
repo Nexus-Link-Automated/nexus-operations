@@ -37,6 +37,7 @@ export const NAMESPACES = [
   "time-logs",
   "tour",
   "update",
+  "usage",
   "wiki",
   "work-item",
   "work-item-type",

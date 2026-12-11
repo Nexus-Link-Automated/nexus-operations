@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Utilizare",
+      "title": "Utilizare",
+      "description": "Ce au consumat sarcinile de programare și agenții în acest spațiu de lucru: tokenuri, cost estimat și timp, pe lună și pe persoană, agent, proiect sau model. Setează mai jos limitele lunare."
+    },
+    "profile_tab": "Utilizare",
+    "chart": {
+      "title": "Pe lună",
+      "tokens": "Tokenuri"
+    },
+    "breakdown": "Detaliere",
+    "period": "De la {from} până la {to} ({timezone})",
+    "range": {
+      "label": "Perioadă",
+      "1": "Luna aceasta",
+      "3": "Ultimele 3 luni",
+      "6": "Ultimele 6 luni",
+      "12": "Ultimele 12 luni"
+    },
+    "group_by": {
+      "label": "Grupare după",
+      "member": "Persoană sau bot",
+      "agent": "Agent",
+      "project": "Proiect",
+      "model": "Model",
+      "month": "Lună"
+    },
+    "columns": {
+      "runs": "Rulări",
+      "runs_hint": "{coding_jobs} sarcini de programare, {agent_turns} ture de agent",
+      "tokens": "Tokenuri",
+      "tokens_hint": "{input} la intrare ({cached} din cache), {output} la ieșire",
+      "cost": "Cost est.",
+      "duration": "Timp"
+    },
+    "totals": {
+      "coding_jobs": "Sarcini de programare",
+      "agent_turns": "Ture de agent",
+      "tokens": "Tokenuri",
+      "cost": "Cost estimat",
+      "duration": "Timp"
+    },
+    "measure": {
+      "tokens": "Tokenuri",
+      "cost_usd": "Cost estimat",
+      "coding_jobs": "Sarcini de programare"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# rulare nu are} few {# rulări nu au} other {# de rulări nu au}} număr de tokenuri: acest agent nu raportează tokenurile. Se cunoaște doar timpul.",
+      "unpriced": "{count, plural, one {# rulare are} few {# rulări au} other {# de rulări au}} tokenuri, dar niciun preț pentru modelul lor, așa că costul apare ca – până când un administrator al instanței setează unul în modul Dumnezeu → Prețuri de utilizare."
+    },
+    "not_reported": "Tokenuri neraportate de acest agent",
+    "unknown": "Necunoscut",
+    "bot": "Bot",
+    "empty": "Nicio utilizare în această perioadă.",
+    "load_failed": "Utilizarea nu a putut fi încărcată. Încearcă din nou mai târziu.",
+    "caps": {
+      "title": "Limite lunare",
+      "description": "Peste o limită, pornirea unei sarcini de programare sau a unei ture de agent este refuzată până la sfârșitul lunii (în fusul orar al spațiului de lucru). Limitele sunt verificate la pornire, niciodată în timpul rulării. Boții se raportează la propriile limite.",
+      "empty": "Fără limite: sarcinile de programare și agenții pot fi folosiți fără limită lunară.",
+      "applies_to": "Se aplică pentru",
+      "scope": {
+        "workspace": "Întregul spațiu de lucru",
+        "everyone": "Fiecare membru (implicit)"
+      },
+      "max_tokens": "Maxim de tokenuri pe lună",
+      "max_cost_usd": "Cost estimat maxim pe lună (USD)",
+      "max_coding_jobs": "Maxim de sarcini de programare pe lună",
+      "no_limit": "Fără limită",
+      "cost_hint": "Contează doar utilizarea al cărei model are un preț.",
+      "limit_tokens": "{value} tokenuri",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} sarcini de programare",
+      "save": "Salvează limita",
+      "saved": "Limită salvată",
+      "save_failed": "Limita nu a putut fi salvată",
+      "remove": "Elimină",
+      "removed": "Limită eliminată",
+      "remove_failed": "Limita nu a putut fi eliminată",
+      "invalid_number": "Introdu un număr întreg sau lasă gol pentru nicio limită.",
+      "invalid_cost": "Introdu o sumă precum 25 sau 12.50 sau lasă gol pentru nicio limită.",
+      "need_one": "Setează cel puțin o limită."
+    },
+    "my": {
+      "title": "Utilizarea mea",
+      "description": "Ce au consumat sarcinile tale de programare și chaturile cu agenții în acest spațiu de lucru. Doar tu și administratorii spațiului de lucru o puteți vedea.",
+      "caps_title": "Limitele tale luna aceasta",
+      "no_caps": "Nu ți se aplică nicio limită.",
+      "yours": "Ale tale",
+      "used_of": "{used} din {limit}",
+      "reached": "Limită atinsă",
+      "resets": "Se resetează pe {date}"
+    },
+    "job": {
+      "label": "Utilizare",
+      "summary": "{tokens} tokenuri · {cost} · {duration}",
+      "not_reported": "tokenuri neraportate de acest agent · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Prețuri de utilizare",
+      "description": "Cât costă fiecare model, în dolari americani per milion de tokenuri. Utilizarea este evaluată cu aceste prețuri pentru a estima costul; un model fără preț nu afișează niciun cost. Nimic nu este completat automat: setează prețurile percepute de furnizorul tău.",
+      "add": "Adaugă preț",
+      "edit": "Editează",
+      "delete": "Șterge",
+      "delete_title": "Ștergi acest preț?",
+      "delete_description": "Utilizarea deja evaluată cu el își păstrează costul. Noua utilizare a {model} nu primește cost până nu are din nou un preț.",
+      "empty": "Încă nu există prețuri, așa că utilizarea nu afișează niciun cost.",
+      "model": "Model",
+      "model_hint": "ID-ul modelului exact cum îl raportează agenții, de ex. claude-opus-5-5.",
+      "input": "Intrare",
+      "cached_input": "Intrare din cache",
+      "cached_input_hint": "Gol: citirile din cache costă cât prețul de intrare.",
+      "output": "Ieșire",
+      "per_million": "per 1 mil. de tokenuri",
+      "save": "Salvează",
+      "cancel": "Anulează",
+      "saved": "Preț salvat",
+      "save_failed": "Prețul nu a putut fi salvat",
+      "deleted": "Preț șters",
+      "delete_failed": "Prețul nu a putut fi șters",
+      "seen_title": "Modele raportate de agenți",
+      "seen_description": "Modele din înregistrările de utilizare. Utilizarea unui model fără preț nu are cost până nu adaugi unul; adăugarea lui evaluează și acea utilizare.",
+      "seen_unpriced": "{count, plural, one {# înregistrare} few {# înregistrări} other {# de înregistrări}} fără cost",
+      "set_price": "Setează prețul",
+      "load_failed": "Prețurile nu au putut fi încărcate.",
+      "invalid": "Introdu un preț precum 3 sau 0.75."
+    }
+  }
+}

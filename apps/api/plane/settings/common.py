@@ -116,6 +116,7 @@ INSTALLED_APPS = [
     "plane.automation",
     "plane.sla",
     "plane.inbound",
+    "plane.usage",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -507,6 +508,8 @@ CELERY_IMPORTS = (
     "plane.sla.tasks",
     # inbound intake: IMAP polling and AI triage suggestions
     "plane.inbound.tasks",
+    # usage: pricing records once a model gets a price
+    "plane.usage.tasks",
 )
 
 # Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one

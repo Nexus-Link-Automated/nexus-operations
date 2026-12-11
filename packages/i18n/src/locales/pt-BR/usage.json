@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Uso",
+      "title": "Uso",
+      "description": "O que as tarefas de programação e os agentes consumiram neste espaço de trabalho: tokens, custo estimado e tempo, por mês e por pessoa, agente, projeto ou modelo. Defina limites mensais abaixo."
+    },
+    "profile_tab": "Uso",
+    "chart": {
+      "title": "Por mês",
+      "tokens": "Tokens"
+    },
+    "breakdown": "Detalhamento",
+    "period": "{from} a {to} ({timezone})",
+    "range": {
+      "label": "Período",
+      "1": "Este mês",
+      "3": "Últimos 3 meses",
+      "6": "Últimos 6 meses",
+      "12": "Últimos 12 meses"
+    },
+    "group_by": {
+      "label": "Agrupar por",
+      "member": "Pessoa ou bot",
+      "agent": "Agente",
+      "project": "Projeto",
+      "model": "Modelo",
+      "month": "Mês"
+    },
+    "columns": {
+      "runs": "Execuções",
+      "runs_hint": "{coding_jobs} tarefas de programação, {agent_turns} turnos de agente",
+      "tokens": "Tokens",
+      "tokens_hint": "{input} de entrada ({cached} em cache), {output} de saída",
+      "cost": "Custo est.",
+      "duration": "Tempo"
+    },
+    "totals": {
+      "coding_jobs": "Tarefas de programação",
+      "agent_turns": "Turnos de agente",
+      "tokens": "Tokens",
+      "cost": "Custo estimado",
+      "duration": "Tempo"
+    },
+    "measure": {
+      "tokens": "Tokens",
+      "cost_usd": "Custo estimado",
+      "coding_jobs": "Tarefas de programação"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# execução não tem} other {# execuções não têm}} contagem de tokens: este agente não informa tokens. Só o tempo é conhecido.",
+      "unpriced": "{count, plural, one {# execução tem} other {# execuções têm}} tokens, mas nenhum preço para o modelo, então o custo aparece como – até que um administrador da instância defina um no God Mode → Preços de uso."
+    },
+    "not_reported": "Tokens não informados por este agente",
+    "unknown": "Desconhecido",
+    "bot": "Bot",
+    "empty": "Nenhum uso neste período.",
+    "load_failed": "Não foi possível carregar o uso. Tente novamente mais tarde.",
+    "caps": {
+      "title": "Limites mensais",
+      "description": "Acima de um limite, o início de uma tarefa de programação ou de um turno de agente é recusado até o fim do mês (no fuso horário do espaço de trabalho). Os limites são verificados no início, nunca durante a execução. Bots contam para seus próprios limites.",
+      "empty": "Sem limites: tarefas de programação e agentes podem ser usados sem limite mensal.",
+      "applies_to": "Aplica-se a",
+      "scope": {
+        "workspace": "Todo o espaço de trabalho",
+        "everyone": "Cada membro (padrão)"
+      },
+      "max_tokens": "Máx. de tokens por mês",
+      "max_cost_usd": "Custo estimado máx. por mês (USD)",
+      "max_coding_jobs": "Máx. de tarefas de programação por mês",
+      "no_limit": "Sem limite",
+      "cost_hint": "Só conta o uso cujo modelo tem preço.",
+      "limit_tokens": "{value} tokens",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} tarefas de programação",
+      "save": "Salvar limite",
+      "saved": "Limite salvo",
+      "save_failed": "Não foi possível salvar o limite",
+      "remove": "Remover",
+      "removed": "Limite removido",
+      "remove_failed": "Não foi possível remover o limite",
+      "invalid_number": "Digite um número inteiro ou deixe em branco para não ter limite.",
+      "invalid_cost": "Digite um valor como 25 ou 12.50, ou deixe em branco para não ter limite.",
+      "need_one": "Defina pelo menos um limite."
+    },
+    "my": {
+      "title": "Meu uso",
+      "description": "O que suas tarefas de programação e conversas com agentes consumiram neste espaço de trabalho. Só você e os administradores do espaço de trabalho podem ver isso.",
+      "caps_title": "Seus limites neste mês",
+      "no_caps": "Nenhum limite se aplica a você.",
+      "yours": "Seus",
+      "used_of": "{used} de {limit}",
+      "reached": "Limite atingido",
+      "resets": "Redefine em {date}"
+    },
+    "job": {
+      "label": "Uso",
+      "summary": "{tokens} tokens · {cost} · {duration}",
+      "not_reported": "tokens não informados por este agente · {duration}",
+      "model": "Modelo: {model}"
+    },
+    "prices": {
+      "title": "Preços de uso",
+      "description": "Quanto custa cada modelo, em dólares americanos por milhão de tokens. O uso é precificado com eles para estimar o custo; um modelo sem preço não mostra custo. Nada é preenchido automaticamente: defina os preços que seu provedor cobra.",
+      "add": "Adicionar preço",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "delete_title": "Excluir este preço?",
+      "delete_description": "O uso já precificado com ele mantém o custo. O novo uso de {model} fica sem custo até ter um preço novamente.",
+      "empty": "Ainda não há preços, então o uso não mostra custo.",
+      "model": "Modelo",
+      "model_hint": "O ID do modelo exatamente como os agentes o informam, por ex. claude-opus-5-5.",
+      "input": "Entrada",
+      "cached_input": "Entrada em cache",
+      "cached_input_hint": "Vazio: leituras de cache custam o preço de entrada.",
+      "output": "Saída",
+      "per_million": "por 1 mi de tokens",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "saved": "Preço salvo",
+      "save_failed": "Não foi possível salvar o preço",
+      "deleted": "Preço excluído",
+      "delete_failed": "Não foi possível excluir o preço",
+      "seen_title": "Modelos informados pelos agentes",
+      "seen_description": "Modelos nos registros de uso. O uso de um modelo sem preço não tem custo até você adicionar um; ao adicioná-lo, esse uso também é precificado.",
+      "seen_unpriced": "{count, plural, one {# registro} other {# registros}} sem custo",
+      "set_price": "Definir preço",
+      "load_failed": "Não foi possível carregar os preços.",
+      "invalid": "Digite um preço como 3 ou 0.75."
+    }
+  }
+}

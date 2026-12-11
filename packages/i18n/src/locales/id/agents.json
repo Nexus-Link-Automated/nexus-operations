@@ -138,6 +138,7 @@
         "idle_timeout": "Obrolan ditutup karena tidak ada aktivitas selama beberapa waktu.",
         "session_expired": "Sesi obrolan telah kedaluwarsa.",
         "too_many_chats": "Anda membuka terlalu banyak obrolan. Tutup salah satunya di tab lain, lalu coba lagi.",
+        "usage_cap_reached": "Batas penggunaan bulanan untuk agen telah tercapai. Batas direset pada awal bulan depan; admin ruang kerja dapat mengubah batas di Pengaturan ruang kerja → Penggunaan.",
         "agent_unavailable": "Agen sedang tidak tersedia. Coba lagi sebentar lagi.",
         "agent_busy": "Layanan agen sedang sibuk. Coba lagi dalam beberapa menit.",
         "unknown": "Koneksi obrolan terputus secara tidak terduga."

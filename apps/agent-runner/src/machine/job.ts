@@ -8,9 +8,9 @@ import { mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync } from "nod
 import path from "node:path";
 
 import type { Logger } from "../logger.ts";
-import { runAgentSession } from "./acp-session.ts";
+import { emptyUsage, runAgentSession, type JobUsage } from "./acp-session.ts";
 import { readChangeList, readChanges, type JobChanges } from "./changes.ts";
-import type { JobEvent } from "./client.ts";
+import type { JobEvent, UsageBody } from "./client.ts";
 import type { JobAction, JobOrder } from "./orders.ts";
 import { ProgressCondenser } from "./progress.ts";
 import type { Ask } from "./questions.ts";
@@ -46,6 +46,8 @@ export type JobEnd =
       readonly changes?: JobChanges;
       /** Why a job with changed files sends none (too large, ...); the CRM says it on the work item. */
       readonly changesNote?: string;
+      /** What the job used, for the CRM's usage records. */
+      readonly usage?: UsageBody;
     }
   | { readonly kind: "stopped" };
 
@@ -267,11 +269,36 @@ function duration(seconds: number): string {
 
 const AGENT_NAMES = { codex: "Codex", claude: "Claude" } as const;
 
+/** The usage the result carries: tokens only when the adapter reported them. */
+export function usageBody(usage: JobUsage, durationMs: number): UsageBody {
+  const model = usage.tokens?.model || usage.model;
+  return {
+    ...(model ? { model: model.slice(0, 120) } : {}),
+    ...(usage.tokens
+      ? {
+          input_tokens: usage.tokens.inputTokens,
+          output_tokens: usage.tokens.outputTokens,
+          cached_read_tokens: usage.tokens.cachedReadTokens,
+          cached_write_tokens: usage.tokens.cachedWriteTokens,
+        }
+      : {}),
+    duration_ms: Math.max(0, Math.round(durationMs)),
+    turns: usage.turns,
+  };
+}
+
 /**
  * Runs `order`. `stop` aborts when the CRM ends the job (it then needs no result); the job's own
- * deadline is `order.timeoutSeconds`. Never throws.
+ * deadline is `order.timeoutSeconds`. Never throws. A result carries what the job used.
  */
 export async function runJob(order: JobOrder, deps: JobDeps, stop: AbortSignal): Promise<JobEnd> {
+  const startedAt = Date.now();
+  const usage = emptyUsage();
+  const end = await runJobOnce(order, deps, stop, usage);
+  return end.kind === "result" ? { ...end, usage: usageBody(usage, Date.now() - startedAt) } : end;
+}
+
+async function runJobOnce(order: JobOrder, deps: JobDeps, stop: AbortSignal, usage: JobUsage): Promise<JobEnd> {
   const { log } = deps;
   const progress = new ProgressCondenser(deps.emit);
   const deadline = new Deadline(order.timeoutSeconds * 1000);
@@ -329,6 +356,7 @@ export async function runJob(order: JobOrder, deps: JobDeps, stop: AbortSignal):
       signal: ended,
       onUpdate: (update) => progress.update(update),
       nextPrompt,
+      usage,
     }).then(
       (answer) => ({ kind: "answer" as const, stopReason: answer.stopReason }),
       (error: unknown) => ({ kind: "failed" as const, error: error instanceof Error ? error.message : String(error) })

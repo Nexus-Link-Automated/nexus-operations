@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Využití",
+      "title": "Využití",
+      "description": "Co v tomto pracovním prostoru spotřebovaly programovací úlohy a agenti: tokeny, odhadované náklady a čas, po měsících a podle osoby, agenta, projektu nebo modelu. Níže nastavte měsíční limity."
+    },
+    "profile_tab": "Využití",
+    "chart": {
+      "title": "Po měsících",
+      "tokens": "Tokeny"
+    },
+    "breakdown": "Rozpis",
+    "period": "{from} až {to} ({timezone})",
+    "range": {
+      "label": "Období",
+      "1": "Tento měsíc",
+      "3": "Poslední 3 měsíce",
+      "6": "Posledních 6 měsíců",
+      "12": "Posledních 12 měsíců"
+    },
+    "group_by": {
+      "label": "Seskupit podle",
+      "member": "Osoba nebo bot",
+      "agent": "Agent",
+      "project": "Projekt",
+      "model": "Model",
+      "month": "Měsíc"
+    },
+    "columns": {
+      "runs": "Běhy",
+      "runs_hint": "Programovací úlohy: {coding_jobs}, kola agenta: {agent_turns}",
+      "tokens": "Tokeny",
+      "tokens_hint": "Vstup: {input} (z mezipaměti: {cached}), výstup: {output}",
+      "cost": "Odhad. náklady",
+      "duration": "Čas"
+    },
+    "totals": {
+      "coding_jobs": "Programovací úlohy",
+      "agent_turns": "Kola agenta",
+      "tokens": "Tokeny",
+      "cost": "Odhadované náklady",
+      "duration": "Čas"
+    },
+    "measure": {
+      "tokens": "Tokeny",
+      "cost_usd": "Odhadované náklady",
+      "coding_jobs": "Programovací úlohy"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# běh nemá} few {# běhy nemají} many {# běhu nemá} other {# běhů nemá}} počty tokenů: tento agent tokeny nehlásí. Známý je jen čas.",
+      "unpriced": "{count, plural, one {# běh má} few {# běhy mají} many {# běhu má} other {# běhů má}} tokeny, ale jejich model nemá cenu, takže náklady se zobrazují jako –, dokud ji správce instance nenastaví v režimu boha → Ceny využití."
+    },
+    "not_reported": "Tento agent tokeny nehlásí",
+    "unknown": "Neznámé",
+    "bot": "Bot",
+    "empty": "V tomto období žádné využití.",
+    "load_failed": "Využití se nepodařilo načíst. Zkuste to později.",
+    "caps": {
+      "title": "Měsíční limity",
+      "description": "Po překročení limitu je spuštění programovací úlohy nebo kola agenta až do konce měsíce odmítnuto (v časovém pásmu pracovního prostoru). Limity se kontrolují při spuštění, nikdy během běhu. Boti se započítávají do svých vlastních limitů.",
+      "empty": "Žádné limity: programovací úlohy a agenty lze používat bez měsíčního omezení.",
+      "applies_to": "Platí pro",
+      "scope": {
+        "workspace": "Celý pracovní prostor",
+        "everyone": "Každý člen (výchozí)"
+      },
+      "max_tokens": "Max. tokenů za měsíc",
+      "max_cost_usd": "Max. odhadované náklady za měsíc (USD)",
+      "max_coding_jobs": "Max. programovacích úloh za měsíc",
+      "no_limit": "Bez limitu",
+      "cost_hint": "Započítává se jen využití modelů, které mají cenu.",
+      "limit_tokens": "Tokeny: {value}",
+      "limit_cost": "{value}",
+      "limit_jobs": "Programovací úlohy: {value}",
+      "save": "Uložit limit",
+      "saved": "Limit uložen",
+      "save_failed": "Limit se nepodařilo uložit",
+      "remove": "Odebrat",
+      "removed": "Limit odebrán",
+      "remove_failed": "Limit se nepodařilo odebrat",
+      "invalid_number": "Zadejte celé číslo, nebo pole nechte prázdné pro žádný limit.",
+      "invalid_cost": "Zadejte částku jako 25 nebo 12.50, nebo pole nechte prázdné pro žádný limit.",
+      "need_one": "Nastavte alespoň jeden limit."
+    },
+    "my": {
+      "title": "Moje využití",
+      "description": "Co v tomto pracovním prostoru spotřebovaly vaše programovací úlohy a chaty s agenty. Vidíte to jen vy a správci pracovního prostoru.",
+      "caps_title": "Vaše limity tento měsíc",
+      "no_caps": "Nevztahují se na vás žádné limity.",
+      "yours": "Vaše",
+      "used_of": "{used} z {limit}",
+      "reached": "Limit dosažen",
+      "resets": "Obnoví se {date}"
+    },
+    "job": {
+      "label": "Využití",
+      "summary": "Tokeny: {tokens} · {cost} · {duration}",
+      "not_reported": "tento agent tokeny nehlásí · {duration}",
+      "model": "Model: {model}"
+    },
+    "prices": {
+      "title": "Ceny využití",
+      "description": "Kolik stojí jednotlivé modely, v amerických dolarech za milion tokenů. Podle nich se oceňuje využití pro odhad nákladů; model bez ceny nezobrazuje žádné náklady. Nic se nevyplňuje automaticky: nastavte ceny, které účtuje váš poskytovatel.",
+      "add": "Přidat cenu",
+      "edit": "Upravit",
+      "delete": "Smazat",
+      "delete_title": "Smazat tuto cenu?",
+      "delete_description": "Využití, které už bylo touto cenou oceněno, si své náklady ponechá. Nové využití modelu {model} nebude mít náklady, dokud znovu nebude mít cenu.",
+      "empty": "Zatím žádné ceny, takže využití nezobrazuje náklady.",
+      "model": "Model",
+      "model_hint": "ID modelu přesně tak, jak ho hlásí agenti, např. claude-opus-5-5.",
+      "input": "Vstup",
+      "cached_input": "Vstup z mezipaměti",
+      "cached_input_hint": "Prázdné: čtení z mezipaměti stojí jako vstup.",
+      "output": "Výstup",
+      "per_million": "za 1 mil. tokenů",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "saved": "Cena uložena",
+      "save_failed": "Cenu se nepodařilo uložit",
+      "deleted": "Cena smazána",
+      "delete_failed": "Cenu se nepodařilo smazat",
+      "seen_title": "Modely hlášené agenty",
+      "seen_description": "Modely v záznamech o využití. Využití modelu bez ceny nemá náklady, dokud nějakou nepřidáte; přidáním ceny se ocení i toto využití.",
+      "seen_unpriced": "{count, plural, one {# záznam} few {# záznamy} many {# záznamu} other {# záznamů}} bez nákladů",
+      "set_price": "Nastavit cenu",
+      "load_failed": "Ceny se nepodařilo načíst.",
+      "invalid": "Zadejte cenu jako 3 nebo 0.75."
+    }
+  }
+}

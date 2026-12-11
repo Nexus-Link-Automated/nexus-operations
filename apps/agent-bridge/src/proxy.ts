@@ -37,6 +37,8 @@ export const CloseCode = {
   agentNotFound: 4404,
   idleTimeout: 4408,
   sessionExpired: 4410,
+  /** A monthly usage cap stops the user starting agent turns (`plane.usage`). */
+  usageCapReached: 4402,
   tooManyConnections: 4429,
   agentUnavailable: 4502,
   agentBusy: 4503,
@@ -66,6 +68,7 @@ function errorResponse(id: AnyRequest["id"], error: RequestError): AnyResponse {
 interface PendingClientRequest {
   readonly method: string;
   readonly sessionId?: string | undefined;
+  readonly sentAt: number;
 }
 
 export interface PolicyProxyOptions {
@@ -79,6 +82,8 @@ export interface PolicyProxyOptions {
   readonly expiresAt?: Date | undefined;
   /** Close the browser socket with an application code. */
   readonly closeClient: (code: number, reason: string) => void;
+  /** A `session/prompt` answered: its result and how long the turn took (for usage records). Never throws. */
+  readonly onPromptResult?: (result: unknown, durationMs: number) => void;
 }
 
 /**
@@ -250,7 +255,7 @@ export class PolicyProxy implements AgentConnector {
             typeof params === "object" && params !== null && "sessionId" in params
               ? String((params as { sessionId: unknown }).sessionId)
               : undefined;
-          this.#clientPending.set(key, { method: request.method, sessionId });
+          this.#clientPending.set(key, { method: request.method, sessionId, sentAt: Date.now() });
         }
         await this.#toAgent({ ...request, params } as AnyRequest);
         return;
@@ -342,6 +347,13 @@ export class PolicyProxy implements AgentConnector {
       const notice = policy.mcpNotice();
       if (notice && sessionId) await this.#emit(sessionId, notice);
       return;
+    }
+    if (pending.method === "session/prompt" && this.#options.onPromptResult) {
+      try {
+        this.#options.onPromptResult(response.result, Date.now() - pending.sentAt);
+      } catch (error) {
+        this.#options.log.warn("agent-bridge: could not record a turn's usage", { error: (error as Error).message });
+      }
     }
     await this.#toClient(response);
   }

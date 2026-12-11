@@ -312,7 +312,7 @@ def end_queued_for(machine: CodingMachine, reason: str) -> int:
     return len(jobs)
 
 
-def _machine_job(machine: CodingMachine, job_id) -> CodingJob:
+def machine_job(machine: CodingMachine, job_id) -> CodingJob:
     job = CodingJob.all_objects.filter(pk=job_id, ran_on=machine).first()
     if job is None:
         raise NotFound("No such job on this machine.", code="JOB_NOT_FOUND")
@@ -364,7 +364,7 @@ def apply_machine_result(
     (`plane.coding.publish`, in a task); until then the job stays running. Without changes, or when the project
     cannot have pull requests, the outcome is applied now, and its comment says why there is no pull request.
     """
-    job = _machine_job(machine, job_id)
+    job = machine_job(machine, job_id)
     if isinstance(result, dict):
         crm_only = [key for key in CRM_FIELDS if key in result]
         if crm_only:

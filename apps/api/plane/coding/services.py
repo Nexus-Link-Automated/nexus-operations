@@ -23,6 +23,8 @@ from plane.coding.models import (
 )
 from plane.coding.outcomes import apply_result, user_name
 from plane.db.models import Issue, IssueSubscriber
+from plane.usage.models import UsageKind
+from plane.usage.services import check_caps, start_job_record
 
 
 DEFAULT_MAX_ACTIVE_JOBS = 10
@@ -103,6 +105,9 @@ def start_job(
         )
     try:
         with transaction.atomic():
+            # Over a monthly cap: refused (USAGE_CAP_REACHED). The cap rows stay locked until this commits, with the
+            # job's usage record made, so two starts at the cap cannot both pass.
+            check_caps(issue.workspace, user, UsageKind.CODING_JOB, lock=True)
             extra = {}
             if follow_up is not None:
                 extra = {
@@ -123,6 +128,7 @@ def start_job(
                 machine=machine,
                 **extra,
             )
+            start_job_record(job, user)
             # So the outcome comment reaches the person who asked for the job.
             IssueSubscriber.objects.get_or_create(
                 issue=issue,

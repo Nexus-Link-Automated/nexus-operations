@@ -43,6 +43,16 @@ export const PROFILE_ADMINS_TAB = [
   },
 ];
 
+/** Tabs only on your own profile: what you used (coding jobs, agents) is yours to see. */
+export const PROFILE_OWN_TAB = [
+  {
+    key: "usage",
+    route: "usage",
+    i18n_label: "usage.profile_tab",
+    selected: "/usage/",
+  },
+];
+
 export const PREFERENCE_OPTIONS: {
   id: string;
   title: string;

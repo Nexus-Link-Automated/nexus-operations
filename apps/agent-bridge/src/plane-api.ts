@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import type { DmPermissionOption, DmPostResult, DmToolCall, DmTurnOutcome } from "./dm-session.ts";
 import { trimTrailingSlashes } from "./origin.ts";
+import type { TurnUsage } from "./usage.ts";
 
 /** Header the API's `AgentBridgeSecretPermission` checks. */
 export const BRIDGE_SECRET_HEADER = "X-Agent-Bridge-Secret";
@@ -18,12 +19,20 @@ export class PlaneApiError extends Error {
   readonly status: number;
   /** The API's own explanation (`detail` or `error` in the body), when it gave one. */
   readonly detail: string | undefined;
+  /** The API's error `code` (e.g. `USAGE_CAP_REACHED`), when it gave one. */
+  readonly code: string | undefined;
 
-  constructor(message: string, status: number, detail?: string) {
+  constructor(message: string, status: number, detail?: string, code?: string) {
     super(message);
     this.name = "PlaneApiError";
     this.status = status;
     this.detail = detail;
+    this.code = code;
+  }
+
+  /** A monthly usage cap stops the user starting agent turns (`plane.usage`). */
+  get isUsageCapReached(): boolean {
+    return this.status === 403 && this.code === "USAGE_CAP_REACHED";
   }
 
   /** The API refused the bridge itself (wrong or unset `AGENT_BRIDGE_SECRET`), not the user. */
@@ -34,14 +43,16 @@ export class PlaneApiError extends Error {
 
 async function errorFor(response: Response, what: string): Promise<PlaneApiError> {
   let detail: string | undefined;
+  let code: string | undefined;
   try {
-    const body = (await response.json()) as { detail?: unknown; error?: unknown };
+    const body = (await response.json()) as { detail?: unknown; error?: unknown; code?: unknown };
     const text = body.detail ?? body.error;
     if (typeof text === "string") detail = text.slice(0, 300);
+    if (typeof body.code === "string") code = body.code.slice(0, 64);
   } catch {
     // Not JSON; the status says enough.
   }
-  return new PlaneApiError(`${what} answered ${response.status}`, response.status, detail);
+  return new PlaneApiError(`${what} answered ${response.status}`, response.status, detail, code);
 }
 
 /** What `POST /api/internal/agent-sessions/` grants one chat connection. */
@@ -81,7 +92,12 @@ export const MAX_OFFBOARDING_BATCH = 500;
 
 /** What an agent said about a mention in Nexus Messages, for `POST /api/internal/chat/agent-replies/`. */
 export type ChannelReply =
-  | { readonly status: "ok"; readonly text: string; readonly permissionRequests: readonly string[] }
+  | {
+      readonly status: "ok";
+      readonly text: string;
+      readonly permissionRequests: readonly string[];
+      readonly usage?: TurnUsage | undefined;
+    }
   | { readonly status: "failed"; readonly error: string };
 
 const toolCallsBody = (toolCalls: readonly DmToolCall[]) =>
@@ -136,6 +152,11 @@ export interface PlaneApi {
   ): Promise<DmPostResult>;
   /** What came of an agent DM turn, through the same endpoint and retries as `reportChannelReply`. */
   reportDmReply(runId: string, outcome: DmTurnOutcome): Promise<void>;
+  /**
+   * One turn of an agents-page chat ended: what it used (`POST /api/internal/agent-usage/`), for the API's usage
+   * records. Sent once; a lost report loses only that record.
+   */
+  reportAgentUsage(input: { userId: string; workspaceSlug: string; agentId: string; usage: TurnUsage }): Promise<void>;
 }
 
 const level = z.enum(PERMISSION_LEVELS);
@@ -355,7 +376,13 @@ export function createPlaneApi(options: PlaneApiOptions): PlaneApi {
     async reportChannelReply(runId, reply) {
       const body =
         reply.status === "ok"
-          ? { run_id: runId, status: "ok", text: reply.text, permission_requests: reply.permissionRequests }
+          ? {
+              run_id: runId,
+              status: "ok",
+              text: reply.text,
+              permission_requests: reply.permissionRequests,
+              ...(reply.usage ? { usage: reply.usage } : {}),
+            }
           : { run_id: runId, status: "failed", error: reply.error };
       await postReply(body);
     },
@@ -369,9 +396,28 @@ export function createPlaneApi(options: PlaneApiOptions): PlaneApi {
       };
       await postReply(
         outcome.status === "ok"
-          ? { ...common, status: "ok", permission_requests: [], stop_reason: outcome.stopReason }
+          ? {
+              ...common,
+              status: "ok",
+              permission_requests: [],
+              stop_reason: outcome.stopReason,
+              ...(outcome.usage ? { usage: outcome.usage } : {}),
+            }
           : { ...common, status: "failed", error: outcome.error }
       );
+    },
+
+    async reportAgentUsage(input) {
+      const response = await call(
+        "/api/internal/agent-usage/",
+        internal("POST", {
+          user_id: input.userId,
+          workspace_slug: input.workspaceSlug,
+          agent_id: input.agentId,
+          usage: input.usage,
+        })
+      );
+      if (!response.ok) throw await errorFor(response, "agent-usage");
     },
 
     async reportDmDraft(runId, draft) {

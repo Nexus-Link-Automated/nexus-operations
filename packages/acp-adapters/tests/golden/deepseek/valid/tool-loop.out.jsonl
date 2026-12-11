@@ -5,7 +5,7 @@
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"Hi "},"messageId":"m1-2"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"there"},"messageId":"m1-2"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
-{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}
+{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn","_meta":{"plane/usage":{"model":"deepseek-v4-pro","inputTokens":100,"outputTokens":20,"cachedReadTokens":0,"cachedWriteTokens":0}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_thought_chunk","content":{"type":"text","text":"I will call write."},"messageId":"m2-1"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call","toolCallId":"call_w","title":"Write out.txt","kind":"edit","status":"pending","rawInput":{"path":"out.txt","content":"hello file"},"locations":[{"path":"$CWD/out.txt"}]}}}
@@ -14,7 +14,7 @@
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call_update","toolCallId":"call_w","status":"completed","content":[{"type":"diff","path":"$CWD/out.txt","oldText":null,"newText":"hello file"}],"rawOutput":{"output":"wrote 10 characters to $CWD/out.txt"}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"done: wrote"},"messageId":"m2-2"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
-{"jsonrpc":"2.0","id":4,"result":{"stopReason":"end_turn"}}
+{"jsonrpc":"2.0","id":4,"result":{"stopReason":"end_turn","_meta":{"plane/usage":{"model":"deepseek-v4-pro","inputTokens":200,"outputTokens":40,"cachedReadTokens":0,"cachedWriteTokens":0}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_thought_chunk","content":{"type":"text","text":"I will call mcp__plane__workitem."},"messageId":"m3-1"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call","toolCallId":"call_p","title":"plane: workitem create","kind":"edit","status":"pending","rawInput":{"action":"create","name":"From DeepSeek"}}}}
@@ -22,7 +22,7 @@
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call_update","toolCallId":"call_p","status":"failed","content":[{"type":"content","content":{"type":"text","text":"The user denied this tool call."}}],"rawOutput":{"output":"The user denied this tool call."}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"done: The"},"messageId":"m3-2"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
-{"jsonrpc":"2.0","id":5,"result":{"stopReason":"end_turn"}}
+{"jsonrpc":"2.0","id":5,"result":{"stopReason":"end_turn","_meta":{"plane/usage":{"model":"deepseek-v4-pro","inputTokens":200,"outputTokens":40,"cachedReadTokens":0,"cachedWriteTokens":0}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_thought_chunk","content":{"type":"text","text":"I will call mcp__plane__workitem."},"messageId":"m4-1"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call","toolCallId":"call_l","title":"plane: workitem list","kind":"read","status":"pending","rawInput":{"action":"list"}}}}
@@ -30,4 +30,4 @@
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"tool_call_update","toolCallId":"call_l","status":"completed","content":[{"type":"content","content":{"type":"text","text":"ENG-1 First item"}}],"rawOutput":{"output":"ENG-1 First item"}}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"done: ENG-1"},"messageId":"m4-2"}}}
 {"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"$SESSION_ID","update":{"sessionUpdate":"usage_update","used":120,"size":1000000}}}
-{"jsonrpc":"2.0","id":6,"result":{"stopReason":"end_turn"}}
+{"jsonrpc":"2.0","id":6,"result":{"stopReason":"end_turn","_meta":{"plane/usage":{"model":"deepseek-v4-pro","inputTokens":200,"outputTokens":40,"cachedReadTokens":0,"cachedWriteTokens":0}}}}

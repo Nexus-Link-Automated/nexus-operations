@@ -17,6 +17,7 @@ export function useSidebarMenu(): TSidebarMenuItem[] {
     coreSidebarMenuLinks.ai,
     coreSidebarMenuLinks.agents,
     coreSidebarMenuLinks.messages,
+    coreSidebarMenuLinks["usage-prices"],
     coreSidebarMenuLinks.image,
   ];
 }

@@ -38,6 +38,7 @@ import { classifyMcpCall, type ToolCategory } from "../core/modes.ts";
 import { gateFileRead, type PathPolicy, type PathVerdict } from "../core/paths.ts";
 import { fileMemory, shellCommandMemory, type MemoryScope, type PermissionDecision } from "../core/permission.ts";
 import type { ToolCallPatch, ToolCallStart } from "../core/turn.ts";
+import { readTurnUsage } from "../core/usage.ts";
 import { GeminiAcpClient, GeminiRpcError, type JsonRpcId } from "./client.ts";
 import {
   GEMINI_DIR,
@@ -542,6 +543,10 @@ class GeminiSession implements AdapterSession {
       response.catch(() => {});
       const result = await Promise.race([response, gaveUp.promise]);
       await this.#queue;
+      // Gemini CLI answers with the draft ACP `usage` (its own tally of the turn's model calls).
+      // Its `_meta.quota.model_usage` names the model that did the work (the session's may be "auto").
+      const usage = readTurnUsage(result);
+      if (usage) context.usage.add(usage, busiestModel(result) || this.#host.model());
       if (context.signal.aborted) return "cancelled";
       const stopReason = stringValue(objectValue(result).stopReason);
       return (STOP_REASONS.has(stopReason) ? stopReason : "end_turn") as StopReason;
@@ -749,4 +754,21 @@ class GeminiSession implements AdapterSession {
     }
     client.respond(id, geminiPermissionOutcome(decision, arrayValue(params.options)));
   }
+}
+
+/** The model Gemini CLI says used the most tokens in a turn (`_meta.quota.model_usage`), or "". */
+export function busiestModel(result: unknown): string {
+  let best = "";
+  let most = -1;
+  for (const entry of arrayValue(objectValue(objectValue(objectValue(result)._meta).quota).model_usage)) {
+    const row = objectValue(entry);
+    const counts = objectValue(row.token_count);
+    const tokens = (numberValue(counts.input_tokens) ?? 0) + (numberValue(counts.output_tokens) ?? 0);
+    const model = stringValue(row.model);
+    if (model && tokens > most) {
+      best = model;
+      most = tokens;
+    }
+  }
+  return best;
 }

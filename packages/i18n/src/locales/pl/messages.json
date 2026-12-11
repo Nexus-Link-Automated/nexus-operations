@@ -301,7 +301,8 @@
         "empty": "Skończyłem, ale nie mam nic do powiedzenia. Zapytaj ponownie, podając więcej szczegółów.",
         "rate_limited": "W krótkim czasie proszono mnie zbyt często. Spróbuj ponownie za kilka minut.",
         "still_working": "Nadal pracuję nad poprzednią prośbą w tym wątku. Zapytaj ponownie, gdy odpowiem.",
-        "stopped": "Zatrzymano tę odpowiedź."
+        "stopped": "Zatrzymano tę odpowiedź.",
+        "usage_cap_reached": "Nie mogę odpowiedzieć: osiągnięto miesięczny limit użycia agentów. Zostanie zresetowany na początku przyszłego miesiąca; administrator przestrzeni roboczej może zmienić limity w Ustawieniach przestrzeni roboczej → Użycie."
       }
     },
     "agent_picker": {

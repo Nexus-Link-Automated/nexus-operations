@@ -1,0 +1,132 @@
+{
+  "usage": {
+    "settings": {
+      "label": "Utilizzo",
+      "title": "Utilizzo",
+      "description": "Cosa hanno consumato le attività di coding e gli agenti in questo spazio di lavoro: token, costo stimato e tempo, per mese e per persona, agente, progetto o modello. Imposta i limiti mensili qui sotto."
+    },
+    "profile_tab": "Utilizzo",
+    "chart": {
+      "title": "Per mese",
+      "tokens": "Token"
+    },
+    "breakdown": "Dettaglio",
+    "period": "Dal {from} al {to} ({timezone})",
+    "range": {
+      "label": "Periodo",
+      "1": "Questo mese",
+      "3": "Ultimi 3 mesi",
+      "6": "Ultimi 6 mesi",
+      "12": "Ultimi 12 mesi"
+    },
+    "group_by": {
+      "label": "Raggruppa per",
+      "member": "Persona o bot",
+      "agent": "Agente",
+      "project": "Progetto",
+      "model": "Modello",
+      "month": "Mese"
+    },
+    "columns": {
+      "runs": "Esecuzioni",
+      "runs_hint": "{coding_jobs} attività di coding, {agent_turns} turni dell'agente",
+      "tokens": "Token",
+      "tokens_hint": "{input} in input ({cached} in cache), {output} in output",
+      "cost": "Costo stim.",
+      "duration": "Tempo"
+    },
+    "totals": {
+      "coding_jobs": "Attività di coding",
+      "agent_turns": "Turni dell'agente",
+      "tokens": "Token",
+      "cost": "Costo stimato",
+      "duration": "Tempo"
+    },
+    "measure": {
+      "tokens": "Token",
+      "cost_usd": "Costo stimato",
+      "coding_jobs": "Attività di coding"
+    },
+    "notes": {
+      "untracked": "{count, plural, one {# esecuzione non ha} other {# esecuzioni non hanno}} conteggi dei token: questo agente non segnala i token. È noto solo il tempo.",
+      "unpriced": "{count, plural, one {# esecuzione ha} other {# esecuzioni hanno}} token ma nessun prezzo per il modello, quindi il costo è indicato come – finché un amministratore dell'istanza non ne imposta uno nella modalità dio → Prezzi di utilizzo."
+    },
+    "not_reported": "Token non segnalati da questo agente",
+    "unknown": "Sconosciuto",
+    "bot": "Bot",
+    "empty": "Nessun utilizzo in questo periodo.",
+    "load_failed": "Impossibile caricare l'utilizzo. Riprova più tardi.",
+    "caps": {
+      "title": "Limiti mensili",
+      "description": "Oltre un limite, l'avvio di un'attività di coding o di un turno dell'agente viene rifiutato fino alla fine del mese (nel fuso orario dello spazio di lavoro). I limiti vengono verificati all'avvio, mai durante l'esecuzione. I bot rientrano nei propri limiti.",
+      "empty": "Nessun limite: attività di coding e agenti possono essere usati senza limite mensile.",
+      "applies_to": "Si applica a",
+      "scope": {
+        "workspace": "Intero spazio di lavoro",
+        "everyone": "Ogni membro (predefinito)"
+      },
+      "max_tokens": "Token massimi al mese",
+      "max_cost_usd": "Costo stimato massimo al mese (USD)",
+      "max_coding_jobs": "Attività di coding massime al mese",
+      "no_limit": "Nessun limite",
+      "cost_hint": "Conta solo l'utilizzo il cui modello ha un prezzo.",
+      "limit_tokens": "{value} token",
+      "limit_cost": "{value}",
+      "limit_jobs": "{value} attività di coding",
+      "save": "Salva limite",
+      "saved": "Limite salvato",
+      "save_failed": "Impossibile salvare il limite",
+      "remove": "Rimuovi",
+      "removed": "Limite rimosso",
+      "remove_failed": "Impossibile rimuovere il limite",
+      "invalid_number": "Inserisci un numero intero o lascia vuoto per nessun limite.",
+      "invalid_cost": "Inserisci un importo come 25 o 12.50, o lascia vuoto per nessun limite.",
+      "need_one": "Imposta almeno un limite."
+    },
+    "my": {
+      "title": "Il mio utilizzo",
+      "description": "Cosa hanno consumato le tue attività di coding e le tue chat con gli agenti in questo spazio di lavoro. Solo tu e gli amministratori dello spazio di lavoro potete vederlo.",
+      "caps_title": "I tuoi limiti di questo mese",
+      "no_caps": "Nessun limite si applica a te.",
+      "yours": "Tuoi",
+      "used_of": "{used} di {limit}",
+      "reached": "Limite raggiunto",
+      "resets": "Si azzera il {date}"
+    },
+    "job": {
+      "label": "Utilizzo",
+      "summary": "{tokens} token · {cost} · {duration}",
+      "not_reported": "token non segnalati da questo agente · {duration}",
+      "model": "Modello: {model}"
+    },
+    "prices": {
+      "title": "Prezzi di utilizzo",
+      "description": "Quanto costa ogni modello, in dollari USA per milione di token. L'utilizzo viene valorizzato con questi prezzi per stimare il costo; un modello senza prezzo non mostra alcun costo. Nulla è precompilato: imposta i prezzi applicati dal tuo provider.",
+      "add": "Aggiungi prezzo",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "delete_title": "Eliminare questo prezzo?",
+      "delete_description": "L'utilizzo già valorizzato con questo prezzo mantiene il suo costo. Il nuovo utilizzo di {model} non avrà costo finché non avrà di nuovo un prezzo.",
+      "empty": "Ancora nessun prezzo, quindi l'utilizzo non mostra alcun costo.",
+      "model": "Modello",
+      "model_hint": "L'ID del modello esattamente come lo segnalano gli agenti, ad es. claude-opus-5-5.",
+      "input": "Input",
+      "cached_input": "Input in cache",
+      "cached_input_hint": "Vuoto: le letture dalla cache costano il prezzo di input.",
+      "output": "Output",
+      "per_million": "per 1 M di token",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "saved": "Prezzo salvato",
+      "save_failed": "Impossibile salvare il prezzo",
+      "deleted": "Prezzo eliminato",
+      "delete_failed": "Impossibile eliminare il prezzo",
+      "seen_title": "Modelli segnalati dagli agenti",
+      "seen_description": "Modelli presenti nei record di utilizzo. L'utilizzo di un modello senza prezzo non ha costo finché non ne aggiungi uno; aggiungendolo viene valorizzato anche quell'utilizzo.",
+      "seen_unpriced": "{count, plural, one {# record} other {# record}} senza costo",
+      "set_price": "Imposta prezzo",
+      "load_failed": "Impossibile caricare i prezzi.",
+      "invalid": "Inserisci un prezzo come 3 o 0.75."
+    }
+  }
+}

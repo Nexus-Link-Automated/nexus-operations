@@ -37,6 +37,7 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
+from plane.usage.services import job_finished
 from plane.api.serializers import IssueCommentCreateSerializer, IssueCommentSerializer, IssueSerializer
 from plane.bgtasks.issue_activities_task import issue_activity
 from plane.bgtasks.webhook_task import model_activity
@@ -507,6 +508,8 @@ def apply_result(
             pr_branch=job.pr_branch or None,
             reason=job.error_reason or None,
         )
+        # Its usage record gets its end time (and a duration when the machine sent none).
+        job_finished(job)
         for queue in queued:
             transaction.on_commit(queue)
     return Applied(job, changed=True)

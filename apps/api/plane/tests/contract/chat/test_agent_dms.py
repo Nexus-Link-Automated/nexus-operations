@@ -941,3 +941,61 @@ def test_the_worker_imports_the_turn_tasks(settings):
     assert "plane.chat.agent_dm" in settings.CELERY_IMPORTS
     assert respond_in_agent_dm.name == "plane.chat.agent_dm.respond_in_agent_dm"
     assert start_queued_dm_turn.name == "plane.chat.agent_dm.start_queued_dm_turn"
+
+
+# ── usage and caps (plane.usage) ─────────────────────────────────────────────
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
+class TestUsage:
+    @pytest.fixture
+    def capped(self, workspace, member):
+        from plane.usage.models import UsageCap, UsageKind, UsageRecord, UsageSource
+
+        UsageCap.objects.create(workspace=workspace, scope="workspace", max_tokens=50)
+        UsageRecord.objects.create(
+            workspace=workspace,
+            member=member.user,
+            kind=UsageKind.AGENT_TURN,
+            source=UsageSource.AGENT_DM,
+            tokens_reported=True,
+            output_tokens=50,
+            started_at=timezone.now(),
+        )
+
+    def test_a_turn_records_its_usage_as_the_dms_person(self, dm, turn, api_client, member, agent):
+        from plane.usage.models import UsageRecord
+
+        _, run_id = turn()
+        usage = {"model": "claude-sonnet-5-5", "input_tokens": 40, "output_tokens": 2, "duration_ms": 900}
+        res = internal(api_client, REPLIES_URL, {"run_id": run_id, "status": "ok", "text": "hi", "usage": usage})
+        assert res.status_code == 201, res.data
+        record = UsageRecord.objects.get()
+        assert (record.source, record.member_id, record.agent_id) == ("agent_dm", member.user.id, agent.id)
+        assert (record.input_tokens, record.duration_ms, record.turns) == (40, 900, 1)
+
+    def test_a_timed_out_turn_records_its_duration(self, dm, turn, api_client):
+        from plane.usage.models import UsageRecord
+
+        _, run_id = turn()
+        internal(api_client, REPLIES_URL, {"run_id": run_id, "status": "failed", "error": "timeout"})
+        assert UsageRecord.objects.get().tokens_reported is False
+
+    def test_sending_over_a_cap_is_refused_with_the_code(self, dm, member, url, capped):
+        res = member.client.post(url(f"channels/{dm.id}/messages/"), {"body_html": "<p>hi</p>"}, format="json")
+        assert res.status_code == 403
+        assert res.data["code"] == "USAGE_CAP_REACHED"
+        assert res.data["cap"]["scope"] == "workspace"
+        assert not Message.objects.filter(channel=dm).exists()
+
+    def test_a_turn_over_a_cap_gets_a_note_and_its_messages_wait(self, dm, say, bridge, capped):
+        message = say()
+        respond_in_agent_dm(str(message.id))
+        assert bridge.turns == []
+        assert agent_messages(dm)[-1].agent_notice == AgentNotice.USAGE_CAP_REACHED
+
+    def test_messages_in_other_channels_are_not_capped(self, member, url, make_channel, capped):
+        channel = make_channel(members=[member.user])
+        res = member.client.post(url(f"channels/{channel.id}/messages/"), {"body_html": "<p>hi</p>"}, format="json")
+        assert res.status_code == 201
