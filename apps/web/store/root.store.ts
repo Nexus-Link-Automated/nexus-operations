@@ -44,6 +44,8 @@ import type { ITimeLogStore } from "./time-log.store";
 import { TimeLogStore } from "./time-log.store";
 import type { IPageCollectionStore } from "./page-collection.store";
 import { PageCollectionStore } from "./page-collection.store";
+import type { IAutomationRuleStore } from "./automation-rule.store";
+import { AutomationRuleStore } from "./automation-rule.store";
 import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
@@ -142,6 +144,7 @@ export class CoreRootStore {
   botMember: IBotMemberStore;
   customer: ICustomerStore;
   portal: IPortalStore;
+  automationRule: IAutomationRuleStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -187,6 +190,7 @@ export class CoreRootStore {
     this.botMember = new BotMemberStore();
     this.customer = new CustomerStore();
     this.portal = new PortalStore();
+    this.automationRule = new AutomationRuleStore();
   }
 
   resetOnSignOut() {
@@ -238,6 +242,7 @@ export class CoreRootStore {
     this.botMember = new BotMemberStore();
     this.customer = new CustomerStore();
     this.portal = new PortalStore();
+    this.automationRule = new AutomationRuleStore();
   }
 }
 

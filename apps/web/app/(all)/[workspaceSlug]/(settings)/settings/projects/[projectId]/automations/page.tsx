@@ -12,6 +12,8 @@ import { setToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
+import { AutomationRulesSection } from "@/components/automation-rules/rules-section";
+import { useAutomationAccess } from "@/components/automation-rules/use-automation-access";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
@@ -33,6 +35,8 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
 
   // derived values
   const canPerformProjectAdminActions = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT);
+  // Members see the rules (and run and test them); only admins change them or the built-in automations.
+  const { canView: canViewRules } = useAutomationAccess(workspaceSlug, projectId);
 
   const handleChange = async (formData: Partial<IProject>) => {
     if (!projectDetails) return;
@@ -51,23 +55,28 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
   // derived values
   const pageTitle = projectDetails?.name ? `${projectDetails?.name} - Automations` : undefined;
 
-  if (workspaceUserInfo && !canPerformProjectAdminActions) {
+  if (workspaceUserInfo && !canPerformProjectAdminActions && !canViewRules) {
     return <NotAuthorizedView section="settings" isProjectView className="h-auto" />;
   }
 
   return (
     <SettingsContentWrapper header={<AutomationsProjectSettingsHeader />} hugging>
       <PageHead title={pageTitle} />
-      <section className={`w-full ${canPerformProjectAdminActions ? "" : "opacity-60"}`}>
-        <SettingsHeading
-          title={t("project_settings.automations.heading")}
-          description={t("project_settings.automations.description")}
-        />
-        <div className="mt-6 flex flex-col gap-4">
-          <AutoArchiveAutomation handleChange={handleChange} />
-          <AutoCloseAutomation handleChange={handleChange} />
-        </div>
-      </section>
+      {canPerformProjectAdminActions && (
+        <section className="w-full">
+          <SettingsHeading
+            title={t("project_settings.automations.heading")}
+            description={t("project_settings.automations.description")}
+          />
+          <div className="mt-6 flex flex-col gap-4">
+            <AutoArchiveAutomation handleChange={handleChange} />
+            <AutoCloseAutomation handleChange={handleChange} />
+          </div>
+        </section>
+      )}
+      <div className={canPerformProjectAdminActions ? "mt-10 w-full" : "w-full"}>
+        <AutomationRulesSection key={projectId} workspaceSlug={workspaceSlug} projectId={projectId} />
+      </div>
     </SettingsContentWrapper>
   );
 }

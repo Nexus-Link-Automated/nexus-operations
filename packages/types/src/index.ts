@@ -6,6 +6,7 @@
 
 export * from "./activity";
 export * from "./agent";
+export * from "./automation-rule";
 export * from "./chat";
 export * from "./bot-member";
 export * from "./coding-job";

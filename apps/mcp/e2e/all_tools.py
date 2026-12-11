@@ -602,6 +602,81 @@ async def scenario(c: Client) -> None:
     )
     await s("coding_job", {"action": "settings_update", "project_id": P, "enabled": False}, label="off again")
 
+    # Automation rules: a manual rule run on the work item, its dry run, run log, switch off and delete.
+    await s(
+        "automation",
+        {"action": "types"},
+        check=lambda d: same("schedule" in [t["key"] for t in d["triggers"]], True, "types"),
+    )
+    await s(
+        "automation",
+        {
+            "action": "create",
+            "project_id": P,
+            "name": f"E2E rule {SUFFIX}",
+            "trigger_type": "manual",
+            "actions": '[{"type": "add_comment", "config": {"text": "Seen by {{rule.name}}"}}]',
+        },
+        {"rule": "id"},
+        check=lambda d: same((d["scope"], d["enabled"]), ("project", True), "new rule"),
+    )
+    await s(
+        "automation",
+        {
+            "action": "create",
+            "project_id": P,
+            "name": "bad",
+            "trigger_type": "manual",
+            "actions": '[{"type": "call_webhook", "config": {"url": "http://127.0.0.1/x", "secret": "'
+            + "0123456789abcdef"
+            + '"}}]',
+        },
+        expect_error="INVALID_RULE",
+        label="internal webhook",
+    )
+    await s(
+        "automation", {"action": "list", "project_id": P}, check=lambda d: same(V["rule"] in ids(d), True, "listed")
+    )
+    await s(
+        "automation",
+        {"action": "test", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"},
+        check=lambda d: same(d["would_run"], True, "dry run"),
+    )
+    await s(
+        "automation",
+        {
+            "action": "test",
+            "project_id": P,
+            "trigger_type": "manual",
+            "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
+            "workitem_id": "$w1",
+        },
+        check=lambda d: same(d["would_run"], True, "draft dry run"),
+        label="unsaved rule",
+    )
+    await s("automation", {"action": "run", "project_id": P, "rule_id": "$rule", "workitem_id": "$w1"}, {"run": "id"})
+    await s(
+        "automation",
+        {"action": "runs", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(V["run"] in ids(d), True, "run logged"),
+    )
+    await s("automation", {"action": "runs", "project_id": P, "rule_id": "$rule", "run_id": "$run"})
+    await s(
+        "automation",
+        {"action": "disable", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(d["enabled"], False, "off"),
+    )
+    await s(
+        "automation",
+        {"action": "enable", "project_id": P, "rule_id": "$rule"},
+        check=lambda d: same(d["enabled"], True, "on"),
+    )
+    await s(
+        "automation", {"action": "update", "project_id": P, "rule_id": "$rule", "name": f"E2E rule {SUFFIX} renamed"}
+    )
+    await s("automation", {"action": "get", "project_id": P, "rule_id": "$rule"})
+    await s("automation", {"action": "delete", "project_id": P, "rule_id": "$rule"})
+
     # Cycles
     start, end = TODAY.isoformat(), (TODAY + timedelta(days=14)).isoformat()
     later, later_end = (TODAY + timedelta(days=15)).isoformat(), (TODAY + timedelta(days=28)).isoformat()
