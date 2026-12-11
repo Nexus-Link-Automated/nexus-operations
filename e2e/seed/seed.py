@@ -11,7 +11,8 @@ It finishes the instance setup (as God mode's setup would) and creates:
 - an instance admin who is also the workspace and project admin;
 - a workspace member and a workspace guest, both in the project with the same role;
 - one workspace and one project with Plane's default states;
-- a personal access token per user, for seeding through /api/v1.
+- a personal access token per user, for seeding through /api/v1;
+- one enabled agent in the instance's agent registry (nothing runs it: the stack has no agent bridge).
 
 Every user lands straight in the workspace: no onboarding, tour or workspace picker.
 The last line printed is E2E_SEED_JSON=<json>, which stack-up.sh writes to e2e/.auth/seed.json.
@@ -35,11 +36,12 @@ from plane.db.models import (
     WorkspaceMember,
 )
 from plane.db.models.state import DEFAULT_STATES
-from plane.license.models import Instance, InstanceAdmin, InstanceConfiguration
+from plane.license.models import AgentDefinition, Instance, InstanceAdmin, InstanceConfiguration
 
 PASSWORD = "E2e-Password-123!"
 WORKSPACE = {"slug": "e2e", "name": "E2E Workspace"}
 PROJECT = {"name": "E2E Project", "identifier": "E2E"}
+AGENT = {"slug": "e2e-agent", "name": "E2E Agent"}
 USERS = {
     "admin": {"email": "admin@e2e.example.com", "first_name": "Ada", "last_name": "Admin", "role": 20},
     "member": {"email": "member@e2e.example.com", "first_name": "Max", "last_name": "Member", "role": 15},
@@ -141,7 +143,19 @@ with transaction.atomic():
         )
         ensure_profile(user, workspace)
 
+    agent, _ = AgentDefinition.objects.update_or_create(
+        slug=AGENT["slug"],
+        defaults={
+            "name": AGENT["name"],
+            "adapter": "claude",
+            "default_permission_level": "ask_writes",
+            "max_permission_level": "ask_writes",
+            "is_enabled": True,
+        },
+    )
+
     result = {
+        "agent": {"id": str(agent.id), "slug": agent.slug, "name": agent.name},
         "workspace": {"id": str(workspace.id), "slug": workspace.slug, "name": workspace.name},
         "project": {"id": str(project.id), "name": project.name, "identifier": project.identifier},
         "users": {

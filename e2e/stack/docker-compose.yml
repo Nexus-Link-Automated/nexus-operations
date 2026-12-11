@@ -52,6 +52,10 @@ x-api-env: &api-env
   CHAT_RATE_LIMIT_SEND: 1000/minute
   CHAT_RATE_LIMIT_CHANNEL: 1000/minute
   CHAT_RATE_LIMIT_READ: 5000/minute
+  # Search is limited per user (PAT and session together); specs poll it while Celery indexes.
+  SEARCH_RATE_LIMIT_SEARCH: 1000/minute,20000/hour
+  # Dashboard widgets are cached per viewer for a minute by default; specs read them right after seeding.
+  DASHBOARD_CACHE_SECONDS: "0"
 
 services:
   db:

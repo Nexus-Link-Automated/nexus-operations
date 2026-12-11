@@ -66,7 +66,9 @@ The seeded users (password `E2e-Password-123!`, only valid in this stack):
 | member | `member@e2e.example.com` | member                                         |
 | guest  | `guest@e2e.example.com`  | guest                                          |
 
-Workspace `e2e` (`/e2e/...`) has one project, `E2E Project` (identifier `E2E`).
+Workspace `e2e` (`/e2e/...`) has one project, `E2E Project` (identifier `E2E`). The instance's agent
+registry has one enabled agent, `E2E Agent` (`seed.agent`); nothing runs it, since the stack has no
+agent bridge.
 
 ### Debugging a CI failure
 

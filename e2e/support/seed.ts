@@ -22,6 +22,8 @@ export interface SeedUser {
 }
 
 export interface SeedData {
+  /** An enabled agent in the instance registry (no agent bridge runs it in this stack). */
+  agent: { id: string; slug: string; name: string };
   workspace: { id: string; slug: string; name: string };
   project: { id: string; name: string; identifier: string };
   users: Record<Role, SeedUser>;
