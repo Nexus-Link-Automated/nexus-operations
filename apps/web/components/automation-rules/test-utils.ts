@@ -284,3 +284,83 @@ export const permissionsFor = (projectRole: TRole, workspaceRole: TRole = "membe
   workspaceProjectsPermissions: { acme: ROLE_VALUE[projectRole] ? { p1: ROLE_VALUE[projectRole] } : {} },
   getWorkspaceRoleByWorkspaceSlug: () => ROLE_VALUE[workspaceRole],
 });
+
+/** The types with the run_agent_task action, an agent and the recipes, as an API with scheduled agents serves them. */
+export const makeAgentTypes = (): TAutomationTypes => {
+  const types = makeTypes();
+  return {
+    ...types,
+    actions: [
+      ...types.actions,
+      {
+        key: "run_agent_task",
+        label: "Run an agent",
+        description: "",
+        scopes: ["project", "workspace"],
+        config_schema: {
+          type: "object",
+          properties: {
+            agent_id: { type: "string", format: "uuid" },
+            prompt: { type: "string", minLength: 1, maxLength: 8000 },
+            permission_level: { type: "string", enum: ["read_only", "ask_writes"] },
+            output: { type: "string", enum: ["channel", "owner_dm", "work_item_comment"] },
+            channel_id: { type: "string", format: "uuid" },
+            max_minutes: { type: "integer", minimum: 1, maximum: 60 },
+          },
+          required: ["agent_id", "prompt", "permission_level", "output"],
+          additionalProperties: false,
+        },
+        needs_work_item: false,
+        needs_work_item_when: { output: "work_item_comment" },
+        provides_work_item: false,
+        sensitive: false,
+        acts_as_owner: true,
+      },
+    ],
+    template_variables: [
+      { key: "work_item.name", description: "The work item's title" },
+      { key: "project.name", description: "The project's name" },
+    ],
+    agents: [{ id: "a1", name: "Maia", slug: "maia", adapter: "claude" }],
+    recipes: [
+      {
+        key: "weekly_project_status",
+        name: "Weekly project status",
+        description: "Mondays at 09:00, an agent posts last week's status in a channel.",
+        scopes: ["project"],
+        rule: {
+          name: "Weekly project status",
+          trigger_type: "schedule",
+          trigger_config: { cron: "0 9 * * 1", timezone: "Europe/Berlin" },
+          conditions: {},
+          actions: [
+            {
+              type: "run_agent_task",
+              config: {
+                prompt: "Status of {{project.name}}",
+                permission_level: "read_only",
+                output: "channel",
+                max_minutes: 10,
+              },
+            },
+          ],
+        },
+        to_fill: ["actions[0].config.agent_id", "actions[0].config.channel_id"],
+      },
+      {
+        key: "workspace_only",
+        name: "Workspace only",
+        description: "Not offered in a project.",
+        scopes: ["workspace"],
+        rule: {
+          name: "W",
+          trigger_type: "schedule",
+          trigger_config: { cron: "0 9 * * 1" },
+          conditions: {},
+          actions: [],
+        },
+        to_fill: [],
+      },
+    ],
+  };
+};

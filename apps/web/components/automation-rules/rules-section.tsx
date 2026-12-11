@@ -40,6 +40,7 @@ import { useUser } from "@/hooks/store/user";
 import type { TPickerOptions } from "./config-form";
 import { AutomationDryRunResult } from "./dry-run-result";
 import {
+  actionNeedsWorkItem,
   AutomationInputError,
   automationErrorMessage,
   canRunByHand,
@@ -71,7 +72,7 @@ const needsWorkItem = (rule: TAutomationRule, types: TAutomationTypes | undefine
   for (const action of rule.actions) {
     const info = types?.actions.find((item) => item.key === action.type);
     if (info?.provides_work_item) return false;
-    if (info?.needs_work_item) return true;
+    if (actionNeedsWorkItem(info, action.config)) return true;
   }
   return false;
 };

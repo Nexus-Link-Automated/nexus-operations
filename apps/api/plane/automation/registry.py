@@ -61,7 +61,8 @@ class RuleScopeContext:
     workspace: Any
     project: Any = None
     user: Any = None
-    # True when saving through an agent session token; such callers may not add `sensitive` actions.
+    # True when saving through an agent session token; such callers may not add `sensitive` or `agent_session_locked`
+    # actions.
     agent_session: bool = False
     # The previous version of the rule's actions, so write-only secrets can be kept on update.
     previous_actions: list = field(default_factory=list)
@@ -136,6 +137,8 @@ class TriggerType(_Type):
 class ActionType(_Type):
     # Acts on the run's work item, so the trigger (or an earlier create_work_item action) must provide one.
     needs_work_item: ClassVar[bool] = False
+    # Needs one only when its config has these values (`{"output": "work_item_comment"}`), when not always.
+    needs_work_item_when: ClassVar[dict | None] = None
     # Makes a work item the later actions act on (create_work_item).
     provides_work_item: ClassVar[bool] = False
     # Sends data out of the CRM; an agent session may not add one (`AGENT_SESSION_NOT_ALLOWED`).
@@ -143,9 +146,30 @@ class ActionType(_Type):
     # Acts with the rule owner's rights rather than the bot's (start_coding_job). Whoever changes what such a rule
     # does becomes its owner, so nobody can make a rule act as someone else (`services.update_rule`).
     acts_as_owner: ClassVar[bool] = False
+    # Leaves work going later, unattended, with the owner's rights (run_agent_task). An agent session may not add or
+    # change one, nor change when a rule that has one runs, nor switch such a rule on (`AGENT_SESSION_NOT_ALLOWED`):
+    # otherwise an agent could leave behind an agent that keeps working as its person. `sensitive` actions are locked
+    # the same way (`locked_for_agent_sessions`).
+    agent_session_locked: ClassVar[bool] = False
+
+    @classmethod
+    def locked_for_agent_sessions(cls) -> bool:
+        return cls.sensitive or cls.agent_session_locked
+
+    def needs_work_item_for(self, config: Any) -> bool:
+        """Whether the action, set up as `config`, acts on the run's work item."""
+        if self.needs_work_item:
+            return True
+        when = self.needs_work_item_when
+        return bool(when) and isinstance(config, dict) and all(config.get(key) == value for key, value in when.items())
 
     def run(self, ctx: ActionContext, config: dict) -> dict:
         raise NotImplementedError
+
+    def after_run(self, run, entry: dict) -> None:
+        """Called once the run has finished or is waiting, for each of this type's actions that succeeded and left
+        work going (`"pending": true` in its detail): a run_agent_task's session starts only then, so its answer
+        never races the run that started it."""
 
     def plan(self, ctx: ActionContext, config: dict) -> str:
         """What the action would do, for a dry run. Must not change anything."""
@@ -160,9 +184,11 @@ class ActionType(_Type):
         return {
             **super().describe(),
             "needs_work_item": cls.needs_work_item,
+            "needs_work_item_when": cls.needs_work_item_when,
             "provides_work_item": cls.provides_work_item,
             "sensitive": cls.sensitive,
             "acts_as_owner": cls.acts_as_owner,
+            "agent_session_locked": cls.locked_for_agent_sessions(),
         }
 
 

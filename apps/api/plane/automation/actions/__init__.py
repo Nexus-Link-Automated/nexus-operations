@@ -4,4 +4,4 @@
 
 """The action types. Importing this package registers them in `plane.automation.registry.ACTIONS`."""
 
-from . import coding, notify, webhook, work_item  # noqa: F401
+from . import agent, coding, notify, webhook, work_item  # noqa: F401

@@ -355,6 +355,55 @@ class SetDueDate(ActionType):
         return f"Set the due date to {value}." if value else "Clear the due date."
 
 
+def post_comment(issue, body: str, bot, marker: dict, origin: str):
+    """A comment on `issue` by the Automation `bot` (`body` is HTML, checked here), with its activity and webhook
+    queued after commit; `marker` tells the rules it sets off where it came from."""
+    from plane.api.serializers import IssueCommentCreateSerializer, IssueCommentSerializer
+    from plane.bgtasks.issue_activities_task import issue_activity
+    from plane.bgtasks.webhook_task import model_activity
+    from plane.db.models import IssueComment
+    from plane.utils.content_validator import validate_html_content
+
+    is_valid, error, sanitized = validate_html_content(body)
+    if not is_valid:
+        raise ActionFailed(f"The comment is not valid: {error}")
+    data = {"comment_html": sanitized or body, "access": "INTERNAL"}
+    serializer = IssueCommentCreateSerializer(data=data)
+    if not serializer.is_valid():
+        raise ActionFailed(_error_text(serializer.errors))
+    serializer.save(project_id=issue.project_id, issue_id=issue.id, actor=bot)
+    comment = IssueComment.objects.get(pk=serializer.instance.id)
+    created = IssueCommentSerializer(comment).data
+    bot_id, slug = str(bot.id), issue.workspace.slug
+
+    def queue():
+        issue_activity.delay(
+            type="comment.activity.created",
+            requested_data=json.dumps(created, cls=DjangoJSONEncoder),
+            actor_id=bot_id,
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=None,
+            epoch=int(timezone.now().timestamp()),
+            notification=True,
+            subscriber=False,
+            origin=origin,
+            automation=marker,
+        )
+        model_activity.delay(
+            model_name="issue_comment",
+            model_id=str(comment.id),
+            requested_data=data,
+            current_instance=None,
+            actor_id=bot_id,
+            slug=slug,
+            origin=origin,
+        )
+
+    transaction.on_commit(queue)
+    return comment
+
+
 @register_action
 class AddComment(ActionType):
     key = "add_comment"
@@ -369,51 +418,10 @@ class AddComment(ActionType):
     }
 
     def run(self, ctx, config):
-        from plane.api.serializers import IssueCommentCreateSerializer, IssueCommentSerializer
-        from plane.bgtasks.issue_activities_task import issue_activity
-        from plane.bgtasks.webhook_task import model_activity
-        from plane.db.models import IssueComment
-        from plane.utils.content_validator import validate_html_content
-
         issue = ctx.issue
-        body = to_html(render(config["text"], ctx.variables()))
-        is_valid, error, sanitized = validate_html_content(body)
-        if not is_valid:
-            raise ActionFailed(f"The comment is not valid: {error}")
-        data = {"comment_html": sanitized or body, "access": "INTERNAL"}
-        serializer = IssueCommentCreateSerializer(data=data)
-        if not serializer.is_valid():
-            raise ActionFailed(_error_text(serializer.errors))
-        serializer.save(project_id=issue.project_id, issue_id=issue.id, actor=ctx.bot)
-        comment = IssueComment.objects.get(pk=serializer.instance.id)
-        created = IssueCommentSerializer(comment).data
-        bot_id, marker, origin, slug = str(ctx.bot.id), ctx.marker(), ctx.origin, issue.workspace.slug
-
-        def queue():
-            issue_activity.delay(
-                type="comment.activity.created",
-                requested_data=json.dumps(created, cls=DjangoJSONEncoder),
-                actor_id=bot_id,
-                issue_id=str(issue.id),
-                project_id=str(issue.project_id),
-                current_instance=None,
-                epoch=int(timezone.now().timestamp()),
-                notification=True,
-                subscriber=False,
-                origin=origin,
-                automation=marker,
-            )
-            model_activity.delay(
-                model_name="issue_comment",
-                model_id=str(comment.id),
-                requested_data=data,
-                current_instance=None,
-                actor_id=bot_id,
-                slug=slug,
-                origin=origin,
-            )
-
-        transaction.on_commit(queue)
+        comment = post_comment(
+            issue, to_html(render(config["text"], ctx.variables())), ctx.bot, ctx.marker(), ctx.origin
+        )
         return {"work_item_id": str(issue.id), "comment_id": str(comment.id)}
 
     def plan(self, ctx, config):

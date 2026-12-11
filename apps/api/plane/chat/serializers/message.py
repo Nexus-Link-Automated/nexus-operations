@@ -96,7 +96,9 @@ class MessageSerializer(BaseSerializer):
             from plane.automation.actions.notify import body_for_reader as automation_body_for_reader
 
             visible_keys = {reference["id"]: reference["key"] for reference in data["references"]}
-            data["body_html"] = automation_body_for_reader(message, visible_keys)
+            data["body_html"] = automation_body_for_reader(
+                message, visible_keys, self.context.get("automation_projects")
+            )
         return data
 
     def get_references(self, message):
