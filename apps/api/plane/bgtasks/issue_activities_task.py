@@ -18,6 +18,7 @@ from django.utils import timezone
 from plane.app.serializers import IssueActivitySerializer
 from plane.bgtasks.notification_task import notifications
 from plane.automation.events import queue_work_item_event
+from plane.sla.services import on_work_item_activity as sla_on_work_item_activity
 from plane.chat.project_feed import queue_state_changes
 from plane.portal.hooks import queue_status_checks
 from plane.coding.issue_sync import queue_issue_close
@@ -1651,6 +1652,8 @@ def issue_activity(
             requested_data=requested_data,
             automation=automation,
         )
+        # SLA timers of the customer requests linked to this work item move on (plane.sla.services).
+        sla_on_work_item_activity(type, issue_activities_created, issue_id=issue_id, workspace_id=workspace_id)
 
         if notification:
             notifications.delay(

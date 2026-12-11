@@ -53,6 +53,8 @@ FIELDS = {
     "event.comment_text": ("text", "The new comment, as plain text"),
     "customer_request.name": ("text", "The customer request's title (workspace rules only)"),
     "customer_request.customer_id": ("id", "The customer the request is from"),
+    "sla.metric": ("enum", "The SLA clock that warned or breached: first_response or resolution"),
+    "sla.policy_id": ("id", "The SLA policy of the timer that warned or breached"),
 }
 
 # Customer data, for workspace admins only: workspace rules may compare these, project rules may not
@@ -330,4 +332,7 @@ def snapshot(issue, event: dict, rule=None) -> dict:
     request = event.get("customer_request") or {}
     values["customer_request.name"] = customer_names(rule, event)[0] or None
     values["customer_request.customer_id"] = request.get("customer_id")
+    sla = event.get("sla") or {}
+    values["sla.metric"] = sla.get("metric")
+    values["sla.policy_id"] = sla.get("policy_id")
     return values

@@ -1,6 +1,6 @@
 # The tool surface
 
-**35 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 277 actions in total.
+**36 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 287 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -8,7 +8,7 @@ workitem(action="list", project_id=..., pql='state__group = "started"')
 cycle(action="archive", project_id=..., cycle_id=...)
 ```
 
-A compact catalogue — 35 tools, ~82k characters — loads fully in every MCP client and leaves the context budget to the conversation.
+A compact catalogue — 36 tools, ~84k characters — loads fully in every MCP client and leaves the context budget to the conversation.
 
 Five parts, in this order:
 
@@ -114,6 +114,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `release` | `list` · `retrieve` · `create` · `update` · `delete` · `get_changelog` · `update_changelog` · `generate_changelog` · `list_workitems` · `manage_workitems` |
 | `release_label` | `list` · `create` · `update` · `delete` · `attach` · `detach` |
 | `release_tag` | `list` · `retrieve` · `create` · `update` · `delete` |
+| `sla` | `policies` · `get_policy` · `create_policy` · `update_policy` · `delete_policy` · `reorder` · `timers` · `timer` · `item_timers` · `report` |
 | `state` | `list` · `retrieve` · `create` · `update` · `delete` |
 | `template` | `list` · `create` · `update` · `delete` |
 | `work_log` | `list` · `create` · `update` · `delete` · `mine` · `report` |

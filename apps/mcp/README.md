@@ -34,7 +34,7 @@ work items, cycles, modules, releases, customers and more.
 Built on [FastMCP](https://github.com/jlowin/fastmcp) and the official
 [`plane-sdk`](https://pypi.org/project/plane-sdk/).
 
-- **35 tools**, one per Plane resource, covering 277 operations
+- **36 tools**, one per Plane resource, covering 287 operations
 - **Local or remote** — stdio, streamable HTTP, SSE
 - **OAuth or API key** authentication
 
@@ -125,7 +125,7 @@ HTTP transport instead.
 
 ## Tools
 
-The server advertises 35 tools, one per resource. Each takes an `action`
+The server advertises 36 tools, one per resource. Each takes an `action`
 parameter that selects the operation:
 
 ```python

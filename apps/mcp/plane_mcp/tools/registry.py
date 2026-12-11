@@ -40,6 +40,7 @@ from plane_mcp.tools import (
     release,
     release_label,
     release_tag,
+    sla,
     state,
     template,
     work_log,
@@ -90,6 +91,7 @@ RESOURCES: tuple[ModuleType, ...] = (
     bot_member,
     message,
     automation,
+    sla,
 )
 
 

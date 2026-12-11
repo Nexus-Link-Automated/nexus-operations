@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA 政策",
+      "title": "SLA 政策",
+      "description": "客戶請求獲得回應與解決的速度。每個請求會從第一條符合的政策取得計時器。",
+      "tab_policies": "政策",
+      "tab_report": "報告"
+    },
+    "metric": {
+      "first_response": "首次回應",
+      "resolution": "解決"
+    },
+    "status": {
+      "none": "不計量",
+      "running": "進行中",
+      "warning": "即將到期",
+      "paused": "已暫停",
+      "met": "已達成",
+      "breached": "已違約"
+    },
+    "filter": {
+      "open": "未結案",
+      "closed": "已解決",
+      "running": "進行中",
+      "warning": "即將到期",
+      "paused": "已暫停",
+      "breached": "已違約",
+      "met": "已達成"
+    },
+    "clock": {
+      "left": "剩餘 {time}",
+      "paused_left": "已暫停 · 剩餘 {time}",
+      "paused_overdue": "已暫停 · 逾期 {time}",
+      "overdue": "逾期 {time}",
+      "due": "截止 {time}",
+      "business_time": "時間依政策的上班時間計算"
+    },
+    "priority": {
+      "urgent": "緊急",
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "none": "無優先順序"
+    },
+    "group": {
+      "backlog": "待辦",
+      "unstarted": "未開始",
+      "started": "已開始",
+      "triage": "分流"
+    },
+    "weekday": {
+      "0": "星期一",
+      "1": "星期二",
+      "2": "星期三",
+      "3": "星期四",
+      "4": "星期五",
+      "5": "星期六",
+      "6": "星期日"
+    },
+    "no_policy": "無政策",
+    "reopened": "{count, plural, other {已重新開啟 # 次}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "政策",
+      "description": "由上而下比對：第一條條件成立的已啟用政策適用於該請求。",
+      "new_policy": "新增政策",
+      "loading": "正在載入政策…",
+      "empty_title": "尚無 SLA 政策",
+      "empty_admin": "新增政策以開始為客戶請求計時。",
+      "empty_member": "工作區管理員可以新增政策。",
+      "every_request": "所有請求",
+      "projects": "{count, plural, other {# 個專案}}",
+      "customers": "{count, plural, other {# 位客戶}}",
+      "business_hours": "上班時間（{timezone}）",
+      "always": "全天候",
+      "off": "已關閉",
+      "move_up": "上移",
+      "move_down": "下移",
+      "edit": "編輯",
+      "delete": "刪除",
+      "enabled": "政策 {name} 已啟用"
+    },
+    "delete_dialog": {
+      "title": "刪除 {name}？",
+      "description": "未結案的請求會改用下一條符合的政策。已解決的請求保留其結果。",
+      "confirm": "刪除政策"
+    },
+    "form": {
+      "new_title": "新增 SLA 政策",
+      "edit_title": "編輯 SLA 政策",
+      "description": "目標依政策的上班時間計算。變更政策會重新計算未結案請求的計時器。",
+      "name": "名稱",
+      "name_required": "請為政策命名。",
+      "policy_description": "描述",
+      "targets": "目標",
+      "hours": "小時",
+      "minutes": "分鐘",
+      "target_required": "請填寫首次回應目標、解決目標或兩者。",
+      "warning_percent": "預警門檻（目標的 %）",
+      "match": "適用於",
+      "match_hint": "全部留空即適用於所有請求。優先順序與專案取自連結的工作項目。",
+      "priorities": "優先順序",
+      "projects": "專案",
+      "nothing_to_pick": "沒有可選項目。",
+      "customer_ids": "客戶 ID",
+      "customer_ids_hint": "以逗號分隔 ID。",
+      "customer_properties": "客戶屬性",
+      "property_id": "屬性 ID",
+      "property_values": "值（以逗號分隔）",
+      "add_property": "新增屬性條件",
+      "remove": "移除",
+      "open_time": "上班時間",
+      "use_business_hours": "只計算上班時間",
+      "always_open": "以全天候計算。",
+      "timezone": "時區",
+      "business_hours": "上班時間",
+      "weekday": "星期",
+      "start": "從",
+      "end": "到",
+      "end_hint": "HH:MM，最晚 24:00",
+      "add_hours": "新增時段",
+      "holidays": "假日",
+      "holiday": "日期",
+      "add_holiday": "新增假日",
+      "pause_states": "在這些狀態下暫停",
+      "pause_hint": "工作項目處於以下任一狀態時（依名稱，任何專案），兩個計時器都會暫停。",
+      "state_name": "狀態名稱",
+      "state_group": "群組",
+      "any_group": "任何群組",
+      "state_by_id": "狀態 {id}",
+      "add_pause_state": "新增狀態",
+      "escalation": "升級處理",
+      "escalation_hint": "不需自動化規則：在頻道發文並通知負責人。使用 SLA 觸發條件的規則可以做更多。",
+      "channel": "發布到頻道",
+      "no_channel": "不發布",
+      "current_channel": "先前選擇的頻道",
+      "notify_assignees": "通知負責人",
+      "on_warning": "預警時",
+      "on_breach": "違約時",
+      "save": "儲存",
+      "create": "建立政策"
+    },
+    "report": {
+      "title": "SLA 報告",
+      "description": "目前未結案的計時器，以及期間內開始的請求結果。",
+      "from": "從",
+      "to": "到",
+      "export": "匯出 CSV",
+      "open_now": "目前未結案",
+      "breach_rate_period": "期間違約率",
+      "by_policy": "政策",
+      "by_customer": "客戶",
+      "by_month": "月份",
+      "total": "總計",
+      "open": "未結案",
+      "breach_rate": "違約率",
+      "no_rows": "此期間沒有資料。",
+      "timers": "計時器",
+      "status_filter": "狀態",
+      "no_timers": "沒有此狀態的計時器。",
+      "more": "載入更多"
+    },
+    "toasts": {
+      "created": "已建立政策",
+      "updated": "已儲存政策",
+      "deleted": "已刪除政策",
+      "delete_failed": "無法刪除政策",
+      "reorder_failed": "無法儲存順序",
+      "save_failed": "無法儲存政策"
+    },
+    "errors": {
+      "invalid": "部分欄位無效。",
+      "forbidden": "你沒有存取權限。",
+      "generic": "發生錯誤，請再試一次。"
+    }
+  }
+}

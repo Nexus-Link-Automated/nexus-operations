@@ -20,7 +20,8 @@ export type TWorkspaceSettingsTabs =
   | "coding-machines"
   | "bot-members"
   | "customer-properties"
-  | "customer-portal";
+  | "customer-portal"
+  | "sla-policies";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
   i18n_label: string;

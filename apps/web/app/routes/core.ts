@@ -357,6 +357,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             ":workspaceSlug/settings/customer-portal",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/customer-portal/page.tsx"
           ),
+          route(
+            ":workspaceSlug/settings/sla-policies",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/sla-policies/page.tsx"
+          ),
         ]),
 
         // --------------------------------------------------------------------

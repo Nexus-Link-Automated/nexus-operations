@@ -9,6 +9,7 @@ import {
   AgentOutline,
   BillingsOutline,
   BuildingOutline,
+  ClockOutline,
   CustomersOutline,
   ExportOutline,
   GlobeOutline,
@@ -32,4 +33,5 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   "bot-members": AgentOutline,
   "customer-properties": CustomersOutline,
   "customer-portal": GlobeOutline,
+  "sla-policies": ClockOutline,
 };

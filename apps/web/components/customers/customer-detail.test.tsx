@@ -8,6 +8,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CustomerServiceError } from "@plane/services";
+import { makeClock, makeTimer } from "@/components/sla/test-utils";
 import { CustomerStore } from "@/store/customer.store";
 import { fakeCustomerService, makeCustomer, makeOption, makeProperty, makeRequest, makeWorkItem } from "./test-utils";
 
@@ -15,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   store: undefined as unknown,
   setToast: vi.fn(),
   projectRole: 15,
+  listTimers: vi.fn(),
 }));
 
 vi.mock("@plane/i18n", () => ({
@@ -56,6 +58,8 @@ vi.mock("@/components/portal/customer-requests-notice", () => ({
     <div data-testid="requests-portal-notice">notice for {props.customerId}</div>
   ),
 }));
+
+vi.mock("@/components/sla/service", () => ({ slaService: { listTimers: mocks.listTimers } }));
 
 // oxlint-disable-next-line import/first -- the module under test must load after the mocks
 import { CustomerDetail } from "./customer-detail";
@@ -102,6 +106,7 @@ describe("CustomerDetail", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.projectRole = 15;
+    mocks.listTimers.mockResolvedValue({ results: [], nextCursor: null });
   });
 
   it("shows the overview with details and custom property values", async () => {
@@ -150,6 +155,36 @@ describe("CustomerDetail", () => {
     await waitFor(() => expect(within(first).getByRole("link", { name: "NX-12 Login broken" })).toBeTruthy());
     expect(within(second).getByText("Monthly")).toBeTruthy();
     expect(within(second).getByText("customers.requests.no_items")).toBeTruthy();
+  });
+
+  it("shows each request's SLA status to workspace admins, from one timers call", async () => {
+    mocks.listTimers.mockResolvedValue({
+      results: [
+        makeTimer("t1", {
+          customer_request: { id: "r1", name: "SSO" },
+          resolution: makeClock({ status: "breached", remaining_seconds: -60 }),
+        }),
+      ],
+      nextCursor: null,
+    });
+    setup({}, true);
+    await screen.findByRole("heading", { name: "Acme" });
+    openTab(/customers.detail.tabs.requests/);
+
+    const [first, second] = await screen.findAllByTestId("customer-request");
+    await waitFor(() => expect(within(first).getByTestId("customer-request-sla")).toBeTruthy());
+    expect(within(first).getByTestId("sla-clock-resolution").getAttribute("data-status")).toBe("breached");
+    expect(within(second).queryByTestId("customer-request-sla")).toBeNull();
+    expect(mocks.listTimers).toHaveBeenCalledWith("acme", { customer_id: "c1", cursor: null, perPage: 100 });
+  });
+
+  it("does not ask for SLA timers for members", async () => {
+    setup();
+    await screen.findByRole("heading", { name: "Acme" });
+    openTab(/customers.detail.tabs.requests/);
+    await screen.findAllByTestId("customer-request");
+    expect(screen.queryByTestId("customer-request-sla")).toBeNull();
+    expect(mocks.listTimers).not.toHaveBeenCalled();
   });
 
   it("deletes a request after confirming", async () => {
