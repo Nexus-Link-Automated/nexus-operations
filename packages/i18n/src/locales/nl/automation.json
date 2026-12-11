@@ -362,7 +362,11 @@
       "comment_added": "Reactie toegevoegd",
       "customer_request_created": "Klantverzoek aangemaakt",
       "schedule": "Volgens schema",
-      "manual": "Handmatig uitvoeren"
+      "manual": "Handmatig uitvoeren",
+      "github_pr_merged": "GitHub: pull request gemerged",
+      "github_checks_failed": "GitHub: checks mislukt",
+      "github_review_changes_requested": "GitHub: review vraagt om wijzigingen",
+      "github_issue_opened": "GitHub: issue geopend"
     },
     "actions": {
       "set_state": "Status instellen",

@@ -362,7 +362,11 @@
       "comment_added": "コメントが追加されたとき",
       "customer_request_created": "顧客リクエストが作成されたとき",
       "schedule": "スケジュールに従って",
-      "manual": "手動実行"
+      "manual": "手動実行",
+      "github_pr_merged": "GitHub: プルリクエストがマージされたとき",
+      "github_checks_failed": "GitHub: チェックが失敗したとき",
+      "github_review_changes_requested": "GitHub: レビューで変更がリクエストされたとき",
+      "github_issue_opened": "GitHub: Issue が作成されたとき"
     },
     "actions": {
       "set_state": "状態を設定",

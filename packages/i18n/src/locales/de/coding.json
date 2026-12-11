@@ -157,6 +157,50 @@
       "ready_public": "An. Das CRM kann in diesem öffentlichen Repository Pull Requests öffnen.",
       "off": "Aus. Das CRM kann in diesem Repository noch keine Pull Requests öffnen.",
       "install": "GitHub App installieren"
+    },
+    "follow_up": {
+      "ci_failure": "Folgejob: CI-Fehler beheben",
+      "review": "Folgejob: Review umsetzen"
+    },
+    "link_back": {
+      "title": "GitHub-Rückmeldungen",
+      "description": "Was das CRM tut, wenn GitHub zu Pull Requests berichtet, die Coding-Jobs geöffnet haben. Alle Änderungen nimmt der Bot Coding agent vor.",
+      "done_state": "Spalte „Erledigt“",
+      "done_state_hint": "Wohin ein gemergter Pull Request sein Arbeitselement verschiebt.",
+      "done_default": "Erster abgeschlossener Status",
+      "done_first": "Aktuell: {state} (der erste abgeschlossene Status)",
+      "done_none": "Aktuell: Dieses Projekt hat keinen abgeschlossenen Status, daher bleiben gemergte Arbeitselemente, wo sie sind.",
+      "retry_on_ci_failure": "Fehlgeschlagene Checks beheben",
+      "retry_on_ci_failure_description": "Schlägt die CI beim Pull Request eines Jobs fehl, wird ein Folgejob gestartet, der das im selben Pull Request behebt – auf den Rechnern der Person, die den ursprünglichen Job gestartet hat.",
+      "ci_retry_limit": "CI-Wiederholungen pro Pull Request",
+      "follow_up_on_review": "Auf Reviews reagieren",
+      "follow_up_on_review_description": "Fordert jemand mit Schreibzugriff beim Pull Request eines Jobs Änderungen an, wird ein Folgejob mit dem Review gestartet.",
+      "follow_up_limit": "Folgejobs pro Pull Request",
+      "follow_up_limit_hint": "CI- und Review-Folgejobs zusammen. Danach übernimmt ein Mensch.",
+      "issue_sync": "GitHub-Issues synchronisieren",
+      "issue_sync_description": "Im Repository eröffnete Issues landen in der Aufnahme, und das Abschließen des Arbeitselements schließt das Issue. Dafür muss die Aufnahme aktiviert sein.",
+      "issue_sync_error": "Issue-Synchronisierung: {error}"
+    },
+    "github_status": {
+      "title": "GitHub-Webhook",
+      "loading": "Webhook-Status wird geladen...",
+      "load_failed": "Der Webhook-Status konnte nicht geladen werden.",
+      "refresh": "Aktualisieren",
+      "not_configured": "Nicht eingerichtet: Der Instanzadministrator muss dem CRM das Webhook-Secret der GitHub App hinterlegen.",
+      "url": "Webhook-URL:",
+      "events": "Ereignisse: {events}",
+      "last_delivery": "Letzte Zustellung aus dem Repository",
+      "last_project_delivery": "Letzte Zustellung, die dieses Projekt betraf",
+      "none": "Noch keine.",
+      "delivery": "{event} am {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "in der Warteschlange",
+        "processed": "verarbeitet",
+        "ignored": "ignoriert",
+        "failed": "fehlgeschlagen"
+      },
+      "permission_missing": "Der GitHub App fehlt die Berechtigung {permission} für dieses Repository. Fügen Sie sie in den Einstellungen der App hinzu und bestätigen Sie sie in der Installation.",
+      "permission_unknown": "Die Berechtigung {permission} der GitHub App konnte nicht geprüft werden: {reason}"
     }
   },
   "coding_machines": {

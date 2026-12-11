@@ -21,7 +21,9 @@ import { SettingsControlItem } from "@/components/settings/control-item";
 import { useCodingJob } from "@/hooks/store/use-coding-job";
 import { useProjectState } from "@/hooks/store/use-project-state";
 // local imports
+import { CodingGitHubStatus } from "./github-status";
 import { codingErrorMessage, codingFieldErrors } from "./helpers";
+import { CodingLinkBackSettings } from "./link-back-settings";
 import { CodingRepositoryStatus } from "./repository-status";
 import { useCodingAccess } from "./use-coding-access";
 
@@ -54,12 +56,19 @@ const toForm = (settings: TProjectCodingSettings): TForm => ({
   ready_state: settings.ready_state,
   failed_state: settings.failed_state,
   in_review_state: settings.in_review_state,
+  done_state: settings.done_state,
+  retry_on_ci_failure: settings.retry_on_ci_failure,
+  ci_retry_limit: settings.ci_retry_limit,
+  follow_up_on_review: settings.follow_up_on_review,
+  follow_up_limit: settings.follow_up_limit,
+  issue_sync: settings.issue_sync,
 });
 
 /**
  * A project's coding job settings: on or off, the repository and default branch, and which state each outcome
- * column (Ready, Failed, In review) means, and whether pull requests can be opened on the repository. Project admins
- * change them; members only read them.
+ * column (Ready, Failed, In review) means, and whether pull requests can be opened on the repository; then the
+ * GitHub link-back (done state, follow-up jobs, issue sync) and, for project admins, the webhook's status. Project
+ * admins change them; members only read them.
  */
 export const CodingJobsSettings = observer(function CodingJobsSettings({ workspaceSlug, projectId }: Props) {
   const { t } = useTranslation();
@@ -284,6 +293,14 @@ export const CodingJobsSettings = observer(function CodingJobsSettings({ workspa
             </div>
           );
         })}
+        <CodingLinkBackSettings
+          form={form}
+          settings={settings}
+          states={states}
+          disabled={disabled}
+          fieldErrors={fieldErrors}
+          onChange={(patch) => setForm((current) => current && { ...current, ...patch })}
+        />
       </form>
 
       {canEdit && (
@@ -299,6 +316,10 @@ export const CodingJobsSettings = observer(function CodingJobsSettings({ workspa
             disabled={!isDirty || isSaving || isCreatingFailed}
           />
         </div>
+      )}
+
+      {canEdit && (
+        <CodingGitHubStatus workspaceSlug={workspaceSlug} projectId={projectId} version={settings.updated_at ?? ""} />
       )}
     </div>
   );

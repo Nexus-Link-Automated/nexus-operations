@@ -362,7 +362,11 @@
       "comment_added": "Yorum eklendi",
       "customer_request_created": "Müşteri talebi oluşturuldu",
       "schedule": "Zamanlamaya göre",
-      "manual": "Elle çalıştırma"
+      "manual": "Elle çalıştırma",
+      "github_pr_merged": "GitHub: pull request birleştirildi",
+      "github_checks_failed": "GitHub: kontroller başarısız",
+      "github_review_changes_requested": "GitHub: inceleme değişiklik istedi",
+      "github_issue_opened": "GitHub: issue açıldı"
     },
     "actions": {
       "set_state": "Durumu ayarla",

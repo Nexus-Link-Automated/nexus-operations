@@ -6,9 +6,16 @@ from .audit import CodingAuditEvent
 from .bot_member import BOT_TYPE, MAX_BOTS_PER_WORKSPACE, BotMember
 from .changes import CodingJobChanges
 from .event import EVENT_TEXT_MAX, MAX_EVENTS_PER_JOB, CodingJobEvent, EventKind
-from .job import ACTIVE_STATUSES, CodingAction, CodingAgent, CodingJob, JobOutcome, JobStatus
+from .github import DeliveryStatus, GitHubDelivery, GitHubHandledEvent, GitHubIssueLink
+from .job import ACTIVE_STATUSES, CodingAction, CodingAgent, CodingJob, FollowUpReason, JobOutcome, JobStatus
 from .machine import HEARTBEAT_SECONDS, ONLINE_WINDOW, CodingMachine, MachineState
-from .project_settings import ProjectCodingSettings
+from .project_settings import (
+    CI_RETRY_LIMIT_MAX,
+    DEFAULT_CI_RETRY_LIMIT,
+    DEFAULT_FOLLOW_UP_LIMIT,
+    FOLLOW_UP_LIMIT_MAX,
+    ProjectCodingSettings,
+)
 from .question import MAX_QUESTIONS_PER_JOB, QUESTION_TEXT_MAX, CodingJobQuestion, QuestionStatus
 
 __all__ = [
@@ -36,4 +43,13 @@ __all__ = [
     "MachineState",
     "ONLINE_WINDOW",
     "ProjectCodingSettings",
+    "CI_RETRY_LIMIT_MAX",
+    "DEFAULT_CI_RETRY_LIMIT",
+    "DEFAULT_FOLLOW_UP_LIMIT",
+    "FOLLOW_UP_LIMIT_MAX",
+    "DeliveryStatus",
+    "FollowUpReason",
+    "GitHubDelivery",
+    "GitHubHandledEvent",
+    "GitHubIssueLink",
 ]

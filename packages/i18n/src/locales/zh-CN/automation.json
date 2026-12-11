@@ -362,7 +362,11 @@
       "comment_added": "已添加评论",
       "customer_request_created": "客户请求已创建",
       "schedule": "按计划",
-      "manual": "手动运行"
+      "manual": "手动运行",
+      "github_pr_merged": "GitHub：拉取请求已合并",
+      "github_checks_failed": "GitHub：检查失败",
+      "github_review_changes_requested": "GitHub：审查要求更改",
+      "github_issue_opened": "GitHub：issue 已创建"
     },
     "actions": {
       "set_state": "设置状态",

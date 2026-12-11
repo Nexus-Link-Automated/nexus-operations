@@ -362,7 +362,11 @@
       "comment_added": "Dodano komentarz",
       "customer_request_created": "Utworzono zgłoszenie klienta",
       "schedule": "Według harmonogramu",
-      "manual": "Uruchomienie ręczne"
+      "manual": "Uruchomienie ręczne",
+      "github_pr_merged": "GitHub: scalono pull request",
+      "github_checks_failed": "GitHub: sprawdzenia nie powiodły się",
+      "github_review_changes_requested": "GitHub: przegląd wymaga zmian",
+      "github_issue_opened": "GitHub: otwarto issue"
     },
     "actions": {
       "set_state": "Ustaw stan",

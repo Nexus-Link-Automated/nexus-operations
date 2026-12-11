@@ -157,6 +157,50 @@
       "ready_public": "ჩართულია. CRM-ს შეუძლია ამ საჯარო რეპოზიტორიში pull request-ების გახსნა.",
       "off": "გამორთულია. CRM-ს ჯერ არ შეუძლია ამ რეპოზიტორიში pull request-ების გახსნა.",
       "install": "GitHub App-ის დაინსტალირება"
+    },
+    "follow_up": {
+      "ci_failure": "შემდგომი დავალება: CI-ის შეცდომის გასწორება",
+      "review": "შემდგომი დავალება: განხილვის შენიშვნების გათვალისწინება"
+    },
+    "link_back": {
+      "title": "GitHub-ის უკუკავშირი",
+      "description": "რას აკეთებს CRM, როცა GitHub აცნობებს კოდირების დავალებების მიერ გახსნილი pull request-ების შესახებ. ყველა ცვლილებას Coding agent ბოტი აკეთებს.",
+      "done_state": "დასრულებულის სვეტი",
+      "done_state_hint": "სად გადააქვს შერწყმულ pull request-ს თავისი სამუშაო ელემენტი.",
+      "done_default": "პირველი დასრულებული სტატუსი",
+      "done_first": "ახლა: {state} (პირველი დასრულებული სტატუსი)",
+      "done_none": "ახლა: ამ პროექტს დასრულებული სტატუსი არ აქვს, ამიტომ შერწყმული სამუშაო ელემენტები რჩება იქ, სადაც არის.",
+      "retry_on_ci_failure": "წარუმატებელი შემოწმებების გასწორება",
+      "retry_on_ci_failure_description": "როცა დავალების pull request-ზე CI ჩავარდება, იწყება შემდგომი დავალება, რომელიც მას იმავე pull request-ში ასწორებს, იმ ადამიანის მანქანებზე, ვინც თავდაპირველი დავალება დაიწყო.",
+      "ci_retry_limit": "CI-ის ხელახალი ცდები თითო pull request-ზე",
+      "follow_up_on_review": "განხილვებზე რეაგირება",
+      "follow_up_on_review_description": "როცა ჩაწერის უფლების მქონე ვინმე დავალების pull request-ში ცვლილებებს ითხოვს, იწყება შემდგომი დავალება ამ განხილვით.",
+      "follow_up_limit": "შემდგომი დავალებები თითო pull request-ზე",
+      "follow_up_limit_hint": "CI-ისა და განხილვის შემდგომი დავალებები ერთად. ამის შემდეგ საქმეს ადამიანი იბარებს.",
+      "issue_sync": "GitHub issue-ების სინქრონიზაცია",
+      "issue_sync_description": "რეპოზიტორიში გახსნილი issue-ები Intake-ში ხვდება, ხოლო სამუშაო ელემენტის დასრულება issue-ს ხურავს. საჭიროა ჩართული Intake.",
+      "issue_sync_error": "Issue-ების სინქრონიზაცია: {error}"
+    },
+    "github_status": {
+      "title": "GitHub webhook",
+      "loading": "webhook-ის სტატუსი იტვირთება...",
+      "load_failed": "webhook-ის სტატუსის ჩატვირთვა ვერ მოხერხდა.",
+      "refresh": "განახლება",
+      "not_configured": "არ არის დაყენებული: ინსტანციის ადმინისტრატორმა CRM-ს უნდა მისცეს GitHub App-ის webhook-ის საიდუმლო.",
+      "url": "Webhook URL:",
+      "events": "მოვლენები: {events}",
+      "last_delivery": "ბოლო მიწოდება რეპოზიტორიიდან",
+      "last_project_delivery": "ბოლო მიწოდება, რომელიც ამ პროექტზე მოქმედებდა",
+      "none": "ჯერ არცერთი.",
+      "delivery": "{event}, {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "რიგშია",
+        "processed": "დამუშავდა",
+        "ignored": "იგნორირებულია",
+        "failed": "ვერ შესრულდა"
+      },
+      "permission_missing": "GitHub App-ს ამ რეპოზიტორიზე არ აქვს {permission} უფლება. დაამატეთ ის App-ის პარამეტრებში და დაადასტურეთ ინსტალაციაზე.",
+      "permission_unknown": "GitHub App-ის {permission} უფლების შემოწმება ვერ მოხერხდა: {reason}"
     }
   },
   "coding_machines": {
