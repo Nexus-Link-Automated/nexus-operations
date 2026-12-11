@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "顧客",
+    "add": "顧客を追加",
+    "search_placeholder": "名前、メールアドレス、ウェブサイト、業界で検索",
+    "load_failed": "顧客を読み込めませんでした。",
+    "retry": "再試行",
+    "sort": {
+      "label": "顧客を並べ替え",
+      "newest": "新しい順",
+      "oldest": "古い順",
+      "name_asc": "名前（A→Z）",
+      "name_desc": "名前（Z→A）",
+      "updated": "最近更新された順",
+      "requests": "リクエストが多い順",
+      "employees": "従業員数が多い順"
+    },
+    "filter": {
+      "property": "プロパティで絞り込み",
+      "value": "値",
+      "clear": "フィルターをクリア"
+    },
+    "columns": {
+      "name": "名前",
+      "stage": "ステージ",
+      "contract_status": "契約",
+      "domain": "業界",
+      "employees": "従業員数",
+      "requests": "リクエスト",
+      "updated": "更新日"
+    },
+    "fields": {
+      "name": "名前",
+      "email": "メールアドレス",
+      "website_url": "ウェブサイト",
+      "domain": "業界",
+      "employees": "従業員数",
+      "stage": "ステージ",
+      "contract_status": "契約ステータス",
+      "revenue": "年間売上",
+      "description": "説明"
+    },
+    "stage": {
+      "lead": "リード",
+      "sales_qualified_lead": "営業適格リード",
+      "contract_negotiation": "契約交渉中",
+      "closed_won": "成約",
+      "closed_lost": "失注"
+    },
+    "contract_status": {
+      "active": "有効",
+      "pre_contract": "契約前",
+      "signed": "締結済み",
+      "inactive": "無効"
+    },
+    "empty": {
+      "title": "まだ顧客がいません",
+      "description": "取引先の企業を追加して、その要望と対応する作業項目を管理しましょう。",
+      "no_match": "この検索条件またはフィルターに一致する顧客はいません。"
+    },
+    "pagination": {
+      "summary": "{from}-{to} / {total}"
+    },
+    "form": {
+      "create_title": "顧客を追加",
+      "edit_title": "{name}を編集",
+      "create": "顧客を追加",
+      "creating": "追加中...",
+      "save": "保存",
+      "saving": "保存中...",
+      "custom_properties": "カスタムプロパティ",
+      "validation": {
+        "name_required": "顧客の名前を入力してください。",
+        "email_invalid": "有効なメールアドレスを入力してください。",
+        "url_invalid": "有効なウェブアドレスを入力してください。",
+        "employees_invalid": "従業員数を整数で入力してください。",
+        "number_invalid": "{name}は数値である必要があります。",
+        "required": "{name}は必須です。"
+      }
+    },
+    "value": {
+      "yes": "はい",
+      "no": "いいえ",
+      "not_set": "未設定",
+      "select": "選択",
+      "comma_separated": "複数の値はカンマで区切ってください。",
+      "unsupported": "API またはエージェントから設定します。"
+    },
+    "toasts": {
+      "created": "顧客を追加しました",
+      "create_failed": "顧客を追加できませんでした",
+      "updated": "顧客を保存しました",
+      "update_failed": "顧客を保存できませんでした",
+      "values_failed": "顧客は保存されましたが、カスタムプロパティは保存されませんでした",
+      "deleted": "顧客を削除しました",
+      "delete_failed": "顧客を削除できませんでした"
+    },
+    "delete_dialog": {
+      "title": "{name}を削除しますか？",
+      "description": "リクエスト、カスタムプロパティの値、作業項目とのリンクも削除されます。作業項目自体は残ります。",
+      "confirm": "削除",
+      "confirming": "削除中..."
+    },
+    "detail": {
+      "back": "すべての顧客",
+      "edit": "編集",
+      "delete": "削除",
+      "not_found": "この顧客は存在しないか、削除されました。",
+      "tabs": {
+        "overview": "概要",
+        "requests": "リクエスト",
+        "work_items": "作業項目"
+      },
+      "overview": {
+        "details": "詳細",
+        "added": "追加日",
+        "custom_properties": "カスタムプロパティ",
+        "no_properties": "カスタムプロパティはまだありません。",
+        "manage_properties": "プロパティを管理"
+      }
+    },
+    "requests": {
+      "add": "リクエストを追加",
+      "empty": "この顧客からのリクエストはまだありません。",
+      "load_failed": "リクエストを読み込めませんでした。",
+      "added": "{time}に追加",
+      "linked_items": "作業項目",
+      "no_items": "作業項目はまだありません。",
+      "actions": {
+        "convert": "作業項目を作成",
+        "link_items": "作業項目をリンク",
+        "edit": "編集",
+        "delete": "削除"
+      },
+      "form": {
+        "create_title": "リクエストを追加",
+        "edit_title": "{name}を編集",
+        "name": "リクエスト",
+        "name_placeholder": "顧客が求めている内容",
+        "name_required": "リクエストの名前を入力してください。",
+        "link": "リンク",
+        "description": "詳細"
+      },
+      "convert_dialog": {
+        "title": "「{name}」から作業項目を作成",
+        "description": "作業項目はこのリクエストを通じて顧客にリンクされます。",
+        "project": "プロジェクト",
+        "project_placeholder": "プロジェクトを選択",
+        "project_required": "作業項目を作成するプロジェクトを選択してください。",
+        "no_projects": "作業項目を追加できるプロジェクトのメンバーではありません。",
+        "name": "作業項目のタイトル",
+        "create": "作業項目を作成",
+        "creating": "作成中..."
+      },
+      "toasts": {
+        "created": "リクエストを追加しました",
+        "create_failed": "リクエストを追加できませんでした",
+        "updated": "リクエストを保存しました",
+        "update_failed": "リクエストを保存できませんでした",
+        "deleted": "リクエストを削除しました",
+        "delete_failed": "リクエストを削除できませんでした",
+        "converted": "作業項目 {id} を作成しました",
+        "convert_failed": "作業項目を作成できませんでした",
+        "linked": "作業項目をリクエストにリンクしました",
+        "link_failed": "作業項目をリンクできませんでした",
+        "unlinked": "作業項目のリクエストへのリンクを解除しました",
+        "unlink_failed": "作業項目のリンクを解除できませんでした"
+      },
+      "delete_dialog": {
+        "title": "リクエスト「{name}」を削除しますか？",
+        "description": "このリクエストを通じてリンクされた作業項目は顧客からリンク解除されますが、削除はされません。",
+        "confirm": "削除",
+        "confirming": "削除中..."
+      }
+    },
+    "work_items": {
+      "empty": "この顧客にリンクされた作業項目はまだありません。",
+      "load_failed": "リンクされた作業項目を読み込めませんでした。",
+      "link": "作業項目をリンク",
+      "unlink": "リンク解除",
+      "unlinking": "リンク解除中...",
+      "unlink_aria": "{id} のリンクを解除",
+      "columns": {
+        "name": "作業項目",
+        "state": "状態",
+        "priority": "優先度"
+      },
+      "unlink_dialog": {
+        "title": "{id} のリンクを解除しますか？",
+        "description": "作業項目は顧客とそのすべてのリクエストからリンク解除されます。作業項目自体は残ります。"
+      },
+      "toasts": {
+        "linked": "作業項目をリンクしました",
+        "link_failed": "作業項目をリンクできませんでした",
+        "unlinked": "作業項目のリンクを解除しました",
+        "unlink_failed": "作業項目のリンクを解除できませんでした"
+      }
+    },
+    "properties": {
+      "title": "顧客プロパティ",
+      "description": "プラン、ランク、担当者など、すべての顧客が持つカスタムフィールドです。",
+      "add": "プロパティを追加",
+      "empty": "顧客プロパティはまだありません。",
+      "load_failed": "顧客プロパティを読み込めませんでした。",
+      "options_count": "{count, plural, other{# 個のオプション}}",
+      "columns": {
+        "name": "プロパティ",
+        "type": "タイプ",
+        "required": "必須",
+        "multi": "複数の値",
+        "status": "ステータス"
+      },
+      "status": {
+        "active": "表示",
+        "inactive": "非表示"
+      },
+      "actions": {
+        "edit": "編集",
+        "delete": "削除"
+      },
+      "type": {
+        "TEXT": "テキスト",
+        "DECIMAL": "数値",
+        "BOOLEAN": "はい/いいえ",
+        "DATETIME": "日付",
+        "OPTION": "オプション",
+        "RELATION": "関連",
+        "URL": "ウェブアドレス",
+        "EMAIL": "メールアドレス",
+        "FILE": "ファイル"
+      },
+      "relation_type": {
+        "USER": "ワークスペースメンバー",
+        "ISSUE": "作業項目"
+      },
+      "form": {
+        "create_title": "顧客プロパティを追加",
+        "edit_title": "{name}を編集",
+        "display_name": "名前",
+        "display_name_placeholder": "例: プラン",
+        "name_required": "プロパティの名前を入力してください。",
+        "description": "説明",
+        "type": "タイプ",
+        "type_locked": "プロパティの作成後はタイプを変更できません。",
+        "relation_type": "関連先",
+        "options": "オプション",
+        "option_label": "オプション {number}",
+        "option_placeholder": "オプション名",
+        "add_option": "オプションを追加",
+        "remove_option": "オプション {name} を削除",
+        "options_required": "オプションを1つ以上追加してください。",
+        "duplicate_option": "同じ名前のオプションが2つあります。",
+        "required": "必須",
+        "multi": "複数の値を許可",
+        "active": "顧客に表示",
+        "active_hint": "非表示のプロパティは値を保持しますが、表示も編集もされません。"
+      },
+      "option_dialog": {
+        "title": "オプション {name} を削除しますか？",
+        "description": "「{name}」を選択した顧客はその値を失います。この操作は元に戻せません。",
+        "confirm": "オプションを削除"
+      },
+      "toasts": {
+        "created": "プロパティを追加しました",
+        "create_failed": "プロパティを追加できませんでした",
+        "updated": "プロパティを保存しました",
+        "update_failed": "プロパティを保存できませんでした",
+        "deleted": "プロパティを削除しました",
+        "delete_failed": "プロパティを削除できませんでした",
+        "option_removed": "オプションを削除しました",
+        "option_remove_failed": "オプションを削除できませんでした"
+      },
+      "delete_dialog": {
+        "title": "プロパティ {name} を削除しますか？",
+        "description": "すべての顧客のこのプロパティの値も削除されます。この操作は元に戻せません。",
+        "confirm": "削除",
+        "confirming": "削除中..."
+      }
+    },
+    "panel": {
+      "title": "顧客",
+      "add": "顧客をリンク",
+      "empty": "リンクされた顧客はいません。",
+      "load_failed": "顧客を読み込めませんでした。",
+      "search_placeholder": "顧客を検索",
+      "results": "リンクする顧客",
+      "no_results": "顧客が見つかりません。",
+      "unlink_aria": "{name} のリンクを解除",
+      "linked": "{name} にリンクしました",
+      "link_failed": "顧客をリンクできませんでした",
+      "unlinked": "{name} とのリンクを解除しました",
+      "unlink_failed": "顧客のリンクを解除できませんでした"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "この名前の顧客はすでに存在します。",
+      "PROPERTY_NAME_EXISTS": "この名前の顧客プロパティはすでに存在します。",
+      "PROJECT_FORBIDDEN": "そのプロジェクトで作業項目を作成できるのはプロジェクトのメンバーだけです。",
+      "PROJECT_NOT_FOUND": "そのプロジェクトは存在しないか、アーカイブされています。",
+      "LINK_NOT_FOUND": "その作業項目はこの顧客にリンクされていません。",
+      "forbidden": "この操作を行う権限がありません。",
+      "generic": "問題が発生しました。もう一度お試しください。"
+    }
+  }
+}

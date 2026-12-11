@@ -18,7 +18,9 @@ export type TWorkspaceSettingsTabs =
   | "webhooks"
   | "ai-providers"
   | "coding-machines"
-  | "bot-members";
+  | "bot-members"
+  | "customer-properties"
+  | "customer-portal";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
   i18n_label: string;

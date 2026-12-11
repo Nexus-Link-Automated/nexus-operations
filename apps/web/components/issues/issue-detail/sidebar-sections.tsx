@@ -22,6 +22,7 @@ import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
 // components
 import { CodingJobsPanel } from "@/components/coding-jobs/jobs-panel";
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
+import { WorkItemCustomersPanel } from "@/components/customers/work-item-customers-panel";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 import { WorkItemPropertiesPanel } from "@/components/work-item-schema/work-item-properties-panel";
@@ -188,6 +189,8 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
           </>
         )}
       </div>
+
+      <WorkItemCustomersPanel workspaceSlug={workspaceSlug} issueId={issueId} />
 
       <CodingJobsPanel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
 

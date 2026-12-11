@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Pelanggan",
+    "add": "Tambah pelanggan",
+    "search_placeholder": "Cari berdasarkan nama, email, situs web, atau industri",
+    "load_failed": "Tidak dapat memuat pelanggan.",
+    "retry": "Coba lagi",
+    "sort": {
+      "label": "Urutkan pelanggan",
+      "newest": "Terbaru dahulu",
+      "oldest": "Terlama dahulu",
+      "name_asc": "Nama (A ke Z)",
+      "name_desc": "Nama (Z ke A)",
+      "updated": "Baru diperbarui",
+      "requests": "Permintaan terbanyak",
+      "employees": "Karyawan terbanyak"
+    },
+    "filter": {
+      "property": "Filter berdasarkan properti",
+      "value": "Nilai",
+      "clear": "Hapus filter"
+    },
+    "columns": {
+      "name": "Nama",
+      "stage": "Tahap",
+      "contract_status": "Kontrak",
+      "domain": "Industri",
+      "employees": "Karyawan",
+      "requests": "Permintaan",
+      "updated": "Diperbarui"
+    },
+    "fields": {
+      "name": "Nama",
+      "email": "Email",
+      "website_url": "Situs web",
+      "domain": "Industri",
+      "employees": "Karyawan",
+      "stage": "Tahap",
+      "contract_status": "Status kontrak",
+      "revenue": "Pendapatan tahunan",
+      "description": "Deskripsi"
+    },
+    "stage": {
+      "lead": "Prospek",
+      "sales_qualified_lead": "Prospek terkualifikasi penjualan",
+      "contract_negotiation": "Negosiasi kontrak",
+      "closed_won": "Ditutup menang",
+      "closed_lost": "Ditutup kalah"
+    },
+    "contract_status": {
+      "active": "Aktif",
+      "pre_contract": "Pra-kontrak",
+      "signed": "Ditandatangani",
+      "inactive": "Tidak aktif"
+    },
+    "empty": {
+      "title": "Belum ada pelanggan",
+      "description": "Tambahkan perusahaan yang bekerja sama dengan Anda untuk melacak apa yang mereka minta dan item kerja yang Anda kerjakan untuk mereka.",
+      "no_match": "Tidak ada pelanggan yang cocok dengan pencarian atau filter ini."
+    },
+    "pagination": {
+      "summary": "{from}-{to} dari {total}"
+    },
+    "form": {
+      "create_title": "Tambah pelanggan",
+      "edit_title": "Sunting {name}",
+      "create": "Tambah pelanggan",
+      "creating": "Menambahkan...",
+      "save": "Simpan",
+      "saving": "Menyimpan...",
+      "custom_properties": "Properti kustom",
+      "validation": {
+        "name_required": "Beri nama pelanggan.",
+        "email_invalid": "Masukkan alamat email yang valid.",
+        "url_invalid": "Masukkan alamat web yang valid.",
+        "employees_invalid": "Masukkan jumlah karyawan berupa bilangan bulat.",
+        "number_invalid": "{name} harus berupa angka.",
+        "required": "{name} wajib diisi."
+      }
+    },
+    "value": {
+      "yes": "Ya",
+      "no": "Tidak",
+      "not_set": "Belum diatur",
+      "select": "Pilih",
+      "comma_separated": "Pisahkan beberapa nilai dengan koma.",
+      "unsupported": "Diatur melalui API atau agen."
+    },
+    "toasts": {
+      "created": "Pelanggan ditambahkan",
+      "create_failed": "Tidak dapat menambahkan pelanggan",
+      "updated": "Pelanggan disimpan",
+      "update_failed": "Tidak dapat menyimpan pelanggan",
+      "values_failed": "Pelanggan disimpan, tetapi properti kustomnya tidak",
+      "deleted": "Pelanggan dihapus",
+      "delete_failed": "Tidak dapat menghapus pelanggan"
+    },
+    "delete_dialog": {
+      "title": "Hapus {name}?",
+      "description": "Permintaan, nilai properti kustom, dan tautan item kerjanya juga dihapus. Item kerjanya sendiri tetap ada.",
+      "confirm": "Hapus",
+      "confirming": "Menghapus..."
+    },
+    "detail": {
+      "back": "Semua pelanggan",
+      "edit": "Sunting",
+      "delete": "Hapus",
+      "not_found": "Pelanggan ini tidak ada atau telah dihapus.",
+      "tabs": {
+        "overview": "Ikhtisar",
+        "requests": "Permintaan",
+        "work_items": "Item kerja"
+      },
+      "overview": {
+        "details": "Detail",
+        "added": "Ditambahkan",
+        "custom_properties": "Properti kustom",
+        "no_properties": "Belum ada properti kustom.",
+        "manage_properties": "Kelola properti"
+      }
+    },
+    "requests": {
+      "add": "Tambah permintaan",
+      "empty": "Belum ada permintaan dari pelanggan ini.",
+      "load_failed": "Tidak dapat memuat permintaan.",
+      "added": "Ditambahkan {time}",
+      "linked_items": "Item kerja",
+      "no_items": "Belum ada item kerja.",
+      "actions": {
+        "convert": "Buat item kerja",
+        "link_items": "Tautkan item kerja",
+        "edit": "Sunting",
+        "delete": "Hapus"
+      },
+      "form": {
+        "create_title": "Tambah permintaan",
+        "edit_title": "Sunting {name}",
+        "name": "Permintaan",
+        "name_placeholder": "Apa yang diminta pelanggan",
+        "name_required": "Beri nama permintaan.",
+        "link": "Tautan",
+        "description": "Detail"
+      },
+      "convert_dialog": {
+        "title": "Buat item kerja dari \"{name}\"",
+        "description": "Item kerja ditautkan ke pelanggan melalui permintaan ini.",
+        "project": "Proyek",
+        "project_placeholder": "Pilih proyek",
+        "project_required": "Pilih proyek tempat item kerja akan dibuat.",
+        "no_projects": "Anda bukan anggota proyek mana pun yang dapat Anda tambahi item kerja.",
+        "name": "Judul item kerja",
+        "create": "Buat item kerja",
+        "creating": "Membuat..."
+      },
+      "toasts": {
+        "created": "Permintaan ditambahkan",
+        "create_failed": "Tidak dapat menambahkan permintaan",
+        "updated": "Permintaan disimpan",
+        "update_failed": "Tidak dapat menyimpan permintaan",
+        "deleted": "Permintaan dihapus",
+        "delete_failed": "Tidak dapat menghapus permintaan",
+        "converted": "Item kerja {id} dibuat",
+        "convert_failed": "Tidak dapat membuat item kerja",
+        "linked": "Item kerja ditautkan ke permintaan",
+        "link_failed": "Tidak dapat menautkan item kerja",
+        "unlinked": "Tautan item kerja dari permintaan dilepas",
+        "unlink_failed": "Tidak dapat melepas tautan item kerja"
+      },
+      "delete_dialog": {
+        "title": "Hapus permintaan \"{name}\"?",
+        "description": "Item kerja yang ditautkan melaluinya dilepas dari pelanggan, tetapi tidak dihapus.",
+        "confirm": "Hapus",
+        "confirming": "Menghapus..."
+      }
+    },
+    "work_items": {
+      "empty": "Belum ada item kerja yang ditautkan ke pelanggan ini.",
+      "load_failed": "Tidak dapat memuat item kerja yang ditautkan.",
+      "link": "Tautkan item kerja",
+      "unlink": "Lepas tautan",
+      "unlinking": "Melepas tautan...",
+      "unlink_aria": "Lepas tautan {id}",
+      "columns": {
+        "name": "Item kerja",
+        "state": "Status",
+        "priority": "Prioritas"
+      },
+      "unlink_dialog": {
+        "title": "Lepas tautan {id}?",
+        "description": "Item kerja dilepas dari pelanggan dan dari semua permintaannya. Item kerjanya sendiri tetap ada."
+      },
+      "toasts": {
+        "linked": "Item kerja ditautkan",
+        "link_failed": "Tidak dapat menautkan item kerja",
+        "unlinked": "Tautan item kerja dilepas",
+        "unlink_failed": "Tidak dapat melepas tautan item kerja"
+      }
+    },
+    "properties": {
+      "title": "Properti pelanggan",
+      "description": "Kolom kustom yang dimiliki setiap pelanggan, seperti paket, tingkat, atau manajer akun.",
+      "add": "Tambah properti",
+      "empty": "Belum ada properti pelanggan.",
+      "load_failed": "Tidak dapat memuat properti pelanggan.",
+      "options_count": "{count, plural, other{# opsi}}",
+      "columns": {
+        "name": "Properti",
+        "type": "Tipe",
+        "required": "Wajib",
+        "multi": "Beberapa nilai",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Ditampilkan",
+        "inactive": "Disembunyikan"
+      },
+      "actions": {
+        "edit": "Sunting",
+        "delete": "Hapus"
+      },
+      "type": {
+        "TEXT": "Teks",
+        "DECIMAL": "Angka",
+        "BOOLEAN": "Ya atau tidak",
+        "DATETIME": "Tanggal",
+        "OPTION": "Opsi",
+        "RELATION": "Relasi",
+        "URL": "Alamat web",
+        "EMAIL": "Email",
+        "FILE": "Berkas"
+      },
+      "relation_type": {
+        "USER": "Anggota ruang kerja",
+        "ISSUE": "Item kerja"
+      },
+      "form": {
+        "create_title": "Tambah properti pelanggan",
+        "edit_title": "Sunting {name}",
+        "display_name": "Nama",
+        "display_name_placeholder": "Contoh: Paket",
+        "name_required": "Beri nama properti.",
+        "description": "Deskripsi",
+        "type": "Tipe",
+        "type_locked": "Tipe tidak dapat diubah setelah properti dibuat.",
+        "relation_type": "Berelasi dengan",
+        "options": "Opsi",
+        "option_label": "Opsi {number}",
+        "option_placeholder": "Nama opsi",
+        "add_option": "Tambah opsi",
+        "remove_option": "Hapus opsi {name}",
+        "options_required": "Tambahkan setidaknya satu opsi.",
+        "duplicate_option": "Dua opsi memiliki nama yang sama.",
+        "required": "Wajib",
+        "multi": "Izinkan beberapa nilai",
+        "active": "Tampilkan pada pelanggan",
+        "active_hint": "Properti tersembunyi tetap menyimpan nilainya, tetapi tidak ditampilkan atau disunting."
+      },
+      "option_dialog": {
+        "title": "Hapus opsi {name}?",
+        "description": "Pelanggan yang memilih \"{name}\" kehilangan nilai tersebut. Tindakan ini tidak dapat dibatalkan.",
+        "confirm": "Hapus opsi"
+      },
+      "toasts": {
+        "created": "Properti ditambahkan",
+        "create_failed": "Tidak dapat menambahkan properti",
+        "updated": "Properti disimpan",
+        "update_failed": "Tidak dapat menyimpan properti",
+        "deleted": "Properti dihapus",
+        "delete_failed": "Tidak dapat menghapus properti",
+        "option_removed": "Opsi dihapus",
+        "option_remove_failed": "Tidak dapat menghapus opsi"
+      },
+      "delete_dialog": {
+        "title": "Hapus properti {name}?",
+        "description": "Nilainya pada setiap pelanggan juga dihapus. Tindakan ini tidak dapat dibatalkan.",
+        "confirm": "Hapus",
+        "confirming": "Menghapus..."
+      }
+    },
+    "panel": {
+      "title": "Pelanggan",
+      "add": "Tautkan pelanggan",
+      "empty": "Tidak ada pelanggan yang ditautkan.",
+      "load_failed": "Tidak dapat memuat pelanggan.",
+      "search_placeholder": "Cari pelanggan",
+      "results": "Pelanggan untuk ditautkan",
+      "no_results": "Pelanggan tidak ditemukan.",
+      "unlink_aria": "Lepas tautan {name}",
+      "linked": "Ditautkan ke {name}",
+      "link_failed": "Tidak dapat menautkan pelanggan",
+      "unlinked": "Tautan dari {name} dilepas",
+      "unlink_failed": "Tidak dapat melepas tautan pelanggan"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Pelanggan dengan nama ini sudah ada.",
+      "PROPERTY_NAME_EXISTS": "Properti pelanggan dengan nama ini sudah ada.",
+      "PROJECT_FORBIDDEN": "Hanya anggota proyek tersebut yang dapat membuat item kerja di dalamnya.",
+      "PROJECT_NOT_FOUND": "Proyek tersebut tidak ada atau telah diarsipkan.",
+      "LINK_NOT_FOUND": "Item kerja tersebut tidak ditautkan ke pelanggan.",
+      "forbidden": "Anda tidak memiliki izin untuk melakukan ini.",
+      "generic": "Terjadi kesalahan. Coba lagi."
+    }
+  }
+}

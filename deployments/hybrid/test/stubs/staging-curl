@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# Stands in for curl inside the staging gateway's network namespace, for
+# staging-deploy-test.sh. It answers like a healthy staging host. Paths under /work are
+# read from and written to $STUB_WORK. It logs "curl <method> <path>" to $STUB_LOG.
+#   STUB_FAIL_PATH        this path answers 500
+#   STUB_ADMIN_EMAIL      the admin's email, and STUB_ADMIN_PASSWORD its password
+#   STUB_MAILPIT_PASSWORD the Mailpit password
+#   STUB_TOKEN            the only token /api/v1 accepts
+#   STUB_SIGNIN_ERROR     the sign-in redirects with an error code
+set -uo pipefail
+
+work="${STUB_WORK:?}"
+host_path() { printf '%s\n' "${1/#\/work/$work}"; }
+
+method=GET out="" write_out="" headers_out="" jar_in="" jar_out="" data="" config="" url="" cacert=""
+headers=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -X) method="$2"; shift 2 ;;
+    -o) out="$(host_path "$2")"; shift 2 ;;
+    -w) write_out="$2"; shift 2 ;;
+    -D) headers_out="$(host_path "$2")"; shift 2 ;;
+    -b) jar_in="$(host_path "$2")"; shift 2 ;;
+    -c) jar_out="$(host_path "$2")"; shift 2 ;;
+    -H)
+      if [[ "$2" == @* ]]; then
+        while IFS= read -r line; do headers+=("$line"); done <"$(host_path "${2#@}")"
+      else
+        headers+=("$2")
+      fi
+      shift 2
+      ;;
+    --data | --data-binary)
+      if [[ "$2" == @* ]]; then data="$(cat "$(host_path "${2#@}")")"; else data="$2"; fi
+      shift 2
+      ;;
+    -K) config="$(cat "$(host_path "$2")")"; shift 2 ;;
+    --cacert) cacert="$2"; shift 2 ;;
+    --resolve | --max-time) shift 2 ;;
+    -s) shift ;;
+    https://*) url="$1"; shift ;;
+    *) shift ;;
+  esac
+done
+path="/${url#https://*/}"
+echo "curl $method $path${cacert:+ cacert}" >>"${STUB_LOG:?}"
+
+header() {
+  local name="$1" h
+  for h in "${headers[@]}"; do
+    [[ "${h,,}" == "${name,,}:"* ]] && { printf '%s\n' "${h#*: }"; return; }
+  done
+}
+cookie() { [ -n "$jar_in" ] && [ -f "$jar_in" ] && grep -q "^$1=" "$jar_in"; }
+set_cookie() { [ -z "$jar_out" ] || echo "$1=$2" >>"$jar_out"; }
+
+code=404 body=""
+location=""
+case "$method $path" in
+  "GET /") code=200 body="<!doctype html><html><body>app</body></html>" ;;
+  "GET /api/instances/" | "GET /live/health" | "GET /agents/health" | "GET /chat/health" | "GET /god-mode/" | "GET /spaces/")
+    code=200 body="{}" ;;
+  "GET /uploads/") code=403 body="AccessDenied" ;;
+  "POST /mcp") code=401 ;;
+  "GET /__mailpit/")
+    if [ "$config" = "user = \"staging:${STUB_MAILPIT_PASSWORD:-}\"" ]; then code=200; else code=401; fi
+    ;;
+  "GET /auth/get-csrf-token/")
+    code=200 body='{"csrf_token": "stubcsrf"}'
+    set_cookie csrftoken stubcsrf
+    ;;
+  "POST /auth/sign-in/")
+    code=302
+    want="csrfmiddlewaretoken=stubcsrf&email=$(jq -rn --arg v "${STUB_ADMIN_EMAIL:-}" '$v|@uri')&password=$(jq -rn --arg v "${STUB_ADMIN_PASSWORD:-}" '$v|@uri')"
+    if cookie csrftoken && [ "$data" = "$want" ] && [ "$(header Origin)" = "https://staging.example.test" ] && [ -z "${STUB_SIGNIN_ERROR:-}" ]; then
+      location="https://staging.example.test/"
+      set_cookie session-id stubsession
+    else
+      location="https://staging.example.test/sign-in?error_code=5025&error_message=AUTHENTICATION_FAILED_SIGN_IN"
+    fi
+    ;;
+  "GET /api/users/me/")
+    if cookie session-id; then code=200 body="{\"email\": \"${STUB_ADMIN_EMAIL:-}\"}"; else code=401; fi
+    ;;
+  "GET /api/v1/users/me/" | "GET /api/v1/workspaces/acme/projects/")
+    if [ "$(header X-API-Key)" = "${STUB_TOKEN:-}" ]; then
+      code=200
+      [ "$path" = /api/v1/users/me/ ] && body="{\"email\": \"${STUB_ADMIN_EMAIL:-}\"}" || body='{"results": []}'
+    else
+      code=401
+    fi
+    ;;
+esac
+[ "$path" != "${STUB_FAIL_PATH:-none}" ] || code=500
+
+[ -z "$out" ] || printf '%s' "$body" >"$out"
+if [ -n "$headers_out" ]; then
+  printf 'HTTP/2 %s\r\n' "$code" >"$headers_out"
+  [ -z "$location" ] || printf 'location: %s\r\n' "$location" >>"$headers_out"
+fi
+[ -z "$write_out" ] || printf '%s' "${write_out//%\{http_code\}/$code}"
+exit 0

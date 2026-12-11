@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "고객",
+    "add": "고객 추가",
+    "search_placeholder": "이름, 이메일, 웹사이트 또는 업종으로 검색",
+    "load_failed": "고객을 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "sort": {
+      "label": "고객 정렬",
+      "newest": "최신순",
+      "oldest": "오래된순",
+      "name_asc": "이름 (A→Z)",
+      "name_desc": "이름 (Z→A)",
+      "updated": "최근 업데이트순",
+      "requests": "요청 많은순",
+      "employees": "직원 많은순"
+    },
+    "filter": {
+      "property": "속성으로 필터",
+      "value": "값",
+      "clear": "필터 지우기"
+    },
+    "columns": {
+      "name": "이름",
+      "stage": "단계",
+      "contract_status": "계약",
+      "domain": "업종",
+      "employees": "직원 수",
+      "requests": "요청",
+      "updated": "업데이트"
+    },
+    "fields": {
+      "name": "이름",
+      "email": "이메일",
+      "website_url": "웹사이트",
+      "domain": "업종",
+      "employees": "직원 수",
+      "stage": "단계",
+      "contract_status": "계약 상태",
+      "revenue": "연 매출",
+      "description": "설명"
+    },
+    "stage": {
+      "lead": "리드",
+      "sales_qualified_lead": "영업 검증 리드",
+      "contract_negotiation": "계약 협상",
+      "closed_won": "수주",
+      "closed_lost": "실주"
+    },
+    "contract_status": {
+      "active": "활성",
+      "pre_contract": "계약 전",
+      "signed": "체결됨",
+      "inactive": "비활성"
+    },
+    "empty": {
+      "title": "아직 고객이 없습니다",
+      "description": "함께 일하는 회사를 추가하여 요청 사항과 이를 위해 진행하는 작업 항목을 추적하세요.",
+      "no_match": "이 검색 또는 필터와 일치하는 고객이 없습니다."
+    },
+    "pagination": {
+      "summary": "{from}-{to} / {total}"
+    },
+    "form": {
+      "create_title": "고객 추가",
+      "edit_title": "{name} 편집",
+      "create": "고객 추가",
+      "creating": "추가 중...",
+      "save": "저장",
+      "saving": "저장 중...",
+      "custom_properties": "사용자 지정 속성",
+      "validation": {
+        "name_required": "고객 이름을 입력하세요.",
+        "email_invalid": "올바른 이메일 주소를 입력하세요.",
+        "url_invalid": "올바른 웹 주소를 입력하세요.",
+        "employees_invalid": "직원 수를 정수로 입력하세요.",
+        "number_invalid": "{name}은(는) 숫자여야 합니다.",
+        "required": "{name}은(는) 필수입니다."
+      }
+    },
+    "value": {
+      "yes": "예",
+      "no": "아니요",
+      "not_set": "설정 안 됨",
+      "select": "선택",
+      "comma_separated": "여러 값은 쉼표로 구분하세요.",
+      "unsupported": "API 또는 에이전트를 통해 설정합니다."
+    },
+    "toasts": {
+      "created": "고객을 추가했습니다",
+      "create_failed": "고객을 추가하지 못했습니다",
+      "updated": "고객을 저장했습니다",
+      "update_failed": "고객을 저장하지 못했습니다",
+      "values_failed": "고객은 저장되었지만 사용자 지정 속성은 저장되지 않았습니다",
+      "deleted": "고객을 삭제했습니다",
+      "delete_failed": "고객을 삭제하지 못했습니다"
+    },
+    "delete_dialog": {
+      "title": "{name}을(를) 삭제할까요?",
+      "description": "요청, 사용자 지정 속성 값, 작업 항목 링크도 함께 삭제됩니다. 작업 항목 자체는 유지됩니다.",
+      "confirm": "삭제",
+      "confirming": "삭제 중..."
+    },
+    "detail": {
+      "back": "모든 고객",
+      "edit": "편집",
+      "delete": "삭제",
+      "not_found": "이 고객은 존재하지 않거나 삭제되었습니다.",
+      "tabs": {
+        "overview": "개요",
+        "requests": "요청",
+        "work_items": "작업 항목"
+      },
+      "overview": {
+        "details": "세부 정보",
+        "added": "추가일",
+        "custom_properties": "사용자 지정 속성",
+        "no_properties": "아직 사용자 지정 속성이 없습니다.",
+        "manage_properties": "속성 관리"
+      }
+    },
+    "requests": {
+      "add": "요청 추가",
+      "empty": "이 고객의 요청이 아직 없습니다.",
+      "load_failed": "요청을 불러오지 못했습니다.",
+      "added": "{time}에 추가됨",
+      "linked_items": "작업 항목",
+      "no_items": "아직 작업 항목이 없습니다.",
+      "actions": {
+        "convert": "작업 항목 생성",
+        "link_items": "작업 항목 연결",
+        "edit": "편집",
+        "delete": "삭제"
+      },
+      "form": {
+        "create_title": "요청 추가",
+        "edit_title": "{name} 편집",
+        "name": "요청",
+        "name_placeholder": "고객이 요청한 내용",
+        "name_required": "요청 이름을 입력하세요.",
+        "link": "링크",
+        "description": "세부 정보"
+      },
+      "convert_dialog": {
+        "title": "\"{name}\"에서 작업 항목 생성",
+        "description": "작업 항목은 이 요청을 통해 고객과 연결됩니다.",
+        "project": "프로젝트",
+        "project_placeholder": "프로젝트 선택",
+        "project_required": "작업 항목을 생성할 프로젝트를 선택하세요.",
+        "no_projects": "작업 항목을 추가할 수 있는 프로젝트의 멤버가 아닙니다.",
+        "name": "작업 항목 제목",
+        "create": "작업 항목 생성",
+        "creating": "생성 중..."
+      },
+      "toasts": {
+        "created": "요청을 추가했습니다",
+        "create_failed": "요청을 추가하지 못했습니다",
+        "updated": "요청을 저장했습니다",
+        "update_failed": "요청을 저장하지 못했습니다",
+        "deleted": "요청을 삭제했습니다",
+        "delete_failed": "요청을 삭제하지 못했습니다",
+        "converted": "작업 항목 {id}을(를) 생성했습니다",
+        "convert_failed": "작업 항목을 생성하지 못했습니다",
+        "linked": "작업 항목을 요청에 연결했습니다",
+        "link_failed": "작업 항목을 연결하지 못했습니다",
+        "unlinked": "작업 항목을 요청에서 연결 해제했습니다",
+        "unlink_failed": "작업 항목의 연결을 해제하지 못했습니다"
+      },
+      "delete_dialog": {
+        "title": "요청 \"{name}\"을(를) 삭제할까요?",
+        "description": "이 요청을 통해 연결된 작업 항목은 고객과의 연결이 해제되지만 삭제되지는 않습니다.",
+        "confirm": "삭제",
+        "confirming": "삭제 중..."
+      }
+    },
+    "work_items": {
+      "empty": "이 고객에 연결된 작업 항목이 아직 없습니다.",
+      "load_failed": "연결된 작업 항목을 불러오지 못했습니다.",
+      "link": "작업 항목 연결",
+      "unlink": "연결 해제",
+      "unlinking": "연결 해제 중...",
+      "unlink_aria": "{id} 연결 해제",
+      "columns": {
+        "name": "작업 항목",
+        "state": "상태",
+        "priority": "우선순위"
+      },
+      "unlink_dialog": {
+        "title": "{id}의 연결을 해제할까요?",
+        "description": "작업 항목이 고객 및 해당 고객의 모든 요청에서 연결 해제됩니다. 작업 항목 자체는 유지됩니다."
+      },
+      "toasts": {
+        "linked": "작업 항목을 연결했습니다",
+        "link_failed": "작업 항목을 연결하지 못했습니다",
+        "unlinked": "작업 항목의 연결을 해제했습니다",
+        "unlink_failed": "작업 항목의 연결을 해제하지 못했습니다"
+      }
+    },
+    "properties": {
+      "title": "고객 속성",
+      "description": "요금제, 등급, 담당자 등 모든 고객이 갖는 사용자 지정 필드입니다.",
+      "add": "속성 추가",
+      "empty": "아직 고객 속성이 없습니다.",
+      "load_failed": "고객 속성을 불러오지 못했습니다.",
+      "options_count": "{count, plural, other{옵션 #개}}",
+      "columns": {
+        "name": "속성",
+        "type": "유형",
+        "required": "필수",
+        "multi": "여러 값",
+        "status": "상태"
+      },
+      "status": {
+        "active": "표시",
+        "inactive": "숨김"
+      },
+      "actions": {
+        "edit": "편집",
+        "delete": "삭제"
+      },
+      "type": {
+        "TEXT": "텍스트",
+        "DECIMAL": "숫자",
+        "BOOLEAN": "예 또는 아니요",
+        "DATETIME": "날짜",
+        "OPTION": "옵션",
+        "RELATION": "관계",
+        "URL": "웹 주소",
+        "EMAIL": "이메일",
+        "FILE": "파일"
+      },
+      "relation_type": {
+        "USER": "작업 공간 멤버",
+        "ISSUE": "작업 항목"
+      },
+      "form": {
+        "create_title": "고객 속성 추가",
+        "edit_title": "{name} 편집",
+        "display_name": "이름",
+        "display_name_placeholder": "예: 요금제",
+        "name_required": "속성 이름을 입력하세요.",
+        "description": "설명",
+        "type": "유형",
+        "type_locked": "속성을 생성한 후에는 유형을 변경할 수 없습니다.",
+        "relation_type": "관계 대상",
+        "options": "옵션",
+        "option_label": "옵션 {number}",
+        "option_placeholder": "옵션 이름",
+        "add_option": "옵션 추가",
+        "remove_option": "옵션 {name} 제거",
+        "options_required": "옵션을 하나 이상 추가하세요.",
+        "duplicate_option": "두 옵션의 이름이 같습니다.",
+        "required": "필수",
+        "multi": "여러 값 허용",
+        "active": "고객에 표시",
+        "active_hint": "숨긴 속성은 값을 유지하지만 표시되거나 편집되지 않습니다."
+      },
+      "option_dialog": {
+        "title": "옵션 {name}을(를) 제거할까요?",
+        "description": "\"{name}\"을(를) 선택한 고객은 해당 값을 잃게 됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "confirm": "옵션 제거"
+      },
+      "toasts": {
+        "created": "속성을 추가했습니다",
+        "create_failed": "속성을 추가하지 못했습니다",
+        "updated": "속성을 저장했습니다",
+        "update_failed": "속성을 저장하지 못했습니다",
+        "deleted": "속성을 삭제했습니다",
+        "delete_failed": "속성을 삭제하지 못했습니다",
+        "option_removed": "옵션을 제거했습니다",
+        "option_remove_failed": "옵션을 제거하지 못했습니다"
+      },
+      "delete_dialog": {
+        "title": "속성 {name}을(를) 삭제할까요?",
+        "description": "모든 고객의 해당 속성 값도 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+        "confirm": "삭제",
+        "confirming": "삭제 중..."
+      }
+    },
+    "panel": {
+      "title": "고객",
+      "add": "고객 연결",
+      "empty": "연결된 고객이 없습니다.",
+      "load_failed": "고객을 불러오지 못했습니다.",
+      "search_placeholder": "고객 검색",
+      "results": "연결할 고객",
+      "no_results": "고객을 찾을 수 없습니다.",
+      "unlink_aria": "{name} 연결 해제",
+      "linked": "{name}에 연결했습니다",
+      "link_failed": "고객을 연결하지 못했습니다",
+      "unlinked": "{name}과(와)의 연결을 해제했습니다",
+      "unlink_failed": "고객의 연결을 해제하지 못했습니다"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "이 이름의 고객이 이미 있습니다.",
+      "PROPERTY_NAME_EXISTS": "이 이름의 고객 속성이 이미 있습니다.",
+      "PROJECT_FORBIDDEN": "해당 프로젝트의 멤버만 그 프로젝트에 작업 항목을 생성할 수 있습니다.",
+      "PROJECT_NOT_FOUND": "해당 프로젝트가 존재하지 않거나 보관되었습니다.",
+      "LINK_NOT_FOUND": "해당 작업 항목은 이 고객에 연결되어 있지 않습니다.",
+      "forbidden": "이 작업을 수행할 권한이 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  }
+}

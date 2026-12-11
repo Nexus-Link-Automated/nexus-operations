@@ -30,6 +30,10 @@ import type { IChatStore } from "./chat.store";
 import { ChatStore } from "./chat.store";
 import type { IBotMemberStore } from "./bot-member.store";
 import { BotMemberStore } from "./bot-member.store";
+import type { ICustomerStore } from "./customer.store";
+import { CustomerStore } from "./customer.store";
+import type { IPortalStore } from "./portal.store";
+import { PortalStore } from "./portal.store";
 import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
@@ -121,6 +125,8 @@ export class CoreRootStore {
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
   botMember: IBotMemberStore;
+  customer: ICustomerStore;
+  portal: IPortalStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -159,6 +165,8 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.customer = new CustomerStore();
+    this.portal = new PortalStore();
   }
 
   resetOnSignOut() {
@@ -203,6 +211,8 @@ export class CoreRootStore {
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.customer = new CustomerStore();
+    this.portal = new PortalStore();
   }
 }
 

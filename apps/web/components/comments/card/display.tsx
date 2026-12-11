@@ -24,6 +24,10 @@ import { CommentReactions } from "../comment-reaction";
 import { CommentCardEditForm } from "./edit-form";
 import { EmojiReactionButton, EmojiReactionPicker } from "@plane/blocks/emoji-reaction";
 import { useMember } from "@/hooks/store/use-member";
+import { usePortal } from "@/hooks/store/use-portal";
+import { CommentPortalBadge } from "@/components/portal/work-item-portal";
+import { portalAuthorName } from "@/components/portal/helpers";
+import { useTranslation } from "@plane/i18n";
 
 export type TCommentCardDisplayProps = {
   activityOperations: TCommentsOperations;
@@ -65,12 +69,17 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   // store hooks
   const { getUserDetails } = useMember();
+  const { workItemPortal } = usePortal();
+  const { t } = useTranslation();
   // derived values
   const userDetails = getUserDetails(comment?.actor);
-  // A bot is not a workspace member, so its name comes from the comment itself.
-  const displayName = comment?.actor_detail?.is_bot
-    ? `${comment?.actor_detail?.first_name} Bot`
-    : (userDetails?.display_name ?? comment?.actor_detail?.display_name);
+  // A bot is not a workspace member, so its name comes from the comment itself; a customer portal comment names the
+  // contact who wrote it.
+  const displayName =
+    portalAuthorName(t, comment, workItemPortal[comment.issue]) ??
+    (comment?.actor_detail?.is_bot
+      ? `${comment?.actor_detail?.first_name} Bot`
+      : (userDetails?.display_name ?? comment?.actor_detail?.display_name));
   const avatarUrl = userDetails?.avatar_url ?? comment?.actor_detail?.avatar_url;
 
   const userReactions = activityOperations.userReactions(comment.id);
@@ -124,7 +133,12 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
       }
       header={
         <ActivityCommentHeader
-          author={displayName}
+          author={
+            <>
+              {displayName}
+              <CommentPortalBadge comment={comment} />
+            </>
+          }
           action="commented"
           visibilityIcon={
             showAccessSpecifier ? (
