@@ -29,6 +29,7 @@ from plane_mcp.toolkit import (
     opt,
     page_params,
 )
+from plane_mcp.tools import customer as customer_tool
 
 NAME = "customer_property"
 TITLE = "Customer properties"
@@ -75,6 +76,7 @@ ACTIONS = (
         note="only the fields you pass are changed",
     ),
     Action("delete", ("property_id",), destructive=True),
+    Action("delete_option", ("property_id", "option_id"), destructive=True),
     Action("get_values", ("customer_id",), ("property_id",), note="omit property_id to read them all", read=True),
     Action(
         "set_values",
@@ -149,8 +151,9 @@ def register(mcp: FastMCP) -> None:
         annotations=build_annotations(TITLE, ACTIONS),
     )
     def customer_property(
-        action: Literal["list", "retrieve", "create", "update", "delete", "get_values", "set_values"],
+        action: Literal["list", "retrieve", "create", "update", "delete", "delete_option", "get_values", "set_values"],
         property_id: str = "",
+        option_id: str = "",
         customer_id: str = "",
         display_name: str = "",
         property_type: str = "",
@@ -234,6 +237,12 @@ def register(mcp: FastMCP) -> None:
 
         if action == "retrieve":
             return properties.retrieve(workspace_slug=workspace_slug, property_id=property_id)
+
+        if action == "delete_option":
+            if not option_id:
+                return missing(action, "option_id")
+            customer_tool.customer_endpoints(client).delete_property_option(workspace_slug, property_id, option_id)
+            return None
 
         if action == "update":
             return properties.update(
