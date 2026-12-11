@@ -24,6 +24,7 @@ from plane_mcp.tools import (  # noqa: E402
     message,
     sla,
     usage,
+    workspace,
 )
 from plane_mcp.tools import register_tools as register_v2  # noqa: E402
 from plane_mcp.tools.registry import RESOURCES, alias_table, unmapped_table  # noqa: E402
@@ -130,6 +131,11 @@ def spy(monkeypatch):
     monkeypatch.setattr(usage, "usage_api", lambda _client: _Namespace(client, usage_resource, "usage"))
     board = dashboard.Dashboard(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
     monkeypatch.setattr(dashboard, "dashboard_api", lambda _client: _Namespace(client, board, "dashboard"))
+    # Not `searches`: the collection page search spy above closes over that name.
+    workspace_searches = workspace.WorkspaceSearch(PlaneClient(api_key="spy", base_url="http://spy.invalid").config)
+    monkeypatch.setattr(
+        workspace, "workspace_search", lambda _client: _Namespace(client, workspace_searches, "workspace_search")
+    )
     return client
 
 

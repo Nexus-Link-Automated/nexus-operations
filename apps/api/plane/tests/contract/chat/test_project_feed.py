@@ -283,9 +283,11 @@ class TestStateChangePosts:
             )
             assert scheduled == []
             assert redis_instance().llen(project_feed._pending_key(project.id)) == 0
-        assert len(callbacks) == 1
+        # Other on-commit work may be queued by the same save (the search index's update, say); this is the feed's.
+        feed = [callback for callback in callbacks if "queue_state_changes" in callback.__qualname__]
+        assert len(feed) == 1
         # A rollback drops the callback; a commit runs it.
-        callbacks[0]()
+        feed[0]()
         assert scheduled == [(str(project.id), project_feed.POST_DELAY_SECONDS)]
         assert redis_instance().llen(project_feed._pending_key(project.id)) == 1
 

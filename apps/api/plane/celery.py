@@ -142,6 +142,10 @@ app.conf.beat_schedule = {
         "task": "plane.inbound.tasks.poll_inbound_channels",
         "schedule": crontab(),  # Every minute; each channel has its own interval
     },
+    "check-every-minute-to-embed-search-documents": {
+        "task": "plane.search.tasks.embed_search_documents",
+        "schedule": crontab(),  # Every minute; returns at once unless embeddings are on
+    },
     "purge-old-coding-history": {
         "task": "plane.coding.tasks.purge_coding_history",
         "schedule": crontab(hour=4, minute=40),  # Daily at 04:40 UTC

@@ -20,6 +20,8 @@ urlpatterns = [
     path("api/portal/", include("plane.portal.urls.portal")),
     path("api/", include("plane.app.urls")),
     path("api/public/", include("plane.space.urls")),
+    # God mode → Search. Before plane.license's routes, which own the rest of api/instances/.
+    path("api/instances/search/", include("plane.search.urls.instance")),
     path("api/instances/", include("plane.license.urls")),
     path("api/v1/", include("plane.api.urls")),
     # Nexus additions: endpoints the paid plans serve. Mounted after Plane's own so they never shadow one.
@@ -48,6 +50,9 @@ urlpatterns = [
     # Workspace dashboards: the public API and the web app's routes.
     path("api/v1/", include("plane.dashboards.urls.api")),
     path("api/", include("plane.dashboards.urls.app")),
+    # Search across the workspace and "ask the workspace": the public API and the web app's routes.
+    path("api/v1/", include("plane.search.urls.api")),
+    path("api/", include("plane.search.urls.app")),
     # Nexus Messages: the web app's chat, scoped to a workspace like plane.app's routes.
     path("api/workspaces/<str:slug>/chat/", include("plane.chat.urls")),
     # ...and on the public API, for bot members and scripts.

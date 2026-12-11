@@ -12,6 +12,7 @@ import {
   ImageOutline,
   LockOutline,
   MailOutline,
+  SearchOutline,
   SettingsOutline,
   WorkspaceOutline,
 } from "@makeplane/propel/icons";
@@ -27,6 +28,7 @@ export type TCoreSidebarMenuKey =
   | "agents"
   | "messages"
   | "usage-prices"
+  | "search"
   | "image";
 
 export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem> = {
@@ -78,6 +80,12 @@ export const coreSidebarMenuLinks: Record<TCoreSidebarMenuKey, TSidebarMenuItem>
     name: "Usage prices",
     description: "Prices per model for the cost of coding jobs and agents.",
     href: `/usage-prices/`,
+  },
+  search: {
+    Icon: SearchOutline,
+    name: "Search",
+    description: "Search index, backfill and optional embeddings.",
+    href: `/search/`,
   },
   image: {
     Icon: ImageOutline,

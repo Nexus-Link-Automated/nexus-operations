@@ -260,6 +260,46 @@ chat_config_variables = [
     },
 ]
 
+# Search: optional embeddings from an OpenAI-compatible endpoint (`plane.search.vectors`). Off unless turned on.
+search_config_variables = [
+    {
+        "key": "SEARCH_EMBEDDINGS_ENABLED",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_ENABLED", "0"),
+        "category": "SEARCH",
+        "is_encrypted": False,
+    },
+    {
+        "key": "SEARCH_EMBEDDINGS_BASE_URL",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_BASE_URL", ""),
+        "category": "SEARCH",
+        "is_encrypted": False,
+    },
+    {
+        "key": "SEARCH_EMBEDDINGS_MODEL",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_MODEL", ""),
+        "category": "SEARCH",
+        "is_encrypted": False,
+    },
+    {
+        "key": "SEARCH_EMBEDDINGS_API_KEY",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_API_KEY", ""),
+        "category": "SEARCH",
+        "is_encrypted": True,
+    },
+    {
+        "key": "SEARCH_EMBEDDINGS_DIMENSIONS",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_DIMENSIONS", ""),
+        "category": "SEARCH",
+        "is_encrypted": False,
+    },
+    {
+        "key": "SEARCH_EMBEDDINGS_DAILY_TOKEN_LIMIT",
+        "value": os.environ.get("SEARCH_EMBEDDINGS_DAILY_TOKEN_LIMIT", "1000000"),
+        "category": "SEARCH",
+        "is_encrypted": False,
+    },
+]
+
 core_config_variables = [
     *authentication_config_variables,
     *workspace_management_config_variables,
@@ -271,4 +311,5 @@ core_config_variables = [
     *llm_config_variables,
     *unsplash_config_variables,
     *chat_config_variables,
+    *search_config_variables,
 ]

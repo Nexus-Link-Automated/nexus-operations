@@ -1,0 +1,144 @@
+{
+  "workspace_search": {
+    "title": "検索",
+    "placeholder": "作業項目、ページ、メッセージを検索",
+    "results": "検索結果",
+    "hint": "2 文字以上入力して検索してください。",
+    "loading": "検索中…",
+    "empty_title": "結果なし",
+    "empty": "「{query}」に一致する、表示可能な項目はありません。",
+    "retry": "再試行",
+    "load_more": "さらに表示",
+    "hybrid": "意味による一致も含まれています。",
+    "direct_message": "ダイレクトメッセージ",
+    "archived": "アーカイブ済み",
+    "private": "プライベート",
+    "matched_in": {
+      "comment": "コメント内"
+    },
+    "errors": {
+      "failed": "検索に失敗しました。もう一度お試しください。",
+      "rate_limited": "検索回数が多すぎます。しばらく待ってからもう一度お試しください。",
+      "invalid": "この検索は実行できませんでした。フィルターを確認してください。"
+    },
+    "tabs": {
+      "label": "結果の種類",
+      "all": "すべて",
+      "work_item": "作業項目",
+      "page": "ページ",
+      "message": "メッセージ"
+    },
+    "filters": {
+      "project": "プロジェクト",
+      "any_project": "すべてのプロジェクト",
+      "state_group": "状態",
+      "any_state": "すべての状態",
+      "updated": "更新日",
+      "include_archived": "アーカイブを含める",
+      "periods": {
+        "any": "いつでも",
+        "week": "過去 7 日間",
+        "month": "過去 30 日間",
+        "year": "過去 1 年間"
+      }
+    },
+    "state_groups": {
+      "backlog": "バックログ",
+      "unstarted": "未着手",
+      "started": "進行中",
+      "completed": "完了",
+      "cancelled": "キャンセル"
+    },
+    "ask": {
+      "title": "ワークスペースに質問",
+      "placeholder": "作業項目、ページ、メッセージについて質問",
+      "submit": "質問する",
+      "asking": "考え中…",
+      "disabled": "質問には AI プロバイダーが必要です。インスタンス管理者が God mode → AI で設定できます。",
+      "sources": "ソース",
+      "disclaimer": "表示可能な内容をもとに AI が作成しました。ソースを確認してください。",
+      "errors": {
+        "not_configured": "質問には AI プロバイダーが必要です。インスタンス管理者が God mode → AI で設定できます。",
+        "rate_limited": "質問の回数が多すぎます。しばらく待ってからもう一度お試しください。",
+        "provider": "AI プロバイダーから応答がありませんでした。しばらくしてからもう一度お試しください。",
+        "invalid": "3〜500 文字で質問してください。",
+        "failed": "質問に回答できませんでした。もう一度お試しください。"
+      }
+    },
+    "power_k": {
+      "search_all": "「{query}」をすべてから検索"
+    },
+    "admin": {
+      "title": "検索",
+      "description": "作業項目、ページ、メッセージを横断して検索します。全文検索はそのまま使え、埋め込みを使うと意味による一致も加わります。",
+      "load_failed": "検索設定を読み込めませんでした。",
+      "retry": "再試行",
+      "status": {
+        "title": "インデックス",
+        "text_config": "全文検索の言語: {config}",
+        "trigrams": "タイプミスに強いタイトル検索 (pg_trgm): {state}",
+        "on": "オン",
+        "off": "オフ",
+        "ask": "ワークスペースに質問: {state}",
+        "ask_on": "オン (AI プロバイダーを使用)",
+        "ask_off": "オフ (AI で AI プロバイダーを設定してください)",
+        "documents": "インデックス済み: 作業項目 {work_items} 件、コメント {comments} 件、ページ {pages} 件"
+      },
+      "backfill": {
+        "title": "バックフィル",
+        "description": "既存のすべてのデータをインデックス化します。インストール後と、全文検索の言語を変更した後 (再構築) に 1 回実行してください。",
+        "start": "バックフィルを開始",
+        "rebuild": "すべて再構築",
+        "started": "バックフィルを開始しました。",
+        "running": "バックフィルはすでに実行中です。",
+        "failed_to_start": "バックフィルを開始できませんでした。",
+        "none": "バックフィルはまだ実行されていません。",
+        "progress": "{kind}: {done} / {total}",
+        "status": {
+          "queued": "待機中",
+          "running": "実行中",
+          "done": "完了",
+          "failed": "失敗"
+        },
+        "kinds": {
+          "work_item": "作業項目",
+          "comment": "コメント",
+          "page": "ページ"
+        }
+      },
+      "embeddings": {
+        "title": "埋め込み (任意)",
+        "description": "OpenAI 互換の埋め込みエンドポイントです。データベースに pgvector 拡張が必要です。",
+        "data_notice": "埋め込みを有効にすると、このインスタンスのすべてのワークスペースにある作業項目・コメント・ページのテキスト（タイトル、説明、コメント、ページ内容）と、検索された語句がこのエンドポイントに送信されます。メッセージは送信されません。これらのデータを預けられるエンドポイントだけを使用してください。",
+        "enabled": "埋め込みを使用",
+        "base_url": "ベース URL",
+        "base_url_hint": "エンドポイントは <ベース URL>/embeddings です。例: https://api.openai.com/v1",
+        "model": "モデル",
+        "api_key": "API キー",
+        "api_key_hint": "暗号化して保存されます。保存済みのキーを維持するには、そのままにしてください。",
+        "dimensions": "ベクトルサイズ",
+        "dimensions_hint": "各埋め込みに含まれる値の数です。例: 1536",
+        "daily_token_limit": "1 日のトークン上限",
+        "daily_token_limit_hint": "この数のトークンが送信されると、その日の埋め込みは停止します。",
+        "save": "保存",
+        "saving": "保存中",
+        "saved": "検索設定を保存しました。",
+        "save_failed": "設定を保存できませんでした。",
+        "prepare": "ベクトルテーブルを作成",
+        "prepared": "ベクトルテーブルの準備ができました。",
+        "prepare_failed": "ベクトルテーブルを作成できませんでした。",
+        "usage": "{documents} 件中 {embedded} 件を埋め込み済み · 本日 {limit} トークン中 {tokens} トークンを使用",
+        "last_error": "最後のエラー: {error}",
+        "reasons": {
+          "ready": "埋め込みを使用中です。検索は全文と意味を組み合わせます。",
+          "disabled": "埋め込みはオフです。検索は全文を使用します。",
+          "incomplete_settings": "ベース URL、モデル、ベクトルサイズを設定してください。",
+          "extension_unavailable": "このデータベースには pgvector がありません。検索は全文を使用します。追加方法はデプロイメモをご覧ください。",
+          "extension_not_installed": "pgvector は利用可能ですが、インストールされていません。`python manage.py search_vectors enable` を実行してください。",
+          "table_missing": "ベクトルテーブルがまだありません。ここで作成するか、次回の埋め込み実行時に作成されます。",
+          "dimension_mismatch": "ベクトルテーブルのサイズが異なります。`python manage.py search_vectors enable --recreate` を実行してください。"
+        }
+      }
+    }
+  }
+}

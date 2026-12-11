@@ -1,6 +1,6 @@
 # The tool surface
 
-**39 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 312 actions in total.
+**39 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 314 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
@@ -8,7 +8,7 @@ workitem(action="list", project_id=..., pql='state__group = "started"')
 cycle(action="archive", project_id=..., cycle_id=...)
 ```
 
-A compact catalogue — 39 tools, ~90k characters — loads fully in every MCP client and leaves the context budget to the conversation.
+A compact catalogue — 39 tools, ~91k characters — loads fully in every MCP client and leaves the context budget to the conversation.
 
 Five parts, in this order:
 
@@ -129,7 +129,7 @@ Where the workspace owns a resource outright, both directions of wrong-scope wri
 | `workitem_property` | `list` · `retrieve` · `create` · `update` · `delete` · `manage_type_properties` · `list_options` · `retrieve_option` · `create_option` · `update_option` · `delete_option` · `get_value` · `list_values` · `set_value` · `delete_value` |
 | `workitem_relation` | `list` · `create` · `delete` · `list_definitions` · `create_definition` · `update_definition` · `delete_definition` |
 | `workitem_type` | `list` · `retrieve` · `resolve` · `create` · `update` · `delete` · `import_to_project` |
-| `workspace` | `retrieve` · `get_features` · `update_features` |
+| `workspace` | `retrieve` · `get_features` · `update_features` · `search` · `ask` |
 
 Every tool's own description lists its actions with their required and optional
 parameters; that description is generated from `ACTIONS` and is the authoritative

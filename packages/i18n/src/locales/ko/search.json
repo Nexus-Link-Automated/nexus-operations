@@ -1,0 +1,144 @@
+{
+  "workspace_search": {
+    "title": "검색",
+    "placeholder": "작업 항목, 페이지, 메시지 검색",
+    "results": "검색 결과",
+    "hint": "검색하려면 2자 이상 입력하세요.",
+    "loading": "검색 중…",
+    "empty_title": "결과 없음",
+    "empty": "볼 수 있는 항목 중 “{query}”와(과) 일치하는 항목이 없습니다.",
+    "retry": "다시 시도",
+    "load_more": "더 보기",
+    "hybrid": "의미가 일치하는 결과도 포함됩니다.",
+    "direct_message": "다이렉트 메시지",
+    "archived": "보관됨",
+    "private": "비공개",
+    "matched_in": {
+      "comment": "댓글 내"
+    },
+    "errors": {
+      "failed": "검색에 실패했습니다. 다시 시도하세요.",
+      "rate_limited": "검색 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
+      "invalid": "이 검색을 실행할 수 없습니다. 필터를 확인하세요."
+    },
+    "tabs": {
+      "label": "결과 유형",
+      "all": "전체",
+      "work_item": "작업 항목",
+      "page": "페이지",
+      "message": "메시지"
+    },
+    "filters": {
+      "project": "프로젝트",
+      "any_project": "모든 프로젝트",
+      "state_group": "상태",
+      "any_state": "모든 상태",
+      "updated": "업데이트",
+      "include_archived": "보관된 항목 포함",
+      "periods": {
+        "any": "전체 기간",
+        "week": "최근 7일",
+        "month": "최근 30일",
+        "year": "최근 1년"
+      }
+    },
+    "state_groups": {
+      "backlog": "백로그",
+      "unstarted": "시작 전",
+      "started": "진행 중",
+      "completed": "완료됨",
+      "cancelled": "취소됨"
+    },
+    "ask": {
+      "title": "워크스페이스에 질문",
+      "placeholder": "작업 항목, 페이지, 메시지에 대해 질문하세요",
+      "submit": "질문",
+      "asking": "생각 중…",
+      "disabled": "질문하려면 AI 제공자가 필요합니다. 인스턴스 관리자가 God mode → AI에서 설정할 수 있습니다.",
+      "sources": "출처",
+      "disclaimer": "볼 수 있는 내용을 바탕으로 AI가 작성했습니다. 출처를 확인하세요.",
+      "errors": {
+        "not_configured": "질문하려면 AI 제공자가 필요합니다. 인스턴스 관리자가 God mode → AI에서 설정할 수 있습니다.",
+        "rate_limited": "질문을 너무 자주 했습니다. 잠시 기다린 후 다시 시도하세요.",
+        "provider": "AI 제공자가 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+        "invalid": "3자에서 500자 사이로 질문하세요.",
+        "failed": "질문에 답변할 수 없습니다. 다시 시도하세요."
+      }
+    },
+    "power_k": {
+      "search_all": "“{query}” 전체 검색"
+    },
+    "admin": {
+      "title": "검색",
+      "description": "작업 항목, 페이지, 메시지를 아우르는 검색입니다. 전문 검색은 바로 사용할 수 있으며, 임베딩을 추가하면 의미가 일치하는 결과도 찾습니다.",
+      "load_failed": "검색 설정을 불러올 수 없습니다.",
+      "retry": "다시 시도",
+      "status": {
+        "title": "인덱스",
+        "text_config": "전문 검색 언어: {config}",
+        "trigrams": "오타를 허용하는 제목 검색(pg_trgm): {state}",
+        "on": "켜짐",
+        "off": "꺼짐",
+        "ask": "워크스페이스에 질문: {state}",
+        "ask_on": "켜짐(AI 제공자 사용)",
+        "ask_off": "꺼짐(AI에서 AI 제공자를 설정하세요)",
+        "documents": "작업 항목 {work_items}개, 댓글 {comments}개, 페이지 {pages}개 인덱싱됨"
+      },
+      "backfill": {
+        "title": "백필",
+        "description": "이미 존재하는 모든 데이터를 인덱싱합니다. 설치 후와 전문 검색 언어를 변경한 후(재구축)에 한 번 실행하세요.",
+        "start": "백필 시작",
+        "rebuild": "모두 재구축",
+        "started": "백필을 시작했습니다.",
+        "running": "백필이 이미 실행 중입니다.",
+        "failed_to_start": "백필을 시작할 수 없습니다.",
+        "none": "아직 실행된 백필이 없습니다.",
+        "progress": "{kind}: {total}개 중 {done}개",
+        "status": {
+          "queued": "대기 중",
+          "running": "실행 중",
+          "done": "완료",
+          "failed": "실패"
+        },
+        "kinds": {
+          "work_item": "작업 항목",
+          "comment": "댓글",
+          "page": "페이지"
+        }
+      },
+      "embeddings": {
+        "title": "임베딩(선택 사항)",
+        "description": "OpenAI 호환 임베딩 엔드포인트입니다. 데이터베이스에 pgvector 확장이 필요합니다.",
+        "data_notice": "임베딩을 켜면 이 인스턴스의 모든 워크스페이스에 있는 작업 항목, 댓글, 페이지의 텍스트(제목, 설명, 댓글, 페이지 내용)와 사람들이 검색한 단어가 이 엔드포인트로 전송됩니다. 메시지는 전송되지 않습니다. 이 데이터를 맡길 수 있는 엔드포인트만 사용하세요.",
+        "enabled": "임베딩 사용",
+        "base_url": "기본 URL",
+        "base_url_hint": "엔드포인트는 <기본 URL>/embeddings입니다. 예: https://api.openai.com/v1",
+        "model": "모델",
+        "api_key": "API 키",
+        "api_key_hint": "암호화되어 저장됩니다. 저장된 키를 유지하려면 그대로 두세요.",
+        "dimensions": "벡터 크기",
+        "dimensions_hint": "각 임베딩의 값 개수입니다. 예: 1536",
+        "daily_token_limit": "일일 토큰 한도",
+        "daily_token_limit_hint": "이 수만큼의 토큰이 전송되면 그날의 임베딩이 중지됩니다.",
+        "save": "저장",
+        "saving": "저장 중",
+        "saved": "검색 설정을 저장했습니다.",
+        "save_failed": "설정을 저장할 수 없습니다.",
+        "prepare": "벡터 테이블 생성",
+        "prepared": "벡터 테이블이 준비되었습니다.",
+        "prepare_failed": "벡터 테이블을 생성할 수 없습니다.",
+        "usage": "문서 {documents}개 중 {embedded}개 임베딩됨 · 오늘 토큰 {limit}개 중 {tokens}개 사용",
+        "last_error": "마지막 오류: {error}",
+        "reasons": {
+          "ready": "임베딩을 사용 중입니다. 검색은 전문 검색과 의미 검색을 결합합니다.",
+          "disabled": "임베딩이 꺼져 있습니다. 검색은 전문 검색을 사용합니다.",
+          "incomplete_settings": "기본 URL, 모델, 벡터 크기를 설정하세요.",
+          "extension_unavailable": "이 데이터베이스에는 pgvector가 없습니다. 검색은 전문 검색을 사용합니다. 추가 방법은 배포 노트를 참고하세요.",
+          "extension_not_installed": "pgvector를 사용할 수 있지만 설치되어 있지 않습니다. `python manage.py search_vectors enable`을 실행하세요.",
+          "table_missing": "벡터 테이블이 아직 없습니다. 여기서 생성하거나, 다음 임베딩 실행 시 생성됩니다.",
+          "dimension_mismatch": "벡터 테이블의 크기가 다릅니다. `python manage.py search_vectors enable --recreate`를 실행하세요."
+        }
+      }
+    }
+  }
+}

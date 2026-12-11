@@ -35,8 +35,9 @@ from plane_mcp.toolkit.spec import action_names
 # Raised from 73_500 for intake_channel (email and web forms into Intake, triage suggestions): ~2.3k.
 # Raised from 73_500 for the usage tool (usage records, summaries and monthly caps; ~2.2k).
 # Raised from 73_500 for the dashboard tool (~1.3k).
-# December wave merges: re-measured after each merge and set to measured + ~1% (90_452 after #144).
-LISTING_BUDGET_CHARS = 91_400
+# Raised from 73_500 for workspace search and ask (~0.5k; actions on the existing workspace tool, no new tool).
+# December wave merges: re-measured after each merge and set to measured + ~1% (91_208 after #145).
+LISTING_BUDGET_CHARS = 92_200
 # Raised from 35 in the December wave merges: the sla tool (#143) makes 36. 40 is the strictest published client
 # cap, so this is the ceiling: past it, fold actions into existing tools instead of adding tools.
 MAX_ADVERTISED_TOOLS = 40
