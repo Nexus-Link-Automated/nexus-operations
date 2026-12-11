@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA-beleid",
+      "title": "SLA-beleid",
+      "description": "Hoe snel klantverzoeken worden beantwoord en opgelost. Elk verzoek krijgt een timer van het eerste beleid dat erop past.",
+      "tab_policies": "Beleid",
+      "tab_report": "Rapport"
+    },
+    "metric": {
+      "first_response": "Eerste reactie",
+      "resolution": "Oplossing"
+    },
+    "status": {
+      "none": "Niet gemeten",
+      "running": "Loopt",
+      "warning": "Bijna verlopen",
+      "paused": "Gepauzeerd",
+      "met": "Gehaald",
+      "breached": "Overschreden"
+    },
+    "filter": {
+      "open": "Open",
+      "closed": "Opgelost",
+      "running": "Loopt",
+      "warning": "Bijna verlopen",
+      "paused": "Gepauzeerd",
+      "breached": "Overschreden",
+      "met": "Gehaald"
+    },
+    "clock": {
+      "left": "Nog {time}",
+      "paused_left": "Gepauzeerd · nog {time}",
+      "paused_overdue": "Gepauzeerd · {time} te laat",
+      "overdue": "{time} te laat",
+      "due": "Uiterlijk {time}",
+      "business_time": "Tijden in kantooruren van het beleid"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "Hoog",
+      "medium": "Middel",
+      "low": "Laag",
+      "none": "Geen prioriteit"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Niet gestart",
+      "started": "Gestart",
+      "triage": "Triage"
+    },
+    "weekday": {
+      "0": "Maandag",
+      "1": "Dinsdag",
+      "2": "Woensdag",
+      "3": "Donderdag",
+      "4": "Vrijdag",
+      "5": "Zaterdag",
+      "6": "Zondag"
+    },
+    "no_policy": "Geen beleid",
+    "reopened": "{count, plural, one {één keer heropend} other {# keer heropend}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Beleid",
+      "description": "Van boven af geprobeerd: het eerste actieve beleid waarvan de voorwaarden kloppen, geldt voor een verzoek.",
+      "new_policy": "Nieuw beleid",
+      "loading": "Beleid laden…",
+      "empty_title": "Nog geen SLA-beleid",
+      "empty_admin": "Voeg beleid toe om klantverzoeken te timen.",
+      "empty_member": "Een workspace-beheerder kan beleid toevoegen.",
+      "every_request": "Elk verzoek",
+      "projects": "{count, plural, one {# project} other {# projecten}}",
+      "customers": "{count, plural, one {# klant} other {# klanten}}",
+      "business_hours": "Kantooruren ({timezone})",
+      "always": "24/7",
+      "off": "Uit",
+      "move_up": "Omhoog",
+      "move_down": "Omlaag",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "enabled": "Beleid {name} aan"
+    },
+    "delete_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "Open verzoeken gaan naar het volgende passende beleid. Opgeloste verzoeken behouden hun resultaat.",
+      "confirm": "Beleid verwijderen"
+    },
+    "form": {
+      "new_title": "Nieuw SLA-beleid",
+      "edit_title": "SLA-beleid bewerken",
+      "description": "Doelen tellen in de openingstijd van het beleid. Een wijziging herberekent de timers van open verzoeken.",
+      "name": "Naam",
+      "name_required": "Geef het beleid een naam.",
+      "policy_description": "Beschrijving",
+      "targets": "Doelen",
+      "hours": "Uren",
+      "minutes": "Minuten",
+      "target_required": "Geef een doel voor de eerste reactie, de oplossing of beide.",
+      "warning_percent": "Waarschuwen bij (% van het doel)",
+      "match": "Geldt voor",
+      "match_hint": "Laat alles leeg om voor elk verzoek te gelden. Prioriteit en project zijn die van het gekoppelde werkitem.",
+      "priorities": "Prioriteiten",
+      "projects": "Projecten",
+      "nothing_to_pick": "Niets om te kiezen.",
+      "customer_ids": "Klant-ID's",
+      "customer_ids_hint": "Scheid ID's met komma's.",
+      "customer_properties": "Klanteigenschappen",
+      "property_id": "Eigenschap-ID",
+      "property_values": "Waarden (gescheiden door komma's)",
+      "add_property": "Eigenschapvoorwaarde toevoegen",
+      "remove": "Verwijderen",
+      "open_time": "Openingstijd",
+      "use_business_hours": "Alleen kantooruren tellen",
+      "always_open": "Telt 24/7.",
+      "timezone": "Tijdzone",
+      "business_hours": "Kantooruren",
+      "weekday": "Dag",
+      "start": "Van",
+      "end": "Tot",
+      "end_hint": "HH:MM, tot 24:00",
+      "add_hours": "Uren toevoegen",
+      "holidays": "Feestdagen",
+      "holiday": "Datum",
+      "add_holiday": "Feestdag toevoegen",
+      "pause_states": "Pauzeren in statussen",
+      "pause_hint": "Beide klokken stoppen zolang het werkitem in een van deze statussen staat (op naam, in elk project).",
+      "state_name": "Statusnaam",
+      "state_group": "Groep",
+      "any_group": "Elke groep",
+      "state_by_id": "Status {id}",
+      "add_pause_state": "Status toevoegen",
+      "escalation": "Escalatie",
+      "escalation_hint": "Zonder automatiseringsregels: in een kanaal posten en de toegewezenen melden. Regels met de SLA-triggers kunnen meer.",
+      "channel": "Posten in kanaal",
+      "no_channel": "Geen kanaal",
+      "current_channel": "Het eerder gekozen kanaal",
+      "notify_assignees": "Toegewezenen melden",
+      "on_warning": "Bij waarschuwingen",
+      "on_breach": "Bij overschrijdingen",
+      "save": "Opslaan",
+      "create": "Beleid maken"
+    },
+    "report": {
+      "title": "SLA-rapport",
+      "description": "Open timers nu en hoe de in de periode gestarte verzoeken het deden.",
+      "from": "Van",
+      "to": "Tot",
+      "export": "CSV exporteren",
+      "open_now": "Nu open",
+      "breach_rate_period": "Overschrijdingspercentage in de periode",
+      "by_policy": "Beleid",
+      "by_customer": "Klant",
+      "by_month": "Maand",
+      "total": "Totaal",
+      "open": "Open",
+      "breach_rate": "Overschrijdingspercentage",
+      "no_rows": "Niets in deze periode.",
+      "timers": "Timers",
+      "status_filter": "Status",
+      "no_timers": "Geen timers met deze status.",
+      "more": "Meer laden"
+    },
+    "toasts": {
+      "created": "Beleid gemaakt",
+      "updated": "Beleid opgeslagen",
+      "deleted": "Beleid verwijderd",
+      "delete_failed": "Het beleid kon niet worden verwijderd",
+      "reorder_failed": "De volgorde kon niet worden opgeslagen",
+      "save_failed": "Het beleid kon niet worden opgeslagen"
+    },
+    "errors": {
+      "invalid": "Sommige velden zijn ongeldig.",
+      "forbidden": "Je hebt hier geen toegang toe.",
+      "generic": "Er ging iets mis. Probeer het opnieuw."
+    }
+  }
+}

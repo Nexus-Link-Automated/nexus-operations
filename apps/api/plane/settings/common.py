@@ -114,6 +114,7 @@ INSTALLED_APPS = [
     "plane.coding",
     "plane.portal",
     "plane.automation",
+    "plane.sla",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -501,6 +502,8 @@ CELERY_IMPORTS = (
     "plane.portal.tasks",
     # automation rules: events, runs, schedules
     "plane.automation.tasks",
+    # SLA timers: warnings, breaches, escalations, recomputes
+    "plane.sla.tasks",
 )
 
 # Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one

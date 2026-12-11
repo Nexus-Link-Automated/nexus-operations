@@ -9,13 +9,15 @@ public API, the MCP server, an agent, the coding agent bot or a rule's own actio
 activities it calls `queue_work_item_event`, which turns them into one event and, once the run's transaction commits,
 hands it to `dispatch_automation_event` (only when the workspace has an enabled rule listening for that kind, so
 workspaces without automations cost one indexed query). Customer requests are noticed by a `post_save` receiver
-(`plane.automation.signals`).
+(`plane.automation.signals`). SLA warnings and breaches (`sla.warning`, `sla.breached`) come from `plane.sla`, which
+registers their trigger types.
 
 An event is plain JSON:
 
     {"id": "activity:<uuid>", "kind": "work_item.updated", "workspace_id", "project_id", "issue_id", "actor_id",
      "changes": [{"field", "old", "new", "old_id", "new_id"}], "comment": {"id", "text"},
-     "customer_request": {"id", "customer_id"}, "automation": {"depth", "rule_id", "run_id"} | null, "at"}
+     "customer_request": {"id", "customer_id"}, "customer": {"id"}, "sla": {...},
+     "automation": {"depth", "rule_id", "run_id"} | null, "at"}
 
 GitHub link-back (`plane.coding.linkback`) adds `github.*` kinds with a `github` object instead of `changes`:
 `{"repo", "number", "url", "title", "actor", "checks": [names], "review": text}` (what applies to the kind).
@@ -25,9 +27,10 @@ created), so a run is recorded once per rule however often the event is delivere
 action made the change: the engine uses it for loop protection.
 
 Customer data (a customer's or a request's name and description) is for workspace admins only. The event is stored
-in each run, and the run log of a workspace rule is read by every workspace member, so a customer request's event
-carries ids only. `customer_names` looks the names up when an action or a condition needs them, for workspace rules
-only (only workspace admins make those). Project rules, which project admins make, never get them.
+in each run, and the run log of a workspace rule is read by every workspace member, so events about a customer
+request (`customer_request.created`, the SLA events) carry ids only. `customer_names` looks the names up when an
+action or a condition needs them, for workspace rules only (only workspace admins make those). Project rules, which
+project admins make, never get them.
 """
 
 import json

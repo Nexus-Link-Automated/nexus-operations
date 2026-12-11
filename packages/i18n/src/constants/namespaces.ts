@@ -30,6 +30,7 @@ export const NAMESPACES = [
   "project",
   "project-settings",
   "settings",
+  "sla",
   "stickies",
   "template",
   "time-logs",

@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Chính sách SLA",
+      "title": "Chính sách SLA",
+      "description": "Tốc độ phản hồi và giải quyết yêu cầu của khách hàng. Mỗi yêu cầu nhận bộ đếm giờ từ chính sách đầu tiên khớp với nó.",
+      "tab_policies": "Chính sách",
+      "tab_report": "Báo cáo"
+    },
+    "metric": {
+      "first_response": "Phản hồi đầu tiên",
+      "resolution": "Giải quyết"
+    },
+    "status": {
+      "none": "Không đo",
+      "running": "Đang chạy",
+      "warning": "Sắp đến hạn",
+      "paused": "Tạm dừng",
+      "met": "Đạt",
+      "breached": "Vi phạm"
+    },
+    "filter": {
+      "open": "Đang mở",
+      "closed": "Đã giải quyết",
+      "running": "Đang chạy",
+      "warning": "Sắp đến hạn",
+      "paused": "Tạm dừng",
+      "breached": "Vi phạm",
+      "met": "Đạt"
+    },
+    "clock": {
+      "left": "Còn {time}",
+      "paused_left": "Tạm dừng · còn {time}",
+      "paused_overdue": "Tạm dừng · quá hạn {time}",
+      "overdue": "Quá hạn {time}",
+      "due": "Hạn {time}",
+      "business_time": "Thời gian tính theo giờ làm việc của chính sách"
+    },
+    "priority": {
+      "urgent": "Khẩn cấp",
+      "high": "Cao",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "none": "Không ưu tiên"
+    },
+    "group": {
+      "backlog": "Tồn đọng",
+      "unstarted": "Chưa bắt đầu",
+      "started": "Đã bắt đầu",
+      "triage": "Phân loại"
+    },
+    "weekday": {
+      "0": "Thứ Hai",
+      "1": "Thứ Ba",
+      "2": "Thứ Tư",
+      "3": "Thứ Năm",
+      "4": "Thứ Sáu",
+      "5": "Thứ Bảy",
+      "6": "Chủ Nhật"
+    },
+    "no_policy": "Không có chính sách",
+    "reopened": "{count, plural, other {đã mở lại # lần}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Chính sách",
+      "description": "Thử từ trên xuống: chính sách đang bật đầu tiên thỏa điều kiện sẽ áp dụng cho yêu cầu.",
+      "new_policy": "Chính sách mới",
+      "loading": "Đang tải chính sách…",
+      "empty_title": "Chưa có chính sách SLA",
+      "empty_admin": "Thêm chính sách để đo thời gian yêu cầu của khách hàng.",
+      "empty_member": "Quản trị viên không gian làm việc có thể thêm chính sách.",
+      "every_request": "Mọi yêu cầu",
+      "projects": "{count, plural, other {# dự án}}",
+      "customers": "{count, plural, other {# khách hàng}}",
+      "business_hours": "Giờ làm việc ({timezone})",
+      "always": "24/7",
+      "off": "Tắt",
+      "move_up": "Lên",
+      "move_down": "Xuống",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "enabled": "Chính sách {name} bật"
+    },
+    "delete_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Các yêu cầu đang mở chuyển sang chính sách khớp tiếp theo. Yêu cầu đã giải quyết giữ nguyên kết quả.",
+      "confirm": "Xóa chính sách"
+    },
+    "form": {
+      "new_title": "Chính sách SLA mới",
+      "edit_title": "Sửa chính sách SLA",
+      "description": "Mục tiêu được tính theo thời gian làm việc của chính sách. Thay đổi chính sách sẽ tính lại bộ đếm của các yêu cầu đang mở.",
+      "name": "Tên",
+      "name_required": "Đặt tên cho chính sách.",
+      "policy_description": "Mô tả",
+      "targets": "Mục tiêu",
+      "hours": "Giờ",
+      "minutes": "Phút",
+      "target_required": "Nhập mục tiêu phản hồi đầu tiên, giải quyết hoặc cả hai.",
+      "warning_percent": "Cảnh báo ở (% mục tiêu)",
+      "match": "Áp dụng cho",
+      "match_hint": "Để trống tất cả để áp dụng cho mọi yêu cầu. Ưu tiên và dự án lấy từ mục công việc được liên kết.",
+      "priorities": "Mức ưu tiên",
+      "projects": "Dự án",
+      "nothing_to_pick": "Không có gì để chọn.",
+      "customer_ids": "ID khách hàng",
+      "customer_ids_hint": "Phân tách ID bằng dấu phẩy.",
+      "customer_properties": "Thuộc tính khách hàng",
+      "property_id": "ID thuộc tính",
+      "property_values": "Giá trị (phân tách bằng dấu phẩy)",
+      "add_property": "Thêm điều kiện thuộc tính",
+      "remove": "Bỏ",
+      "open_time": "Thời gian làm việc",
+      "use_business_hours": "Chỉ tính giờ làm việc",
+      "always_open": "Tính 24/7.",
+      "timezone": "Múi giờ",
+      "business_hours": "Giờ làm việc",
+      "weekday": "Ngày",
+      "start": "Từ",
+      "end": "Đến",
+      "end_hint": "HH:MM, tối đa 24:00",
+      "add_hours": "Thêm giờ",
+      "holidays": "Ngày nghỉ",
+      "holiday": "Ngày",
+      "add_holiday": "Thêm ngày nghỉ",
+      "pause_states": "Tạm dừng ở trạng thái",
+      "pause_hint": "Cả hai bộ đếm dừng khi mục công việc ở một trong các trạng thái này (theo tên, ở mọi dự án).",
+      "state_name": "Tên trạng thái",
+      "state_group": "Nhóm",
+      "any_group": "Mọi nhóm",
+      "state_by_id": "Trạng thái {id}",
+      "add_pause_state": "Thêm trạng thái",
+      "escalation": "Leo thang",
+      "escalation_hint": "Không cần quy tắc tự động hóa: đăng vào kênh và thông báo cho người được giao. Quy tắc với trình kích hoạt SLA có thể làm nhiều hơn.",
+      "channel": "Đăng vào kênh",
+      "no_channel": "Không có kênh",
+      "current_channel": "Kênh đã chọn trước đó",
+      "notify_assignees": "Thông báo cho người được giao",
+      "on_warning": "Khi cảnh báo",
+      "on_breach": "Khi vi phạm",
+      "save": "Lưu",
+      "create": "Tạo chính sách"
+    },
+    "report": {
+      "title": "Báo cáo SLA",
+      "description": "Các bộ đếm đang mở hiện tại và kết quả của các yêu cầu bắt đầu trong kỳ.",
+      "from": "Từ",
+      "to": "Đến",
+      "export": "Xuất CSV",
+      "open_now": "Đang mở",
+      "breach_rate_period": "Tỷ lệ vi phạm trong kỳ",
+      "by_policy": "Chính sách",
+      "by_customer": "Khách hàng",
+      "by_month": "Tháng",
+      "total": "Tổng",
+      "open": "Đang mở",
+      "breach_rate": "Tỷ lệ vi phạm",
+      "no_rows": "Không có gì trong kỳ này.",
+      "timers": "Bộ đếm",
+      "status_filter": "Trạng thái",
+      "no_timers": "Không có bộ đếm nào ở trạng thái này.",
+      "more": "Tải thêm"
+    },
+    "toasts": {
+      "created": "Đã tạo chính sách",
+      "updated": "Đã lưu chính sách",
+      "deleted": "Đã xóa chính sách",
+      "delete_failed": "Không thể xóa chính sách",
+      "reorder_failed": "Không thể lưu thứ tự",
+      "save_failed": "Không thể lưu chính sách"
+    },
+    "errors": {
+      "invalid": "Một số trường không hợp lệ.",
+      "forbidden": "Bạn không có quyền truy cập.",
+      "generic": "Đã xảy ra lỗi. Hãy thử lại."
+    }
+  }
+}

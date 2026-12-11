@@ -134,6 +134,10 @@ app.conf.beat_schedule = {
         "task": "plane.automation.tasks.purge_automation_runs",
         "schedule": crontab(hour=4, minute=50),  # Daily at 04:50 UTC
     },
+    "check-every-minute-for-sla-warnings-and-breaches": {
+        "task": "plane.sla.tasks.check_sla_timers",
+        "schedule": crontab(),  # Every minute
+    },
     "purge-old-coding-history": {
         "task": "plane.coding.tasks.purge_coding_history",
         "schedule": crontab(hour=4, minute=40),  # Daily at 04:40 UTC
