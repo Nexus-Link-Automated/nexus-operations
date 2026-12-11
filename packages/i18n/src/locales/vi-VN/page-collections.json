@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Bộ sưu tập",
+      "all": "Tất cả bộ sưu tập",
+      "empty": "Không có trang nào trong tab này thuộc bộ sưu tập này."
+    },
+    "privacy": {
+      "public": "Công khai",
+      "private": "Riêng tư"
+    },
+    "access": {
+      "view": "Có thể xem",
+      "comment": "Có thể bình luận",
+      "edit": "Có thể chỉnh sửa"
+    },
+    "picker": {
+      "none": "Không có bộ sưu tập",
+      "aria": "Bộ sưu tập: {name}. Thay đổi",
+      "remove": "Xóa khỏi bộ sưu tập",
+      "moved": "Đã chuyển trang sang {name}",
+      "removed": "Đã xóa trang khỏi bộ sưu tập",
+      "failed": "Không thể thay đổi bộ sưu tập của trang"
+    },
+    "manage": {
+      "open": "Bộ sưu tập",
+      "title": "Bộ sưu tập",
+      "create_title": "Bộ sưu tập mới",
+      "name": "Tên",
+      "name_placeholder": "Đặc tả, runbook, biên bản họp…",
+      "name_required": "Hãy đặt tên cho bộ sưu tập.",
+      "privacy": "Quyền riêng tư",
+      "privacy_hint": "Quyền riêng tư chỉ được đặt một lần, khi tạo bộ sưu tập. Bộ sưu tập riêng tư chỉ thành viên của nó mới thấy. Các trang dự án trong đó vẫn giữ quyền truy cập của dự án.",
+      "create": "Tạo",
+      "created": "Đã tạo bộ sưu tập {name}",
+      "create_failed": "Không thể tạo bộ sưu tập",
+      "renamed": "Đã đổi tên bộ sưu tập thành {name}",
+      "rename_failed": "Không thể đổi tên bộ sưu tập",
+      "deleted": "Đã xóa bộ sưu tập {name}",
+      "delete_failed": "Không thể xóa bộ sưu tập",
+      "empty": "Chưa có bộ sưu tập nào. Hãy tạo một bộ sưu tập để nhóm các trang.",
+      "list": "Bộ sưu tập",
+      "page_count": "{count, plural, one {# trang trong dự án này} other {# trang trong dự án này}}",
+      "members_aria": "Thành viên của {name}",
+      "rename_aria": "Đổi tên {name}",
+      "delete_aria": "Xóa {name}",
+      "back": "Quay lại"
+    },
+    "delete": {
+      "description": "Xóa bộ sưu tập {name}? Các trang vẫn được giữ lại, chỉ bị đưa ra khỏi bộ sưu tập.",
+      "archive_pages": "Đồng thời lưu trữ các trang của nó",
+      "private_note": "Các trang không gian làm việc trong bộ sưu tập riêng tư vẫn sẽ được lưu trữ để không hiển thị với mọi người.",
+      "confirm": "Xóa bộ sưu tập"
+    },
+    "members": {
+      "title": "Thành viên của {name}",
+      "public_hint": "Mọi người trong không gian làm việc đều có thể chỉnh sửa bộ sưu tập công khai, trừ khi thành viên ở đây có cấp thấp hơn.",
+      "private_hint": "Chỉ những thành viên này mới thấy bộ sưu tập riêng tư này.",
+      "load_failed": "Không thể tải danh sách thành viên.",
+      "owner": "(chủ sở hữu)",
+      "unknown": "Thành viên cũ",
+      "access_aria": "Cấp truy cập của {name}",
+      "remove_aria": "Xóa {name}",
+      "add_title": "Thêm thành viên",
+      "member": "Thành viên",
+      "pick": "Chọn thành viên",
+      "access": "Quyền truy cập",
+      "add": "Thêm",
+      "add_failed": "Không thể thêm thành viên",
+      "update_failed": "Không thể thay đổi cấp truy cập",
+      "remove_failed": "Không thể xóa thành viên"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Cần có vai trò thành viên trong dự án để đưa trang của dự án đó vào bộ sưu tập.",
+      "ALREADY_MEMBER": "Người này đã là thành viên của bộ sưu tập này.",
+      "PAGE_IN_OTHER_COLLECTION": "Trang đó đã nằm trong một bộ sưu tập khác.",
+      "forbidden": "Bạn không có quyền thay đổi bộ sưu tập này.",
+      "generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
+  },
+  "work_item_pages": {
+    "title": "Trang",
+    "add": "Liên kết trang",
+    "empty": "Chưa liên kết trang nào.",
+    "load_failed": "Không thể tải các trang đã liên kết.",
+    "search_placeholder": "Tìm trang của dự án này",
+    "results": "Trang",
+    "no_results": "Không có trang nào để liên kết.",
+    "linked": "Đã liên kết {name}",
+    "unlinked": "Đã hủy liên kết {name}",
+    "link_failed": "Không thể liên kết trang",
+    "unlink_failed": "Không thể hủy liên kết trang",
+    "unlink_aria": "Hủy liên kết {name}",
+    "workspace_page": "Trang không gian làm việc"
+  }
+}

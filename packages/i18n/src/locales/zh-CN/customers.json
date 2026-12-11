@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "客户",
+    "add": "添加客户",
+    "search_placeholder": "按名称、邮箱、网站或行业搜索",
+    "load_failed": "无法加载客户。",
+    "retry": "重试",
+    "sort": {
+      "label": "排序客户",
+      "newest": "最新优先",
+      "oldest": "最早优先",
+      "name_asc": "名称（A 到 Z）",
+      "name_desc": "名称（Z 到 A）",
+      "updated": "最近更新",
+      "requests": "需求最多",
+      "employees": "员工最多"
+    },
+    "filter": {
+      "property": "按属性筛选",
+      "value": "值",
+      "clear": "清除筛选"
+    },
+    "columns": {
+      "name": "名称",
+      "stage": "阶段",
+      "contract_status": "合同",
+      "domain": "行业",
+      "employees": "员工数",
+      "requests": "需求",
+      "updated": "更新时间"
+    },
+    "fields": {
+      "name": "名称",
+      "email": "邮箱",
+      "website_url": "网站",
+      "domain": "行业",
+      "employees": "员工数",
+      "stage": "阶段",
+      "contract_status": "合同状态",
+      "revenue": "年收入",
+      "description": "描述"
+    },
+    "stage": {
+      "lead": "线索",
+      "sales_qualified_lead": "销售合格线索",
+      "contract_negotiation": "合同谈判",
+      "closed_won": "已成交",
+      "closed_lost": "已丢单"
+    },
+    "contract_status": {
+      "active": "生效中",
+      "pre_contract": "签约前",
+      "signed": "已签约",
+      "inactive": "未生效"
+    },
+    "empty": {
+      "title": "还没有客户",
+      "description": "添加与你合作的公司，跟踪他们的需求以及为他们完成的工作项。",
+      "no_match": "没有符合此搜索或筛选条件的客户。"
+    },
+    "pagination": {
+      "summary": "第 {from}-{to} 条，共 {total} 条"
+    },
+    "form": {
+      "create_title": "添加客户",
+      "edit_title": "编辑 {name}",
+      "create": "添加客户",
+      "creating": "正在添加...",
+      "save": "保存",
+      "saving": "正在保存...",
+      "custom_properties": "自定义属性",
+      "validation": {
+        "name_required": "请填写客户名称。",
+        "email_invalid": "请输入有效的邮箱地址。",
+        "url_invalid": "请输入有效的网址。",
+        "employees_invalid": "请输入整数形式的员工数。",
+        "number_invalid": "{name} 必须是数字。",
+        "required": "{name} 为必填项。"
+      }
+    },
+    "value": {
+      "yes": "是",
+      "no": "否",
+      "not_set": "未设置",
+      "select": "选择",
+      "comma_separated": "多个值请用逗号分隔。",
+      "unsupported": "通过 API 或智能体设置。"
+    },
+    "toasts": {
+      "created": "已添加客户",
+      "create_failed": "无法添加客户",
+      "updated": "已保存客户",
+      "update_failed": "无法保存客户",
+      "values_failed": "客户已保存，但其自定义属性未保存",
+      "deleted": "已删除客户",
+      "delete_failed": "无法删除客户"
+    },
+    "delete_dialog": {
+      "title": "删除 {name}？",
+      "description": "其需求、自定义属性值和工作项关联也会被删除。工作项本身会保留。",
+      "confirm": "删除",
+      "confirming": "正在删除..."
+    },
+    "detail": {
+      "back": "所有客户",
+      "edit": "编辑",
+      "delete": "删除",
+      "not_found": "该客户不存在或已被删除。",
+      "tabs": {
+        "overview": "概览",
+        "requests": "需求",
+        "work_items": "工作项"
+      },
+      "overview": {
+        "details": "详情",
+        "added": "添加时间",
+        "custom_properties": "自定义属性",
+        "no_properties": "还没有自定义属性。",
+        "manage_properties": "管理属性"
+      }
+    },
+    "requests": {
+      "add": "添加需求",
+      "empty": "该客户还没有需求。",
+      "load_failed": "无法加载需求。",
+      "added": "添加于 {time}",
+      "linked_items": "工作项",
+      "no_items": "还没有工作项。",
+      "actions": {
+        "convert": "创建工作项",
+        "link_items": "关联工作项",
+        "edit": "编辑",
+        "delete": "删除"
+      },
+      "form": {
+        "create_title": "添加需求",
+        "edit_title": "编辑 {name}",
+        "name": "需求",
+        "name_placeholder": "客户提出了什么需求",
+        "name_required": "请填写需求名称。",
+        "link": "链接",
+        "description": "详情"
+      },
+      "convert_dialog": {
+        "title": "从“{name}”创建工作项",
+        "description": "该工作项将通过此需求与客户关联。",
+        "project": "项目",
+        "project_placeholder": "选择项目",
+        "project_required": "请选择要在其中创建工作项的项目。",
+        "no_projects": "你不是任何可添加工作项的项目的成员。",
+        "name": "工作项标题",
+        "create": "创建工作项",
+        "creating": "正在创建..."
+      },
+      "toasts": {
+        "created": "已添加需求",
+        "create_failed": "无法添加需求",
+        "updated": "已保存需求",
+        "update_failed": "无法保存需求",
+        "deleted": "已删除需求",
+        "delete_failed": "无法删除需求",
+        "converted": "已创建工作项 {id}",
+        "convert_failed": "无法创建工作项",
+        "linked": "已将工作项关联到需求",
+        "link_failed": "无法关联工作项",
+        "unlinked": "已取消工作项与需求的关联",
+        "unlink_failed": "无法取消关联工作项"
+      },
+      "delete_dialog": {
+        "title": "删除需求“{name}”？",
+        "description": "通过它关联的工作项将与客户取消关联，但不会被删除。",
+        "confirm": "删除",
+        "confirming": "正在删除..."
+      }
+    },
+    "work_items": {
+      "empty": "还没有工作项关联到该客户。",
+      "load_failed": "无法加载关联的工作项。",
+      "link": "关联工作项",
+      "unlink": "取消关联",
+      "unlinking": "正在取消关联...",
+      "unlink_aria": "取消关联 {id}",
+      "columns": {
+        "name": "工作项",
+        "state": "状态",
+        "priority": "优先级"
+      },
+      "unlink_dialog": {
+        "title": "取消关联 {id}？",
+        "description": "该工作项将与客户及其所有需求取消关联。工作项本身会保留。"
+      },
+      "toasts": {
+        "linked": "已关联工作项",
+        "link_failed": "无法关联工作项",
+        "unlinked": "已取消关联工作项",
+        "unlink_failed": "无法取消关联工作项"
+      }
+    },
+    "properties": {
+      "title": "客户属性",
+      "description": "每个客户都具有的自定义字段，例如套餐、等级或客户经理。",
+      "add": "添加属性",
+      "empty": "还没有客户属性。",
+      "load_failed": "无法加载客户属性。",
+      "options_count": "{count, plural, other{# 个选项}}",
+      "columns": {
+        "name": "属性",
+        "type": "类型",
+        "required": "必填",
+        "multi": "多个值",
+        "status": "状态"
+      },
+      "status": {
+        "active": "显示",
+        "inactive": "隐藏"
+      },
+      "actions": {
+        "edit": "编辑",
+        "delete": "删除"
+      },
+      "type": {
+        "TEXT": "文本",
+        "DECIMAL": "数字",
+        "BOOLEAN": "是或否",
+        "DATETIME": "日期",
+        "OPTION": "选项",
+        "RELATION": "关联",
+        "URL": "网址",
+        "EMAIL": "邮箱",
+        "FILE": "文件"
+      },
+      "relation_type": {
+        "USER": "工作区成员",
+        "ISSUE": "工作项"
+      },
+      "form": {
+        "create_title": "添加客户属性",
+        "edit_title": "编辑 {name}",
+        "display_name": "名称",
+        "display_name_placeholder": "例如：套餐",
+        "name_required": "请填写属性名称。",
+        "description": "描述",
+        "type": "类型",
+        "type_locked": "属性创建后无法更改类型。",
+        "relation_type": "关联对象",
+        "options": "选项",
+        "option_label": "选项 {number}",
+        "option_placeholder": "选项名称",
+        "add_option": "添加选项",
+        "remove_option": "移除选项 {name}",
+        "options_required": "请至少添加一个选项。",
+        "duplicate_option": "有两个选项名称相同。",
+        "required": "必填",
+        "multi": "允许多个值",
+        "active": "在客户上显示",
+        "active_hint": "隐藏的属性会保留其值，但不会显示或被编辑。"
+      },
+      "option_dialog": {
+        "title": "移除选项 {name}？",
+        "description": "选择了“{name}”的客户将失去该值。此操作无法撤销。",
+        "confirm": "移除选项"
+      },
+      "toasts": {
+        "created": "已添加属性",
+        "create_failed": "无法添加属性",
+        "updated": "已保存属性",
+        "update_failed": "无法保存属性",
+        "deleted": "已删除属性",
+        "delete_failed": "无法删除属性",
+        "option_removed": "已移除选项",
+        "option_remove_failed": "无法移除选项"
+      },
+      "delete_dialog": {
+        "title": "删除属性 {name}？",
+        "description": "所有客户在该属性上的值也会被删除。此操作无法撤销。",
+        "confirm": "删除",
+        "confirming": "正在删除..."
+      }
+    },
+    "panel": {
+      "title": "客户",
+      "add": "关联客户",
+      "empty": "未关联客户。",
+      "load_failed": "无法加载客户。",
+      "search_placeholder": "搜索客户",
+      "results": "可关联的客户",
+      "no_results": "未找到客户。",
+      "unlink_aria": "取消关联 {name}",
+      "linked": "已关联到 {name}",
+      "link_failed": "无法关联客户",
+      "unlinked": "已取消与 {name} 的关联",
+      "unlink_failed": "无法取消关联客户"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "已存在同名客户。",
+      "PROPERTY_NAME_EXISTS": "已存在同名客户属性。",
+      "PROJECT_FORBIDDEN": "只有该项目的成员才能在其中创建工作项。",
+      "PROJECT_NOT_FOUND": "该项目不存在或已归档。",
+      "LINK_NOT_FOUND": "该工作项未关联到此客户。",
+      "forbidden": "你没有执行此操作的权限。",
+      "generic": "出了点问题，请重试。"
+    }
+  }
+}

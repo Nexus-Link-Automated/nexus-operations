@@ -23,7 +23,12 @@ if [ "$1" = "compose" ]; then
     ps) echo "stub-container-id" ;;
     exec)
       case "$3" in
-        plane-db) printf 'PGDMP stub dump' ;;
+        plane-db)
+          case "$*" in
+            *'exec psql'*) "$STUB_HELPERS/fake-psql" ;;
+            *) printf 'PGDMP stub dump' ;;
+          esac
+          ;;
         agent-runner)
           printf '%s\n' "$6" >"$STUB_DIR/runner-command"
           if [ -n "${STUB_RUNNER_STATUS:-}" ]; then exit "$STUB_RUNNER_STATUS"; fi
@@ -73,6 +78,7 @@ export PATH="$work/bin:$PATH"
 [ "$(command -v docker)" = "$work/bin/docker" ] || { echo "The docker stub is not first on PATH." >&2; exit 1; }
 
 export STUB_DIR="$work"
+export STUB_HELPERS="$here/stubs"
 export ENV_FILE="$work/env"
 export RCLONE_CONFIG_DIR="$work/rclone"
 export BACKUP_REMOTE="crypt-test:"
@@ -131,7 +137,7 @@ listed() { awk '{ print $2 }' "$work/uploaded/SHA256SUMS" | sort | tr '\n' ' '; 
 
 reset
 if BACKUP_EXTRA_PATHS="$work/stubdata" run \
-  && [ "$(listed)" = "agent_workspaces.tar.gz env extra.tar.gz postgres.dump uploads.tar.gz " ] \
+  && [ "$(listed)" = "MANIFEST.json agent_workspaces.tar.gz env extra.tar.gz postgres.dump uploads.tar.gz " ] \
   && [ ! -e "$work/uploaded/WORKSPACES_OMITTED" ] \
   && (cd "$work/uploaded" && sha256sum -c SHA256SUMS >/dev/null); then
   pass "the checksums cover the workspaces archive and the extra paths, with no marker"
@@ -142,7 +148,7 @@ fi
 reset
 if BACKUP_EXTRA_PATHS="$work/stubdata" BACKUP_WORKSPACES_MAX_BYTES=1024 STUB_RUNNER_BYTES=1048576 run; then
   fail "an oversized archive with extra paths did not fail the run"
-elif [ "$(listed)" = "WORKSPACES_OMITTED env extra.tar.gz postgres.dump uploads.tar.gz " ] \
+elif [ "$(listed)" = "MANIFEST.json WORKSPACES_OMITTED env extra.tar.gz postgres.dump uploads.tar.gz " ] \
   && (cd "$work/uploaded" && sha256sum -c SHA256SUMS >/dev/null); then
   pass "the checksums cover the marker and the extra paths when the workspaces are left out"
 else

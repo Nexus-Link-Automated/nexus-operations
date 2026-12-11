@@ -6,15 +6,23 @@ from django.urls import path
 
 from plane.nexus.views.features import ProjectFeatureAPIEndpoint, WorkspaceFeatureAPIEndpoint
 
+
+def project_feature_routes(wrap=lambda view: view, prefix="nexus") -> list:
+    """A project's feature switches; also mounted for the web app's session (`plane.nexus.urls.app`)."""
+    return [
+        path(
+            "workspaces/<str:slug>/projects/<uuid:project_id>/features/",
+            wrap(ProjectFeatureAPIEndpoint).as_view(http_method_names=["get", "patch"]),
+            name=f"{prefix}-project-features",
+        ),
+    ]
+
+
 urlpatterns = [
     path(
         "workspaces/<str:slug>/features/",
         WorkspaceFeatureAPIEndpoint.as_view(http_method_names=["get", "patch"]),
         name="nexus-workspace-features",
     ),
-    path(
-        "workspaces/<str:slug>/projects/<uuid:project_id>/features/",
-        ProjectFeatureAPIEndpoint.as_view(http_method_names=["get", "patch"]),
-        name="nexus-project-features",
-    ),
+    *project_feature_routes(),
 ]

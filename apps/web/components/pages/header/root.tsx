@@ -14,6 +14,7 @@ import { Header, EHeaderVariant } from "@plane/blocks/layout";
 import { calculateTotalFilters } from "@plane/utils";
 // components
 import { FiltersDropdown } from "@/components/issues/issue-layouts/filters";
+import { PagesCollectionFilter } from "@/components/page-collections/pages-collection-filter";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { usePageStore } from "@/hooks/store";
@@ -65,6 +66,7 @@ export const PagesListHeaderRoot = observer(function PagesListHeaderRoot(props: 
           <PageTabNavigation workspaceSlug={workspaceSlug} projectId={projectId} pageType={pageType} />
         </Header.LeftItem>
         <Header.RightItem className="items-center">
+          <PagesCollectionFilter workspaceSlug={workspaceSlug} projectId={projectId} />
           <PageSearchInput
             searchQuery={filters.searchQuery}
             updateSearchQuery={(val) => updateFilters("searchQuery", val)}

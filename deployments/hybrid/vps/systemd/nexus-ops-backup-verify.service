@@ -1,0 +1,28 @@
+# Weekly restore test: restore.sh verify latest restores the newest backup into a
+# throwaway Postgres container and checks it against its manifest. Installed like
+# nexus-ops-backup.service.
+[Unit]
+Description=Nexus Operations backup restore test
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/nexus-ops/backup.env
+ExecStart=@INSTALL_DIR@/restore.sh verify latest
+TimeoutStartSec=2h
+Nice=10
+CPUSchedulingPolicy=batch
+IOSchedulingClass=idle
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

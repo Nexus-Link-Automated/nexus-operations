@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Waktu",
+    "retry": "Coba lagi",
+    "unknown_member": "Mantan anggota",
+    "tabs": {
+      "mine": "Waktu saya",
+      "report": "Laporan proyek"
+    },
+    "panel": {
+      "title": "Waktu",
+      "log_time": "Catat waktu",
+      "total": "{logged} tercatat",
+      "total_of_estimate": "{logged} tercatat dari perkiraan {estimate}",
+      "over_estimate": "(lebih {over})",
+      "entries": "Catatan waktu",
+      "empty": "Belum ada waktu yang dicatat.",
+      "load_failed": "Tidak dapat memuat catatan waktu.",
+      "logged": "Waktu dicatat",
+      "updated": "Catatan waktu diperbarui",
+      "deleted": "Catatan waktu dihapus",
+      "save_failed": "Tidak dapat menyimpan catatan waktu",
+      "delete_failed": "Tidak dapat menghapus catatan waktu",
+      "edit_aria": "Edit catatan {duration}",
+      "delete_aria": "Hapus catatan {duration}"
+    },
+    "form": {
+      "create_title": "Catat waktu",
+      "edit_title": "Edit catatan waktu",
+      "duration": "Waktu yang digunakan",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Contoh: 1h 30m, 90m, 1.5h atau 1:30",
+      "duration_invalid": "Masukkan waktu seperti 1h 30m, 90m atau 1.5h.",
+      "day": "Tanggal",
+      "day_required": "Pilih hari pekerjaan dilakukan.",
+      "day_future": "Tanggal tidak boleh di masa depan.",
+      "note": "Catatan",
+      "note_placeholder": "Apa yang Anda kerjakan?",
+      "log": "Catat waktu",
+      "save": "Simpan"
+    },
+    "delete_dialog": {
+      "title": "Hapus catatan waktu ini?",
+      "description": "Catatan {duration} akan dihapus dari item kerja dan dari semua laporan.",
+      "confirm": "Hapus",
+      "confirming": "Menghapus"
+    },
+    "range": {
+      "label": "Periode",
+      "this_week": "Minggu ini",
+      "last_week": "Minggu lalu",
+      "last_7_days": "7 hari terakhir",
+      "this_month": "Bulan ini",
+      "last_month": "Bulan lalu",
+      "custom": "Kustom",
+      "from": "Dari",
+      "to": "Sampai",
+      "incomplete": "Pilih kedua tanggal.",
+      "reversed": "Tanggal mulai berada setelah tanggal akhir.",
+      "too_long": "Pilih periode maksimal satu tahun."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Anda belum mencatat waktu pada periode ini.",
+      "load_failed": "Tidak dapat memuat waktu Anda.",
+      "truncated": "Menampilkan {shown} entri terbaru dari {total}. Total menghitung semuanya."
+    },
+    "report": {
+      "project": "Proyek",
+      "no_projects": "Bergabunglah dengan proyek untuk melihat laporan waktunya.",
+      "total": "{logged} tercatat dalam {count, plural, one {# entri} other {# entri}}",
+      "empty": "Tidak ada waktu yang dicatat di proyek ini pada periode ini.",
+      "load_failed": "Tidak dapat memuat laporan waktu.",
+      "by_member": "Per anggota",
+      "by_work_item": "Per item kerja",
+      "member": "Anggota",
+      "members": "Siapa",
+      "work_item": "Item kerja",
+      "entries": "Entri",
+      "time": "Waktu",
+      "share": "Porsi",
+      "export": "Ekspor CSV",
+      "export_failed": "Tidak dapat mengekspor laporan waktu",
+      "export_truncated": "CSV berisi {shown} entri terbaru dari {total}. Pilih periode yang lebih pendek untuk sisanya."
+    },
+    "errors": {
+      "forbidden": "Anda tidak memiliki izin untuk melakukan itu di proyek ini.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi."
+    }
+  }
+}

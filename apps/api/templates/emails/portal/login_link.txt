@@ -1,0 +1,8 @@
+{% autoescape off %}Hello {{ name }},
+
+{% if invite %}You're invited to the {{ portal_name }} customer portal, where you can follow your requests, add new ones and talk to the team.{% else %}Here is your sign-in link for the {{ portal_name }} customer portal.{% endif %}
+
+Sign in: {{ link }}
+
+The link works once and expires in {{ minutes }} minutes. {% if invite %}When it has expired, open the portal and ask for a new link with this address ({{ email }}).{% else %}If you didn't ask for it, you can ignore this email.{% endif %}
+{% endautoescape %}

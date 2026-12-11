@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "集合",
+      "all": "所有集合",
+      "empty": "此标签页中没有归入该集合的页面。"
+    },
+    "privacy": {
+      "public": "公开",
+      "private": "私有"
+    },
+    "access": {
+      "view": "可查看",
+      "comment": "可评论",
+      "edit": "可编辑"
+    },
+    "picker": {
+      "none": "无集合",
+      "aria": "集合：{name}。点击更改",
+      "remove": "从集合中移除",
+      "moved": "页面已移至 {name}",
+      "removed": "页面已从其集合中移除",
+      "failed": "无法更改页面所属集合"
+    },
+    "manage": {
+      "open": "集合",
+      "title": "集合",
+      "create_title": "新建集合",
+      "name": "名称",
+      "name_placeholder": "规格说明、运行手册、会议记录…",
+      "name_required": "请为集合命名。",
+      "privacy": "隐私",
+      "privacy_hint": "隐私设置只能在创建集合时设定一次。私有集合仅其成员可见。归入其中的项目页面保留所属项目的访问权限。",
+      "create": "创建",
+      "created": "已创建集合 {name}",
+      "create_failed": "无法创建集合",
+      "renamed": "集合已重命名为 {name}",
+      "rename_failed": "无法重命名集合",
+      "deleted": "已删除集合 {name}",
+      "delete_failed": "无法删除集合",
+      "empty": "还没有集合。创建一个来归类页面。",
+      "list": "集合",
+      "page_count": "{count, plural, one {此项目中有 # 个页面} other {此项目中有 # 个页面}}",
+      "members_aria": "{name} 的成员",
+      "rename_aria": "重命名 {name}",
+      "delete_aria": "删除 {name}",
+      "back": "返回"
+    },
+    "delete": {
+      "description": "删除集合 {name}？其中的页面会保留，只是从集合中移出。",
+      "archive_pages": "同时归档其页面",
+      "private_note": "私有集合中的工作区页面无论如何都会被归档，以免对所有人可见。",
+      "confirm": "删除集合"
+    },
+    "members": {
+      "title": "{name} 的成员",
+      "public_hint": "工作区中的所有人都可以编辑公开集合，除非此处为某成员设置了更低的级别。",
+      "private_hint": "只有这些成员能看到此私有集合。",
+      "load_failed": "无法加载成员。",
+      "owner": "（所有者）",
+      "unknown": "前成员",
+      "access_aria": "{name} 的访问级别",
+      "remove_aria": "移除 {name}",
+      "add_title": "添加成员",
+      "member": "成员",
+      "pick": "选择成员",
+      "access": "访问权限",
+      "add": "添加",
+      "add_failed": "无法添加成员",
+      "update_failed": "无法更改访问级别",
+      "remove_failed": "无法移除成员"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "归入项目页面需要拥有该项目的成员角色。",
+      "ALREADY_MEMBER": "此人已是该集合的成员。",
+      "PAGE_IN_OTHER_COLLECTION": "该页面已在另一个集合中。",
+      "forbidden": "您没有权限更改此集合。",
+      "generic": "出了点问题，请重试。"
+    }
+  },
+  "work_item_pages": {
+    "title": "页面",
+    "add": "关联页面",
+    "empty": "没有关联的页面。",
+    "load_failed": "无法加载关联的页面。",
+    "search_placeholder": "搜索此项目的页面",
+    "results": "页面",
+    "no_results": "没有可关联的页面。",
+    "linked": "已关联 {name}",
+    "unlinked": "已取消关联 {name}",
+    "link_failed": "无法关联页面",
+    "unlink_failed": "无法取消关联页面",
+    "unlink_aria": "取消关联 {name}",
+    "workspace_page": "工作区页面"
+  }
+}

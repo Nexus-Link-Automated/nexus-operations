@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Müşteriler",
+    "add": "Müşteri ekle",
+    "search_placeholder": "Ada, e-postaya, web sitesine veya sektöre göre ara",
+    "load_failed": "Müşteriler yüklenemedi.",
+    "retry": "Tekrar dene",
+    "sort": {
+      "label": "Müşterileri sırala",
+      "newest": "Önce en yeni",
+      "oldest": "Önce en eski",
+      "name_asc": "Ad (A'dan Z'ye)",
+      "name_desc": "Ad (Z'den A'ya)",
+      "updated": "Son güncellenen",
+      "requests": "En çok talep",
+      "employees": "En çok çalışan"
+    },
+    "filter": {
+      "property": "Özelliğe göre filtrele",
+      "value": "Değer",
+      "clear": "Filtreleri temizle"
+    },
+    "columns": {
+      "name": "Ad",
+      "stage": "Aşama",
+      "contract_status": "Sözleşme",
+      "domain": "Sektör",
+      "employees": "Çalışanlar",
+      "requests": "Talepler",
+      "updated": "Güncellendi"
+    },
+    "fields": {
+      "name": "Ad",
+      "email": "E-posta",
+      "website_url": "Web sitesi",
+      "domain": "Sektör",
+      "employees": "Çalışanlar",
+      "stage": "Aşama",
+      "contract_status": "Sözleşme durumu",
+      "revenue": "Yıllık gelir",
+      "description": "Açıklama"
+    },
+    "stage": {
+      "lead": "Potansiyel müşteri",
+      "sales_qualified_lead": "Satışa uygun potansiyel müşteri",
+      "contract_negotiation": "Sözleşme görüşmesi",
+      "closed_won": "Kazanıldı",
+      "closed_lost": "Kaybedildi"
+    },
+    "contract_status": {
+      "active": "Aktif",
+      "pre_contract": "Sözleşme öncesi",
+      "signed": "İmzalandı",
+      "inactive": "Pasif"
+    },
+    "empty": {
+      "title": "Henüz müşteri yok",
+      "description": "Ne istediklerini ve onlar için yaptığınız iş öğelerini takip etmek için birlikte çalıştığınız şirketleri ekleyin.",
+      "no_match": "Bu arama veya filtreyle eşleşen müşteri yok."
+    },
+    "pagination": {
+      "summary": "{from}-{to} / {total}"
+    },
+    "form": {
+      "create_title": "Müşteri ekle",
+      "edit_title": "{name} düzenle",
+      "create": "Müşteri ekle",
+      "creating": "Ekleniyor...",
+      "save": "Kaydet",
+      "saving": "Kaydediliyor...",
+      "custom_properties": "Özel özellikler",
+      "validation": {
+        "name_required": "Müşteriye bir ad verin.",
+        "email_invalid": "Geçerli bir e-posta adresi girin.",
+        "url_invalid": "Geçerli bir web adresi girin.",
+        "employees_invalid": "Çalışan sayısını tam sayı olarak girin.",
+        "number_invalid": "{name} bir sayı olmalıdır.",
+        "required": "{name} gereklidir."
+      }
+    },
+    "value": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "not_set": "Ayarlanmadı",
+      "select": "Seç",
+      "comma_separated": "Birden fazla değeri virgülle ayırın.",
+      "unsupported": "API veya bir ajan aracılığıyla ayarlanır."
+    },
+    "toasts": {
+      "created": "Müşteri eklendi",
+      "create_failed": "Müşteri eklenemedi",
+      "updated": "Müşteri kaydedildi",
+      "update_failed": "Müşteri kaydedilemedi",
+      "values_failed": "Müşteri kaydedildi, ancak özel özellikleri kaydedilemedi",
+      "deleted": "Müşteri silindi",
+      "delete_failed": "Müşteri silinemedi"
+    },
+    "delete_dialog": {
+      "title": "{name} silinsin mi?",
+      "description": "Talepleri, özel özellik değerleri ve iş öğesi bağlantıları da silinir. İş öğelerinin kendisi kalır.",
+      "confirm": "Sil",
+      "confirming": "Siliniyor..."
+    },
+    "detail": {
+      "back": "Tüm müşteriler",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "not_found": "Bu müşteri mevcut değil veya silindi.",
+      "tabs": {
+        "overview": "Genel Bakış",
+        "requests": "Talepler",
+        "work_items": "İş Öğeleri"
+      },
+      "overview": {
+        "details": "Ayrıntılar",
+        "added": "Eklendi",
+        "custom_properties": "Özel özellikler",
+        "no_properties": "Henüz özel özellik yok.",
+        "manage_properties": "Özellikleri yönet"
+      }
+    },
+    "requests": {
+      "add": "Talep ekle",
+      "empty": "Bu müşteriden henüz talep yok.",
+      "load_failed": "Talepler yüklenemedi.",
+      "added": "Eklendi: {time}",
+      "linked_items": "İş Öğeleri",
+      "no_items": "Henüz iş öğesi yok.",
+      "actions": {
+        "convert": "İş öğesi oluştur",
+        "link_items": "İş öğelerini bağla",
+        "edit": "Düzenle",
+        "delete": "Sil"
+      },
+      "form": {
+        "create_title": "Talep ekle",
+        "edit_title": "{name} düzenle",
+        "name": "Talep",
+        "name_placeholder": "Müşterinin istediği",
+        "name_required": "Talebe bir ad verin.",
+        "link": "Bağlantı",
+        "description": "Ayrıntılar"
+      },
+      "convert_dialog": {
+        "title": "\"{name}\" talebinden iş öğesi oluştur",
+        "description": "İş öğesi bu talep aracılığıyla müşteriye bağlanır.",
+        "project": "Proje",
+        "project_placeholder": "Bir proje seçin",
+        "project_required": "İş öğesinin oluşturulacağı projeyi seçin.",
+        "no_projects": "İş öğesi ekleyebileceğiniz hiçbir projenin üyesi değilsiniz.",
+        "name": "İş öğesi başlığı",
+        "create": "İş öğesi oluştur",
+        "creating": "Oluşturuluyor..."
+      },
+      "toasts": {
+        "created": "Talep eklendi",
+        "create_failed": "Talep eklenemedi",
+        "updated": "Talep kaydedildi",
+        "update_failed": "Talep kaydedilemedi",
+        "deleted": "Talep silindi",
+        "delete_failed": "Talep silinemedi",
+        "converted": "{id} iş öğesi oluşturuldu",
+        "convert_failed": "İş öğesi oluşturulamadı",
+        "linked": "İş öğeleri talebe bağlandı",
+        "link_failed": "İş öğeleri bağlanamadı",
+        "unlinked": "İş öğesinin taleple bağlantısı kaldırıldı",
+        "unlink_failed": "İş öğesinin bağlantısı kaldırılamadı"
+      },
+      "delete_dialog": {
+        "title": "\"{name}\" talebi silinsin mi?",
+        "description": "Bu talep aracılığıyla bağlanan iş öğelerinin müşteriyle bağlantısı kaldırılır, ancak silinmezler.",
+        "confirm": "Sil",
+        "confirming": "Siliniyor..."
+      }
+    },
+    "work_items": {
+      "empty": "Bu müşteriye henüz bağlı iş öğesi yok.",
+      "load_failed": "Bağlı iş öğeleri yüklenemedi.",
+      "link": "İş öğelerini bağla",
+      "unlink": "Bağlantıyı kaldır",
+      "unlinking": "Bağlantı kaldırılıyor...",
+      "unlink_aria": "{id} bağlantısını kaldır",
+      "columns": {
+        "name": "İş öğesi",
+        "state": "Durum",
+        "priority": "Öncelik"
+      },
+      "unlink_dialog": {
+        "title": "{id} bağlantısı kaldırılsın mı?",
+        "description": "İş öğesinin müşteriyle ve müşterinin tüm talepleriyle bağlantısı kaldırılır. İş öğesinin kendisi kalır."
+      },
+      "toasts": {
+        "linked": "İş öğeleri bağlandı",
+        "link_failed": "İş öğeleri bağlanamadı",
+        "unlinked": "İş öğesinin bağlantısı kaldırıldı",
+        "unlink_failed": "İş öğesinin bağlantısı kaldırılamadı"
+      }
+    },
+    "properties": {
+      "title": "Müşteri özellikleri",
+      "description": "Her müşteride bulunan özel alanlar; örneğin plan, seviye veya hesap yöneticisi.",
+      "add": "Özellik ekle",
+      "empty": "Henüz müşteri özelliği yok.",
+      "load_failed": "Müşteri özellikleri yüklenemedi.",
+      "options_count": "{count, plural, other{# seçenek}}",
+      "columns": {
+        "name": "Özellik",
+        "type": "Tür",
+        "required": "Gerekli",
+        "multi": "Birden fazla değer",
+        "status": "Durum"
+      },
+      "status": {
+        "active": "Gösteriliyor",
+        "inactive": "Gizli"
+      },
+      "actions": {
+        "edit": "Düzenle",
+        "delete": "Sil"
+      },
+      "type": {
+        "TEXT": "Metin",
+        "DECIMAL": "Sayı",
+        "BOOLEAN": "Evet veya hayır",
+        "DATETIME": "Tarih",
+        "OPTION": "Seçenekler",
+        "RELATION": "İlişki",
+        "URL": "Web adresi",
+        "EMAIL": "E-posta",
+        "FILE": "Dosya"
+      },
+      "relation_type": {
+        "USER": "Çalışma alanı üyesi",
+        "ISSUE": "İş öğesi"
+      },
+      "form": {
+        "create_title": "Müşteri özelliği ekle",
+        "edit_title": "{name} düzenle",
+        "display_name": "Ad",
+        "display_name_placeholder": "Örneğin: Plan",
+        "name_required": "Özelliğe bir ad verin.",
+        "description": "Açıklama",
+        "type": "Tür",
+        "type_locked": "Özellik oluşturulduktan sonra türü değiştirilemez.",
+        "relation_type": "İlişkili olduğu",
+        "options": "Seçenekler",
+        "option_label": "Seçenek {number}",
+        "option_placeholder": "Seçenek adı",
+        "add_option": "Seçenek ekle",
+        "remove_option": "{name} seçeneğini kaldır",
+        "options_required": "En az bir seçenek ekleyin.",
+        "duplicate_option": "İki seçenek aynı ada sahip.",
+        "required": "Gerekli",
+        "multi": "Birden fazla değere izin ver",
+        "active": "Müşterilerde göster",
+        "active_hint": "Gizli bir özellik değerlerini korur, ancak gösterilmez ve düzenlenmez."
+      },
+      "option_dialog": {
+        "title": "{name} seçeneği kaldırılsın mı?",
+        "description": "\"{name}\" seçeneğini seçen müşteriler bu değeri kaybeder. Bu işlem geri alınamaz.",
+        "confirm": "Seçeneği kaldır"
+      },
+      "toasts": {
+        "created": "Özellik eklendi",
+        "create_failed": "Özellik eklenemedi",
+        "updated": "Özellik kaydedildi",
+        "update_failed": "Özellik kaydedilemedi",
+        "deleted": "Özellik silindi",
+        "delete_failed": "Özellik silinemedi",
+        "option_removed": "Seçenek kaldırıldı",
+        "option_remove_failed": "Seçenek kaldırılamadı"
+      },
+      "delete_dialog": {
+        "title": "{name} özelliği silinsin mi?",
+        "description": "Her müşterideki değeri de silinir. Bu işlem geri alınamaz.",
+        "confirm": "Sil",
+        "confirming": "Siliniyor..."
+      }
+    },
+    "panel": {
+      "title": "Müşteriler",
+      "add": "Müşteri bağla",
+      "empty": "Bağlı müşteri yok.",
+      "load_failed": "Müşteriler yüklenemedi.",
+      "search_placeholder": "Müşteri ara",
+      "results": "Bağlanacak müşteriler",
+      "no_results": "Müşteri bulunamadı.",
+      "unlink_aria": "{name} bağlantısını kaldır",
+      "linked": "{name} ile bağlandı",
+      "link_failed": "Müşteri bağlanamadı",
+      "unlinked": "{name} ile bağlantı kaldırıldı",
+      "unlink_failed": "Müşterinin bağlantısı kaldırılamadı"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Bu ada sahip bir müşteri zaten var.",
+      "PROPERTY_NAME_EXISTS": "Bu ada sahip bir müşteri özelliği zaten var.",
+      "PROJECT_FORBIDDEN": "Bu projede yalnızca projenin üyeleri iş öğesi oluşturabilir.",
+      "PROJECT_NOT_FOUND": "Bu proje mevcut değil veya arşivlendi.",
+      "LINK_NOT_FOUND": "Bu iş öğesi müşteriye bağlı değil.",
+      "forbidden": "Bunu yapma izniniz yok.",
+      "generic": "Bir hata oluştu. Tekrar deneyin."
+    }
+  }
+}

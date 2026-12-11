@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Klanten",
+    "add": "Klant toevoegen",
+    "search_placeholder": "Zoeken op naam, e-mail, website of branche",
+    "load_failed": "Klanten konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "sort": {
+      "label": "Klanten sorteren",
+      "newest": "Nieuwste eerst",
+      "oldest": "Oudste eerst",
+      "name_asc": "Naam (A tot Z)",
+      "name_desc": "Naam (Z tot A)",
+      "updated": "Recent bijgewerkt",
+      "requests": "Meeste verzoeken",
+      "employees": "Meeste werknemers"
+    },
+    "filter": {
+      "property": "Filteren op eigenschap",
+      "value": "Waarde",
+      "clear": "Filters wissen"
+    },
+    "columns": {
+      "name": "Naam",
+      "stage": "Fase",
+      "contract_status": "Contract",
+      "domain": "Branche",
+      "employees": "Werknemers",
+      "requests": "Verzoeken",
+      "updated": "Bijgewerkt"
+    },
+    "fields": {
+      "name": "Naam",
+      "email": "E-mail",
+      "website_url": "Website",
+      "domain": "Branche",
+      "employees": "Werknemers",
+      "stage": "Fase",
+      "contract_status": "Contractstatus",
+      "revenue": "Jaaromzet",
+      "description": "Omschrijving"
+    },
+    "stage": {
+      "lead": "Lead",
+      "sales_qualified_lead": "Verkoopgekwalificeerde lead",
+      "contract_negotiation": "Contractonderhandeling",
+      "closed_won": "Gesloten gewonnen",
+      "closed_lost": "Gesloten verloren"
+    },
+    "contract_status": {
+      "active": "Actief",
+      "pre_contract": "Voorcontract",
+      "signed": "Ondertekend",
+      "inactive": "Inactief"
+    },
+    "empty": {
+      "title": "Nog geen klanten",
+      "description": "Voeg de bedrijven toe waarmee je werkt om bij te houden wat ze vragen en welke werkitems je voor ze uitvoert.",
+      "no_match": "Geen klanten komen overeen met deze zoekopdracht of dit filter."
+    },
+    "pagination": {
+      "summary": "{from}-{to} van {total}"
+    },
+    "form": {
+      "create_title": "Een klant toevoegen",
+      "edit_title": "{name} bewerken",
+      "create": "Klant toevoegen",
+      "creating": "Toevoegen...",
+      "save": "Opslaan",
+      "saving": "Opslaan...",
+      "custom_properties": "Aangepaste eigenschappen",
+      "validation": {
+        "name_required": "Geef de klant een naam.",
+        "email_invalid": "Voer een geldig e-mailadres in.",
+        "url_invalid": "Voer een geldig webadres in.",
+        "employees_invalid": "Voer een geheel aantal werknemers in.",
+        "number_invalid": "{name} moet een getal zijn.",
+        "required": "{name} is verplicht."
+      }
+    },
+    "value": {
+      "yes": "Ja",
+      "no": "Nee",
+      "not_set": "Niet ingesteld",
+      "select": "Selecteren",
+      "comma_separated": "Scheid meerdere waarden met komma's.",
+      "unsupported": "In te stellen via de API of een agent."
+    },
+    "toasts": {
+      "created": "Klant toegevoegd",
+      "create_failed": "Klant kon niet worden toegevoegd",
+      "updated": "Klant opgeslagen",
+      "update_failed": "Klant kon niet worden opgeslagen",
+      "values_failed": "De klant is opgeslagen, maar de aangepaste eigenschappen niet",
+      "deleted": "Klant verwijderd",
+      "delete_failed": "Klant kon niet worden verwijderd"
+    },
+    "delete_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "De verzoeken, waarden van aangepaste eigenschappen en koppelingen met werkitems worden ook verwijderd. De werkitems zelf blijven bestaan.",
+      "confirm": "Verwijderen",
+      "confirming": "Verwijderen..."
+    },
+    "detail": {
+      "back": "Alle klanten",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "not_found": "Deze klant bestaat niet of is verwijderd.",
+      "tabs": {
+        "overview": "Overzicht",
+        "requests": "Verzoeken",
+        "work_items": "Werkitems"
+      },
+      "overview": {
+        "details": "Details",
+        "added": "Toegevoegd",
+        "custom_properties": "Aangepaste eigenschappen",
+        "no_properties": "Nog geen aangepaste eigenschappen.",
+        "manage_properties": "Eigenschappen beheren"
+      }
+    },
+    "requests": {
+      "add": "Verzoek toevoegen",
+      "empty": "Nog geen verzoeken van deze klant.",
+      "load_failed": "Verzoeken konden niet worden geladen.",
+      "added": "Toegevoegd {time}",
+      "linked_items": "Werkitems",
+      "no_items": "Nog geen werkitems.",
+      "actions": {
+        "convert": "Werkitem maken",
+        "link_items": "Werkitems koppelen",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
+      },
+      "form": {
+        "create_title": "Een verzoek toevoegen",
+        "edit_title": "{name} bewerken",
+        "name": "Verzoek",
+        "name_placeholder": "Wat de klant vroeg",
+        "name_required": "Geef het verzoek een naam.",
+        "link": "Koppeling",
+        "description": "Details"
+      },
+      "convert_dialog": {
+        "title": "Een werkitem maken van \"{name}\"",
+        "description": "Het werkitem wordt via dit verzoek aan de klant gekoppeld.",
+        "project": "Project",
+        "project_placeholder": "Kies een project",
+        "project_required": "Kies het project waarin het werkitem wordt gemaakt.",
+        "no_projects": "Je bent geen lid van een project waaraan je werkitems kunt toevoegen.",
+        "name": "Titel van werkitem",
+        "create": "Werkitem maken",
+        "creating": "Maken..."
+      },
+      "toasts": {
+        "created": "Verzoek toegevoegd",
+        "create_failed": "Verzoek kon niet worden toegevoegd",
+        "updated": "Verzoek opgeslagen",
+        "update_failed": "Verzoek kon niet worden opgeslagen",
+        "deleted": "Verzoek verwijderd",
+        "delete_failed": "Verzoek kon niet worden verwijderd",
+        "converted": "Werkitem {id} gemaakt",
+        "convert_failed": "Werkitem kon niet worden gemaakt",
+        "linked": "Werkitems gekoppeld aan het verzoek",
+        "link_failed": "Werkitems konden niet worden gekoppeld",
+        "unlinked": "Werkitem ontkoppeld van het verzoek",
+        "unlink_failed": "Werkitem kon niet worden ontkoppeld"
+      },
+      "delete_dialog": {
+        "title": "Het verzoek \"{name}\" verwijderen?",
+        "description": "De werkitems die via dit verzoek zijn gekoppeld, worden van de klant ontkoppeld, maar niet verwijderd.",
+        "confirm": "Verwijderen",
+        "confirming": "Verwijderen..."
+      }
+    },
+    "work_items": {
+      "empty": "Er zijn nog geen werkitems aan deze klant gekoppeld.",
+      "load_failed": "Gekoppelde werkitems konden niet worden geladen.",
+      "link": "Werkitems koppelen",
+      "unlink": "Ontkoppelen",
+      "unlinking": "Ontkoppelen...",
+      "unlink_aria": "{id} ontkoppelen",
+      "columns": {
+        "name": "Werkitem",
+        "state": "Status",
+        "priority": "Prioriteit"
+      },
+      "unlink_dialog": {
+        "title": "{id} ontkoppelen?",
+        "description": "Het werkitem wordt ontkoppeld van de klant en van al diens verzoeken. Het werkitem zelf blijft bestaan."
+      },
+      "toasts": {
+        "linked": "Werkitems gekoppeld",
+        "link_failed": "Werkitems konden niet worden gekoppeld",
+        "unlinked": "Werkitem ontkoppeld",
+        "unlink_failed": "Werkitem kon niet worden ontkoppeld"
+      }
+    },
+    "properties": {
+      "title": "Klanteigenschappen",
+      "description": "Aangepaste velden die elke klant heeft, zoals abonnement, niveau of accountmanager.",
+      "add": "Eigenschap toevoegen",
+      "empty": "Nog geen klanteigenschappen.",
+      "load_failed": "Klanteigenschappen konden niet worden geladen.",
+      "options_count": "{count, plural, one{# optie} other{# opties}}",
+      "columns": {
+        "name": "Eigenschap",
+        "type": "Type",
+        "required": "Verplicht",
+        "multi": "Meerdere waarden",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Zichtbaar",
+        "inactive": "Verborgen"
+      },
+      "actions": {
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
+      },
+      "type": {
+        "TEXT": "Tekst",
+        "DECIMAL": "Getal",
+        "BOOLEAN": "Ja of nee",
+        "DATETIME": "Datum",
+        "OPTION": "Opties",
+        "RELATION": "Relatie",
+        "URL": "Webadres",
+        "EMAIL": "E-mail",
+        "FILE": "Bestand"
+      },
+      "relation_type": {
+        "USER": "Werkruimtelid",
+        "ISSUE": "Werkitem"
+      },
+      "form": {
+        "create_title": "Een klanteigenschap toevoegen",
+        "edit_title": "{name} bewerken",
+        "display_name": "Naam",
+        "display_name_placeholder": "Bijvoorbeeld: Abonnement",
+        "name_required": "Geef de eigenschap een naam.",
+        "description": "Omschrijving",
+        "type": "Type",
+        "type_locked": "Het type kan niet meer worden gewijzigd nadat de eigenschap is gemaakt.",
+        "relation_type": "Verwijst naar",
+        "options": "Opties",
+        "option_label": "Optie {number}",
+        "option_placeholder": "Naam van optie",
+        "add_option": "Optie toevoegen",
+        "remove_option": "Optie {name} verwijderen",
+        "options_required": "Voeg minstens één optie toe.",
+        "duplicate_option": "Twee opties hebben dezelfde naam.",
+        "required": "Verplicht",
+        "multi": "Meerdere waarden toestaan",
+        "active": "Tonen bij klanten",
+        "active_hint": "Een verborgen eigenschap behoudt haar waarden, maar wordt niet getoond of bewerkt."
+      },
+      "option_dialog": {
+        "title": "De optie {name} verwijderen?",
+        "description": "Klanten die \"{name}\" hebben gekozen, verliezen die waarde. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Optie verwijderen"
+      },
+      "toasts": {
+        "created": "Eigenschap toegevoegd",
+        "create_failed": "Eigenschap kon niet worden toegevoegd",
+        "updated": "Eigenschap opgeslagen",
+        "update_failed": "Eigenschap kon niet worden opgeslagen",
+        "deleted": "Eigenschap verwijderd",
+        "delete_failed": "Eigenschap kon niet worden verwijderd",
+        "option_removed": "Optie verwijderd",
+        "option_remove_failed": "Optie kon niet worden verwijderd"
+      },
+      "delete_dialog": {
+        "title": "De eigenschap {name} verwijderen?",
+        "description": "De waarde ervan wordt bij elke klant ook verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "confirm": "Verwijderen",
+        "confirming": "Verwijderen..."
+      }
+    },
+    "panel": {
+      "title": "Klanten",
+      "add": "Klant koppelen",
+      "empty": "Geen klanten gekoppeld.",
+      "load_failed": "Klanten konden niet worden geladen.",
+      "search_placeholder": "Klanten zoeken",
+      "results": "Te koppelen klanten",
+      "no_results": "Geen klanten gevonden.",
+      "unlink_aria": "{name} ontkoppelen",
+      "linked": "Gekoppeld aan {name}",
+      "link_failed": "Klant kon niet worden gekoppeld",
+      "unlinked": "Ontkoppeld van {name}",
+      "unlink_failed": "Klant kon niet worden ontkoppeld"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Er bestaat al een klant met deze naam.",
+      "PROPERTY_NAME_EXISTS": "Er bestaat al een klanteigenschap met deze naam.",
+      "PROJECT_FORBIDDEN": "Alleen leden van dat project kunnen er werkitems in maken.",
+      "PROJECT_NOT_FOUND": "Dat project bestaat niet of is gearchiveerd.",
+      "LINK_NOT_FOUND": "Dat werkitem is niet aan de klant gekoppeld.",
+      "forbidden": "Je hebt geen toestemming om dit te doen.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw."
+    }
+  }
+}

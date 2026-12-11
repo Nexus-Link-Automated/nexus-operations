@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Zákazníci",
+    "add": "Přidat zákazníka",
+    "search_placeholder": "Hledat podle názvu, e-mailu, webu nebo odvětví",
+    "load_failed": "Zákazníky se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "sort": {
+      "label": "Řadit zákazníky",
+      "newest": "Nejnovější první",
+      "oldest": "Nejstarší první",
+      "name_asc": "Název (A–Z)",
+      "name_desc": "Název (Z–A)",
+      "updated": "Nedávno aktualizované",
+      "requests": "Nejvíce požadavků",
+      "employees": "Nejvíce zaměstnanců"
+    },
+    "filter": {
+      "property": "Filtrovat podle vlastnosti",
+      "value": "Hodnota",
+      "clear": "Vymazat filtry"
+    },
+    "columns": {
+      "name": "Název",
+      "stage": "Fáze",
+      "contract_status": "Smlouva",
+      "domain": "Odvětví",
+      "employees": "Zaměstnanci",
+      "requests": "Požadavky",
+      "updated": "Aktualizováno"
+    },
+    "fields": {
+      "name": "Název",
+      "email": "E-mail",
+      "website_url": "Web",
+      "domain": "Odvětví",
+      "employees": "Zaměstnanci",
+      "stage": "Fáze",
+      "contract_status": "Stav smlouvy",
+      "revenue": "Roční obrat",
+      "description": "Popis"
+    },
+    "stage": {
+      "lead": "Potenciální zákazník",
+      "sales_qualified_lead": "Kvalifikovaný obchodní kontakt",
+      "contract_negotiation": "Vyjednávání smlouvy",
+      "closed_won": "Uzavřeno – získáno",
+      "closed_lost": "Uzavřeno – ztraceno"
+    },
+    "contract_status": {
+      "active": "Aktivní",
+      "pre_contract": "Před smlouvou",
+      "signed": "Podepsáno",
+      "inactive": "Neaktivní"
+    },
+    "empty": {
+      "title": "Zatím žádní zákazníci",
+      "description": "Přidejte firmy, se kterými spolupracujete, abyste měli přehled o jejich požadavcích a pracovních položkách, které pro ně děláte.",
+      "no_match": "Tomuto hledání nebo filtru neodpovídají žádní zákazníci."
+    },
+    "pagination": {
+      "summary": "{from}–{to} z {total}"
+    },
+    "form": {
+      "create_title": "Přidat zákazníka",
+      "edit_title": "Upravit {name}",
+      "create": "Přidat zákazníka",
+      "creating": "Přidávání...",
+      "save": "Uložit",
+      "saving": "Ukládání...",
+      "custom_properties": "Vlastní vlastnosti",
+      "validation": {
+        "name_required": "Zadejte název zákazníka.",
+        "email_invalid": "Zadejte platnou e-mailovou adresu.",
+        "url_invalid": "Zadejte platnou webovou adresu.",
+        "employees_invalid": "Zadejte celý počet zaměstnanců.",
+        "number_invalid": "{name} musí být číslo.",
+        "required": "{name} je povinné."
+      }
+    },
+    "value": {
+      "yes": "Ano",
+      "no": "Ne",
+      "not_set": "Nenastaveno",
+      "select": "Vybrat",
+      "comma_separated": "Více hodnot oddělte čárkami.",
+      "unsupported": "Nastavuje se přes API nebo agenta."
+    },
+    "toasts": {
+      "created": "Zákazník přidán",
+      "create_failed": "Zákazníka se nepodařilo přidat",
+      "updated": "Zákazník uložen",
+      "update_failed": "Zákazníka se nepodařilo uložit",
+      "values_failed": "Zákazník byl uložen, ale jeho vlastní vlastnosti ne",
+      "deleted": "Zákazník smazán",
+      "delete_failed": "Zákazníka se nepodařilo smazat"
+    },
+    "delete_dialog": {
+      "title": "Smazat {name}?",
+      "description": "Smažou se i jeho požadavky, hodnoty vlastních vlastností a propojení s pracovními položkami. Samotné pracovní položky zůstanou.",
+      "confirm": "Smazat",
+      "confirming": "Mazání..."
+    },
+    "detail": {
+      "back": "Všichni zákazníci",
+      "edit": "Upravit",
+      "delete": "Smazat",
+      "not_found": "Tento zákazník neexistuje nebo byl smazán.",
+      "tabs": {
+        "overview": "Přehled",
+        "requests": "Požadavky",
+        "work_items": "Pracovní položky"
+      },
+      "overview": {
+        "details": "Podrobnosti",
+        "added": "Přidáno",
+        "custom_properties": "Vlastní vlastnosti",
+        "no_properties": "Zatím žádné vlastní vlastnosti.",
+        "manage_properties": "Spravovat vlastnosti"
+      }
+    },
+    "requests": {
+      "add": "Přidat požadavek",
+      "empty": "Od tohoto zákazníka zatím nejsou žádné požadavky.",
+      "load_failed": "Požadavky se nepodařilo načíst.",
+      "added": "Přidáno {time}",
+      "linked_items": "Pracovní položky",
+      "no_items": "Zatím žádné pracovní položky.",
+      "actions": {
+        "convert": "Vytvořit pracovní položku",
+        "link_items": "Propojit pracovní položky",
+        "edit": "Upravit",
+        "delete": "Smazat"
+      },
+      "form": {
+        "create_title": "Přidat požadavek",
+        "edit_title": "Upravit {name}",
+        "name": "Požadavek",
+        "name_placeholder": "O co zákazník žádal",
+        "name_required": "Zadejte název požadavku.",
+        "link": "Odkaz",
+        "description": "Podrobnosti"
+      },
+      "convert_dialog": {
+        "title": "Vytvořit pracovní položku z „{name}“",
+        "description": "Pracovní položka bude se zákazníkem propojena přes tento požadavek.",
+        "project": "Projekt",
+        "project_placeholder": "Vyberte projekt",
+        "project_required": "Vyberte projekt, ve kterém se má pracovní položka vytvořit.",
+        "no_projects": "Nejste členem žádného projektu, do kterého můžete přidávat pracovní položky.",
+        "name": "Název pracovní položky",
+        "create": "Vytvořit pracovní položku",
+        "creating": "Vytváření..."
+      },
+      "toasts": {
+        "created": "Požadavek přidán",
+        "create_failed": "Požadavek se nepodařilo přidat",
+        "updated": "Požadavek uložen",
+        "update_failed": "Požadavek se nepodařilo uložit",
+        "deleted": "Požadavek smazán",
+        "delete_failed": "Požadavek se nepodařilo smazat",
+        "converted": "Pracovní položka {id} vytvořena",
+        "convert_failed": "Pracovní položku se nepodařilo vytvořit",
+        "linked": "Pracovní položky propojeny s požadavkem",
+        "link_failed": "Pracovní položky se nepodařilo propojit",
+        "unlinked": "Pracovní položka odpojena od požadavku",
+        "unlink_failed": "Pracovní položku se nepodařilo odpojit"
+      },
+      "delete_dialog": {
+        "title": "Smazat požadavek „{name}“?",
+        "description": "Pracovní položky propojené jeho prostřednictvím budou od zákazníka odpojeny, ale nebudou smazány.",
+        "confirm": "Smazat",
+        "confirming": "Mazání..."
+      }
+    },
+    "work_items": {
+      "empty": "S tímto zákazníkem zatím nejsou propojeny žádné pracovní položky.",
+      "load_failed": "Propojené pracovní položky se nepodařilo načíst.",
+      "link": "Propojit pracovní položky",
+      "unlink": "Odpojit",
+      "unlinking": "Odpojování...",
+      "unlink_aria": "Odpojit {id}",
+      "columns": {
+        "name": "Pracovní položka",
+        "state": "Stav",
+        "priority": "Priorita"
+      },
+      "unlink_dialog": {
+        "title": "Odpojit {id}?",
+        "description": "Pracovní položka bude odpojena od zákazníka i od všech jeho požadavků. Samotná pracovní položka zůstane."
+      },
+      "toasts": {
+        "linked": "Pracovní položky propojeny",
+        "link_failed": "Pracovní položky se nepodařilo propojit",
+        "unlinked": "Pracovní položka odpojena",
+        "unlink_failed": "Pracovní položku se nepodařilo odpojit"
+      }
+    },
+    "properties": {
+      "title": "Vlastnosti zákazníků",
+      "description": "Vlastní pole, která má každý zákazník, například tarif, úroveň nebo správce účtu.",
+      "add": "Přidat vlastnost",
+      "empty": "Zatím žádné vlastnosti zákazníků.",
+      "load_failed": "Vlastnosti zákazníků se nepodařilo načíst.",
+      "options_count": "{count, plural, one{# možnost} few{# možnosti} many{# možnosti} other{# možností}}",
+      "columns": {
+        "name": "Vlastnost",
+        "type": "Typ",
+        "required": "Povinné",
+        "multi": "Více hodnot",
+        "status": "Stav"
+      },
+      "status": {
+        "active": "Zobrazeno",
+        "inactive": "Skryto"
+      },
+      "actions": {
+        "edit": "Upravit",
+        "delete": "Smazat"
+      },
+      "type": {
+        "TEXT": "Text",
+        "DECIMAL": "Číslo",
+        "BOOLEAN": "Ano, nebo ne",
+        "DATETIME": "Datum",
+        "OPTION": "Možnosti",
+        "RELATION": "Vztah",
+        "URL": "Webová adresa",
+        "EMAIL": "E-mail",
+        "FILE": "Soubor"
+      },
+      "relation_type": {
+        "USER": "Člen pracovního prostoru",
+        "ISSUE": "Pracovní položka"
+      },
+      "form": {
+        "create_title": "Přidat vlastnost zákazníka",
+        "edit_title": "Upravit {name}",
+        "display_name": "Název",
+        "display_name_placeholder": "Například: Tarif",
+        "name_required": "Zadejte název vlastnosti.",
+        "description": "Popis",
+        "type": "Typ",
+        "type_locked": "Typ nelze po vytvoření vlastnosti změnit.",
+        "relation_type": "Vztahuje se k",
+        "options": "Možnosti",
+        "option_label": "Možnost {number}",
+        "option_placeholder": "Název možnosti",
+        "add_option": "Přidat možnost",
+        "remove_option": "Odebrat možnost {name}",
+        "options_required": "Přidejte alespoň jednu možnost.",
+        "duplicate_option": "Dvě možnosti mají stejný název.",
+        "required": "Povinné",
+        "multi": "Povolit více hodnot",
+        "active": "Zobrazovat u zákazníků",
+        "active_hint": "Skrytá vlastnost si ponechá své hodnoty, ale nezobrazuje se ani neupravuje."
+      },
+      "option_dialog": {
+        "title": "Odebrat možnost {name}?",
+        "description": "Zákazníci, kteří vybrali „{name}“, tuto hodnotu ztratí. Tuto akci nelze vrátit zpět.",
+        "confirm": "Odebrat možnost"
+      },
+      "toasts": {
+        "created": "Vlastnost přidána",
+        "create_failed": "Vlastnost se nepodařilo přidat",
+        "updated": "Vlastnost uložena",
+        "update_failed": "Vlastnost se nepodařilo uložit",
+        "deleted": "Vlastnost smazána",
+        "delete_failed": "Vlastnost se nepodařilo smazat",
+        "option_removed": "Možnost odebrána",
+        "option_remove_failed": "Možnost se nepodařilo odebrat"
+      },
+      "delete_dialog": {
+        "title": "Smazat vlastnost {name}?",
+        "description": "Smažou se i hodnoty této vlastnosti u všech zákazníků. Tuto akci nelze vrátit zpět.",
+        "confirm": "Smazat",
+        "confirming": "Mazání..."
+      }
+    },
+    "panel": {
+      "title": "Zákazníci",
+      "add": "Propojit zákazníka",
+      "empty": "Žádní propojení zákazníci.",
+      "load_failed": "Zákazníky se nepodařilo načíst.",
+      "search_placeholder": "Hledat zákazníky",
+      "results": "Zákazníci k propojení",
+      "no_results": "Nebyli nalezeni žádní zákazníci.",
+      "unlink_aria": "Odpojit {name}",
+      "linked": "Propojeno se zákazníkem {name}",
+      "link_failed": "Zákazníka se nepodařilo propojit",
+      "unlinked": "Odpojeno od zákazníka {name}",
+      "unlink_failed": "Zákazníka se nepodařilo odpojit"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Zákazník s tímto názvem už existuje.",
+      "PROPERTY_NAME_EXISTS": "Vlastnost zákazníka s tímto názvem už existuje.",
+      "PROJECT_FORBIDDEN": "Pracovní položky v tomto projektu mohou vytvářet jen jeho členové.",
+      "PROJECT_NOT_FOUND": "Tento projekt neexistuje nebo byl archivován.",
+      "LINK_NOT_FOUND": "Tato pracovní položka není se zákazníkem propojena.",
+      "forbidden": "K této akci nemáte oprávnění.",
+      "generic": "Něco se pokazilo. Zkuste to znovu."
+    }
+  }
+}

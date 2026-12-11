@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stands in for the psql session that backup.sh holds open in the database container,
+# in tests that stub docker. It answers the queries backup.sh sends, one per line.
+#   STUB_PSQL_FAIL   fail at once, as psql does for a role that does not exist
+#   STUB_DB_BYTES    the database size to report (default: 1000)
+#   STUB_ROW_COUNTS  "table|count" lines for the row counts (default: issues and users)
+if [ -n "${STUB_PSQL_FAIL:-}" ]; then
+  echo 'psql: error: connection to server on socket failed: FATAL:  role "nobody" does not exist'
+  exit 2
+fi
+while IFS= read -r line; do
+  case "$line" in
+    *pg_export_snapshot*) echo "180001|plane|plane|${STUB_DB_BYTES:-1000}|00000003-0000001B-1" ;;
+    *query_to_xml*) printf '%b\n' "${STUB_ROW_COUNTS:-issues|10\nusers|3}" ;;
+    *information_schema.tables*) echo 42 ;;
+    '\q') exit 0 ;;
+    *__END__*) echo __END__ ;;
+  esac
+done
