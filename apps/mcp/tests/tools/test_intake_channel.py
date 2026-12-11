@@ -47,7 +47,10 @@ def test_a_refused_secret_is_not_echoed(registered, spy):
     spy.returns["intake_channels.update"] = HttpError(
         "HTTP 400",
         400,
-        {"error": "The request is not valid.", "errors": {"imap_password": ["Ensure this field has no more than 1024."]}},
+        {
+            "error": "The request is not valid.",
+            "errors": {"imap_password": ["Ensure this field has no more than 1024."]},
+        },
     )
     result = registered["intake_channel"].fn(
         action="update", project_id="p-1", channel_id="c-1", config='{"imap_password": "hunter2-secret"}'
@@ -88,7 +91,9 @@ def test_delete_answers_none(registered, spy):
 
 
 def test_messages_pages_with_before(registered, spy):
-    registered["intake_channel"].fn(action="messages", project_id="p-1", channel_id="c-1", before="2026-12-01T00:00:00Z")
+    registered["intake_channel"].fn(
+        action="messages", project_id="p-1", channel_id="c-1", before="2026-12-01T00:00:00Z"
+    )
     assert spy.recorder.only().kwargs["params"] == {"before": "2026-12-01T00:00:00Z"}
 
 

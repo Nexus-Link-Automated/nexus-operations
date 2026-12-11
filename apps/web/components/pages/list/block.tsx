@@ -6,6 +6,7 @@
 
 import { useRef } from "react";
 import { observer } from "mobx-react";
+import { useParams } from "next/navigation";
 import { Logo } from "@plane/blocks/emoji-icon-picker";
 import { PagesOutline } from "@makeplane/propel/icons";
 // plane imports
@@ -13,6 +14,7 @@ import { getPageName } from "@plane/utils";
 // components
 import { ListItem } from "@/components/core/list";
 import { BlockItemAction } from "@/components/pages/list/block-item-action";
+import { PageCollectionPicker } from "@/components/page-collections/page-collection-picker";
 // hooks
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // plane web hooks
@@ -34,6 +36,7 @@ export const PageListBlock = observer(function PageListBlock(props: TPageListBlo
     storeType,
   });
   const { isMobile } = usePlatformOS();
+  const { workspaceSlug, projectId } = useParams();
   // handle page check
   if (!page) return null;
   // derived values
@@ -53,7 +56,18 @@ export const PageListBlock = observer(function PageListBlock(props: TPageListBlo
       title={getPageName(name)}
       leftElementClassName="gap-2"
       itemLink={getRedirectionLink()}
-      actionableItems={<BlockItemAction page={page} parentRef={parentRef} storeType={storeType} />}
+      actionableItems={
+        <>
+          {workspaceSlug && projectId && (
+            <PageCollectionPicker
+              workspaceSlug={workspaceSlug.toString()}
+              projectId={projectId.toString()}
+              pageId={pageId}
+            />
+          )}
+          <BlockItemAction page={page} parentRef={parentRef} storeType={storeType} />
+        </>
+      }
       isMobile={isMobile}
       parentRef={parentRef}
     />

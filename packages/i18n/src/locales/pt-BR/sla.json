@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Políticas de SLA",
+      "title": "Políticas de SLA",
+      "description": "Com que rapidez as solicitações de clientes são respondidas e resolvidas. Cada solicitação recebe um cronômetro da primeira política que corresponder.",
+      "tab_policies": "Políticas",
+      "tab_report": "Relatório"
+    },
+    "metric": {
+      "first_response": "Primeira resposta",
+      "resolution": "Resolução"
+    },
+    "status": {
+      "none": "Não medido",
+      "running": "Em andamento",
+      "warning": "Vence em breve",
+      "paused": "Pausado",
+      "met": "Cumprido",
+      "breached": "Violado"
+    },
+    "filter": {
+      "open": "Abertos",
+      "closed": "Resolvidos",
+      "running": "Em andamento",
+      "warning": "Vence em breve",
+      "paused": "Pausado",
+      "breached": "Violado",
+      "met": "Cumprido"
+    },
+    "clock": {
+      "left": "Faltam {time}",
+      "paused_left": "Pausado · faltam {time}",
+      "paused_overdue": "Pausado · atrasado {time}",
+      "overdue": "Atrasado {time}",
+      "due": "Vence {time}",
+      "business_time": "Tempos em horário comercial da política"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa",
+      "none": "Sem prioridade"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Não iniciado",
+      "started": "Iniciado",
+      "triage": "Triagem"
+    },
+    "weekday": {
+      "0": "Segunda-feira",
+      "1": "Terça-feira",
+      "2": "Quarta-feira",
+      "3": "Quinta-feira",
+      "4": "Sexta-feira",
+      "5": "Sábado",
+      "6": "Domingo"
+    },
+    "no_policy": "Sem política",
+    "reopened": "{count, plural, one {reaberto uma vez} other {reaberto # vezes}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Políticas",
+      "description": "Testadas de cima para baixo: a primeira política ativa cujas condições são atendidas se aplica a uma solicitação.",
+      "new_policy": "Nova política",
+      "loading": "Carregando políticas…",
+      "empty_title": "Ainda não há políticas de SLA",
+      "empty_admin": "Adicione uma política para cronometrar solicitações de clientes.",
+      "empty_member": "Um administrador do espaço de trabalho pode adicionar políticas.",
+      "every_request": "Todas as solicitações",
+      "projects": "{count, plural, one {# projeto} other {# projetos}}",
+      "customers": "{count, plural, one {# cliente} other {# clientes}}",
+      "business_hours": "Horário comercial ({timezone})",
+      "always": "24/7",
+      "off": "Desativada",
+      "move_up": "Mover para cima",
+      "move_down": "Mover para baixo",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "enabled": "Política {name} ativada"
+    },
+    "delete_dialog": {
+      "title": "Excluir {name}?",
+      "description": "Solicitações abertas passam para a próxima política correspondente. As resolvidas mantêm seu resultado.",
+      "confirm": "Excluir política"
+    },
+    "form": {
+      "new_title": "Nova política de SLA",
+      "edit_title": "Editar política de SLA",
+      "description": "As metas são contadas no horário útil da política. Alterar uma política recalcula os cronômetros das solicitações abertas.",
+      "name": "Nome",
+      "name_required": "Dê um nome à política.",
+      "policy_description": "Descrição",
+      "targets": "Metas",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "target_required": "Informe uma meta de primeira resposta, de resolução ou ambas.",
+      "warning_percent": "Avisar em (% da meta)",
+      "match": "Aplica-se a",
+      "match_hint": "Deixe tudo vazio para aplicar a todas as solicitações. Prioridade e projeto são os do item de trabalho vinculado.",
+      "priorities": "Prioridades",
+      "projects": "Projetos",
+      "nothing_to_pick": "Nada para escolher.",
+      "customer_ids": "IDs de clientes",
+      "customer_ids_hint": "Separe os IDs com vírgulas.",
+      "customer_properties": "Propriedades do cliente",
+      "property_id": "ID da propriedade",
+      "property_values": "Valores (separados por vírgula)",
+      "add_property": "Adicionar condição de propriedade",
+      "remove": "Remover",
+      "open_time": "Horário útil",
+      "use_business_hours": "Contar só o horário comercial",
+      "always_open": "Contado 24/7.",
+      "timezone": "Fuso horário",
+      "business_hours": "Horário comercial",
+      "weekday": "Dia",
+      "start": "De",
+      "end": "Até",
+      "end_hint": "HH:MM, até 24:00",
+      "add_hours": "Adicionar horário",
+      "holidays": "Feriados",
+      "holiday": "Data",
+      "add_holiday": "Adicionar feriado",
+      "pause_states": "Pausar nos estados",
+      "pause_hint": "Os dois cronômetros param enquanto o item de trabalho estiver em um destes estados (por nome, em qualquer projeto).",
+      "state_name": "Nome do estado",
+      "state_group": "Grupo",
+      "any_group": "Qualquer grupo",
+      "state_by_id": "Estado {id}",
+      "add_pause_state": "Adicionar estado",
+      "escalation": "Escalonamento",
+      "escalation_hint": "Sem regras de automação: publicar em um canal e notificar os responsáveis. Regras com os gatilhos de SLA podem fazer mais.",
+      "channel": "Publicar no canal",
+      "no_channel": "Nenhum canal",
+      "current_channel": "O canal escolhido antes",
+      "notify_assignees": "Notificar os responsáveis",
+      "on_warning": "Em avisos",
+      "on_breach": "Em violações",
+      "save": "Salvar",
+      "create": "Criar política"
+    },
+    "report": {
+      "title": "Relatório de SLA",
+      "description": "Cronômetros abertos agora e como foram as solicitações iniciadas no período.",
+      "from": "De",
+      "to": "Até",
+      "export": "Exportar CSV",
+      "open_now": "Abertos agora",
+      "breach_rate_period": "Taxa de violação no período",
+      "by_policy": "Política",
+      "by_customer": "Cliente",
+      "by_month": "Mês",
+      "total": "Total",
+      "open": "Abertos",
+      "breach_rate": "Taxa de violação",
+      "no_rows": "Nada neste período.",
+      "timers": "Cronômetros",
+      "status_filter": "Status",
+      "no_timers": "Nenhum cronômetro com este status.",
+      "more": "Carregar mais"
+    },
+    "toasts": {
+      "created": "Política criada",
+      "updated": "Política salva",
+      "deleted": "Política excluída",
+      "delete_failed": "Não foi possível excluir a política",
+      "reorder_failed": "Não foi possível salvar a ordem",
+      "save_failed": "Não foi possível salvar a política"
+    },
+    "errors": {
+      "invalid": "Alguns campos não são válidos.",
+      "forbidden": "Você não tem acesso a isso.",
+      "generic": "Algo deu errado. Tente novamente."
+    }
+  }
+}

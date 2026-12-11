@@ -40,10 +40,24 @@ ACTIONS = (
     Action(
         "settings_update",
         ("project_id",),
-        ("enabled", "repo_url", "default_branch", "ready_state_id", "failed_state_id", "in_review_state_id"),
+        (
+            "enabled",
+            "repo_url",
+            "default_branch",
+            "ready_state_id",
+            "failed_state_id",
+            "in_review_state_id",
+            "done_state_id",
+            "retry_on_ci_failure",
+            "ci_retry_limit",
+            "follow_up_on_review",
+            "follow_up_limit",
+            "issue_sync",
+        ),
         note="project admins; only what you pass changes",
     ),
     Action("repository", ("project_id",), read=True, note="can jobs open pull requests"),
+    Action("github_status", ("project_id",), read=True, note="project admins: webhook deliveries, App permissions"),
 )
 
 FOOTER = (
@@ -52,7 +66,9 @@ FOOTER = (
     "job's machine if still allowed. "
     "The CRM moves the work item and comments when one ends: fixed -> In review, test_written or test_passed -> "
     "Ready, bug_found -> Failed; could_not_fix and job_error leave it. One active job per work item and job_action. "
-    'A state id set to "none" goes back to matching the column by name; repo_url "none" clears it.'
+    'A state id set to "none" goes back to matching the column by name; repo_url "none" clears it. '
+    "GitHub link-back: a merged job PR moves the item to done_state (none: first completed state); "
+    "retry_on_ci_failure/follow_up_on_review start follow-ups on the same PR; issue_sync needs Intake."
 )
 
 LEGACY: dict[str, str] = {}
@@ -106,6 +122,9 @@ class CodingJobs(BaseResource):
     def repository(self, workspace_slug: str, project_id: str) -> Any:
         return self._get(f"{workspace_slug}/projects/{project_id}/coding-settings/repository")
 
+    def github_status(self, workspace_slug: str, project_id: str) -> Any:
+        return self._get(f"{workspace_slug}/projects/{project_id}/coding-settings/github")
+
 
 def coding_jobs(client: Any) -> CodingJobs:
     return CodingJobs(client.config)
@@ -155,6 +174,7 @@ def register(mcp: FastMCP) -> None:
             "settings_get",
             "settings_update",
             "repository",
+            "github_status",
         ],
         project_id: str = "",
         workitem_id: str = "",
@@ -170,6 +190,13 @@ def register(mcp: FastMCP) -> None:
         ready_state_id: str = "",
         failed_state_id: str = "",
         in_review_state_id: str = "",
+        done_state_id: str = "",
+        # Unset is None: False switches the feature off.
+        retry_on_ci_failure: bool | None = None,
+        ci_retry_limit: int = 0,
+        follow_up_on_review: bool | None = None,
+        follow_up_limit: int = 0,
+        issue_sync: bool | None = None,
         text: str = "",
         cursor: str = "",
         per_page: int = 0,
@@ -190,6 +217,8 @@ def register(mcp: FastMCP) -> None:
                 return api.get_settings(workspace_slug, project_id)
             if action == "repository":
                 return api.repository(workspace_slug, project_id)
+            if action == "github_status":
+                return api.github_status(workspace_slug, project_id)
             if action == "settings_update":
                 data: dict[str, Any] = {}
                 if enabled is not None:
@@ -202,9 +231,21 @@ def register(mcp: FastMCP) -> None:
                     ("ready_state", ready_state_id),
                     ("failed_state", failed_state_id),
                     ("in_review_state", in_review_state_id),
+                    ("done_state", done_state_id),
                 ):
                     if value:
                         data[key] = _state(value)
+                for key, flag in (
+                    ("retry_on_ci_failure", retry_on_ci_failure),
+                    ("follow_up_on_review", follow_up_on_review),
+                    ("issue_sync", issue_sync),
+                ):
+                    if flag is not None:
+                        data[key] = flag
+                if ci_retry_limit:
+                    data["ci_retry_limit"] = ci_retry_limit
+                if follow_up_limit:
+                    data["follow_up_limit"] = follow_up_limit
                 if not data:
                     return "Error: action 'settings_update' needs at least one setting to change."
                 return api.update_settings(workspace_slug, project_id, data)

@@ -17,6 +17,7 @@ from __future__ import annotations
 from types import ModuleType
 
 from plane_mcp.tools import (
+    automation,
     bot_member,
     coding_job,
     coding_machine,
@@ -31,6 +32,7 @@ from plane_mcp.tools import (
     intake_channel,
     label,
     member,
+    message,
     milestone,
     module,
     page,
@@ -39,6 +41,7 @@ from plane_mcp.tools import (
     release,
     release_label,
     release_tag,
+    sla,
     state,
     template,
     work_log,
@@ -87,6 +90,9 @@ RESOURCES: tuple[ModuleType, ...] = (
     coding_job,
     coding_machine,
     bot_member,
+    message,
+    automation,
+    sla,
     intake_channel,
 )
 

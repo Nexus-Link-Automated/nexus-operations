@@ -157,6 +157,50 @@
       "ready_public": "On. The CRM can open pull requests on this public repository.",
       "off": "Off. The CRM can't open pull requests on this repository yet.",
       "install": "Install the GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Follow-up: fix CI failure",
+      "review": "Follow-up: address review"
+    },
+    "link_back": {
+      "title": "GitHub link-back",
+      "description": "What the CRM does when GitHub reports on pull requests that coding jobs opened. The Coding agent bot makes every change.",
+      "done_state": "Done column",
+      "done_state_hint": "Where a merged pull request moves its work item.",
+      "done_default": "First completed state",
+      "done_first": "Now: {state} (the first completed state)",
+      "done_none": "Now: this project has no completed state, so merged work items stay where they are.",
+      "retry_on_ci_failure": "Fix failed checks",
+      "retry_on_ci_failure_description": "When CI fails on a job's pull request, start a follow-up job that fixes it on the same pull request, on the machines of the person who started the original job.",
+      "ci_retry_limit": "CI retries per pull request",
+      "follow_up_on_review": "Follow up on reviews",
+      "follow_up_on_review_description": "When someone with write access asks for changes on a job's pull request, start a follow-up job with the review.",
+      "follow_up_limit": "Follow-up jobs per pull request",
+      "follow_up_limit_hint": "CI and review follow-ups together. After that, a person takes over.",
+      "issue_sync": "Sync GitHub issues",
+      "issue_sync_description": "Issues opened in the repository arrive in Intake, and completing the work item closes the issue. Needs Intake turned on.",
+      "issue_sync_error": "Issue sync: {error}"
+    },
+    "github_status": {
+      "title": "GitHub webhook",
+      "loading": "Loading the webhook status...",
+      "load_failed": "Couldn't load the webhook status.",
+      "refresh": "Refresh",
+      "not_configured": "Not set up: the instance admin must give the CRM the GitHub App's webhook secret.",
+      "url": "Webhook URL:",
+      "events": "Events: {events}",
+      "last_delivery": "Latest delivery from the repository",
+      "last_project_delivery": "Latest delivery that acted on this project",
+      "none": "None yet.",
+      "delivery": "{event} at {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "queued",
+        "processed": "processed",
+        "ignored": "ignored",
+        "failed": "failed"
+      },
+      "permission_missing": "The GitHub App lacks the {permission} permission on this repository. Add it in the App's settings and accept it on the installation.",
+      "permission_unknown": "Couldn't check the GitHub App's {permission} permission: {reason}"
     }
   },
   "coding_machines": {

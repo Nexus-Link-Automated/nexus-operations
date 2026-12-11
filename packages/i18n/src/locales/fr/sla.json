@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "Politiques SLA",
+      "title": "Politiques SLA",
+      "description": "La rapidité de réponse et de résolution des demandes clients. Chaque demande reçoit un minuteur de la première politique qui lui correspond.",
+      "tab_policies": "Politiques",
+      "tab_report": "Rapport"
+    },
+    "metric": {
+      "first_response": "Première réponse",
+      "resolution": "Résolution"
+    },
+    "status": {
+      "none": "Non mesuré",
+      "running": "En cours",
+      "warning": "Bientôt dû",
+      "paused": "En pause",
+      "met": "Respecté",
+      "breached": "Dépassé"
+    },
+    "filter": {
+      "open": "Ouvert",
+      "closed": "Résolu",
+      "running": "En cours",
+      "warning": "Bientôt dû",
+      "paused": "En pause",
+      "breached": "Dépassé",
+      "met": "Respecté"
+    },
+    "clock": {
+      "left": "{time} restant",
+      "paused_left": "En pause · {time} restant",
+      "paused_overdue": "En pause · en retard de {time}",
+      "overdue": "En retard de {time}",
+      "due": "Échéance {time}",
+      "business_time": "Durées en heures ouvrées de la politique"
+    },
+    "priority": {
+      "urgent": "Urgente",
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Basse",
+      "none": "Aucune priorité"
+    },
+    "group": {
+      "backlog": "Backlog",
+      "unstarted": "Non commencé",
+      "started": "Commencé",
+      "triage": "Triage"
+    },
+    "weekday": {
+      "0": "Lundi",
+      "1": "Mardi",
+      "2": "Mercredi",
+      "3": "Jeudi",
+      "4": "Vendredi",
+      "5": "Samedi",
+      "6": "Dimanche"
+    },
+    "no_policy": "Aucune politique",
+    "reopened": "{count, plural, one {rouvert une fois} other {rouvert # fois}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Politiques",
+      "description": "Essayées de haut en bas : la première politique active dont les conditions sont remplies s'applique à une demande.",
+      "new_policy": "Nouvelle politique",
+      "loading": "Chargement des politiques…",
+      "empty_title": "Aucune politique SLA pour l'instant",
+      "empty_admin": "Ajoutez une politique pour chronométrer les demandes clients.",
+      "empty_member": "Un administrateur de l'espace de travail peut ajouter des politiques.",
+      "every_request": "Toutes les demandes",
+      "projects": "{count, plural, one {# projet} other {# projets}}",
+      "customers": "{count, plural, one {# client} other {# clients}}",
+      "business_hours": "Heures ouvrées ({timezone})",
+      "always": "24/7",
+      "off": "Désactivée",
+      "move_up": "Monter",
+      "move_down": "Descendre",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "enabled": "Politique {name} activée"
+    },
+    "delete_dialog": {
+      "title": "Supprimer {name} ?",
+      "description": "Les demandes ouvertes passent à la politique suivante qui correspond. Les demandes résolues gardent leur résultat.",
+      "confirm": "Supprimer la politique"
+    },
+    "form": {
+      "new_title": "Nouvelle politique SLA",
+      "edit_title": "Modifier la politique SLA",
+      "description": "Les objectifs sont comptés en temps ouvré de la politique. Modifier une politique recalcule les minuteurs des demandes ouvertes.",
+      "name": "Nom",
+      "name_required": "Donnez un nom à la politique.",
+      "policy_description": "Description",
+      "targets": "Objectifs",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "target_required": "Indiquez un objectif de première réponse, de résolution, ou les deux.",
+      "warning_percent": "Avertir à (% de l'objectif)",
+      "match": "S'applique à",
+      "match_hint": "Laissez tout vide pour s'appliquer à toutes les demandes. La priorité et le projet sont ceux de l'élément de travail lié.",
+      "priorities": "Priorités",
+      "projects": "Projets",
+      "nothing_to_pick": "Rien à choisir.",
+      "customer_ids": "Identifiants clients",
+      "customer_ids_hint": "Séparez les identifiants par des virgules.",
+      "customer_properties": "Propriétés client",
+      "property_id": "Identifiant de propriété",
+      "property_values": "Valeurs (séparées par des virgules)",
+      "add_property": "Ajouter une condition de propriété",
+      "remove": "Retirer",
+      "open_time": "Temps ouvré",
+      "use_business_hours": "Compter uniquement les heures ouvrées",
+      "always_open": "Compté 24/7.",
+      "timezone": "Fuseau horaire",
+      "business_hours": "Heures ouvrées",
+      "weekday": "Jour",
+      "start": "De",
+      "end": "À",
+      "end_hint": "HH:MM, jusqu'à 24:00",
+      "add_hours": "Ajouter des heures",
+      "holidays": "Jours fériés",
+      "holiday": "Date",
+      "add_holiday": "Ajouter un jour férié",
+      "pause_states": "Pause dans les états",
+      "pause_hint": "Les deux minuteurs s'arrêtent tant que l'élément de travail est dans l'un de ces états (par nom, dans tout projet).",
+      "state_name": "Nom de l'état",
+      "state_group": "Groupe",
+      "any_group": "Tout groupe",
+      "state_by_id": "État {id}",
+      "add_pause_state": "Ajouter un état",
+      "escalation": "Escalade",
+      "escalation_hint": "Sans règles d'automatisation : publier dans un canal et notifier les assignés. Les règles avec les déclencheurs SLA peuvent faire plus.",
+      "channel": "Publier dans le canal",
+      "no_channel": "Aucun canal",
+      "current_channel": "Le canal choisi auparavant",
+      "notify_assignees": "Notifier les assignés",
+      "on_warning": "Pour les avertissements",
+      "on_breach": "Pour les dépassements",
+      "save": "Enregistrer",
+      "create": "Créer la politique"
+    },
+    "report": {
+      "title": "Rapport SLA",
+      "description": "Les minuteurs ouverts maintenant, et le résultat des demandes commencées sur la période.",
+      "from": "Du",
+      "to": "Au",
+      "export": "Exporter en CSV",
+      "open_now": "Ouverts maintenant",
+      "breach_rate_period": "Taux de dépassement sur la période",
+      "by_policy": "Politique",
+      "by_customer": "Client",
+      "by_month": "Mois",
+      "total": "Total",
+      "open": "Ouverts",
+      "breach_rate": "Taux de dépassement",
+      "no_rows": "Rien sur cette période.",
+      "timers": "Minuteurs",
+      "status_filter": "Statut",
+      "no_timers": "Aucun minuteur avec ce statut.",
+      "more": "Charger plus"
+    },
+    "toasts": {
+      "created": "Politique créée",
+      "updated": "Politique enregistrée",
+      "deleted": "Politique supprimée",
+      "delete_failed": "La politique n'a pas pu être supprimée",
+      "reorder_failed": "L'ordre n'a pas pu être enregistré",
+      "save_failed": "La politique n'a pas pu être enregistrée"
+    },
+    "errors": {
+      "invalid": "Certains champs ne sont pas valides.",
+      "forbidden": "Vous n'avez pas accès à ceci.",
+      "generic": "Une erreur s'est produite. Réessayez."
+    }
+  }
+}

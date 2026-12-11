@@ -1,0 +1,304 @@
+{
+  "customers": {
+    "title": "Khách hàng",
+    "add": "Thêm khách hàng",
+    "search_placeholder": "Tìm theo tên, email, trang web hoặc ngành",
+    "load_failed": "Không thể tải khách hàng.",
+    "retry": "Thử lại",
+    "sort": {
+      "label": "Sắp xếp khách hàng",
+      "newest": "Mới nhất trước",
+      "oldest": "Cũ nhất trước",
+      "name_asc": "Tên (A đến Z)",
+      "name_desc": "Tên (Z đến A)",
+      "updated": "Cập nhật gần đây",
+      "requests": "Nhiều yêu cầu nhất",
+      "employees": "Nhiều nhân viên nhất"
+    },
+    "filter": {
+      "property": "Lọc theo thuộc tính",
+      "value": "Giá trị",
+      "clear": "Xóa bộ lọc"
+    },
+    "columns": {
+      "name": "Tên",
+      "stage": "Giai đoạn",
+      "contract_status": "Hợp đồng",
+      "domain": "Ngành",
+      "employees": "Nhân viên",
+      "requests": "Yêu cầu",
+      "updated": "Đã cập nhật"
+    },
+    "fields": {
+      "name": "Tên",
+      "email": "Email",
+      "website_url": "Trang web",
+      "domain": "Ngành",
+      "employees": "Nhân viên",
+      "stage": "Giai đoạn",
+      "contract_status": "Trạng thái hợp đồng",
+      "revenue": "Doanh thu hằng năm",
+      "description": "Mô tả"
+    },
+    "stage": {
+      "lead": "Khách hàng tiềm năng",
+      "sales_qualified_lead": "Khách hàng tiềm năng đủ điều kiện bán hàng",
+      "contract_negotiation": "Đàm phán hợp đồng",
+      "closed_won": "Đã chốt thành công",
+      "closed_lost": "Đã mất"
+    },
+    "contract_status": {
+      "active": "Đang hiệu lực",
+      "pre_contract": "Trước hợp đồng",
+      "signed": "Đã ký",
+      "inactive": "Không hiệu lực"
+    },
+    "empty": {
+      "title": "Chưa có khách hàng",
+      "description": "Thêm các công ty bạn làm việc cùng để theo dõi những gì họ yêu cầu và các mục công việc bạn thực hiện cho họ.",
+      "no_match": "Không có khách hàng nào khớp với tìm kiếm hoặc bộ lọc này."
+    },
+    "pagination": {
+      "summary": "{from}-{to} trên {total}"
+    },
+    "form": {
+      "create_title": "Thêm khách hàng",
+      "edit_title": "Chỉnh sửa {name}",
+      "create": "Thêm khách hàng",
+      "creating": "Đang thêm...",
+      "save": "Lưu",
+      "saving": "Đang lưu...",
+      "custom_properties": "Thuộc tính tùy chỉnh",
+      "validation": {
+        "name_required": "Hãy đặt tên cho khách hàng.",
+        "email_invalid": "Nhập địa chỉ email hợp lệ.",
+        "url_invalid": "Nhập địa chỉ web hợp lệ.",
+        "employees_invalid": "Nhập số nhân viên là số nguyên.",
+        "number_invalid": "{name} phải là một số.",
+        "required": "{name} là bắt buộc."
+      }
+    },
+    "value": {
+      "yes": "Có",
+      "no": "Không",
+      "not_set": "Chưa đặt",
+      "select": "Chọn",
+      "comma_separated": "Phân tách nhiều giá trị bằng dấu phẩy.",
+      "unsupported": "Đặt qua API hoặc tác tử."
+    },
+    "toasts": {
+      "created": "Đã thêm khách hàng",
+      "create_failed": "Không thể thêm khách hàng",
+      "updated": "Đã lưu khách hàng",
+      "update_failed": "Không thể lưu khách hàng",
+      "values_failed": "Khách hàng đã được lưu, nhưng các thuộc tính tùy chỉnh thì chưa",
+      "deleted": "Đã xóa khách hàng",
+      "delete_failed": "Không thể xóa khách hàng"
+    },
+    "delete_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Các yêu cầu, giá trị thuộc tính tùy chỉnh và liên kết mục công việc của khách hàng cũng bị xóa. Bản thân các mục công việc vẫn được giữ lại.",
+      "confirm": "Xóa",
+      "confirming": "Đang xóa..."
+    },
+    "detail": {
+      "back": "Tất cả khách hàng",
+      "edit": "Chỉnh sửa",
+      "delete": "Xóa",
+      "not_found": "Khách hàng này không tồn tại hoặc đã bị xóa.",
+      "tabs": {
+        "overview": "Tổng quan",
+        "requests": "Yêu cầu",
+        "work_items": "Mục công việc"
+      },
+      "overview": {
+        "details": "Chi tiết",
+        "added": "Ngày thêm",
+        "custom_properties": "Thuộc tính tùy chỉnh",
+        "no_properties": "Chưa có thuộc tính tùy chỉnh.",
+        "manage_properties": "Quản lý thuộc tính"
+      }
+    },
+    "requests": {
+      "add": "Thêm yêu cầu",
+      "empty": "Khách hàng này chưa có yêu cầu nào.",
+      "load_failed": "Không thể tải các yêu cầu.",
+      "added": "Đã thêm {time}",
+      "linked_items": "Mục công việc",
+      "no_items": "Chưa có mục công việc.",
+      "actions": {
+        "convert": "Tạo mục công việc",
+        "link_items": "Liên kết mục công việc",
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa"
+      },
+      "form": {
+        "create_title": "Thêm yêu cầu",
+        "edit_title": "Chỉnh sửa {name}",
+        "name": "Yêu cầu",
+        "name_placeholder": "Điều khách hàng yêu cầu",
+        "name_required": "Hãy đặt tên cho yêu cầu.",
+        "link": "Liên kết",
+        "description": "Chi tiết"
+      },
+      "convert_dialog": {
+        "title": "Tạo mục công việc từ \"{name}\"",
+        "description": "Mục công việc được liên kết với khách hàng thông qua yêu cầu này.",
+        "project": "Dự án",
+        "project_placeholder": "Chọn dự án",
+        "project_required": "Chọn dự án để tạo mục công việc.",
+        "no_projects": "Bạn không phải thành viên của dự án nào mà bạn có thể thêm mục công việc.",
+        "name": "Tiêu đề mục công việc",
+        "create": "Tạo mục công việc",
+        "creating": "Đang tạo..."
+      },
+      "toasts": {
+        "created": "Đã thêm yêu cầu",
+        "create_failed": "Không thể thêm yêu cầu",
+        "updated": "Đã lưu yêu cầu",
+        "update_failed": "Không thể lưu yêu cầu",
+        "deleted": "Đã xóa yêu cầu",
+        "delete_failed": "Không thể xóa yêu cầu",
+        "converted": "Đã tạo mục công việc {id}",
+        "convert_failed": "Không thể tạo mục công việc",
+        "linked": "Đã liên kết mục công việc với yêu cầu",
+        "link_failed": "Không thể liên kết mục công việc",
+        "unlinked": "Đã hủy liên kết mục công việc khỏi yêu cầu",
+        "unlink_failed": "Không thể hủy liên kết mục công việc"
+      },
+      "delete_dialog": {
+        "title": "Xóa yêu cầu \"{name}\"?",
+        "description": "Các mục công việc được liên kết qua yêu cầu này sẽ bị hủy liên kết khỏi khách hàng, nhưng không bị xóa.",
+        "confirm": "Xóa",
+        "confirming": "Đang xóa..."
+      }
+    },
+    "work_items": {
+      "empty": "Chưa có mục công việc nào được liên kết với khách hàng này.",
+      "load_failed": "Không thể tải các mục công việc đã liên kết.",
+      "link": "Liên kết mục công việc",
+      "unlink": "Hủy liên kết",
+      "unlinking": "Đang hủy liên kết...",
+      "unlink_aria": "Hủy liên kết {id}",
+      "columns": {
+        "name": "Mục công việc",
+        "state": "Trạng thái",
+        "priority": "Ưu tiên"
+      },
+      "unlink_dialog": {
+        "title": "Hủy liên kết {id}?",
+        "description": "Mục công việc sẽ bị hủy liên kết khỏi khách hàng và khỏi tất cả yêu cầu của khách hàng. Bản thân mục công việc vẫn được giữ lại."
+      },
+      "toasts": {
+        "linked": "Đã liên kết mục công việc",
+        "link_failed": "Không thể liên kết mục công việc",
+        "unlinked": "Đã hủy liên kết mục công việc",
+        "unlink_failed": "Không thể hủy liên kết mục công việc"
+      }
+    },
+    "properties": {
+      "title": "Thuộc tính khách hàng",
+      "description": "Các trường tùy chỉnh mà mọi khách hàng đều có, như gói, hạng hoặc người quản lý tài khoản.",
+      "add": "Thêm thuộc tính",
+      "empty": "Chưa có thuộc tính khách hàng.",
+      "load_failed": "Không thể tải thuộc tính khách hàng.",
+      "options_count": "{count, plural, other{# tùy chọn}}",
+      "columns": {
+        "name": "Thuộc tính",
+        "type": "Loại",
+        "required": "Bắt buộc",
+        "multi": "Nhiều giá trị",
+        "status": "Trạng thái"
+      },
+      "status": {
+        "active": "Hiển thị",
+        "inactive": "Ẩn"
+      },
+      "actions": {
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa"
+      },
+      "type": {
+        "TEXT": "Văn bản",
+        "DECIMAL": "Số",
+        "BOOLEAN": "Có hoặc không",
+        "DATETIME": "Ngày",
+        "OPTION": "Tùy chọn",
+        "RELATION": "Quan hệ",
+        "URL": "Địa chỉ web",
+        "EMAIL": "Email",
+        "FILE": "Tệp"
+      },
+      "relation_type": {
+        "USER": "Thành viên không gian làm việc",
+        "ISSUE": "Mục công việc"
+      },
+      "form": {
+        "create_title": "Thêm thuộc tính khách hàng",
+        "edit_title": "Chỉnh sửa {name}",
+        "display_name": "Tên",
+        "display_name_placeholder": "Ví dụ: Gói",
+        "name_required": "Hãy đặt tên cho thuộc tính.",
+        "description": "Mô tả",
+        "type": "Loại",
+        "type_locked": "Không thể thay đổi loại sau khi đã tạo thuộc tính.",
+        "relation_type": "Liên quan đến",
+        "options": "Tùy chọn",
+        "option_label": "Tùy chọn {number}",
+        "option_placeholder": "Tên tùy chọn",
+        "add_option": "Thêm tùy chọn",
+        "remove_option": "Xóa tùy chọn {name}",
+        "options_required": "Thêm ít nhất một tùy chọn.",
+        "duplicate_option": "Có hai tùy chọn trùng tên.",
+        "required": "Bắt buộc",
+        "multi": "Cho phép nhiều giá trị",
+        "active": "Hiển thị trên khách hàng",
+        "active_hint": "Thuộc tính bị ẩn vẫn giữ giá trị nhưng không được hiển thị hay chỉnh sửa."
+      },
+      "option_dialog": {
+        "title": "Xóa tùy chọn {name}?",
+        "description": "Những khách hàng đã chọn \"{name}\" sẽ mất giá trị đó. Không thể hoàn tác thao tác này.",
+        "confirm": "Xóa tùy chọn"
+      },
+      "toasts": {
+        "created": "Đã thêm thuộc tính",
+        "create_failed": "Không thể thêm thuộc tính",
+        "updated": "Đã lưu thuộc tính",
+        "update_failed": "Không thể lưu thuộc tính",
+        "deleted": "Đã xóa thuộc tính",
+        "delete_failed": "Không thể xóa thuộc tính",
+        "option_removed": "Đã xóa tùy chọn",
+        "option_remove_failed": "Không thể xóa tùy chọn"
+      },
+      "delete_dialog": {
+        "title": "Xóa thuộc tính {name}?",
+        "description": "Giá trị của thuộc tính này ở mọi khách hàng cũng bị xóa. Không thể hoàn tác thao tác này.",
+        "confirm": "Xóa",
+        "confirming": "Đang xóa..."
+      }
+    },
+    "panel": {
+      "title": "Khách hàng",
+      "add": "Liên kết khách hàng",
+      "empty": "Chưa liên kết khách hàng nào.",
+      "load_failed": "Không thể tải khách hàng.",
+      "search_placeholder": "Tìm khách hàng",
+      "results": "Khách hàng để liên kết",
+      "no_results": "Không tìm thấy khách hàng.",
+      "unlink_aria": "Hủy liên kết {name}",
+      "linked": "Đã liên kết với {name}",
+      "link_failed": "Không thể liên kết khách hàng",
+      "unlinked": "Đã hủy liên kết với {name}",
+      "unlink_failed": "Không thể hủy liên kết khách hàng"
+    },
+    "errors": {
+      "CUSTOMER_NAME_EXISTS": "Đã có khách hàng với tên này.",
+      "PROPERTY_NAME_EXISTS": "Đã có thuộc tính khách hàng với tên này.",
+      "PROJECT_FORBIDDEN": "Chỉ thành viên của dự án đó mới có thể tạo mục công việc trong dự án.",
+      "PROJECT_NOT_FOUND": "Dự án đó không tồn tại hoặc đã được lưu trữ.",
+      "LINK_NOT_FOUND": "Mục công việc đó không được liên kết với khách hàng này.",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+      "generic": "Đã xảy ra lỗi. Hãy thử lại."
+    }
+  }
+}

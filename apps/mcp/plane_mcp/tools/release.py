@@ -39,7 +39,7 @@ TITLE = "Releases"
 STATUSES = ("unreleased", "released", "cancelled")
 
 ACTIONS = (
-    Action("list", (), ("cursor", "per_page"), read=True),
+    Action("list", (), ("workitem_id", "cursor", "per_page"), read=True),
     Action("retrieve", ("release_id",), read=True),
     Action(
         "create",
@@ -74,6 +74,12 @@ ACTIONS = (
     Action("delete", ("release_id",), destructive=True),
     Action("get_changelog", ("release_id",), read=True),
     Action("update_changelog", ("release_id",), ("description_html", "description_stripped")),
+    Action(
+        "generate_changelog",
+        ("release_id",),
+        ("save",),
+        note="drafted from the work items; save=true stores it",
+    ),
     Action("list_workitems", ("release_id",), ("cursor", "per_page"), read=True),
     Action(
         "manage_workitems",
@@ -138,6 +144,7 @@ def register(mcp: FastMCP) -> None:
             "delete",
             "get_changelog",
             "update_changelog",
+            "generate_changelog",
             "list_workitems",
             "manage_workitems",
         ],
@@ -153,6 +160,8 @@ def register(mcp: FastMCP) -> None:
         add_ids: IdList = "",
         remove_ids: IdList = "",
         is_prerelease: bool | None = None,
+        save: bool = False,
+        workitem_id: str = "",
         external_source: str = "",
         external_id: str = "",
         cursor: str = "",
@@ -162,7 +171,7 @@ def register(mcp: FastMCP) -> None:
         | PaginatedReleaseResponse
         | PaginatedReleaseWorkItemResponse
         | ReleaseChangelog
-        | dict[str, list[str]]
+        | dict[str, Any]
         | str
         | None
     ):
@@ -175,7 +184,8 @@ def register(mcp: FastMCP) -> None:
 
         if action == "list":
             return releases.list(
-                workspace_slug=workspace_slug, params=page_params(cursor, per_page or DEFAULT_PAGE_SIZE)
+                workspace_slug=workspace_slug,
+                params=page_params(cursor, per_page or DEFAULT_PAGE_SIZE, work_item_id=workitem_id),
             )
 
         if action == "create":
@@ -240,6 +250,10 @@ def register(mcp: FastMCP) -> None:
                     description_json=None if description_html else _prosemirror(description_stripped),
                 ),
             )
+
+        if action == "generate_changelog":
+            # plane-sdk has no method for this route; its releases resource posts to it with the client's auth.
+            return releases._post(f"{workspace_slug}/releases/{release_id}/changelog/generate", {"save": save})
 
         work_items = releases.work_items
 

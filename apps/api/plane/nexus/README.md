@@ -43,6 +43,19 @@ The MCP tools also call a few stock endpoints, changed in place:
 | `members/`, `members-lite/`, `project-members-lite/` | honour plane-sdk's member filters (`email`, `first_name`, `last_name`, `display_name`, `role_slug`, `is_active`, `is_bot`, `order_by`); they ignored them and returned everyone |
 | `work-items/<id>/relations/` (POST) | only links work items the caller may view, as GET already only lists them |
 
+## The web app's routes
+
+The routes the web app's screens use are mounted a second time under `/api/` (`urls/app.py`), each view wrapped by
+`session_view` (`views/base.py`): the session cookie and its origin check instead of an API key, with the same
+handlers, permissions and responses. Only what a screen calls is mounted there (work item types, properties, options,
+values, work item templates, relation definitions and relations, project features).
+
+`GET .../work-items/<id>/work-item-property-values/` (both mounts) returns every stored value of a work item in one
+read, one row per value, so the work item sidebar does not ask once per property.
+
+The web app's own work item routes (`plane.app`, `/api/.../issues/`) read and write `type_id`, checked against the
+types imported into the project; before, the unscoped `type` field accepted any workspace's type and lists left it out.
+
 ## Tests
 
 ```bash

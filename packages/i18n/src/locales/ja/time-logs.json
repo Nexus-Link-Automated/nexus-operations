@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "時間",
+    "retry": "再試行",
+    "unknown_member": "元メンバー",
+    "tabs": {
+      "mine": "自分の時間",
+      "report": "プロジェクトレポート"
+    },
+    "panel": {
+      "title": "時間",
+      "log_time": "時間を記録",
+      "total": "{logged} 記録済み",
+      "total_of_estimate": "{estimate} の見積もりのうち {logged} 記録済み",
+      "over_estimate": "（{over} 超過）",
+      "entries": "時間記録",
+      "empty": "まだ時間が記録されていません。",
+      "load_failed": "時間記録を読み込めませんでした。",
+      "logged": "時間を記録しました",
+      "updated": "時間記録を更新しました",
+      "deleted": "時間記録を削除しました",
+      "save_failed": "時間記録を保存できませんでした",
+      "delete_failed": "時間記録を削除できませんでした",
+      "edit_aria": "{duration} の記録を編集",
+      "delete_aria": "{duration} の記録を削除"
+    },
+    "form": {
+      "create_title": "時間を記録",
+      "edit_title": "時間記録を編集",
+      "duration": "作業時間",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "例: 1h 30m、90m、1.5h、1:30",
+      "duration_invalid": "1h 30m、90m、1.5h のように時間を入力してください。",
+      "day": "日付",
+      "day_required": "作業した日を選択してください。",
+      "day_future": "未来の日付は指定できません。",
+      "note": "メモ",
+      "note_placeholder": "どんな作業をしましたか？",
+      "log": "時間を記録",
+      "save": "保存"
+    },
+    "delete_dialog": {
+      "title": "この時間記録を削除しますか？",
+      "description": "{duration} の記録は作業項目とすべてのレポートから削除されます。",
+      "confirm": "削除",
+      "confirming": "削除中"
+    },
+    "range": {
+      "label": "期間",
+      "this_week": "今週",
+      "last_week": "先週",
+      "last_7_days": "過去 7 日間",
+      "this_month": "今月",
+      "last_month": "先月",
+      "custom": "カスタム",
+      "from": "開始日",
+      "to": "終了日",
+      "incomplete": "両方の日付を選択してください。",
+      "reversed": "開始日が終了日より後になっています。",
+      "too_long": "1 年以内の期間を選択してください。"
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "この期間に記録された時間はありません。",
+      "load_failed": "あなたの時間を読み込めませんでした。",
+      "truncated": "全 {total} 件のうち最新の {shown} 件を表示しています。合計にはすべての記録が含まれます。"
+    },
+    "report": {
+      "project": "プロジェクト",
+      "no_projects": "時間レポートを見るにはプロジェクトに参加してください。",
+      "total": "{count, plural, one {# 件} other {# 件}}で {logged} 記録済み",
+      "empty": "この期間、このプロジェクトでは時間が記録されていません。",
+      "load_failed": "時間レポートを読み込めませんでした。",
+      "by_member": "メンバー別",
+      "by_work_item": "作業項目別",
+      "member": "メンバー",
+      "members": "担当者",
+      "work_item": "作業項目",
+      "entries": "件数",
+      "time": "時間",
+      "share": "割合",
+      "export": "CSV をエクスポート",
+      "export_failed": "時間レポートをエクスポートできませんでした",
+      "export_truncated": "CSV には全 {total} 件のうち最新の {shown} 件が含まれます。残りは短い期間を選択してください。"
+    },
+    "errors": {
+      "forbidden": "このプロジェクトでその操作を行う権限がありません。",
+      "generic": "問題が発生しました。もう一度お試しください。"
+    }
+  }
+}

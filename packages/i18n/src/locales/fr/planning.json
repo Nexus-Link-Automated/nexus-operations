@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleting": "Suppression",
+    "no_match": "Rien ne correspond à ces filtres.",
+    "no_description": "Pas encore de description.",
+    "not_set": "Non défini",
+    "columns": {
+      "name": "Nom",
+      "progress": "Progression"
+    },
+    "fields": {
+      "name": "Nom",
+      "description": "Description",
+      "lead": "Responsable",
+      "no_lead": "Aucun responsable",
+      "unknown_member": "Ancien membre",
+      "start_date": "Date de début",
+      "end_date": "Date de fin"
+    },
+    "form": {
+      "create": "Créer",
+      "save": "Enregistrer les modifications"
+    },
+    "validation": {
+      "name_required": "Saisissez un nom.",
+      "title_required": "Saisissez un titre.",
+      "end_before_start": "La date de fin ne peut pas être antérieure à la date de début."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Ajoutez d'abord des éléments de travail à la version : le journal des modifications est rédigé à partir de ceux-ci.",
+      "forbidden": "Vous n'avez pas l'autorisation de faire cela.",
+      "not_found": "Il n'existe plus, ou vous ne pouvez pas le voir.",
+      "generic": "Une erreur s'est produite. Réessayez."
+    },
+    "progress": {
+      "aria": "{percent} % terminé",
+      "empty": "Pas encore d'éléments de travail",
+      "summary": "{percent} % terminé ({done} sur {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Non démarré",
+      "started": "Démarré",
+      "completed": "Terminé",
+      "cancelled": "Annulé"
+    },
+    "rich_text": {
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "saving": "Enregistrement",
+      "saved": "Enregistré.",
+      "save_failed": "Échec de l'enregistrement."
+    },
+    "work_items": {
+      "title": "Éléments de travail",
+      "add": "Ajouter des éléments de travail",
+      "remove": "Retirer",
+      "removing": "Retrait en cours",
+      "remove_aria": "Retirer {id}",
+      "load_failed": "Impossible de charger les éléments de travail.",
+      "columns": {
+        "name": "Élément de travail",
+        "state": "État",
+        "priority": "Priorité"
+      },
+      "remove_dialog": {
+        "title": "Retirer {id} ?",
+        "description": "L'élément de travail lui-même est conservé ; seul le lien est supprimé."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# élément de travail ajouté} other {# éléments de travail ajoutés}}.",
+        "add_failed": "Impossible d'ajouter les éléments de travail.",
+        "removed": "Élément de travail retiré.",
+        "remove_failed": "Impossible de retirer l'élément de travail."
+      }
+    },
+    "panel": {
+      "title": "Planification",
+      "none": "Aucun",
+      "no_milestone": "Aucun jalon",
+      "add_to": "Ajouter à {name}",
+      "remove_aria": "Retirer de {name}",
+      "added": "Ajouté à {name}.",
+      "removed": "Retiré de {name}.",
+      "failed": "Impossible de le modifier.",
+      "load_failed": "Impossible de charger."
+    }
+  },
+  "initiatives": {
+    "title": "Initiatives",
+    "add": "Nouvelle initiative",
+    "search_placeholder": "Rechercher des initiatives",
+    "load_failed": "Impossible de charger les initiatives.",
+    "work_items_empty": "Pas encore d'éléments de travail dans cette initiative.",
+    "columns": {
+      "dates": "Dates"
+    },
+    "fields": {
+      "state": "État"
+    },
+    "state": {
+      "DRAFT": "Brouillon",
+      "PLANNED": "Planifiée",
+      "ACTIVE": "Active",
+      "COMPLETED": "Terminée",
+      "CLOSED": "Clôturée"
+    },
+    "filter": {
+      "state": "Filtrer par état",
+      "all_states": "Tous les états"
+    },
+    "empty": {
+      "title": "Pas encore d'initiatives",
+      "description": "Les initiatives regroupent des projets et des éléments de travail autour d'un objectif et montrent son avancement."
+    },
+    "form": {
+      "create_title": "Nouvelle initiative",
+      "edit_title": "Modifier {name}"
+    },
+    "detail": {
+      "not_found": "Cette initiative n'existe pas, ou vous ne pouvez pas la voir.",
+      "back": "Retour aux initiatives"
+    },
+    "projects": {
+      "title": "Projets",
+      "add": "Ajouter un projet",
+      "empty": "Pas encore de projets.",
+      "load_failed": "Impossible de charger les projets.",
+      "remove_aria": "Retirer {name}",
+      "toasts": {
+        "added": "Projet ajouté.",
+        "add_failed": "Impossible d'ajouter le projet.",
+        "removed": "Projet retiré.",
+        "remove_failed": "Impossible de retirer le projet."
+      }
+    },
+    "delete_dialog": {
+      "title": "Supprimer {name} ?",
+      "description": "L'initiative est supprimée. Ses projets et ses éléments de travail sont conservés."
+    },
+    "toasts": {
+      "created": "Initiative créée.",
+      "create_failed": "Impossible de créer l'initiative.",
+      "updated": "Initiative mise à jour.",
+      "update_failed": "Impossible de mettre à jour l'initiative.",
+      "deleted": "Initiative supprimée.",
+      "delete_failed": "Impossible de supprimer l'initiative."
+    }
+  },
+  "releases": {
+    "title": "Versions livrées",
+    "add": "Nouvelle version livrée",
+    "search_placeholder": "Rechercher par nom ou numéro de version",
+    "load_failed": "Impossible de charger les versions livrées.",
+    "latest": "Dernière",
+    "prerelease": "Préversion",
+    "work_items_empty": "Pas encore d'éléments de travail dans cette version livrée.",
+    "status": {
+      "unreleased": "Non publiée",
+      "released": "Publiée",
+      "cancelled": "Annulée"
+    },
+    "fields": {
+      "status": "Statut",
+      "release_date": "Date de publication",
+      "tag": "Version",
+      "no_tag": "Aucune version",
+      "labels": "Libellés",
+      "no_labels": "Aucun libellé",
+      "is_prerelease": "Préversion"
+    },
+    "filter": {
+      "status": "Filtrer par statut",
+      "all_statuses": "Tous les statuts",
+      "label": "Filtrer par libellé",
+      "all_labels": "Tous les libellés"
+    },
+    "empty": {
+      "title": "Pas encore de versions livrées",
+      "description": "Les versions livrées rassemblent les éléments de travail livrés ensemble, avec un journal des modifications rédigé à partir de ceux-ci."
+    },
+    "form": {
+      "create_title": "Nouvelle version livrée",
+      "edit_title": "Modifier {name}"
+    },
+    "detail": {
+      "not_found": "Cette version livrée n'existe pas, ou vous ne pouvez pas la voir.",
+      "back": "Retour aux versions livrées"
+    },
+    "changelog": {
+      "title": "Journal des modifications",
+      "empty": "Pas encore de journal des modifications. Rédigez-en un, ou générez-le à partir des éléments de travail.",
+      "load_failed": "Impossible de charger le journal des modifications.",
+      "generate": "Générer à partir des éléments de travail",
+      "generating": "Génération en cours",
+      "generated": "{count, plural, one {Journal des modifications généré à partir de # élément de travail} other {Journal des modifications généré à partir de # éléments de travail}}.",
+      "generate_failed": "Impossible de générer le journal des modifications.",
+      "replace_dialog": {
+        "title": "Remplacer le journal des modifications ?",
+        "description": "Le journal des modifications est reconstruit à partir des éléments de travail de la version livrée et remplace le texte actuel.",
+        "confirm": "Remplacer"
+      }
+    },
+    "palette": {
+      "title": "Libellés et versions",
+      "labels": "Libellés",
+      "tags": "Versions",
+      "no_labels": "Pas encore de libellés.",
+      "no_tags": "Pas encore de versions.",
+      "label_name": "Nom du libellé",
+      "label_color": "Couleur du libellé",
+      "add_label": "Ajouter un libellé",
+      "version": "Version, p. ex. 1.4.0",
+      "git_tag": "Tag Git (facultatif)",
+      "add_tag": "Ajouter une version",
+      "remove_label_aria": "Retirer le libellé {name}",
+      "remove_tag_aria": "Retirer la version {version}",
+      "toasts": {
+        "label_added": "Libellé ajouté.",
+        "label_add_failed": "Impossible d'ajouter le libellé.",
+        "label_removed": "Libellé retiré.",
+        "label_remove_failed": "Impossible de retirer le libellé.",
+        "tag_added": "Version ajoutée.",
+        "tag_add_failed": "Impossible d'ajouter la version.",
+        "tag_removed": "Version retirée.",
+        "tag_remove_failed": "Impossible de retirer la version."
+      }
+    },
+    "delete_dialog": {
+      "title": "Supprimer {name} ?",
+      "description": "La version livrée et son journal des modifications sont supprimés. Ses éléments de travail sont conservés."
+    },
+    "toasts": {
+      "created": "Version livrée créée.",
+      "create_failed": "Impossible de créer la version livrée.",
+      "updated": "Version livrée mise à jour.",
+      "update_failed": "Impossible de mettre à jour la version livrée.",
+      "deleted": "Version livrée supprimée.",
+      "delete_failed": "Impossible de supprimer la version livrée."
+    }
+  },
+  "project_milestones": {
+    "title": "Jalons",
+    "single": "Jalon",
+    "add": "Nouveau jalon",
+    "load_failed": "Impossible de charger les jalons.",
+    "overdue": "En retard",
+    "work_items_empty": "Pas encore d'éléments de travail dans ce jalon.",
+    "fields": {
+      "title": "Titre",
+      "target_date": "Date cible"
+    },
+    "empty": {
+      "title": "Pas encore de jalons",
+      "description": "Les jalons marquent les étapes vers lesquelles un projet avance, avec les éléments de travail attendus pour chacune."
+    },
+    "form": {
+      "create_title": "Nouveau jalon",
+      "edit_title": "Modifier {name}"
+    },
+    "detail": {
+      "not_found": "Ce jalon n'existe pas, ou vous ne pouvez pas le voir.",
+      "back": "Retour aux jalons"
+    },
+    "delete_dialog": {
+      "title": "Supprimer {name} ?",
+      "description": "Le jalon est supprimé. Ses éléments de travail sont conservés."
+    },
+    "toasts": {
+      "created": "Jalon créé.",
+      "create_failed": "Impossible de créer le jalon.",
+      "updated": "Jalon mis à jour.",
+      "update_failed": "Impossible de mettre à jour le jalon.",
+      "deleted": "Jalon supprimé.",
+      "delete_failed": "Impossible de supprimer le jalon."
+    }
+  }
+}

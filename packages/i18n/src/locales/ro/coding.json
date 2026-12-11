@@ -157,6 +157,50 @@
       "ready_public": "Activat. CRM-ul poate deschide pull requesturi în acest repozitoriu public.",
       "off": "Dezactivat. CRM-ul nu poate deschide încă pull requesturi în acest repozitoriu.",
       "install": "Instalează GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Continuare: remediază eșecul CI",
+      "review": "Continuare: tratează revizuirea"
+    },
+    "link_back": {
+      "title": "Feedback de la GitHub",
+      "description": "Ce face CRM-ul când GitHub raportează despre pull requesturile deschise de sarcinile de programare. Botul Coding agent face toate modificările.",
+      "done_state": "Coloana Finalizat",
+      "done_state_hint": "Unde mută un pull request îmbinat activitatea sa.",
+      "done_default": "Prima stare finalizată",
+      "done_first": "Acum: {state} (prima stare finalizată)",
+      "done_none": "Acum: acest proiect nu are nicio stare finalizată, așa că activitățile îmbinate rămân unde sunt.",
+      "retry_on_ci_failure": "Remediază verificările eșuate",
+      "retry_on_ci_failure_description": "Când CI eșuează pe pull requestul unei sarcini, pornește o sarcină de continuare care îl remediază în același pull request, pe mașinile persoanei care a pornit sarcina inițială.",
+      "ci_retry_limit": "Reîncercări CI per pull request",
+      "follow_up_on_review": "Continuă după revizuiri",
+      "follow_up_on_review_description": "Când cineva cu acces de scriere cere modificări pe pull requestul unei sarcini, pornește o sarcină de continuare cu revizuirea respectivă.",
+      "follow_up_limit": "Sarcini de continuare per pull request",
+      "follow_up_limit_hint": "Continuările pentru CI și revizuiri, la un loc. După aceea, preia o persoană.",
+      "issue_sync": "Sincronizează issue-urile GitHub",
+      "issue_sync_description": "Issue-urile deschise în repozitoriu ajung în Recepție, iar finalizarea activității închide issue-ul. Necesită Recepția activată.",
+      "issue_sync_error": "Sincronizarea issue-urilor: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Se încarcă starea webhookului...",
+      "load_failed": "Starea webhookului nu a putut fi încărcată.",
+      "refresh": "Reîmprospătează",
+      "not_configured": "Neconfigurat: administratorul instanței trebuie să furnizeze CRM-ului secretul webhookului GitHub App.",
+      "url": "URL webhook:",
+      "events": "Evenimente: {events}",
+      "last_delivery": "Ultima livrare din repozitoriu",
+      "last_project_delivery": "Ultima livrare care a acționat asupra acestui proiect",
+      "none": "Niciuna încă.",
+      "delivery": "{event} la {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "în coadă",
+        "processed": "procesată",
+        "ignored": "ignorată",
+        "failed": "eșuată"
+      },
+      "permission_missing": "GitHub App nu are permisiunea {permission} pe acest repozitoriu. Adăugați-o în setările aplicației și acceptați-o în instalare.",
+      "permission_unknown": "Permisiunea {permission} a GitHub App nu a putut fi verificată: {reason}"
     }
   },
   "coding_machines": {

@@ -157,6 +157,50 @@
       "ready_public": "Aktif. CRM dapat membuka pull request di repositori publik ini.",
       "off": "Nonaktif. CRM belum dapat membuka pull request di repositori ini.",
       "install": "Pasang GitHub App"
+    },
+    "follow_up": {
+      "ci_failure": "Lanjutan: perbaiki kegagalan CI",
+      "review": "Lanjutan: tindak lanjuti review"
+    },
+    "link_back": {
+      "title": "Umpan balik GitHub",
+      "description": "Yang dilakukan CRM saat GitHub melaporkan pull request yang dibuka oleh tugas coding. Semua perubahan dibuat oleh bot Coding agent.",
+      "done_state": "Kolom selesai",
+      "done_state_hint": "Tujuan item kerja saat pull request-nya di-merge.",
+      "done_default": "Status selesai pertama",
+      "done_first": "Saat ini: {state} (status selesai pertama)",
+      "done_none": "Saat ini: proyek ini tidak punya status selesai, jadi item kerja yang di-merge tetap di tempatnya.",
+      "retry_on_ci_failure": "Perbaiki pemeriksaan yang gagal",
+      "retry_on_ci_failure_description": "Saat CI gagal pada pull request sebuah tugas, mulai tugas lanjutan yang memperbaikinya di pull request yang sama, pada mesin milik orang yang memulai tugas awal.",
+      "ci_retry_limit": "Percobaan ulang CI per pull request",
+      "follow_up_on_review": "Tindak lanjuti review",
+      "follow_up_on_review_description": "Saat seseorang dengan akses tulis meminta perubahan pada pull request sebuah tugas, mulai tugas lanjutan dengan review tersebut.",
+      "follow_up_limit": "Tugas lanjutan per pull request",
+      "follow_up_limit_hint": "Gabungan tugas lanjutan CI dan review. Setelah itu, seseorang mengambil alih.",
+      "issue_sync": "Sinkronkan issue GitHub",
+      "issue_sync_description": "Issue yang dibuka di repositori masuk ke Penerimaan, dan menyelesaikan item kerja akan menutup issue-nya. Penerimaan harus diaktifkan.",
+      "issue_sync_error": "Sinkronisasi issue: {error}"
+    },
+    "github_status": {
+      "title": "Webhook GitHub",
+      "loading": "Memuat status webhook...",
+      "load_failed": "Tidak dapat memuat status webhook.",
+      "refresh": "Segarkan",
+      "not_configured": "Belum disiapkan: admin instans harus memberikan secret webhook GitHub App kepada CRM.",
+      "url": "URL webhook:",
+      "events": "Event: {events}",
+      "last_delivery": "Kiriman terbaru dari repositori",
+      "last_project_delivery": "Kiriman terbaru yang memengaruhi proyek ini",
+      "none": "Belum ada.",
+      "delivery": "{event} pada {time}: {status}. {result}",
+      "delivery_status": {
+        "queued": "dalam antrean",
+        "processed": "diproses",
+        "ignored": "diabaikan",
+        "failed": "gagal"
+      },
+      "permission_missing": "GitHub App tidak memiliki izin {permission} di repositori ini. Tambahkan di pengaturan App dan setujui di instalasinya.",
+      "permission_unknown": "Tidak dapat memeriksa izin {permission} GitHub App: {reason}"
     }
   },
   "coding_machines": {

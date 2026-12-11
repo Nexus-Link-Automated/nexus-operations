@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "工时",
+    "retry": "重试",
+    "unknown_member": "前成员",
+    "tabs": {
+      "mine": "我的工时",
+      "report": "项目报告"
+    },
+    "panel": {
+      "title": "工时",
+      "log_time": "记录工时",
+      "total": "已记录 {logged}",
+      "total_of_estimate": "已记录 {logged}，估算 {estimate}",
+      "over_estimate": "（超出 {over}）",
+      "entries": "工时记录",
+      "empty": "尚未记录工时。",
+      "load_failed": "无法加载工时记录。",
+      "logged": "已记录工时",
+      "updated": "工时记录已更新",
+      "deleted": "工时记录已删除",
+      "save_failed": "无法保存工时记录",
+      "delete_failed": "无法删除工时记录",
+      "edit_aria": "编辑 {duration} 的记录",
+      "delete_aria": "删除 {duration} 的记录"
+    },
+    "form": {
+      "create_title": "记录工时",
+      "edit_title": "编辑工时记录",
+      "duration": "耗时",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "例如 1h 30m、90m、1.5h 或 1:30",
+      "duration_invalid": "请输入时间，例如 1h 30m、90m 或 1.5h。",
+      "day": "日期",
+      "day_required": "请选择完成工作的日期。",
+      "day_future": "日期不能是将来。",
+      "note": "备注",
+      "note_placeholder": "您做了什么工作？",
+      "log": "记录工时",
+      "save": "保存"
+    },
+    "delete_dialog": {
+      "title": "删除此工时记录？",
+      "description": "这条 {duration} 的记录将从工作项和所有报告中移除。",
+      "confirm": "删除",
+      "confirming": "正在删除"
+    },
+    "range": {
+      "label": "时间段",
+      "this_week": "本周",
+      "last_week": "上周",
+      "last_7_days": "最近 7 天",
+      "this_month": "本月",
+      "last_month": "上月",
+      "custom": "自定义",
+      "from": "开始",
+      "to": "结束",
+      "incomplete": "请选择两个日期。",
+      "reversed": "开始日期晚于结束日期。",
+      "too_long": "请选择一年或更短的时间段。"
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "您在此时间段内未记录任何工时。",
+      "load_failed": "无法加载您的工时。",
+      "truncated": "显示 {total} 条记录中最新的 {shown} 条。合计包含全部记录。"
+    },
+    "report": {
+      "project": "项目",
+      "no_projects": "加入项目即可查看其工时报告。",
+      "total": "在 {count, plural, one {# 条记录} other {# 条记录}}中记录了 {logged}",
+      "empty": "此时间段内该项目未记录工时。",
+      "load_failed": "无法加载工时报告。",
+      "by_member": "按成员",
+      "by_work_item": "按工作项",
+      "member": "成员",
+      "members": "人员",
+      "work_item": "工作项",
+      "entries": "记录数",
+      "time": "工时",
+      "share": "占比",
+      "export": "导出 CSV",
+      "export_failed": "无法导出工时报告",
+      "export_truncated": "CSV 包含 {total} 条记录中最新的 {shown} 条。如需其余记录，请选择更短的时间段。"
+    },
+    "errors": {
+      "forbidden": "您没有权限在此项目中执行该操作。",
+      "generic": "出了点问题，请重试。"
+    }
+  }
+}

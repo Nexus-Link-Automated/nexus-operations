@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA politikaları",
+      "title": "SLA politikaları",
+      "description": "Müşteri taleplerinin ne kadar hızlı yanıtlanıp çözüldüğü. Her talep, eşleşen ilk politikadan bir zamanlayıcı alır.",
+      "tab_policies": "Politikalar",
+      "tab_report": "Rapor"
+    },
+    "metric": {
+      "first_response": "İlk yanıt",
+      "resolution": "Çözüm"
+    },
+    "status": {
+      "none": "Ölçülmüyor",
+      "running": "Sürüyor",
+      "warning": "Süre doluyor",
+      "paused": "Duraklatıldı",
+      "met": "Karşılandı",
+      "breached": "İhlal edildi"
+    },
+    "filter": {
+      "open": "Açık",
+      "closed": "Çözüldü",
+      "running": "Sürüyor",
+      "warning": "Süre doluyor",
+      "paused": "Duraklatıldı",
+      "breached": "İhlal edildi",
+      "met": "Karşılandı"
+    },
+    "clock": {
+      "left": "{time} kaldı",
+      "paused_left": "Duraklatıldı · {time} kaldı",
+      "paused_overdue": "Duraklatıldı · {time} gecikti",
+      "overdue": "{time} gecikti",
+      "due": "Son tarih {time}",
+      "business_time": "Süreler politikanın çalışma saatleriyle"
+    },
+    "priority": {
+      "urgent": "Acil",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük",
+      "none": "Öncelik yok"
+    },
+    "group": {
+      "backlog": "Biriktirme",
+      "unstarted": "Başlanmadı",
+      "started": "Başlandı",
+      "triage": "Ön eleme"
+    },
+    "weekday": {
+      "0": "Pazartesi",
+      "1": "Salı",
+      "2": "Çarşamba",
+      "3": "Perşembe",
+      "4": "Cuma",
+      "5": "Cumartesi",
+      "6": "Pazar"
+    },
+    "no_policy": "Politika yok",
+    "reopened": "{count, plural, one {bir kez yeniden açıldı} other {# kez yeniden açıldı}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "Politikalar",
+      "description": "Yukarıdan aşağı denenir: koşulları sağlanan ilk etkin politika talebe uygulanır.",
+      "new_policy": "Yeni politika",
+      "loading": "Politikalar yükleniyor…",
+      "empty_title": "Henüz SLA politikası yok",
+      "empty_admin": "Müşteri taleplerini zamanlamak için bir politika ekleyin.",
+      "empty_member": "Politikaları bir çalışma alanı yöneticisi ekleyebilir.",
+      "every_request": "Her talep",
+      "projects": "{count, plural, one {# proje} other {# proje}}",
+      "customers": "{count, plural, one {# müşteri} other {# müşteri}}",
+      "business_hours": "Çalışma saatleri ({timezone})",
+      "always": "7/24",
+      "off": "Kapalı",
+      "move_up": "Yukarı taşı",
+      "move_down": "Aşağı taşı",
+      "edit": "Düzenle",
+      "delete": "Sil",
+      "enabled": "{name} politikası açık"
+    },
+    "delete_dialog": {
+      "title": "{name} silinsin mi?",
+      "description": "Açık talepler eşleşen bir sonraki politikaya geçer. Çözülen talepler sonuçlarını korur.",
+      "confirm": "Politikayı sil"
+    },
+    "form": {
+      "new_title": "Yeni SLA politikası",
+      "edit_title": "SLA politikasını düzenle",
+      "description": "Hedefler politikanın çalışma süresinde sayılır. Bir politikayı değiştirmek açık taleplerin zamanlayıcılarını yeniden hesaplar.",
+      "name": "Ad",
+      "name_required": "Politikaya bir ad verin.",
+      "policy_description": "Açıklama",
+      "targets": "Hedefler",
+      "hours": "Saat",
+      "minutes": "Dakika",
+      "target_required": "İlk yanıt hedefi, çözüm hedefi ya da ikisini birden girin.",
+      "warning_percent": "Uyarı eşiği (hedefin %'si)",
+      "match": "Uygulandığı",
+      "match_hint": "Her talebe uygulamak için hepsini boş bırakın. Öncelik ve proje, bağlı iş öğesinden alınır.",
+      "priorities": "Öncelikler",
+      "projects": "Projeler",
+      "nothing_to_pick": "Seçilecek bir şey yok.",
+      "customer_ids": "Müşteri kimlikleri",
+      "customer_ids_hint": "Kimlikleri virgülle ayırın.",
+      "customer_properties": "Müşteri özellikleri",
+      "property_id": "Özellik kimliği",
+      "property_values": "Değerler (virgülle ayrılmış)",
+      "add_property": "Özellik koşulu ekle",
+      "remove": "Kaldır",
+      "open_time": "Çalışma süresi",
+      "use_business_hours": "Yalnızca çalışma saatlerini say",
+      "always_open": "7/24 sayılır.",
+      "timezone": "Saat dilimi",
+      "business_hours": "Çalışma saatleri",
+      "weekday": "Gün",
+      "start": "Başlangıç",
+      "end": "Bitiş",
+      "end_hint": "SS:DD, 24:00'e kadar",
+      "add_hours": "Saat ekle",
+      "holidays": "Tatiller",
+      "holiday": "Tarih",
+      "add_holiday": "Tatil ekle",
+      "pause_states": "Bu durumlarda duraklat",
+      "pause_hint": "İş öğesi bu durumlardan birindeyken iki saat de durur (ada göre, her projede).",
+      "state_name": "Durum adı",
+      "state_group": "Grup",
+      "any_group": "Herhangi bir grup",
+      "state_by_id": "Durum {id}",
+      "add_pause_state": "Durum ekle",
+      "escalation": "Yükseltme",
+      "escalation_hint": "Otomasyon kuralı olmadan: bir kanala gönderi ve atananlara bildirim. SLA tetikleyicili kurallar daha fazlasını yapabilir.",
+      "channel": "Kanala gönder",
+      "no_channel": "Kanal yok",
+      "current_channel": "Daha önce seçilen kanal",
+      "notify_assignees": "Atananları bilgilendir",
+      "on_warning": "Uyarılarda",
+      "on_breach": "İhlallerde",
+      "save": "Kaydet",
+      "create": "Politika oluştur"
+    },
+    "report": {
+      "title": "SLA raporu",
+      "description": "Şu an açık zamanlayıcılar ve dönemde başlayan taleplerin durumu.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "export": "CSV dışa aktar",
+      "open_now": "Şu an açık",
+      "breach_rate_period": "Dönemdeki ihlal oranı",
+      "by_policy": "Politika",
+      "by_customer": "Müşteri",
+      "by_month": "Ay",
+      "total": "Toplam",
+      "open": "Açık",
+      "breach_rate": "İhlal oranı",
+      "no_rows": "Bu dönemde bir şey yok.",
+      "timers": "Zamanlayıcılar",
+      "status_filter": "Durum",
+      "no_timers": "Bu durumda zamanlayıcı yok.",
+      "more": "Daha fazla yükle"
+    },
+    "toasts": {
+      "created": "Politika oluşturuldu",
+      "updated": "Politika kaydedildi",
+      "deleted": "Politika silindi",
+      "delete_failed": "Politika silinemedi",
+      "reorder_failed": "Sıralama kaydedilemedi",
+      "save_failed": "Politika kaydedilemedi"
+    },
+    "errors": {
+      "invalid": "Bazı alanlar geçersiz.",
+      "forbidden": "Buna erişiminiz yok.",
+      "generic": "Bir şeyler ters gitti. Tekrar deneyin."
+    }
+  }
+}

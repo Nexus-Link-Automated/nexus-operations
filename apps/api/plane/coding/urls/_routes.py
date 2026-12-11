@@ -28,6 +28,11 @@ def routes(views: dict, prefix: str) -> list:
             name=f"{prefix}-coding-settings",
         ),
         path(
+            PROJECT + "coding-settings/github/",
+            views["github_status"].as_view(http_method_names=["get"]),
+            name=f"{prefix}-coding-settings-github",
+        ),
+        path(
             PROJECT + "coding-settings/repository/",
             views["repository"].as_view(http_method_names=["get"]),
             name=f"{prefix}-coding-settings-repository",

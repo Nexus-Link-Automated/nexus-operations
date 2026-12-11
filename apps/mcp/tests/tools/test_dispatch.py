@@ -36,6 +36,9 @@ SAMPLES: dict[str, object] = {
     "template_data": '{"name": "Spec"}',
     "job_action": "fix_bug",
     "agent": "codex",
+    "actions": '[{"type": "set_priority", "config": {"priority": "high"}}]',
+    "policy": '{"name": "Gold", "first_response_minutes": 60}',
+    "policy_ids": '["id-1", "id-2"]',
 }
 
 # Actions that require *one of* several optional parameters -- a condition the
@@ -71,6 +74,13 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     # An update has to carry a setting to change.
     ("coding_job", "settings_update"): {"enabled": True},
     ("bot_member", "update"): {"name": "Renamed"},
+    ("customer", "set_portal"): {"enabled": True},
+    ("customer", "update_contact"): {"name": "Renamed"},
+    ("message", "update_channel"): {"name": "Renamed"},
+    ("message", "set_role"): {"role": "admin"},
+    ("automation", "update"): {"name": "Renamed"},
+    # A dry run of a saved rule; without one it needs the definition to test.
+    ("automation", "test"): {"rule_id": "r"},
     ("intake_channel", "update"): {"name": "Renamed"},
 }
 

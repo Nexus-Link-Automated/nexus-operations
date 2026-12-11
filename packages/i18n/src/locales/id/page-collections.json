@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Koleksi",
+      "all": "Semua koleksi",
+      "empty": "Tidak ada halaman di tab ini yang dimasukkan ke koleksi ini."
+    },
+    "privacy": {
+      "public": "Publik",
+      "private": "Pribadi"
+    },
+    "access": {
+      "view": "Dapat melihat",
+      "comment": "Dapat berkomentar",
+      "edit": "Dapat mengedit"
+    },
+    "picker": {
+      "none": "Tanpa koleksi",
+      "aria": "Koleksi: {name}. Ubah",
+      "remove": "Hapus dari koleksi",
+      "moved": "Halaman dipindahkan ke {name}",
+      "removed": "Halaman dihapus dari koleksinya",
+      "failed": "Tidak dapat mengubah koleksi halaman"
+    },
+    "manage": {
+      "open": "Koleksi",
+      "title": "Koleksi",
+      "create_title": "Koleksi baru",
+      "name": "Nama",
+      "name_placeholder": "Spesifikasi, runbook, catatan rapat…",
+      "name_required": "Beri nama koleksi ini.",
+      "privacy": "Privasi",
+      "privacy_hint": "Privasi ditetapkan sekali, saat koleksi dibuat. Koleksi pribadi hanya dapat dilihat oleh anggotanya. Halaman proyek di dalamnya tetap mengikuti akses proyeknya.",
+      "create": "Buat",
+      "created": "Koleksi {name} dibuat",
+      "create_failed": "Tidak dapat membuat koleksi",
+      "renamed": "Koleksi diganti namanya menjadi {name}",
+      "rename_failed": "Tidak dapat mengganti nama koleksi",
+      "deleted": "Koleksi {name} dihapus",
+      "delete_failed": "Tidak dapat menghapus koleksi",
+      "empty": "Belum ada koleksi. Buat satu untuk mengelompokkan halaman.",
+      "list": "Koleksi",
+      "page_count": "{count, plural, one {# halaman di proyek ini} other {# halaman di proyek ini}}",
+      "members_aria": "Anggota {name}",
+      "rename_aria": "Ganti nama {name}",
+      "delete_aria": "Hapus {name}",
+      "back": "Kembali"
+    },
+    "delete": {
+      "description": "Hapus koleksi {name}? Halamannya tetap disimpan; hanya dikeluarkan dari koleksi.",
+      "archive_pages": "Arsipkan juga halamannya",
+      "private_note": "Halaman ruang kerja dalam koleksi pribadi tetap diarsipkan agar tidak terlihat oleh semua orang.",
+      "confirm": "Hapus koleksi"
+    },
+    "members": {
+      "title": "Anggota {name}",
+      "public_hint": "Semua orang di ruang kerja dapat mengedit koleksi publik kecuali anggota di sini memiliki tingkat yang lebih rendah.",
+      "private_hint": "Hanya anggota ini yang dapat melihat koleksi pribadi ini.",
+      "load_failed": "Tidak dapat memuat anggota.",
+      "owner": "(pemilik)",
+      "unknown": "Mantan anggota",
+      "access_aria": "Tingkat akses {name}",
+      "remove_aria": "Hapus {name}",
+      "add_title": "Tambah anggota",
+      "member": "Anggota",
+      "pick": "Pilih anggota",
+      "access": "Akses",
+      "add": "Tambah",
+      "add_failed": "Tidak dapat menambahkan anggota",
+      "update_failed": "Tidak dapat mengubah tingkat akses",
+      "remove_failed": "Tidak dapat menghapus anggota"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Memasukkan halaman proyek memerlukan peran anggota di proyeknya.",
+      "ALREADY_MEMBER": "Orang tersebut sudah menjadi anggota koleksi ini.",
+      "PAGE_IN_OTHER_COLLECTION": "Halaman tersebut sudah ada di koleksi lain.",
+      "forbidden": "Anda tidak memiliki izin untuk mengubah koleksi ini.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi."
+    }
+  },
+  "work_item_pages": {
+    "title": "Halaman",
+    "add": "Tautkan halaman",
+    "empty": "Tidak ada halaman yang ditautkan.",
+    "load_failed": "Tidak dapat memuat halaman yang ditautkan.",
+    "search_placeholder": "Cari halaman proyek ini",
+    "results": "Halaman",
+    "no_results": "Tidak ada halaman untuk ditautkan.",
+    "linked": "{name} ditautkan",
+    "unlinked": "Tautan {name} dilepas",
+    "link_failed": "Tidak dapat menautkan halaman",
+    "unlink_failed": "Tidak dapat melepas tautan halaman",
+    "unlink_aria": "Lepas tautan {name}",
+    "workspace_page": "Halaman ruang kerja"
+  }
+}

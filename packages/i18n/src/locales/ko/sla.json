@@ -1,0 +1,180 @@
+{
+  "sla": {
+    "settings": {
+      "label": "SLA 정책",
+      "title": "SLA 정책",
+      "description": "고객 요청에 얼마나 빨리 응답하고 해결하는지. 각 요청은 처음 일치하는 정책의 타이머를 받습니다.",
+      "tab_policies": "정책",
+      "tab_report": "보고서"
+    },
+    "metric": {
+      "first_response": "첫 응답",
+      "resolution": "해결"
+    },
+    "status": {
+      "none": "측정 안 함",
+      "running": "진행 중",
+      "warning": "곧 마감",
+      "paused": "일시 중지",
+      "met": "준수",
+      "breached": "위반"
+    },
+    "filter": {
+      "open": "열림",
+      "closed": "해결됨",
+      "running": "진행 중",
+      "warning": "곧 마감",
+      "paused": "일시 중지",
+      "breached": "위반",
+      "met": "준수"
+    },
+    "clock": {
+      "left": "{time} 남음",
+      "paused_left": "일시 중지 · {time} 남음",
+      "paused_overdue": "일시 중지 · {time} 초과",
+      "overdue": "{time} 초과",
+      "due": "마감 {time}",
+      "business_time": "시간은 정책의 업무 시간 기준입니다"
+    },
+    "priority": {
+      "urgent": "긴급",
+      "high": "높음",
+      "medium": "보통",
+      "low": "낮음",
+      "none": "우선순위 없음"
+    },
+    "group": {
+      "backlog": "백로그",
+      "unstarted": "시작 전",
+      "started": "시작됨",
+      "triage": "분류"
+    },
+    "weekday": {
+      "0": "월요일",
+      "1": "화요일",
+      "2": "수요일",
+      "3": "목요일",
+      "4": "금요일",
+      "5": "토요일",
+      "6": "일요일"
+    },
+    "no_policy": "정책 없음",
+    "reopened": "{count, plural, other {# 번 다시 열림}}",
+    "panel": {
+      "title": "SLA"
+    },
+    "list": {
+      "title": "정책",
+      "description": "위에서부터 확인하여, 조건이 맞는 첫 번째 활성 정책이 요청에 적용됩니다.",
+      "new_policy": "새 정책",
+      "loading": "정책 불러오는 중…",
+      "empty_title": "아직 SLA 정책이 없습니다",
+      "empty_admin": "고객 요청 시간을 측정하려면 정책을 추가하세요.",
+      "empty_member": "워크스페이스 관리자가 정책을 추가할 수 있습니다.",
+      "every_request": "모든 요청",
+      "projects": "{count, plural, other {프로젝트 #개}}",
+      "customers": "{count, plural, other {고객 #명}}",
+      "business_hours": "업무 시간 ({timezone})",
+      "always": "24/7",
+      "off": "꺼짐",
+      "move_up": "위로",
+      "move_down": "아래로",
+      "edit": "편집",
+      "delete": "삭제",
+      "enabled": "정책 {name} 켜짐"
+    },
+    "delete_dialog": {
+      "title": "{name}을(를) 삭제할까요?",
+      "description": "열린 요청은 다음으로 일치하는 정책으로 이동합니다. 해결된 요청은 결과를 유지합니다.",
+      "confirm": "정책 삭제"
+    },
+    "form": {
+      "new_title": "새 SLA 정책",
+      "edit_title": "SLA 정책 편집",
+      "description": "목표는 정책의 운영 시간으로 계산됩니다. 정책을 변경하면 열린 요청의 타이머가 다시 계산됩니다.",
+      "name": "이름",
+      "name_required": "정책 이름을 입력하세요.",
+      "policy_description": "설명",
+      "targets": "목표",
+      "hours": "시간",
+      "minutes": "분",
+      "target_required": "첫 응답 목표, 해결 목표 또는 둘 다 입력하세요.",
+      "warning_percent": "경고 시점 (목표의 %)",
+      "match": "적용 대상",
+      "match_hint": "모두 비워 두면 모든 요청에 적용됩니다. 우선순위와 프로젝트는 연결된 작업 항목 기준입니다.",
+      "priorities": "우선순위",
+      "projects": "프로젝트",
+      "nothing_to_pick": "선택할 항목이 없습니다.",
+      "customer_ids": "고객 ID",
+      "customer_ids_hint": "ID는 쉼표로 구분하세요.",
+      "customer_properties": "고객 속성",
+      "property_id": "속성 ID",
+      "property_values": "값 (쉼표로 구분)",
+      "add_property": "속성 조건 추가",
+      "remove": "제거",
+      "open_time": "운영 시간",
+      "use_business_hours": "업무 시간만 계산",
+      "always_open": "24/7로 계산합니다.",
+      "timezone": "시간대",
+      "business_hours": "업무 시간",
+      "weekday": "요일",
+      "start": "시작",
+      "end": "종료",
+      "end_hint": "HH:MM, 최대 24:00",
+      "add_hours": "시간 추가",
+      "holidays": "휴일",
+      "holiday": "날짜",
+      "add_holiday": "휴일 추가",
+      "pause_states": "일시 중지 상태",
+      "pause_hint": "작업 항목이 이 상태 중 하나에 있는 동안(이름 기준, 모든 프로젝트) 두 타이머가 멈춥니다.",
+      "state_name": "상태 이름",
+      "state_group": "그룹",
+      "any_group": "모든 그룹",
+      "state_by_id": "상태 {id}",
+      "add_pause_state": "상태 추가",
+      "escalation": "에스컬레이션",
+      "escalation_hint": "자동화 규칙 없이 채널에 게시하고 담당자에게 알립니다. SLA 트리거를 사용하는 규칙으로 더 많은 작업을 할 수 있습니다.",
+      "channel": "게시할 채널",
+      "no_channel": "채널 없음",
+      "current_channel": "이전에 선택한 채널",
+      "notify_assignees": "담당자에게 알림",
+      "on_warning": "경고 시",
+      "on_breach": "위반 시",
+      "save": "저장",
+      "create": "정책 만들기"
+    },
+    "report": {
+      "title": "SLA 보고서",
+      "description": "현재 열린 타이머와 기간 중 시작된 요청의 결과입니다.",
+      "from": "시작",
+      "to": "종료",
+      "export": "CSV 내보내기",
+      "open_now": "현재 열림",
+      "breach_rate_period": "기간 내 위반율",
+      "by_policy": "정책",
+      "by_customer": "고객",
+      "by_month": "월",
+      "total": "합계",
+      "open": "열림",
+      "breach_rate": "위반율",
+      "no_rows": "이 기간에는 데이터가 없습니다.",
+      "timers": "타이머",
+      "status_filter": "상태",
+      "no_timers": "이 상태의 타이머가 없습니다.",
+      "more": "더 불러오기"
+    },
+    "toasts": {
+      "created": "정책을 만들었습니다",
+      "updated": "정책을 저장했습니다",
+      "deleted": "정책을 삭제했습니다",
+      "delete_failed": "정책을 삭제할 수 없습니다",
+      "reorder_failed": "순서를 저장할 수 없습니다",
+      "save_failed": "정책을 저장할 수 없습니다"
+    },
+    "errors": {
+      "invalid": "일부 필드가 올바르지 않습니다.",
+      "forbidden": "이 항목에 접근할 권한이 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도하세요."
+    }
+  }
+}

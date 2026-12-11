@@ -18,7 +18,10 @@ export type TWorkspaceSettingsTabs =
   | "webhooks"
   | "ai-providers"
   | "coding-machines"
-  | "bot-members";
+  | "bot-members"
+  | "customer-properties"
+  | "customer-portal"
+  | "sla-policies";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;
   i18n_label: string;
@@ -38,6 +41,9 @@ export type TProjectSettingsTabs =
   | "states"
   | "labels"
   | "estimates"
+  | "work_item_types"
+  | "work_item_templates"
+  | "relation_types"
   | "automations"
   | "coding_jobs";
 export type TProjectSettingsItem = {

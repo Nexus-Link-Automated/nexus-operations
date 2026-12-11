@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Opnieuw proberen",
+    "close": "Sluiten",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "deleting": "Verwijderen…",
+    "no_match": "Niets komt overeen met deze filters.",
+    "no_description": "Nog geen beschrijving.",
+    "not_set": "Niet ingesteld",
+    "columns": {
+      "name": "Naam",
+      "progress": "Voortgang"
+    },
+    "fields": {
+      "name": "Naam",
+      "description": "Beschrijving",
+      "lead": "Lead",
+      "no_lead": "Geen lead",
+      "unknown_member": "Voormalig lid",
+      "start_date": "Startdatum",
+      "end_date": "Einddatum"
+    },
+    "form": {
+      "create": "Aanmaken",
+      "save": "Wijzigingen opslaan"
+    },
+    "validation": {
+      "name_required": "Voer een naam in.",
+      "title_required": "Voer een titel in.",
+      "end_before_start": "De einddatum kan niet vóór de startdatum liggen."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Voeg eerst werkitems toe aan de release: de changelog wordt daarvan opgesteld.",
+      "forbidden": "Je hebt hier geen toestemming voor.",
+      "not_found": "Het bestaat niet meer, of je kunt het niet zien.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw."
+    },
+    "progress": {
+      "aria": "{percent}% voltooid",
+      "empty": "Nog geen werkitems",
+      "summary": "{percent}% voltooid ({done} van {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Niet gestart",
+      "started": "Gestart",
+      "completed": "Voltooid",
+      "cancelled": "Geannuleerd"
+    },
+    "rich_text": {
+      "edit": "Bewerken",
+      "save": "Opslaan",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen.",
+      "save_failed": "Opslaan mislukt."
+    },
+    "work_items": {
+      "title": "Werkitems",
+      "add": "Werkitems toevoegen",
+      "remove": "Verwijderen",
+      "removing": "Verwijderen…",
+      "remove_aria": "{id} verwijderen",
+      "load_failed": "Kan de werkitems niet laden.",
+      "columns": {
+        "name": "Werkitem",
+        "state": "Status",
+        "priority": "Prioriteit"
+      },
+      "remove_dialog": {
+        "title": "{id} verwijderen?",
+        "description": "Het werkitem zelf blijft behouden; alleen de koppeling wordt verwijderd."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# werkitem toegevoegd} other {# werkitems toegevoegd}}.",
+        "add_failed": "Kan de werkitems niet toevoegen.",
+        "removed": "Werkitem verwijderd.",
+        "remove_failed": "Kan het werkitem niet verwijderen."
+      }
+    },
+    "panel": {
+      "title": "Planning",
+      "none": "Geen",
+      "no_milestone": "Geen mijlpaal",
+      "add_to": "Toevoegen aan {name}",
+      "remove_aria": "Verwijderen uit {name}",
+      "added": "Toegevoegd aan {name}.",
+      "removed": "Verwijderd uit {name}.",
+      "failed": "Kan het niet wijzigen.",
+      "load_failed": "Kan niet laden."
+    }
+  },
+  "initiatives": {
+    "title": "Initiatieven",
+    "add": "Nieuw initiatief",
+    "search_placeholder": "Initiatieven zoeken",
+    "load_failed": "Kan initiatieven niet laden.",
+    "work_items_empty": "Nog geen werkitems in dit initiatief.",
+    "columns": {
+      "dates": "Datums"
+    },
+    "fields": {
+      "state": "Status"
+    },
+    "state": {
+      "DRAFT": "Concept",
+      "PLANNED": "Gepland",
+      "ACTIVE": "Actief",
+      "COMPLETED": "Voltooid",
+      "CLOSED": "Gesloten"
+    },
+    "filter": {
+      "state": "Filteren op status",
+      "all_states": "Alle statussen"
+    },
+    "empty": {
+      "title": "Nog geen initiatieven",
+      "description": "Initiatieven groeperen projecten en werkitems rond één doel en laten zien hoe ver dat gevorderd is."
+    },
+    "form": {
+      "create_title": "Nieuw initiatief",
+      "edit_title": "{name} bewerken"
+    },
+    "detail": {
+      "not_found": "Dit initiatief bestaat niet, of je kunt het niet zien.",
+      "back": "Terug naar initiatieven"
+    },
+    "projects": {
+      "title": "Projecten",
+      "add": "Project toevoegen",
+      "empty": "Nog geen projecten.",
+      "load_failed": "Kan de projecten niet laden.",
+      "remove_aria": "{name} verwijderen",
+      "toasts": {
+        "added": "Project toegevoegd.",
+        "add_failed": "Kan het project niet toevoegen.",
+        "removed": "Project verwijderd.",
+        "remove_failed": "Kan het project niet verwijderen."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "Het initiatief wordt verwijderd. De projecten en werkitems blijven behouden."
+    },
+    "toasts": {
+      "created": "Initiatief aangemaakt.",
+      "create_failed": "Kan het initiatief niet aanmaken.",
+      "updated": "Initiatief bijgewerkt.",
+      "update_failed": "Kan het initiatief niet bijwerken.",
+      "deleted": "Initiatief verwijderd.",
+      "delete_failed": "Kan het initiatief niet verwijderen."
+    }
+  },
+  "releases": {
+    "title": "Releases",
+    "add": "Nieuwe release",
+    "search_placeholder": "Zoeken op naam of versie",
+    "load_failed": "Kan releases niet laden.",
+    "latest": "Nieuwste",
+    "prerelease": "Pre-release",
+    "work_items_empty": "Nog geen werkitems in deze release.",
+    "status": {
+      "unreleased": "Niet uitgebracht",
+      "released": "Uitgebracht",
+      "cancelled": "Geannuleerd"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Releasedatum",
+      "tag": "Versie",
+      "no_tag": "Geen versie",
+      "labels": "Labels",
+      "no_labels": "Geen labels",
+      "is_prerelease": "Pre-release"
+    },
+    "filter": {
+      "status": "Filteren op status",
+      "all_statuses": "Alle statussen",
+      "label": "Filteren op label",
+      "all_labels": "Alle labels"
+    },
+    "empty": {
+      "title": "Nog geen releases",
+      "description": "Releases bundelen de werkitems die samen worden uitgebracht, met een changelog die daarvan wordt opgesteld."
+    },
+    "form": {
+      "create_title": "Nieuwe release",
+      "edit_title": "{name} bewerken"
+    },
+    "detail": {
+      "not_found": "Deze release bestaat niet, of je kunt hem niet zien.",
+      "back": "Terug naar releases"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "empty": "Nog geen changelog. Schrijf er een, of genereer hem uit de werkitems.",
+      "load_failed": "Kan de changelog niet laden.",
+      "generate": "Genereren uit werkitems",
+      "generating": "Genereren…",
+      "generated": "{count, plural, one {Changelog gegenereerd uit # werkitem} other {Changelog gegenereerd uit # werkitems}}.",
+      "generate_failed": "Kan de changelog niet genereren.",
+      "replace_dialog": {
+        "title": "De changelog vervangen?",
+        "description": "De changelog wordt opnieuw opgebouwd uit de werkitems van de release en vervangt wat er nu staat.",
+        "confirm": "Vervangen"
+      }
+    },
+    "palette": {
+      "title": "Labels en versies",
+      "labels": "Labels",
+      "tags": "Versies",
+      "no_labels": "Nog geen labels.",
+      "no_tags": "Nog geen versies.",
+      "label_name": "Labelnaam",
+      "label_color": "Labelkleur",
+      "add_label": "Label toevoegen",
+      "version": "Versie, bijv. 1.4.0",
+      "git_tag": "Git-tag (optioneel)",
+      "add_tag": "Versie toevoegen",
+      "remove_label_aria": "Het label {name} verwijderen",
+      "remove_tag_aria": "De versie {version} verwijderen",
+      "toasts": {
+        "label_added": "Label toegevoegd.",
+        "label_add_failed": "Kan het label niet toevoegen.",
+        "label_removed": "Label verwijderd.",
+        "label_remove_failed": "Kan het label niet verwijderen.",
+        "tag_added": "Versie toegevoegd.",
+        "tag_add_failed": "Kan de versie niet toevoegen.",
+        "tag_removed": "Versie verwijderd.",
+        "tag_remove_failed": "Kan de versie niet verwijderen."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "De release en de changelog worden verwijderd. De werkitems blijven behouden."
+    },
+    "toasts": {
+      "created": "Release aangemaakt.",
+      "create_failed": "Kan de release niet aanmaken.",
+      "updated": "Release bijgewerkt.",
+      "update_failed": "Kan de release niet bijwerken.",
+      "deleted": "Release verwijderd.",
+      "delete_failed": "Kan de release niet verwijderen."
+    }
+  },
+  "project_milestones": {
+    "title": "Mijlpalen",
+    "single": "Mijlpaal",
+    "add": "Nieuwe mijlpaal",
+    "load_failed": "Kan mijlpalen niet laden.",
+    "overdue": "Achterstallig",
+    "work_items_empty": "Nog geen werkitems in deze mijlpaal.",
+    "fields": {
+      "title": "Titel",
+      "target_date": "Streefdatum"
+    },
+    "empty": {
+      "title": "Nog geen mijlpalen",
+      "description": "Mijlpalen markeren de punten waar een project naartoe werkt, met de werkitems die bij elk punt klaar moeten zijn."
+    },
+    "form": {
+      "create_title": "Nieuwe mijlpaal",
+      "edit_title": "{name} bewerken"
+    },
+    "detail": {
+      "not_found": "Deze mijlpaal bestaat niet, of je kunt hem niet zien.",
+      "back": "Terug naar mijlpalen"
+    },
+    "delete_dialog": {
+      "title": "{name} verwijderen?",
+      "description": "De mijlpaal wordt verwijderd. De werkitems blijven behouden."
+    },
+    "toasts": {
+      "created": "Mijlpaal aangemaakt.",
+      "create_failed": "Kan de mijlpaal niet aanmaken.",
+      "updated": "Mijlpaal bijgewerkt.",
+      "update_failed": "Kan de mijlpaal niet bijwerken.",
+      "deleted": "Mijlpaal verwijderd.",
+      "delete_failed": "Kan de mijlpaal niet verwijderen."
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Încearcă din nou",
+    "close": "Închide",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "deleting": "Se șterge",
+    "no_match": "Nimic nu corespunde acestor filtre.",
+    "no_description": "Încă nu există o descriere.",
+    "not_set": "Nesetat",
+    "columns": {
+      "name": "Nume",
+      "progress": "Progres"
+    },
+    "fields": {
+      "name": "Nume",
+      "description": "Descriere",
+      "lead": "Responsabil",
+      "no_lead": "Fără responsabil",
+      "unknown_member": "Fost membru",
+      "start_date": "Data de început",
+      "end_date": "Data de sfârșit"
+    },
+    "form": {
+      "create": "Creează",
+      "save": "Salvează modificările"
+    },
+    "validation": {
+      "name_required": "Introdu un nume.",
+      "title_required": "Introdu un titlu.",
+      "end_before_start": "Data de sfârșit nu poate fi înainte de data de început."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Mai întâi adaugă activități la lansare: jurnalul de modificări este redactat pe baza lor.",
+      "forbidden": "Nu ai permisiunea de a face acest lucru.",
+      "not_found": "Nu mai există sau nu îl poți vedea.",
+      "generic": "Ceva nu a mers bine. Încearcă din nou."
+    },
+    "progress": {
+      "aria": "{percent}% finalizat",
+      "empty": "Încă nu există activități",
+      "summary": "{percent}% finalizat ({done} din {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Neînceput",
+      "started": "Început",
+      "completed": "Finalizat",
+      "cancelled": "Anulat"
+    },
+    "rich_text": {
+      "edit": "Editează",
+      "save": "Salvează",
+      "saving": "Se salvează",
+      "saved": "Salvat.",
+      "save_failed": "Nu s-a putut salva."
+    },
+    "work_items": {
+      "title": "Activități",
+      "add": "Adaugă activități",
+      "remove": "Elimină",
+      "removing": "Se elimină",
+      "remove_aria": "Elimină {id}",
+      "load_failed": "Nu s-au putut încărca activitățile.",
+      "columns": {
+        "name": "Activitate",
+        "state": "Stare",
+        "priority": "Prioritate"
+      },
+      "remove_dialog": {
+        "title": "Elimini {id}?",
+        "description": "Activitatea în sine este păstrată; se elimină doar legătura."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# activitate adăugată} few {# activități adăugate} other {# de activități adăugate}}.",
+        "add_failed": "Nu s-au putut adăuga activitățile.",
+        "removed": "Activitate eliminată.",
+        "remove_failed": "Nu s-a putut elimina activitatea."
+      }
+    },
+    "panel": {
+      "title": "Planificare",
+      "none": "Niciuna",
+      "no_milestone": "Fără jalon",
+      "add_to": "Adaugă la {name}",
+      "remove_aria": "Elimină din {name}",
+      "added": "Adăugat la {name}.",
+      "removed": "Eliminat din {name}.",
+      "failed": "Nu s-a putut modifica.",
+      "load_failed": "Nu s-a putut încărca."
+    }
+  },
+  "initiatives": {
+    "title": "Inițiative",
+    "add": "Inițiativă nouă",
+    "search_placeholder": "Caută inițiative",
+    "load_failed": "Nu s-au putut încărca inițiativele.",
+    "work_items_empty": "Încă nu există activități în această inițiativă.",
+    "columns": {
+      "dates": "Date"
+    },
+    "fields": {
+      "state": "Stare"
+    },
+    "state": {
+      "DRAFT": "Ciornă",
+      "PLANNED": "Planificată",
+      "ACTIVE": "Activă",
+      "COMPLETED": "Finalizată",
+      "CLOSED": "Închisă"
+    },
+    "filter": {
+      "state": "Filtrează după stare",
+      "all_states": "Toate stările"
+    },
+    "empty": {
+      "title": "Încă nu există inițiative",
+      "description": "Inițiativele grupează proiecte și activități în jurul unui singur obiectiv și arată cât de avansat este."
+    },
+    "form": {
+      "create_title": "Inițiativă nouă",
+      "edit_title": "Editează {name}"
+    },
+    "detail": {
+      "not_found": "Această inițiativă nu există sau nu o poți vedea.",
+      "back": "Înapoi la inițiative"
+    },
+    "projects": {
+      "title": "Proiecte",
+      "add": "Adaugă un proiect",
+      "empty": "Încă nu există proiecte.",
+      "load_failed": "Nu s-au putut încărca proiectele.",
+      "remove_aria": "Elimină {name}",
+      "toasts": {
+        "added": "Proiect adăugat.",
+        "add_failed": "Nu s-a putut adăuga proiectul.",
+        "removed": "Proiect eliminat.",
+        "remove_failed": "Nu s-a putut elimina proiectul."
+      }
+    },
+    "delete_dialog": {
+      "title": "Ștergi {name}?",
+      "description": "Inițiativa este ștearsă. Proiectele și activitățile ei sunt păstrate."
+    },
+    "toasts": {
+      "created": "Inițiativă creată.",
+      "create_failed": "Nu s-a putut crea inițiativa.",
+      "updated": "Inițiativă actualizată.",
+      "update_failed": "Nu s-a putut actualiza inițiativa.",
+      "deleted": "Inițiativă ștearsă.",
+      "delete_failed": "Nu s-a putut șterge inițiativa."
+    }
+  },
+  "releases": {
+    "title": "Lansări",
+    "add": "Lansare nouă",
+    "search_placeholder": "Caută după nume sau versiune",
+    "load_failed": "Nu s-au putut încărca lansările.",
+    "latest": "Cea mai recentă",
+    "prerelease": "Pre-lansare",
+    "work_items_empty": "Încă nu există activități în această lansare.",
+    "status": {
+      "unreleased": "Nelansată",
+      "released": "Lansată",
+      "cancelled": "Anulată"
+    },
+    "fields": {
+      "status": "Stare",
+      "release_date": "Data lansării",
+      "tag": "Versiune",
+      "no_tag": "Fără versiune",
+      "labels": "Etichete",
+      "no_labels": "Fără etichete",
+      "is_prerelease": "Pre-lansare"
+    },
+    "filter": {
+      "status": "Filtrează după stare",
+      "all_statuses": "Toate stările",
+      "label": "Filtrează după etichetă",
+      "all_labels": "Toate etichetele"
+    },
+    "empty": {
+      "title": "Încă nu există lansări",
+      "description": "Lansările adună activitățile care sunt livrate împreună, cu un jurnal de modificări redactat pe baza lor."
+    },
+    "form": {
+      "create_title": "Lansare nouă",
+      "edit_title": "Editează {name}"
+    },
+    "detail": {
+      "not_found": "Această lansare nu există sau nu o poți vedea.",
+      "back": "Înapoi la lansări"
+    },
+    "changelog": {
+      "title": "Jurnal de modificări",
+      "empty": "Încă nu există un jurnal de modificări. Scrie unul sau generează-l din activități.",
+      "load_failed": "Nu s-a putut încărca jurnalul de modificări.",
+      "generate": "Generează din activități",
+      "generating": "Se generează",
+      "generated": "{count, plural, one {Jurnal de modificări generat dintr-o activitate} few {Jurnal de modificări generat din # activități} other {Jurnal de modificări generat din # de activități}}.",
+      "generate_failed": "Nu s-a putut genera jurnalul de modificări.",
+      "replace_dialog": {
+        "title": "Înlocuiești jurnalul de modificări?",
+        "description": "Jurnalul de modificări este refăcut din activitățile lansării și înlocuiește ce este scris acum.",
+        "confirm": "Înlocuiește"
+      }
+    },
+    "palette": {
+      "title": "Etichete și versiuni",
+      "labels": "Etichete",
+      "tags": "Versiuni",
+      "no_labels": "Încă nu există etichete.",
+      "no_tags": "Încă nu există versiuni.",
+      "label_name": "Numele etichetei",
+      "label_color": "Culoarea etichetei",
+      "add_label": "Adaugă etichetă",
+      "version": "Versiune, de ex. 1.4.0",
+      "git_tag": "Etichetă Git (opțional)",
+      "add_tag": "Adaugă versiune",
+      "remove_label_aria": "Elimină eticheta {name}",
+      "remove_tag_aria": "Elimină versiunea {version}",
+      "toasts": {
+        "label_added": "Etichetă adăugată.",
+        "label_add_failed": "Nu s-a putut adăuga eticheta.",
+        "label_removed": "Etichetă eliminată.",
+        "label_remove_failed": "Nu s-a putut elimina eticheta.",
+        "tag_added": "Versiune adăugată.",
+        "tag_add_failed": "Nu s-a putut adăuga versiunea.",
+        "tag_removed": "Versiune eliminată.",
+        "tag_remove_failed": "Nu s-a putut elimina versiunea."
+      }
+    },
+    "delete_dialog": {
+      "title": "Ștergi {name}?",
+      "description": "Lansarea și jurnalul ei de modificări sunt șterse. Activitățile ei sunt păstrate."
+    },
+    "toasts": {
+      "created": "Lansare creată.",
+      "create_failed": "Nu s-a putut crea lansarea.",
+      "updated": "Lansare actualizată.",
+      "update_failed": "Nu s-a putut actualiza lansarea.",
+      "deleted": "Lansare ștearsă.",
+      "delete_failed": "Nu s-a putut șterge lansarea."
+    }
+  },
+  "project_milestones": {
+    "title": "Jaloane",
+    "single": "Jalon",
+    "add": "Jalon nou",
+    "load_failed": "Nu s-au putut încărca jaloanele.",
+    "overdue": "Întârziat",
+    "work_items_empty": "Încă nu există activități în acest jalon.",
+    "fields": {
+      "title": "Titlu",
+      "target_date": "Data țintă"
+    },
+    "empty": {
+      "title": "Încă nu există jaloane",
+      "description": "Jaloanele marchează punctele către care lucrează un proiect, cu activitățile scadente pentru fiecare."
+    },
+    "form": {
+      "create_title": "Jalon nou",
+      "edit_title": "Editează {name}"
+    },
+    "detail": {
+      "not_found": "Acest jalon nu există sau nu îl poți vedea.",
+      "back": "Înapoi la jaloane"
+    },
+    "delete_dialog": {
+      "title": "Ștergi {name}?",
+      "description": "Jalonul este șters. Activitățile lui sunt păstrate."
+    },
+    "toasts": {
+      "created": "Jalon creat.",
+      "create_failed": "Nu s-a putut crea jalonul.",
+      "updated": "Jalon actualizat.",
+      "update_failed": "Nu s-a putut actualiza jalonul.",
+      "deleted": "Jalon șters.",
+      "delete_failed": "Nu s-a putut șterge jalonul."
+    }
+  }
+}

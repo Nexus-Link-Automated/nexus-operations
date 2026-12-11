@@ -1,0 +1,215 @@
+{
+  "portal": {
+    "loading": "Chargement du portail…",
+    "not_found": "Ce portail n’existe pas ou est fermé.",
+    "load_failed": "Impossible de charger le portail.",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "sign_out": "Se déconnecter",
+    "sign_out_failed": "Impossible de vous déconnecter. Vérifiez votre connexion et réessayez.",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Reçue",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "closed": "Fermée"
+    },
+    "sign_in": {
+      "title": "Se connecter à {name}",
+      "description": "Saisissez votre adresse e-mail et nous vous enverrons un lien de connexion.",
+      "email": "Adresse e-mail",
+      "email_invalid": "Saisissez une adresse e-mail valide.",
+      "submit": "Envoyez-moi un lien de connexion",
+      "sending": "Envoi en cours…",
+      "sent": "Si cette adresse est enregistrée, nous lui avons envoyé un lien de connexion. Le lien ne fonctionne qu’une fois et expire dans 15 minutes.",
+      "failed": "Impossible d’envoyer le lien. Réessayez.",
+      "too_many": "Trop de tentatives. Patientez quelques minutes puis réessayez.",
+      "needed": "Connectez-vous pour voir cette demande."
+    },
+    "verify": {
+      "signing_in": "Connexion en cours…",
+      "failed": "Ce lien n'est plus valide : il a déjà été utilisé, un lien plus récent a été envoyé, ou il a expiré après 15 minutes.",
+      "new_link": "Demander un nouveau lien"
+    },
+    "requests": {
+      "title": "Vos demandes",
+      "new": "Nouvelle demande",
+      "empty": "Aucune demande pour le moment.",
+      "load_failed": "Impossible de charger vos demandes.",
+      "not_found": "Cette demande n’existe pas ou ne vous appartient pas.",
+      "more": "Afficher plus",
+      "back": "Toutes les demandes",
+      "opened_on": "Ouverte le {date}",
+      "fields": {
+        "title": "Titre",
+        "description": "Description"
+      },
+      "problems": {
+        "title_required": "Donnez un titre à votre demande.",
+        "title_too_long": "Le titre ne peut pas dépasser 255 caractères.",
+        "description_too_long": "La description ne peut pas dépasser 20 000 caractères."
+      },
+      "submit": "Envoyer la demande",
+      "sending": "Envoi en cours…",
+      "create_failed": "Impossible d’envoyer votre demande."
+    },
+    "comments": {
+      "title": "Conversation",
+      "none": "Aucun message pour le moment.",
+      "add": "Ajouter un message",
+      "placeholder": "Écrivez un message à l’équipe",
+      "send": "Envoyer",
+      "sending": "Envoi en cours…",
+      "empty_body": "Écrivez d’abord un message.",
+      "failed": "Impossible d’envoyer votre message.",
+      "not_yet": "Vous pourrez écrire à l’équipe une fois qu’elle aura pris en charge cette demande.",
+      "you": "Vous",
+      "author": "Portail : {name}",
+      "customer": "Client",
+      "from_portal": "Depuis le portail",
+      "shared": "Partagé avec le client ({request})",
+      "visible_help": "Les contacts du client lisent ceci dans la demande « {request} » du portail.",
+      "share": "Répondre au client : {customer}, {request}",
+      "unshare": "Arrêter de partager avec le client",
+      "share_dialog": {
+        "title": "Partager ce commentaire avec {customer} ?",
+        "content": "Ses contacts le liront sur la demande « {request} » dans le portail et recevront un e-mail. Les modifications ultérieures du commentaire y apparaîtront aussi.",
+        "confirm": "Partager avec le client",
+        "confirming": "Partage…"
+      },
+      "reply_to": "Répondre au client ({customer} : {request})",
+      "reply_to_customer": "Répondre au client",
+      "reply_request": "Demande du client",
+      "reply_help": "Les contacts du client verront ce commentaire et recevront un e-mail.",
+      "toasts": {
+        "shared": "Partagé avec le client.",
+        "unshared": "N’est plus partagé avec le client.",
+        "failed": "Impossible de modifier qui voit ce commentaire.",
+        "not_shared": "Le commentaire a été publié, mais n’a pas pu être partagé avec le client."
+      }
+    },
+    "customer": {
+      "tab": "Portail",
+      "title": "Portail client",
+      "enable": "Accès au portail pour ce client",
+      "enable_help": "Les contacts ci-dessous peuvent se connecter avec un lien envoyé par e-mail et voir les demandes de ce client, leur statut et les commentaires partagés avec eux. Tout ce qui figure dans l’onglet Demandes leur est visible.",
+      "requests_visible": "Le portail de ce client est activé : ses contacts peuvent lire chaque demande listée ici, avec son titre, sa description et son statut.",
+      "address": "Adresse du portail :",
+      "workspace_off": "Le portail de l’espace de travail est désactivé, personne ne peut donc encore se connecter.",
+      "open_settings": "Ouvrir les paramètres du portail",
+      "email_off": "L’e-mail n’est pas configuré sur cette instance, les liens de connexion ne peuvent donc pas être envoyés.",
+      "load_failed": "Impossible de charger le portail de ce client.",
+      "loading": "Chargement du portail du client…",
+      "toasts": {
+        "enabled": "Portail activé pour ce client.",
+        "disabled": "Portail désactivé pour ce client. Ses contacts ont été déconnectés.",
+        "update_failed": "Impossible de modifier le portail de ce client."
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "empty": "Aucun contact pour le moment. Ajoutez les personnes de ce client qui doivent avoir accès.",
+      "columns": {
+        "name": "Contact",
+        "status": "Statut",
+        "last_login": "Dernière connexion"
+      },
+      "active": "Actif",
+      "deactivated": "Désactivé",
+      "never": "Jamais",
+      "invited_on": "Invité le {date}",
+      "invite": "Envoyer un lien de connexion",
+      "invite_aria": "Envoyer un lien de connexion à {name}",
+      "deactivate": "Désactiver",
+      "deactivate_aria": "Désactiver {name}",
+      "activate": "Activer",
+      "activate_aria": "Activer {name}",
+      "remove": "Supprimer",
+      "removing": "Suppression…",
+      "remove_aria": "Supprimer {name}",
+      "remove_dialog": {
+        "title": "Supprimer {name} ?",
+        "description": "Cette personne est déconnectée immédiatement et ne pourra plus se reconnecter. Ses commentaires sont conservés."
+      },
+      "add_title": "Ajouter un contact",
+      "add": "Ajouter le contact",
+      "send_invite": "Lui envoyer un lien de connexion par e-mail maintenant",
+      "not_added": "Le contact n'a pas été ajouté.",
+      "fields": {
+        "email": "E-mail",
+        "name": "Nom"
+      },
+      "errors": {
+        "email_required": "Saisissez une adresse e-mail.",
+        "email_invalid": "Saisissez une adresse e-mail valide.",
+        "name_too_long": "Le nom ne peut pas dépasser 255 caractères."
+      },
+      "toasts": {
+        "added": "Contact ajouté.",
+        "added_invited": "Contact ajouté et lien de connexion envoyé.",
+        "add_failed": "Impossible d’ajouter le contact.",
+        "invited": "Lien de connexion envoyé à {email}.",
+        "invite_failed": "Impossible d’envoyer le lien de connexion.",
+        "update_failed": "Impossible de modifier le contact.",
+        "remove_failed": "Impossible de supprimer le contact."
+      }
+    },
+    "settings": {
+      "title": "Portail client",
+      "description": "Permettez aux contacts de vos clients de se connecter pour suivre leurs demandes, en ajouter de nouvelles et échanger avec votre équipe.",
+      "enable": "Portail client",
+      "enable_help": "Activez le portail pour l’espace de travail, puis pour chaque client depuis son onglet Portail. Le désactiver déconnecte tous les contacts.",
+      "address": "Adresse du portail :",
+      "email_off": "L’e-mail n’est pas configuré sur cette instance : les contacts ne peuvent pas recevoir de liens de connexion tant qu’il ne l’est pas.",
+      "branding": "Image de marque et demandes",
+      "fields": {
+        "display_name": "Nom du portail",
+        "display_name_placeholder": "Par défaut, le nom de l’espace de travail",
+        "logo_url": "Adresse du logo (https, facultatif)",
+        "intake_project": "Projet pour les nouvelles demandes",
+        "no_project": "Aucun projet",
+        "intake_project_help": "Une demande ajoutée par un contact devient ici un élément de travail (dans son intake, si le projet en a un), afin que votre équipe la voie. Sans projet, les contacts ne peuvent commenter qu’une fois qu’un élément de travail est lié à la demande."
+      },
+      "errors": {
+        "logo_https": "Utilisez une adresse https."
+      },
+      "save": "Enregistrer",
+      "load_failed": "Impossible de charger les paramètres du portail.",
+      "loading": "Chargement des paramètres du portail…",
+      "toasts": {
+        "enabled": "Portail client activé.",
+        "disabled": "Portail client désactivé. Tous les contacts ont été déconnectés.",
+        "saved": "Paramètres du portail enregistrés.",
+        "failed": "Impossible d’enregistrer les paramètres du portail."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Cette adresse est déjà un contact du portail dans cet espace de travail.",
+      "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+      "PORTAL_DISABLED": "Activez d’abord le portail de l’espace de travail.",
+      "CUSTOMER_DISABLED": "Activez d’abord le portail pour ce client.",
+      "CONTACT_INACTIVE": "Ce contact est désactivé.",
+      "EMAIL_NOT_CONFIGURED": "L’e-mail n’est pas configuré sur cette instance.",
+      "INVITE_TOO_SOON": "Un lien vient d’être envoyé. Patientez une minute avant d’en envoyer un autre.",
+      "INVITE_LIMIT": "Cet espace de travail a envoyé le maximum d'invitations pour cette heure. Réessayez plus tard.",
+      "NO_BASE_URL": "L’adresse web de Plane n’est pas configurée, aucun lien ne peut donc être créé.",
+      "INVALID_LOGO_URL": "Utilisez une adresse https pour le logo.",
+      "PROJECT_NOT_FOUND": "Ce projet ne figure plus dans cet espace de travail.",
+      "ALREADY_SHARED": "Ce commentaire est déjà partagé avec un client.",
+      "BOT_COMMENT": "Les commentaires de bots ne peuvent pas être partagés avec un client.",
+      "FORBIDDEN": "Vous n’avez pas l’autorisation de faire cela.",
+      "network": "Une erreur s’est produite. Vérifiez votre connexion et réessayez.",
+      "too_many_requests": "Trop de requêtes en peu de temps. Attendez une minute et réessayez."
+    },
+    "attachments": {
+      "title": "Fichiers",
+      "add": "Joindre un fichier",
+      "uploading": "Téléversement…",
+      "failed": "Impossible de joindre le fichier.",
+      "upload_unavailable": "Impossible d'ajouter des fichiers pour le moment. Réessayez plus tard.",
+      "file_unavailable": "Ce fichier ne peut pas être téléchargé pour le moment. Réessayez plus tard.",
+      "download_failed": "Impossible de télécharger le fichier.",
+      "load_failed": "Impossible de charger les fichiers."
+    }
+  }
+}

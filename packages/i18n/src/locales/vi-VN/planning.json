@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Thử lại",
+    "close": "Đóng",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "deleting": "Đang xóa",
+    "no_match": "Không có kết quả nào khớp với bộ lọc này.",
+    "no_description": "Chưa có mô tả.",
+    "not_set": "Chưa đặt",
+    "columns": {
+      "name": "Tên",
+      "progress": "Tiến độ"
+    },
+    "fields": {
+      "name": "Tên",
+      "description": "Mô tả",
+      "lead": "Người phụ trách",
+      "no_lead": "Chưa có người phụ trách",
+      "unknown_member": "Thành viên cũ",
+      "start_date": "Ngày bắt đầu",
+      "end_date": "Ngày kết thúc"
+    },
+    "form": {
+      "create": "Tạo",
+      "save": "Lưu thay đổi"
+    },
+    "validation": {
+      "name_required": "Hãy nhập tên.",
+      "title_required": "Hãy nhập tiêu đề.",
+      "end_before_start": "Ngày kết thúc không thể trước ngày bắt đầu."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Hãy thêm các mục công việc vào bản phát hành trước: nhật ký thay đổi được soạn từ các mục này.",
+      "forbidden": "Bạn không có quyền thực hiện thao tác này.",
+      "not_found": "Mục này không còn tồn tại hoặc bạn không thể xem.",
+      "generic": "Đã xảy ra lỗi. Hãy thử lại."
+    },
+    "progress": {
+      "aria": "Hoàn thành {percent}%",
+      "empty": "Chưa có mục công việc nào",
+      "summary": "Hoàn thành {percent}% ({done}/{total})"
+    },
+    "state_groups": {
+      "backlog": "Tồn đọng",
+      "unstarted": "Chưa bắt đầu",
+      "started": "Đã bắt đầu",
+      "completed": "Đã hoàn thành",
+      "cancelled": "Đã hủy"
+    },
+    "rich_text": {
+      "edit": "Chỉnh sửa",
+      "save": "Lưu",
+      "saving": "Đang lưu",
+      "saved": "Đã lưu.",
+      "save_failed": "Không thể lưu."
+    },
+    "work_items": {
+      "title": "Mục công việc",
+      "add": "Thêm mục công việc",
+      "remove": "Gỡ bỏ",
+      "removing": "Đang gỡ bỏ",
+      "remove_aria": "Gỡ bỏ {id}",
+      "load_failed": "Không thể tải các mục công việc.",
+      "columns": {
+        "name": "Mục công việc",
+        "state": "Trạng thái",
+        "priority": "Mức ưu tiên"
+      },
+      "remove_dialog": {
+        "title": "Gỡ bỏ {id}?",
+        "description": "Bản thân mục công việc vẫn được giữ lại; chỉ liên kết bị gỡ bỏ."
+      },
+      "toasts": {
+        "added": "{count, plural, other {Đã thêm # mục công việc}}.",
+        "add_failed": "Không thể thêm các mục công việc.",
+        "removed": "Đã gỡ bỏ mục công việc.",
+        "remove_failed": "Không thể gỡ bỏ mục công việc."
+      }
+    },
+    "panel": {
+      "title": "Lập kế hoạch",
+      "none": "Không có",
+      "no_milestone": "Không có cột mốc",
+      "add_to": "Thêm vào {name}",
+      "remove_aria": "Gỡ khỏi {name}",
+      "added": "Đã thêm vào {name}.",
+      "removed": "Đã gỡ khỏi {name}.",
+      "failed": "Không thể thay đổi.",
+      "load_failed": "Không thể tải."
+    }
+  },
+  "initiatives": {
+    "title": "Sáng kiến",
+    "add": "Sáng kiến mới",
+    "search_placeholder": "Tìm kiếm sáng kiến",
+    "load_failed": "Không thể tải các sáng kiến.",
+    "work_items_empty": "Sáng kiến này chưa có mục công việc nào.",
+    "columns": {
+      "dates": "Ngày"
+    },
+    "fields": {
+      "state": "Trạng thái"
+    },
+    "state": {
+      "DRAFT": "Bản nháp",
+      "PLANNED": "Đã lên kế hoạch",
+      "ACTIVE": "Đang hoạt động",
+      "COMPLETED": "Đã hoàn thành",
+      "CLOSED": "Đã đóng"
+    },
+    "filter": {
+      "state": "Lọc theo trạng thái",
+      "all_states": "Tất cả trạng thái"
+    },
+    "empty": {
+      "title": "Chưa có sáng kiến nào",
+      "description": "Sáng kiến nhóm các dự án và mục công việc quanh một mục tiêu và cho biết mục tiêu đó đã tiến triển đến đâu."
+    },
+    "form": {
+      "create_title": "Sáng kiến mới",
+      "edit_title": "Chỉnh sửa {name}"
+    },
+    "detail": {
+      "not_found": "Sáng kiến này không tồn tại hoặc bạn không thể xem.",
+      "back": "Quay lại sáng kiến"
+    },
+    "projects": {
+      "title": "Dự án",
+      "add": "Thêm dự án",
+      "empty": "Chưa có dự án nào.",
+      "load_failed": "Không thể tải các dự án.",
+      "remove_aria": "Gỡ bỏ {name}",
+      "toasts": {
+        "added": "Đã thêm dự án.",
+        "add_failed": "Không thể thêm dự án.",
+        "removed": "Đã gỡ bỏ dự án.",
+        "remove_failed": "Không thể gỡ bỏ dự án."
+      }
+    },
+    "delete_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Sáng kiến sẽ bị xóa. Các dự án và mục công việc của sáng kiến vẫn được giữ lại."
+    },
+    "toasts": {
+      "created": "Đã tạo sáng kiến.",
+      "create_failed": "Không thể tạo sáng kiến.",
+      "updated": "Đã cập nhật sáng kiến.",
+      "update_failed": "Không thể cập nhật sáng kiến.",
+      "deleted": "Đã xóa sáng kiến.",
+      "delete_failed": "Không thể xóa sáng kiến."
+    }
+  },
+  "releases": {
+    "title": "Bản phát hành",
+    "add": "Bản phát hành mới",
+    "search_placeholder": "Tìm theo tên hoặc phiên bản",
+    "load_failed": "Không thể tải các bản phát hành.",
+    "latest": "Mới nhất",
+    "prerelease": "Bản phát hành trước",
+    "work_items_empty": "Bản phát hành này chưa có mục công việc nào.",
+    "status": {
+      "unreleased": "Chưa phát hành",
+      "released": "Đã phát hành",
+      "cancelled": "Đã hủy"
+    },
+    "fields": {
+      "status": "Trạng thái",
+      "release_date": "Ngày phát hành",
+      "tag": "Phiên bản",
+      "no_tag": "Chưa có phiên bản",
+      "labels": "Nhãn",
+      "no_labels": "Không có nhãn",
+      "is_prerelease": "Bản phát hành trước"
+    },
+    "filter": {
+      "status": "Lọc theo trạng thái",
+      "all_statuses": "Tất cả trạng thái",
+      "label": "Lọc theo nhãn",
+      "all_labels": "Tất cả nhãn"
+    },
+    "empty": {
+      "title": "Chưa có bản phát hành nào",
+      "description": "Bản phát hành tập hợp các mục công việc được phát hành cùng nhau, kèm nhật ký thay đổi được soạn từ chúng."
+    },
+    "form": {
+      "create_title": "Bản phát hành mới",
+      "edit_title": "Chỉnh sửa {name}"
+    },
+    "detail": {
+      "not_found": "Bản phát hành này không tồn tại hoặc bạn không thể xem.",
+      "back": "Quay lại bản phát hành"
+    },
+    "changelog": {
+      "title": "Nhật ký thay đổi",
+      "empty": "Chưa có nhật ký thay đổi. Hãy viết một bản hoặc tạo từ các mục công việc.",
+      "load_failed": "Không thể tải nhật ký thay đổi.",
+      "generate": "Tạo từ các mục công việc",
+      "generating": "Đang tạo",
+      "generated": "{count, plural, other {Đã tạo nhật ký thay đổi từ # mục công việc}}.",
+      "generate_failed": "Không thể tạo nhật ký thay đổi.",
+      "replace_dialog": {
+        "title": "Thay thế nhật ký thay đổi?",
+        "description": "Nhật ký thay đổi sẽ được tạo lại từ các mục công việc của bản phát hành, thay thế nội dung hiện có.",
+        "confirm": "Thay thế"
+      }
+    },
+    "palette": {
+      "title": "Nhãn và phiên bản",
+      "labels": "Nhãn",
+      "tags": "Phiên bản",
+      "no_labels": "Chưa có nhãn nào.",
+      "no_tags": "Chưa có phiên bản nào.",
+      "label_name": "Tên nhãn",
+      "label_color": "Màu nhãn",
+      "add_label": "Thêm nhãn",
+      "version": "Phiên bản, ví dụ 1.4.0",
+      "git_tag": "Thẻ Git (không bắt buộc)",
+      "add_tag": "Thêm phiên bản",
+      "remove_label_aria": "Gỡ bỏ nhãn {name}",
+      "remove_tag_aria": "Gỡ bỏ phiên bản {version}",
+      "toasts": {
+        "label_added": "Đã thêm nhãn.",
+        "label_add_failed": "Không thể thêm nhãn.",
+        "label_removed": "Đã gỡ bỏ nhãn.",
+        "label_remove_failed": "Không thể gỡ bỏ nhãn.",
+        "tag_added": "Đã thêm phiên bản.",
+        "tag_add_failed": "Không thể thêm phiên bản.",
+        "tag_removed": "Đã gỡ bỏ phiên bản.",
+        "tag_remove_failed": "Không thể gỡ bỏ phiên bản."
+      }
+    },
+    "delete_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Bản phát hành và nhật ký thay đổi của nó sẽ bị xóa. Các mục công việc vẫn được giữ lại."
+    },
+    "toasts": {
+      "created": "Đã tạo bản phát hành.",
+      "create_failed": "Không thể tạo bản phát hành.",
+      "updated": "Đã cập nhật bản phát hành.",
+      "update_failed": "Không thể cập nhật bản phát hành.",
+      "deleted": "Đã xóa bản phát hành.",
+      "delete_failed": "Không thể xóa bản phát hành."
+    }
+  },
+  "project_milestones": {
+    "title": "Cột mốc",
+    "single": "Cột mốc",
+    "add": "Cột mốc mới",
+    "load_failed": "Không thể tải các cột mốc.",
+    "overdue": "Quá hạn",
+    "work_items_empty": "Cột mốc này chưa có mục công việc nào.",
+    "fields": {
+      "title": "Tiêu đề",
+      "target_date": "Ngày mục tiêu"
+    },
+    "empty": {
+      "title": "Chưa có cột mốc nào",
+      "description": "Cột mốc đánh dấu các điểm mà dự án hướng tới, cùng các mục công việc đến hạn ở mỗi điểm."
+    },
+    "form": {
+      "create_title": "Cột mốc mới",
+      "edit_title": "Chỉnh sửa {name}"
+    },
+    "detail": {
+      "not_found": "Cột mốc này không tồn tại hoặc bạn không thể xem.",
+      "back": "Quay lại cột mốc"
+    },
+    "delete_dialog": {
+      "title": "Xóa {name}?",
+      "description": "Cột mốc sẽ bị xóa. Các mục công việc của cột mốc vẫn được giữ lại."
+    },
+    "toasts": {
+      "created": "Đã tạo cột mốc.",
+      "create_failed": "Không thể tạo cột mốc.",
+      "updated": "Đã cập nhật cột mốc.",
+      "update_failed": "Không thể cập nhật cột mốc.",
+      "deleted": "Đã xóa cột mốc.",
+      "delete_failed": "Không thể xóa cột mốc."
+    }
+  }
+}

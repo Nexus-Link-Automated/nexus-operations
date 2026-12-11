@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Tentar novamente",
+    "close": "Fechar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "deleting": "Excluindo",
+    "no_match": "Nada corresponde a esses filtros.",
+    "no_description": "Ainda não há descrição.",
+    "not_set": "Não definido",
+    "columns": {
+      "name": "Nome",
+      "progress": "Progresso"
+    },
+    "fields": {
+      "name": "Nome",
+      "description": "Descrição",
+      "lead": "Responsável",
+      "no_lead": "Sem responsável",
+      "unknown_member": "Ex-membro",
+      "start_date": "Data de início",
+      "end_date": "Data de término"
+    },
+    "form": {
+      "create": "Criar",
+      "save": "Salvar alterações"
+    },
+    "validation": {
+      "name_required": "Informe um nome.",
+      "title_required": "Informe um título.",
+      "end_before_start": "A data de término não pode ser anterior à data de início."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Adicione itens de trabalho à release primeiro: o changelog é gerado a partir deles.",
+      "forbidden": "Você não tem permissão para fazer isso.",
+      "not_found": "Não existe mais ou você não pode vê-lo.",
+      "generic": "Algo deu errado. Tente novamente."
+    },
+    "progress": {
+      "aria": "{percent}% concluído",
+      "empty": "Nenhum item de trabalho ainda",
+      "summary": "{percent}% concluído ({done} de {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Não iniciado",
+      "started": "Iniciado",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
+    },
+    "rich_text": {
+      "edit": "Editar",
+      "save": "Salvar",
+      "saving": "Salvando",
+      "saved": "Salvo.",
+      "save_failed": "Não foi possível salvar."
+    },
+    "work_items": {
+      "title": "Itens de trabalho",
+      "add": "Adicionar itens de trabalho",
+      "remove": "Remover",
+      "removing": "Removendo",
+      "remove_aria": "Remover {id}",
+      "load_failed": "Não foi possível carregar os itens de trabalho.",
+      "columns": {
+        "name": "Item de trabalho",
+        "state": "Estado",
+        "priority": "Prioridade"
+      },
+      "remove_dialog": {
+        "title": "Remover {id}?",
+        "description": "O item de trabalho em si é mantido; apenas o vínculo é removido."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# item de trabalho adicionado} many {# de itens de trabalho adicionados} other {# itens de trabalho adicionados}}.",
+        "add_failed": "Não foi possível adicionar os itens de trabalho.",
+        "removed": "Item de trabalho removido.",
+        "remove_failed": "Não foi possível remover o item de trabalho."
+      }
+    },
+    "panel": {
+      "title": "Planejamento",
+      "none": "Nenhum",
+      "no_milestone": "Sem marco",
+      "add_to": "Adicionar a {name}",
+      "remove_aria": "Remover de {name}",
+      "added": "Adicionado a {name}.",
+      "removed": "Removido de {name}.",
+      "failed": "Não foi possível alterar.",
+      "load_failed": "Não foi possível carregar."
+    }
+  },
+  "initiatives": {
+    "title": "Iniciativas",
+    "add": "Nova iniciativa",
+    "search_placeholder": "Pesquisar iniciativas",
+    "load_failed": "Não foi possível carregar as iniciativas.",
+    "work_items_empty": "Ainda não há itens de trabalho nesta iniciativa.",
+    "columns": {
+      "dates": "Datas"
+    },
+    "fields": {
+      "state": "Estado"
+    },
+    "state": {
+      "DRAFT": "Rascunho",
+      "PLANNED": "Planejada",
+      "ACTIVE": "Ativa",
+      "COMPLETED": "Concluída",
+      "CLOSED": "Encerrada"
+    },
+    "filter": {
+      "state": "Filtrar por estado",
+      "all_states": "Todos os estados"
+    },
+    "empty": {
+      "title": "Nenhuma iniciativa ainda",
+      "description": "As iniciativas reúnem projetos e itens de trabalho em torno de um objetivo e mostram o quanto ele avançou."
+    },
+    "form": {
+      "create_title": "Nova iniciativa",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Esta iniciativa não existe ou você não pode vê-la.",
+      "back": "Voltar para iniciativas"
+    },
+    "projects": {
+      "title": "Projetos",
+      "add": "Adicionar um projeto",
+      "empty": "Nenhum projeto ainda.",
+      "load_failed": "Não foi possível carregar os projetos.",
+      "remove_aria": "Remover {name}",
+      "toasts": {
+        "added": "Projeto adicionado.",
+        "add_failed": "Não foi possível adicionar o projeto.",
+        "removed": "Projeto removido.",
+        "remove_failed": "Não foi possível remover o projeto."
+      }
+    },
+    "delete_dialog": {
+      "title": "Excluir {name}?",
+      "description": "A iniciativa será excluída. Seus projetos e itens de trabalho são mantidos."
+    },
+    "toasts": {
+      "created": "Iniciativa criada.",
+      "create_failed": "Não foi possível criar a iniciativa.",
+      "updated": "Iniciativa atualizada.",
+      "update_failed": "Não foi possível atualizar a iniciativa.",
+      "deleted": "Iniciativa excluída.",
+      "delete_failed": "Não foi possível excluir a iniciativa."
+    }
+  },
+  "releases": {
+    "title": "Releases",
+    "add": "Nova release",
+    "search_placeholder": "Pesquisar por nome ou versão",
+    "load_failed": "Não foi possível carregar as releases.",
+    "latest": "Mais recente",
+    "prerelease": "Pré-release",
+    "work_items_empty": "Ainda não há itens de trabalho nesta release.",
+    "status": {
+      "unreleased": "Não lançada",
+      "released": "Lançada",
+      "cancelled": "Cancelada"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Data de lançamento",
+      "tag": "Versão",
+      "no_tag": "Sem versão",
+      "labels": "Rótulos",
+      "no_labels": "Sem rótulos",
+      "is_prerelease": "Pré-release"
+    },
+    "filter": {
+      "status": "Filtrar por status",
+      "all_statuses": "Todos os status",
+      "label": "Filtrar por rótulo",
+      "all_labels": "Todos os rótulos"
+    },
+    "empty": {
+      "title": "Nenhuma release ainda",
+      "description": "As releases reúnem os itens de trabalho que são entregues juntos, com um changelog gerado a partir deles."
+    },
+    "form": {
+      "create_title": "Nova release",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Esta release não existe ou você não pode vê-la.",
+      "back": "Voltar para releases"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "empty": "Ainda não há changelog. Escreva um ou gere-o a partir dos itens de trabalho.",
+      "load_failed": "Não foi possível carregar o changelog.",
+      "generate": "Gerar a partir dos itens de trabalho",
+      "generating": "Gerando",
+      "generated": "{count, plural, one {Changelog gerado a partir de # item de trabalho} many {Changelog gerado a partir de # de itens de trabalho} other {Changelog gerado a partir de # itens de trabalho}}.",
+      "generate_failed": "Não foi possível gerar o changelog.",
+      "replace_dialog": {
+        "title": "Substituir o changelog?",
+        "description": "O changelog é refeito a partir dos itens de trabalho da release, substituindo o que está escrito agora.",
+        "confirm": "Substituir"
+      }
+    },
+    "palette": {
+      "title": "Rótulos e versões",
+      "labels": "Rótulos",
+      "tags": "Versões",
+      "no_labels": "Nenhum rótulo ainda.",
+      "no_tags": "Nenhuma versão ainda.",
+      "label_name": "Nome do rótulo",
+      "label_color": "Cor do rótulo",
+      "add_label": "Adicionar rótulo",
+      "version": "Versão, por exemplo 1.4.0",
+      "git_tag": "Tag do Git (opcional)",
+      "add_tag": "Adicionar versão",
+      "remove_label_aria": "Remover o rótulo {name}",
+      "remove_tag_aria": "Remover a versão {version}",
+      "toasts": {
+        "label_added": "Rótulo adicionado.",
+        "label_add_failed": "Não foi possível adicionar o rótulo.",
+        "label_removed": "Rótulo removido.",
+        "label_remove_failed": "Não foi possível remover o rótulo.",
+        "tag_added": "Versão adicionada.",
+        "tag_add_failed": "Não foi possível adicionar a versão.",
+        "tag_removed": "Versão removida.",
+        "tag_remove_failed": "Não foi possível remover a versão."
+      }
+    },
+    "delete_dialog": {
+      "title": "Excluir {name}?",
+      "description": "A release e o changelog serão excluídos. Seus itens de trabalho são mantidos."
+    },
+    "toasts": {
+      "created": "Release criada.",
+      "create_failed": "Não foi possível criar a release.",
+      "updated": "Release atualizada.",
+      "update_failed": "Não foi possível atualizar a release.",
+      "deleted": "Release excluída.",
+      "delete_failed": "Não foi possível excluir a release."
+    }
+  },
+  "project_milestones": {
+    "title": "Marcos",
+    "single": "Marco",
+    "add": "Novo marco",
+    "load_failed": "Não foi possível carregar os marcos.",
+    "overdue": "Atrasado",
+    "work_items_empty": "Ainda não há itens de trabalho neste marco.",
+    "fields": {
+      "title": "Título",
+      "target_date": "Data-alvo"
+    },
+    "empty": {
+      "title": "Nenhum marco ainda",
+      "description": "Os marcos indicam os pontos para os quais um projeto está caminhando, com os itens de trabalho previstos para cada um."
+    },
+    "form": {
+      "create_title": "Novo marco",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Este marco não existe ou você não pode vê-lo.",
+      "back": "Voltar para marcos"
+    },
+    "delete_dialog": {
+      "title": "Excluir {name}?",
+      "description": "O marco será excluído. Seus itens de trabalho são mantidos."
+    },
+    "toasts": {
+      "created": "Marco criado.",
+      "create_failed": "Não foi possível criar o marco.",
+      "updated": "Marco atualizado.",
+      "update_failed": "Não foi possível atualizar o marco.",
+      "deleted": "Marco excluído.",
+      "delete_failed": "Não foi possível excluir o marco."
+    }
+  }
+}

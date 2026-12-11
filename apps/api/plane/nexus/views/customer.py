@@ -8,20 +8,27 @@ Wire format: plane-sdk api/customers/* and models/customers.py. Workspace admins
 members use customers; guests have no access. Only admins configure properties.
 """
 
+import json
 import uuid
 from datetime import date
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.serializers.json import DjangoJSONEncoder
 from django.core.validators import URLValidator, validate_email
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
+from django.db.models.functions import Lower
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 
+from plane.api.serializers import IssueSerializer
 from plane.api.views.issue import visible_issue_q
-from plane.db.models import FileAsset, Issue, WorkspaceMember
+from plane.app.permissions import ROLE
+from plane.bgtasks.issue_activities_task import issue_activity
+from plane.bgtasks.webhook_task import model_activity
+from plane.db.models import FileAsset, Issue, Project, ProjectMember, WorkspaceMember
 from plane.nexus.models import (
     Customer,
     CustomerProperty,
@@ -36,11 +43,23 @@ from plane.nexus.serializers.customer import (
     CustomerSerializer,
     OptionInputSerializer,
 )
+from plane.utils.host import base_host
 from plane.utils.permissions import WorkSpaceAdminPermission, WorkspaceOwnerPermission
 
 from .base import NexusAPIView
 
 _ALIVE = Q(deleted_at__isnull=True)
+
+# The customer list's `order_by` fields. `name` sorts case-insensitively.
+CUSTOMER_ORDERING = (
+    "name",
+    "created_at",
+    "updated_at",
+    "employees",
+    "stage",
+    "contract_status",
+    "customer_request_count",
+)
 
 
 def _soft_delete(queryset):
@@ -87,6 +106,13 @@ class CustomerBaseView(NexusAPIView):
             id__in=Issue.objects.filter(visible_issue_q(self.request.user)).values("id"),
         )
 
+    def viewable_issues(self):
+        """Every work item in this workspace the requesting user can view, archived ones and their projects' included
+        (`visible_issues` is only the live ones, which links may be made to)."""
+        return Issue.objects.filter(workspace__slug=self.workspace_slug).filter(
+            id__in=Issue.objects.filter(visible_issue_q(self.request.user)).values("id")
+        )
+
     def resolve_issues(self, raw):
         """(issue ids, error) for a list of work item ids; every id must be a visible work item."""
         ids = _uuid_list(raw)
@@ -130,19 +156,105 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
         )
 
     def get(self, request, slug):
+        """Customers, paginated.
+
+        - `query` (or `search`) matches the name, email, website or industry.
+        - `order_by`: one of CUSTOMER_ORDERING, `-` for descending. Newest first by default.
+        - `property_filter=<property id>:<value>`, repeatable: values of one property match any of them, filters on
+          different properties must all match. Text, URL and email values match by substring, the others exactly
+          (an OPTION by option id, a BOOLEAN by true/false, a DATETIME by YYYY-MM-DD).
+        - `work_item_id`: only the customers linked to that work item (directly or through a request). A work item
+          the caller cannot view links nothing.
+        """
         queryset = self.get_queryset().select_related("logo_asset")
-        search = request.GET.get("query") or request.GET.get("search")
+        search = (request.GET.get("query") or request.GET.get("search") or "").strip()
         if search:
-            queryset = queryset.filter(name__icontains=search)
+            queryset = queryset.filter(
+                Q(name__icontains=search)
+                | Q(email__icontains=search)
+                | Q(website_url__icontains=search)
+                | Q(domain__icontains=search)
+            )
         for field in ("domain", "stage", "contract_status", "external_source", "external_id"):
             if request.GET.get(field):
                 queryset = queryset.filter(**{field: request.GET[field]})
         if request.GET.get("name"):
             queryset = queryset.filter(name__iexact=request.GET["name"])
-        return self.paginated(request, queryset, CustomerSerializer)
+
+        work_item_id = request.GET.get("work_item_id")
+        if work_item_id:
+            if _uuid_list([work_item_id]) is None:
+                return self.error("work_item_id must be a UUID.")
+            # Any work item the caller can view, archived ones included: the archived work item's page lists its
+            # customers too (read-only). Only live work items can be linked.
+            links = CustomerWorkItem.objects.filter(
+                issue_id=work_item_id, issue_id__in=self.viewable_issues().filter(pk=work_item_id).values("id")
+            )
+            queryset = queryset.filter(pk__in=links.values("customer_id"))
+
+        filters = request.GET.getlist("property_filter")
+        if filters:
+            queryset, err = self.filter_by_properties(queryset, filters)
+            if err:
+                return self.error(err)
+
+        order_by = request.GET.get("order_by")
+        if not order_by:
+            return self.paginated(request, queryset, CustomerSerializer)
+        field = order_by.removeprefix("-")
+        if field not in CUSTOMER_ORDERING:
+            return self.error(f"order_by must be one of: {', '.join(CUSTOMER_ORDERING)} (prefix - for descending).")
+        if field == "name":
+            queryset = queryset.annotate(name_sort=Lower("name"))
+            order_by = order_by.replace("name", "name_sort")
+        return self.paginate(
+            request=request,
+            queryset=queryset,
+            order_by=order_by,
+            on_results=lambda rows: CustomerSerializer(rows, many=True).data,
+        )
+
+    def filter_by_properties(self, queryset, filters):
+        """(queryset, error) with every `<property id>:<value>` filter applied."""
+        wanted: dict[str, list[str]] = {}
+        for raw in filters:
+            prop_id, sep, value = raw.partition(":")
+            ids = _uuid_list([prop_id.strip()])
+            if not sep or ids is None or not value.strip():
+                return queryset, "property_filter must be <property id>:<value>."
+            wanted.setdefault(ids[0], []).append(value.strip())
+        props = {
+            str(p.pk): p for p in CustomerProperty.objects.filter(workspace__slug=self.workspace_slug, pk__in=wanted)
+        }
+        for prop_id, values in wanted.items():
+            prop = props.get(prop_id)
+            if prop is None:
+                return queryset, f"Customer property {prop_id} not found in this workspace."
+            match = Q()
+            for value in values:
+                if prop.property_type in ("TEXT", "URL", "EMAIL"):
+                    match |= Q(value__icontains=value)
+                elif prop.property_type == "BOOLEAN":
+                    if value.lower() not in ("true", "false"):
+                        return queryset, f"Customer property {prop_id} is yes/no: filter it by true or false."
+                    match |= Q(value="True" if value.lower() == "true" else "False")
+                elif prop.property_type == "OPTION":
+                    option_ids = _uuid_list([value])
+                    if option_ids is None:
+                        return queryset, f"Customer property {prop_id} is an option: filter it by an option id."
+                    match |= Q(value=option_ids[0])
+                else:
+                    match |= Q(value=value)
+            held = CustomerPropertyValue.objects.filter(property=prop).filter(match)
+            queryset = queryset.filter(pk__in=held.values("customer_id"))
+        return queryset, None
 
     def post(self, request, slug):
-        """Upsert: match on external_source + external_id, else on name; create only when neither matches."""
+        """Upsert: match on external_source + external_id, else on name; create only when neither matches.
+
+        `?upsert=false` only creates: a match is refused (CUSTOMER_NAME_EXISTS / CUSTOMER_EXTERNAL_ID_EXISTS) instead
+        of updated, so an "add customer" form never overwrites an existing customer that has the same name.
+        """
         workspace = self.get_workspace()
         if not isinstance(request.data, dict):
             return self.error("Send a JSON object.")
@@ -150,13 +262,21 @@ class CustomerListCreateAPIEndpoint(CustomerBaseView):
         name = (data.get("name") or "").strip() if isinstance(data.get("name"), str) else ""
         if not name:
             return self.error("name is required.")
+        upsert = request.GET.get("upsert", "true").lower() != "false"
 
         existing = None
         source, external_id = data.get("external_source"), data.get("external_id")
         if source and external_id:
             existing = self.customers().filter(external_source=source, external_id=external_id).first()
+            if existing is not None and not upsert:
+                return self.error(
+                    "A customer with this external_source and external_id already exists.",
+                    "CUSTOMER_EXTERNAL_ID_EXISTS",
+                )
         if existing is None:
             existing = self.customers().filter(name__iexact=name).first()
+            if existing is not None and not upsert:
+                return self.error("A customer with this name already exists.", "CUSTOMER_NAME_EXISTS")
 
         serializer = CustomerSerializer(
             existing, data=data, partial=existing is not None, context={"workspace_id": workspace.id}
@@ -256,6 +376,9 @@ class CustomerWorkItemAPIEndpoint(CustomerBaseView):
             "id",
             "name",
             "state_id",
+            "state__name",
+            "state__group",
+            "state__color",
             "priority",
             "sequence_id",
             "project_id",
@@ -290,7 +413,10 @@ class CustomerWorkItemDetailAPIEndpoint(CustomerWorkItemAPIEndpoint):
     def delete(self, request, slug, customer_id, issue_id):
         """Unlink a work item: only the link made via customer_request_id when given, else every link."""
         customer = self.get_customer(customer_id)
-        links = CustomerWorkItem.objects.filter(customer=customer, issue_id=issue_id)
+        # A work item the caller cannot view is treated as not linked, as the link endpoints and lists treat it.
+        links = CustomerWorkItem.objects.filter(
+            customer=customer, issue_id=issue_id, issue_id__in=self.viewable_issues().filter(pk=issue_id).values("id")
+        )
         customer_request = self.get_request(customer)
         if customer_request is not None:
             links = links.filter(customer_request=customer_request)
@@ -372,6 +498,95 @@ class CustomerRequestDetailAPIEndpoint(CustomerRequestBaseView):
             _soft_delete(customer_request.work_item_links.all())
             _soft_delete(CustomerRequest.objects.filter(pk=customer_request.pk))
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CustomerRequestConvertAPIEndpoint(CustomerRequestBaseView):
+    """Turn a request into a new work item in a project, linked to the customer through the request.
+
+    Workspace members and admins (as every customer endpoint), who must also be able to create work items in that
+    project: an active project member or admin. The work item takes the request's name and description unless the
+    body gives others, and the project's defaults otherwise, exactly as the public work item create does.
+    """
+
+    def post(self, request, slug, customer_id, request_id):
+        customer = self.get_customer(customer_id)
+        customer_request = get_object_or_404(CustomerRequest, pk=request_id, customer=customer)
+        body = request.data if isinstance(request.data, dict) else {}
+        project_ids = _uuid_list([body.get("project_id")]) if body.get("project_id") else None
+        if project_ids is None:
+            return self.error("project_id is required: the project to create the work item in.")
+        project = Project.objects.filter(pk=project_ids[0], workspace__slug=slug, archived_at__isnull=True).first()
+        if project is None:
+            return self.error("Project not found in this workspace.", "PROJECT_NOT_FOUND", status.HTTP_404_NOT_FOUND)
+        if not ProjectMember.objects.filter(
+            project=project, member=request.user, is_active=True, role__gte=ROLE.MEMBER.value
+        ).exists():
+            return self.error(
+                "Only members of the project can create work items in it.",
+                "PROJECT_FORBIDDEN",
+                status.HTTP_403_FORBIDDEN,
+            )
+
+        for key in ("name", "description_html"):
+            if body.get(key) is not None and not isinstance(body[key], str):
+                return self.error(f"{key} must be a string.")
+        data = {
+            "name": (body.get("name") or "").strip() or customer_request.name,
+            "description_html": body.get("description_html") or customer_request.description_html or "<p></p>",
+        }
+        for key, field in (("state_id", "state"), ("priority", "priority"), ("assignee_ids", "assignees")):
+            if body.get(key) is not None:
+                data[field] = body[key]
+        serializer = IssueSerializer(
+            data=data,
+            context={
+                "project_id": project.id,
+                "workspace_id": project.workspace_id,
+                "default_assignee_id": project.default_assignee_id,
+            },
+        )
+        if not serializer.is_valid():
+            return self.error(_first_error(serializer.errors))
+        with transaction.atomic():
+            issue = serializer.save()
+            self.link(customer, [str(issue.id)], customer_request)
+            transaction.on_commit(lambda: self.record_created(request, issue, data))
+        work_item = (
+            Issue.issue_objects.filter(pk=issue.pk)
+            .values("id", "name", "sequence_id", "project_id", "project__identifier", "state_id", "priority")
+            .first()
+        )
+        return Response(
+            {"work_item": work_item, "customer_request": CustomerRequestSerializer(customer_request).data},
+            status=status.HTTP_201_CREATED,
+        )
+
+    @staticmethod
+    def record_created(request, issue, data):
+        """The activity and webhook events the public work item create sends."""
+        origin = base_host(request=request, is_app=True)
+        # `assignee_ids` as the web app's create sends it, so the assignees get their activity and notifications.
+        activity_data = {**data, "assignee_ids": [str(pk) for pk in issue.assignees.values_list("id", flat=True)]}
+        issue_activity.delay(
+            type="issue.activity.created",
+            requested_data=json.dumps(activity_data, cls=DjangoJSONEncoder),
+            actor_id=str(request.user.id),
+            issue_id=str(issue.id),
+            project_id=str(issue.project_id),
+            current_instance=None,
+            epoch=int(timezone.now().timestamp()),
+            notification=True,
+            origin=origin,
+        )
+        model_activity.delay(
+            model_name="issue",
+            model_id=str(issue.id),
+            requested_data=data,
+            current_instance=None,
+            actor_id=request.user.id,
+            slug=issue.workspace.slug,
+            origin=origin,
+        )
 
 
 # --------------------------------------------------------------------------- properties
@@ -488,6 +703,17 @@ class CustomerPropertyDetailAPIEndpoint(CustomerPropertyBaseView):
             _soft_delete(CustomerPropertyValue.objects.filter(property=prop))
             _soft_delete(CustomerPropertyOption.objects.filter(property=prop))
             _soft_delete(CustomerProperty.objects.filter(pk=prop.pk))
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class CustomerPropertyOptionDetailAPIEndpoint(CustomerPropertyBaseView):
+    def delete(self, request, slug, property_id, option_id):
+        """Remove an option, and every customer's value that picked it. Workspace admins only."""
+        prop = get_object_or_404(self.properties(), pk=property_id)
+        option = get_object_or_404(CustomerPropertyOption, pk=option_id, property=prop)
+        with transaction.atomic():
+            _soft_delete(CustomerPropertyValue.objects.filter(property=prop, value_option=option))
+            _soft_delete(CustomerPropertyOption.objects.filter(pk=option.pk))
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

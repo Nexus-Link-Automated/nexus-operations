@@ -6,10 +6,14 @@
 
 export * from "./activity";
 export * from "./agent";
+export * from "./automation-rule";
+export * from "./sla";
 export * from "./chat";
 export * from "./bot-member";
 export * from "./coding-job";
 export * from "./coding-machine";
+export * from "./customer";
+export * from "./portal";
 export * from "./inbound";
 export * from "./ai";
 export * from "./analytics";
@@ -66,3 +70,7 @@ export * from "./workspace-notifications";
 export * from "./workspace-views";
 export * from "./base-layouts";
 export * from "./pagination";
+export * from "./work-item-schema";
+export * from "./release";
+export * from "./page-collection";
+export * from "./time-tracking";

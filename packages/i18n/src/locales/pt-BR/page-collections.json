@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Coleção",
+      "all": "Todas as coleções",
+      "empty": "Nenhuma página desta aba está nesta coleção."
+    },
+    "privacy": {
+      "public": "Pública",
+      "private": "Privada"
+    },
+    "access": {
+      "view": "Pode visualizar",
+      "comment": "Pode comentar",
+      "edit": "Pode editar"
+    },
+    "picker": {
+      "none": "Sem coleção",
+      "aria": "Coleção: {name}. Alterar",
+      "remove": "Remover da coleção",
+      "moved": "Página movida para {name}",
+      "removed": "Página removida da coleção",
+      "failed": "Não foi possível alterar a coleção da página"
+    },
+    "manage": {
+      "open": "Coleções",
+      "title": "Coleções",
+      "create_title": "Nova coleção",
+      "name": "Nome",
+      "name_placeholder": "Especificações, runbooks, atas de reunião…",
+      "name_required": "Dê um nome à coleção.",
+      "privacy": "Privacidade",
+      "privacy_hint": "A privacidade é definida uma única vez, ao criar a coleção. Uma coleção privada só é vista pelos seus membros. As páginas de projeto nela mantêm o acesso do respectivo projeto.",
+      "create": "Criar",
+      "created": "Coleção {name} criada",
+      "create_failed": "Não foi possível criar a coleção",
+      "renamed": "Coleção renomeada para {name}",
+      "rename_failed": "Não foi possível renomear a coleção",
+      "deleted": "Coleção {name} excluída",
+      "delete_failed": "Não foi possível excluir a coleção",
+      "empty": "Nenhuma coleção ainda. Crie uma para agrupar páginas.",
+      "list": "Coleções",
+      "page_count": "{count, plural, one {# página neste projeto} other {# páginas neste projeto}}",
+      "members_aria": "Membros de {name}",
+      "rename_aria": "Renomear {name}",
+      "delete_aria": "Excluir {name}",
+      "back": "Voltar"
+    },
+    "delete": {
+      "description": "Excluir a coleção {name}? As páginas são mantidas; apenas são retiradas dela.",
+      "archive_pages": "Arquivar também as páginas",
+      "private_note": "Páginas do espaço de trabalho em uma coleção privada são arquivadas de qualquer forma, para que não fiquem visíveis para todos.",
+      "confirm": "Excluir coleção"
+    },
+    "members": {
+      "title": "Membros de {name}",
+      "public_hint": "Todos no espaço de trabalho podem editar uma coleção pública, a menos que um membro aqui tenha um nível inferior.",
+      "private_hint": "Somente estes membros veem esta coleção privada.",
+      "load_failed": "Não foi possível carregar os membros.",
+      "owner": "(proprietário)",
+      "unknown": "Ex-membro",
+      "access_aria": "Nível de acesso de {name}",
+      "remove_aria": "Remover {name}",
+      "add_title": "Adicionar um membro",
+      "member": "Membro",
+      "pick": "Escolha um membro",
+      "access": "Acesso",
+      "add": "Adicionar",
+      "add_failed": "Não foi possível adicionar o membro",
+      "update_failed": "Não foi possível alterar o nível de acesso",
+      "remove_failed": "Não foi possível remover o membro"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Para adicionar uma página de projeto a uma coleção, você precisa ser membro do projeto.",
+      "ALREADY_MEMBER": "Essa pessoa já é membro desta coleção.",
+      "PAGE_IN_OTHER_COLLECTION": "Essa página já está em outra coleção.",
+      "forbidden": "Você não tem permissão para alterar esta coleção.",
+      "generic": "Algo deu errado. Tente novamente."
+    }
+  },
+  "work_item_pages": {
+    "title": "Páginas",
+    "add": "Vincular página",
+    "empty": "Nenhuma página vinculada.",
+    "load_failed": "Não foi possível carregar as páginas vinculadas.",
+    "search_placeholder": "Pesquisar páginas deste projeto",
+    "results": "Páginas",
+    "no_results": "Nenhuma página para vincular.",
+    "linked": "{name} vinculada",
+    "unlinked": "{name} desvinculada",
+    "link_failed": "Não foi possível vincular a página",
+    "unlink_failed": "Não foi possível desvincular a página",
+    "unlink_aria": "Desvincular {name}",
+    "workspace_page": "Página do espaço de trabalho"
+  }
+}
