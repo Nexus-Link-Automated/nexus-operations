@@ -756,6 +756,7 @@ async def scenario(c: Client) -> None:
     )
     await s("workitem_property", {"action": "set_value", **W, "property_id": "$prop", "value": "$option"})
     await s("workitem_property", {"action": "get_value", **W, "property_id": "$prop"})
+    await s("workitem_property", {"action": "list_values", **W})
     V["cf_pql"] = f'cf["{V.get("prop")}"] = "{V.get("option")}"'
     await s("workitem", {"action": "list", "project_id": P, "pql": "$cf_pql"})
     await s("workitem_property", {"action": "delete_value", **W, "property_id": "$prop"})

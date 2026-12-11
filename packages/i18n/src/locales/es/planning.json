@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleting": "Eliminando",
+    "no_match": "Ningún resultado coincide con estos filtros.",
+    "no_description": "Aún no hay descripción.",
+    "not_set": "Sin definir",
+    "columns": {
+      "name": "Nombre",
+      "progress": "Progreso"
+    },
+    "fields": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "lead": "Responsable",
+      "no_lead": "Sin responsable",
+      "unknown_member": "Antiguo miembro",
+      "start_date": "Fecha de inicio",
+      "end_date": "Fecha de finalización"
+    },
+    "form": {
+      "create": "Crear",
+      "save": "Guardar cambios"
+    },
+    "validation": {
+      "name_required": "Introduce un nombre.",
+      "title_required": "Introduce un título.",
+      "end_before_start": "La fecha de finalización no puede ser anterior a la fecha de inicio."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Añade primero elementos de trabajo a la versión: el registro de cambios se redacta a partir de ellos.",
+      "forbidden": "No tienes permiso para hacer eso.",
+      "not_found": "Ya no existe, o no puedes verlo.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "progress": {
+      "aria": "{percent} % completado",
+      "empty": "Aún no hay elementos de trabajo",
+      "summary": "{percent} % completado ({done} de {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Sin iniciar",
+      "started": "Iniciado",
+      "completed": "Completado",
+      "cancelled": "Cancelado"
+    },
+    "rich_text": {
+      "edit": "Editar",
+      "save": "Guardar",
+      "saving": "Guardando",
+      "saved": "Guardado.",
+      "save_failed": "No se pudo guardar."
+    },
+    "work_items": {
+      "title": "Elementos de trabajo",
+      "add": "Añadir elementos de trabajo",
+      "remove": "Quitar",
+      "removing": "Quitando",
+      "remove_aria": "Quitar {id}",
+      "load_failed": "No se pudieron cargar los elementos de trabajo.",
+      "columns": {
+        "name": "Elemento de trabajo",
+        "state": "Estado",
+        "priority": "Prioridad"
+      },
+      "remove_dialog": {
+        "title": "¿Quitar {id}?",
+        "description": "El elemento de trabajo se conserva; solo se quita el vínculo."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# elemento de trabajo añadido} other {# elementos de trabajo añadidos}}.",
+        "add_failed": "No se pudieron añadir los elementos de trabajo.",
+        "removed": "Elemento de trabajo quitado.",
+        "remove_failed": "No se pudo quitar el elemento de trabajo."
+      }
+    },
+    "panel": {
+      "title": "Planificación",
+      "none": "Ninguno",
+      "no_milestone": "Sin hito",
+      "add_to": "Añadir a {name}",
+      "remove_aria": "Quitar de {name}",
+      "added": "Añadido a {name}.",
+      "removed": "Quitado de {name}.",
+      "failed": "No se pudo cambiar.",
+      "load_failed": "No se pudo cargar."
+    }
+  },
+  "initiatives": {
+    "title": "Iniciativas",
+    "add": "Nueva iniciativa",
+    "search_placeholder": "Buscar iniciativas",
+    "load_failed": "No se pudieron cargar las iniciativas.",
+    "work_items_empty": "Aún no hay elementos de trabajo en esta iniciativa.",
+    "columns": {
+      "dates": "Fechas"
+    },
+    "fields": {
+      "state": "Estado"
+    },
+    "state": {
+      "DRAFT": "Borrador",
+      "PLANNED": "Planificada",
+      "ACTIVE": "Activa",
+      "COMPLETED": "Completada",
+      "CLOSED": "Cerrada"
+    },
+    "filter": {
+      "state": "Filtrar por estado",
+      "all_states": "Todos los estados"
+    },
+    "empty": {
+      "title": "Aún no hay iniciativas",
+      "description": "Las iniciativas agrupan proyectos y elementos de trabajo en torno a un objetivo y muestran cuánto han avanzado."
+    },
+    "form": {
+      "create_title": "Nueva iniciativa",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Esta iniciativa no existe, o no puedes verla.",
+      "back": "Volver a las iniciativas"
+    },
+    "projects": {
+      "title": "Proyectos",
+      "add": "Añadir un proyecto",
+      "empty": "Aún no hay proyectos.",
+      "load_failed": "No se pudieron cargar los proyectos.",
+      "remove_aria": "Quitar {name}",
+      "toasts": {
+        "added": "Proyecto añadido.",
+        "add_failed": "No se pudo añadir el proyecto.",
+        "removed": "Proyecto quitado.",
+        "remove_failed": "No se pudo quitar el proyecto."
+      }
+    },
+    "delete_dialog": {
+      "title": "¿Eliminar {name}?",
+      "description": "Se elimina la iniciativa. Sus proyectos y elementos de trabajo se conservan."
+    },
+    "toasts": {
+      "created": "Iniciativa creada.",
+      "create_failed": "No se pudo crear la iniciativa.",
+      "updated": "Iniciativa actualizada.",
+      "update_failed": "No se pudo actualizar la iniciativa.",
+      "deleted": "Iniciativa eliminada.",
+      "delete_failed": "No se pudo eliminar la iniciativa."
+    }
+  },
+  "releases": {
+    "title": "Versiones",
+    "add": "Nueva versión",
+    "search_placeholder": "Buscar por nombre o versión",
+    "load_failed": "No se pudieron cargar las versiones.",
+    "latest": "Última",
+    "prerelease": "Versión preliminar",
+    "work_items_empty": "Aún no hay elementos de trabajo en esta versión.",
+    "status": {
+      "unreleased": "Sin publicar",
+      "released": "Publicada",
+      "cancelled": "Cancelada"
+    },
+    "fields": {
+      "status": "Estado",
+      "release_date": "Fecha de publicación",
+      "tag": "Versión",
+      "no_tag": "Sin versión",
+      "labels": "Etiquetas",
+      "no_labels": "Sin etiquetas",
+      "is_prerelease": "Versión preliminar"
+    },
+    "filter": {
+      "status": "Filtrar por estado",
+      "all_statuses": "Todos los estados",
+      "label": "Filtrar por etiqueta",
+      "all_labels": "Todas las etiquetas"
+    },
+    "empty": {
+      "title": "Aún no hay versiones",
+      "description": "Las versiones reúnen los elementos de trabajo que se entregan juntos, con un registro de cambios redactado a partir de ellos."
+    },
+    "form": {
+      "create_title": "Nueva versión",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Esta versión no existe, o no puedes verla.",
+      "back": "Volver a las versiones"
+    },
+    "changelog": {
+      "title": "Registro de cambios",
+      "empty": "Aún no hay registro de cambios. Escribe uno o genéralo a partir de los elementos de trabajo.",
+      "load_failed": "No se pudo cargar el registro de cambios.",
+      "generate": "Generar a partir de los elementos de trabajo",
+      "generating": "Generando",
+      "generated": "{count, plural, one {Registro de cambios generado a partir de # elemento de trabajo} other {Registro de cambios generado a partir de # elementos de trabajo}}.",
+      "generate_failed": "No se pudo generar el registro de cambios.",
+      "replace_dialog": {
+        "title": "¿Reemplazar el registro de cambios?",
+        "description": "El registro de cambios se reconstruye a partir de los elementos de trabajo de la versión y reemplaza lo que está escrito ahora.",
+        "confirm": "Reemplazar"
+      }
+    },
+    "palette": {
+      "title": "Etiquetas y versiones",
+      "labels": "Etiquetas",
+      "tags": "Versiones",
+      "no_labels": "Aún no hay etiquetas.",
+      "no_tags": "Aún no hay versiones.",
+      "label_name": "Nombre de la etiqueta",
+      "label_color": "Color de la etiqueta",
+      "add_label": "Añadir etiqueta",
+      "version": "Versión, p. ej. 1.4.0",
+      "git_tag": "Etiqueta de Git (opcional)",
+      "add_tag": "Añadir versión",
+      "remove_label_aria": "Quitar la etiqueta {name}",
+      "remove_tag_aria": "Quitar la versión {version}",
+      "toasts": {
+        "label_added": "Etiqueta añadida.",
+        "label_add_failed": "No se pudo añadir la etiqueta.",
+        "label_removed": "Etiqueta quitada.",
+        "label_remove_failed": "No se pudo quitar la etiqueta.",
+        "tag_added": "Versión añadida.",
+        "tag_add_failed": "No se pudo añadir la versión.",
+        "tag_removed": "Versión quitada.",
+        "tag_remove_failed": "No se pudo quitar la versión."
+      }
+    },
+    "delete_dialog": {
+      "title": "¿Eliminar {name}?",
+      "description": "Se elimina la versión y su registro de cambios. Sus elementos de trabajo se conservan."
+    },
+    "toasts": {
+      "created": "Versión creada.",
+      "create_failed": "No se pudo crear la versión.",
+      "updated": "Versión actualizada.",
+      "update_failed": "No se pudo actualizar la versión.",
+      "deleted": "Versión eliminada.",
+      "delete_failed": "No se pudo eliminar la versión."
+    }
+  },
+  "project_milestones": {
+    "title": "Hitos",
+    "single": "Hito",
+    "add": "Nuevo hito",
+    "load_failed": "No se pudieron cargar los hitos.",
+    "overdue": "Vencido",
+    "work_items_empty": "Aún no hay elementos de trabajo en este hito.",
+    "fields": {
+      "title": "Título",
+      "target_date": "Fecha objetivo"
+    },
+    "empty": {
+      "title": "Aún no hay hitos",
+      "description": "Los hitos marcan los puntos hacia los que trabaja un proyecto, con los elementos de trabajo que vencen en cada uno."
+    },
+    "form": {
+      "create_title": "Nuevo hito",
+      "edit_title": "Editar {name}"
+    },
+    "detail": {
+      "not_found": "Este hito no existe, o no puedes verlo.",
+      "back": "Volver a los hitos"
+    },
+    "delete_dialog": {
+      "title": "¿Eliminar {name}?",
+      "description": "Se elimina el hito. Sus elementos de trabajo se conservan."
+    },
+    "toasts": {
+      "created": "Hito creado.",
+      "create_failed": "No se pudo crear el hito.",
+      "updated": "Hito actualizado.",
+      "update_failed": "No se pudo actualizar el hito.",
+      "deleted": "Hito eliminado.",
+      "delete_failed": "No se pudo eliminar el hito."
+    }
+  }
+}

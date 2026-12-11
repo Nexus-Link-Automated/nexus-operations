@@ -1,0 +1,282 @@
+{
+  "planning": {
+    "retry": "Erneut versuchen",
+    "close": "Schließen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleting": "Wird gelöscht",
+    "no_match": "Keine Treffer für diese Filter.",
+    "no_description": "Noch keine Beschreibung.",
+    "not_set": "Nicht festgelegt",
+    "columns": {
+      "name": "Name",
+      "progress": "Fortschritt"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "lead": "Verantwortlich",
+      "no_lead": "Keine verantwortliche Person",
+      "unknown_member": "Ehemaliges Mitglied",
+      "start_date": "Startdatum",
+      "end_date": "Enddatum"
+    },
+    "form": {
+      "create": "Erstellen",
+      "save": "Änderungen speichern"
+    },
+    "validation": {
+      "name_required": "Geben Sie einen Namen ein.",
+      "title_required": "Geben Sie einen Titel ein.",
+      "end_before_start": "Das Enddatum darf nicht vor dem Startdatum liegen."
+    },
+    "errors": {
+      "NO_WORK_ITEMS": "Fügen Sie dem Release zuerst Arbeitselemente hinzu: Das Änderungsprotokoll wird daraus erstellt.",
+      "forbidden": "Sie haben dafür keine Berechtigung.",
+      "not_found": "Es existiert nicht mehr, oder Sie können es nicht sehen.",
+      "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    },
+    "progress": {
+      "aria": "{percent} % erledigt",
+      "empty": "Noch keine Arbeitselemente",
+      "summary": "{percent} % erledigt ({done} von {total})"
+    },
+    "state_groups": {
+      "backlog": "Backlog",
+      "unstarted": "Nicht begonnen",
+      "started": "Begonnen",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgebrochen"
+    },
+    "rich_text": {
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "saving": "Wird gespeichert",
+      "saved": "Gespeichert.",
+      "save_failed": "Speichern fehlgeschlagen."
+    },
+    "work_items": {
+      "title": "Arbeitselemente",
+      "add": "Arbeitselemente hinzufügen",
+      "remove": "Entfernen",
+      "removing": "Wird entfernt",
+      "remove_aria": "{id} entfernen",
+      "load_failed": "Die Arbeitselemente konnten nicht geladen werden.",
+      "columns": {
+        "name": "Arbeitselement",
+        "state": "Status",
+        "priority": "Priorität"
+      },
+      "remove_dialog": {
+        "title": "{id} entfernen?",
+        "description": "Das Arbeitselement selbst bleibt erhalten; nur die Verknüpfung wird entfernt."
+      },
+      "toasts": {
+        "added": "{count, plural, one {# Arbeitselement hinzugefügt} other {# Arbeitselemente hinzugefügt}}.",
+        "add_failed": "Die Arbeitselemente konnten nicht hinzugefügt werden.",
+        "removed": "Arbeitselement entfernt.",
+        "remove_failed": "Das Arbeitselement konnte nicht entfernt werden."
+      }
+    },
+    "panel": {
+      "title": "Planung",
+      "none": "Keine",
+      "no_milestone": "Kein Meilenstein",
+      "add_to": "Zu {name} hinzufügen",
+      "remove_aria": "Aus {name} entfernen",
+      "added": "Zu {name} hinzugefügt.",
+      "removed": "Aus {name} entfernt.",
+      "failed": "Die Änderung war nicht möglich.",
+      "load_failed": "Laden fehlgeschlagen."
+    }
+  },
+  "initiatives": {
+    "title": "Initiativen",
+    "add": "Neue Initiative",
+    "search_placeholder": "Initiativen suchen",
+    "load_failed": "Die Initiativen konnten nicht geladen werden.",
+    "work_items_empty": "Noch keine Arbeitselemente in dieser Initiative.",
+    "columns": {
+      "dates": "Daten"
+    },
+    "fields": {
+      "state": "Status"
+    },
+    "state": {
+      "DRAFT": "Entwurf",
+      "PLANNED": "Geplant",
+      "ACTIVE": "Aktiv",
+      "COMPLETED": "Abgeschlossen",
+      "CLOSED": "Geschlossen"
+    },
+    "filter": {
+      "state": "Nach Status filtern",
+      "all_states": "Alle Status"
+    },
+    "empty": {
+      "title": "Noch keine Initiativen",
+      "description": "Initiativen bündeln Projekte und Arbeitselemente unter einem Ziel und zeigen, wie weit es fortgeschritten ist."
+    },
+    "form": {
+      "create_title": "Neue Initiative",
+      "edit_title": "{name} bearbeiten"
+    },
+    "detail": {
+      "not_found": "Diese Initiative existiert nicht, oder Sie können sie nicht sehen.",
+      "back": "Zurück zu den Initiativen"
+    },
+    "projects": {
+      "title": "Projekte",
+      "add": "Projekt hinzufügen",
+      "empty": "Noch keine Projekte.",
+      "load_failed": "Die Projekte konnten nicht geladen werden.",
+      "remove_aria": "{name} entfernen",
+      "toasts": {
+        "added": "Projekt hinzugefügt.",
+        "add_failed": "Das Projekt konnte nicht hinzugefügt werden.",
+        "removed": "Projekt entfernt.",
+        "remove_failed": "Das Projekt konnte nicht entfernt werden."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} löschen?",
+      "description": "Die Initiative wird gelöscht. Ihre Projekte und Arbeitselemente bleiben erhalten."
+    },
+    "toasts": {
+      "created": "Initiative erstellt.",
+      "create_failed": "Die Initiative konnte nicht erstellt werden.",
+      "updated": "Initiative aktualisiert.",
+      "update_failed": "Die Initiative konnte nicht aktualisiert werden.",
+      "deleted": "Initiative gelöscht.",
+      "delete_failed": "Die Initiative konnte nicht gelöscht werden."
+    }
+  },
+  "releases": {
+    "title": "Releases",
+    "add": "Neues Release",
+    "search_placeholder": "Nach Name oder Version suchen",
+    "load_failed": "Die Releases konnten nicht geladen werden.",
+    "latest": "Neueste",
+    "prerelease": "Vorabversion",
+    "work_items_empty": "Noch keine Arbeitselemente in diesem Release.",
+    "status": {
+      "unreleased": "Unveröffentlicht",
+      "released": "Veröffentlicht",
+      "cancelled": "Abgebrochen"
+    },
+    "fields": {
+      "status": "Status",
+      "release_date": "Veröffentlichungsdatum",
+      "tag": "Version",
+      "no_tag": "Keine Version",
+      "labels": "Labels",
+      "no_labels": "Keine Labels",
+      "is_prerelease": "Vorabversion"
+    },
+    "filter": {
+      "status": "Nach Status filtern",
+      "all_statuses": "Alle Status",
+      "label": "Nach Label filtern",
+      "all_labels": "Alle Labels"
+    },
+    "empty": {
+      "title": "Noch keine Releases",
+      "description": "Releases bündeln die Arbeitselemente, die zusammen ausgeliefert werden, mit einem daraus erstellten Änderungsprotokoll."
+    },
+    "form": {
+      "create_title": "Neues Release",
+      "edit_title": "{name} bearbeiten"
+    },
+    "detail": {
+      "not_found": "Dieses Release existiert nicht, oder Sie können es nicht sehen.",
+      "back": "Zurück zu den Releases"
+    },
+    "changelog": {
+      "title": "Änderungsprotokoll",
+      "empty": "Noch kein Änderungsprotokoll. Schreiben Sie eines oder erstellen Sie es aus den Arbeitselementen.",
+      "load_failed": "Das Änderungsprotokoll konnte nicht geladen werden.",
+      "generate": "Aus Arbeitselementen erstellen",
+      "generating": "Wird erstellt",
+      "generated": "{count, plural, one {Änderungsprotokoll aus # Arbeitselement erstellt} other {Änderungsprotokoll aus # Arbeitselementen erstellt}}.",
+      "generate_failed": "Das Änderungsprotokoll konnte nicht erstellt werden.",
+      "replace_dialog": {
+        "title": "Änderungsprotokoll ersetzen?",
+        "description": "Das Änderungsprotokoll wird aus den Arbeitselementen des Releases neu erstellt und ersetzt den aktuellen Text.",
+        "confirm": "Ersetzen"
+      }
+    },
+    "palette": {
+      "title": "Labels und Versionen",
+      "labels": "Labels",
+      "tags": "Versionen",
+      "no_labels": "Noch keine Labels.",
+      "no_tags": "Noch keine Versionen.",
+      "label_name": "Label-Name",
+      "label_color": "Label-Farbe",
+      "add_label": "Label hinzufügen",
+      "version": "Version, z. B. 1.4.0",
+      "git_tag": "Git-Tag (optional)",
+      "add_tag": "Version hinzufügen",
+      "remove_label_aria": "Das Label {name} entfernen",
+      "remove_tag_aria": "Die Version {version} entfernen",
+      "toasts": {
+        "label_added": "Label hinzugefügt.",
+        "label_add_failed": "Das Label konnte nicht hinzugefügt werden.",
+        "label_removed": "Label entfernt.",
+        "label_remove_failed": "Das Label konnte nicht entfernt werden.",
+        "tag_added": "Version hinzugefügt.",
+        "tag_add_failed": "Die Version konnte nicht hinzugefügt werden.",
+        "tag_removed": "Version entfernt.",
+        "tag_remove_failed": "Die Version konnte nicht entfernt werden."
+      }
+    },
+    "delete_dialog": {
+      "title": "{name} löschen?",
+      "description": "Das Release und sein Änderungsprotokoll werden gelöscht. Die Arbeitselemente bleiben erhalten."
+    },
+    "toasts": {
+      "created": "Release erstellt.",
+      "create_failed": "Das Release konnte nicht erstellt werden.",
+      "updated": "Release aktualisiert.",
+      "update_failed": "Das Release konnte nicht aktualisiert werden.",
+      "deleted": "Release gelöscht.",
+      "delete_failed": "Das Release konnte nicht gelöscht werden."
+    }
+  },
+  "project_milestones": {
+    "title": "Meilensteine",
+    "single": "Meilenstein",
+    "add": "Neuer Meilenstein",
+    "load_failed": "Die Meilensteine konnten nicht geladen werden.",
+    "overdue": "Überfällig",
+    "work_items_empty": "Noch keine Arbeitselemente in diesem Meilenstein.",
+    "fields": {
+      "title": "Titel",
+      "target_date": "Zieldatum"
+    },
+    "empty": {
+      "title": "Noch keine Meilensteine",
+      "description": "Meilensteine markieren die Punkte, auf die ein Projekt hinarbeitet, mit den jeweils fälligen Arbeitselementen."
+    },
+    "form": {
+      "create_title": "Neuer Meilenstein",
+      "edit_title": "{name} bearbeiten"
+    },
+    "detail": {
+      "not_found": "Dieser Meilenstein existiert nicht, oder Sie können ihn nicht sehen.",
+      "back": "Zurück zu den Meilensteinen"
+    },
+    "delete_dialog": {
+      "title": "{name} löschen?",
+      "description": "Der Meilenstein wird gelöscht. Seine Arbeitselemente bleiben erhalten."
+    },
+    "toasts": {
+      "created": "Meilenstein erstellt.",
+      "create_failed": "Der Meilenstein konnte nicht erstellt werden.",
+      "updated": "Meilenstein aktualisiert.",
+      "update_failed": "Der Meilenstein konnte nicht aktualisiert werden.",
+      "deleted": "Meilenstein gelöscht.",
+      "delete_failed": "Der Meilenstein konnte nicht gelöscht werden."
+    }
+  }
+}

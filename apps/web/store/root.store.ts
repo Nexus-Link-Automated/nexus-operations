@@ -21,13 +21,29 @@ import { CommandPaletteStore } from "@/store/base-command-palette.store";
 import { WorkspaceRootStore } from "@/store/workspace";
 import type { ITimelineStore } from "./timeline/timeline.store";
 import { TimeLineStore } from "./timeline/timeline.store";
+import type { IInitiativeStore } from "./initiative.store";
+import { InitiativeStore } from "./initiative.store";
+import type { IMilestoneStore } from "./milestone.store";
+import { MilestoneStore } from "./milestone.store";
+import type { IReleaseStore } from "./release.store";
+import { ReleaseStore } from "./release.store";
 // stores
+import type { IWorkItemSchemaStore } from "./work-item-schema.store";
+import { WorkItemSchemaStore } from "./work-item-schema.store";
 import type { IAgentChatStore } from "./agent-chat.store";
 import { AgentChatStore } from "./agent-chat.store";
 import type { IChatStore } from "./chat.store";
 import { ChatStore } from "./chat.store";
 import type { IBotMemberStore } from "./bot-member.store";
 import { BotMemberStore } from "./bot-member.store";
+import type { ICustomerStore } from "./customer.store";
+import { CustomerStore } from "./customer.store";
+import type { IPortalStore } from "./portal.store";
+import { PortalStore } from "./portal.store";
+import type { ITimeLogStore } from "./time-log.store";
+import { TimeLogStore } from "./time-log.store";
+import type { IPageCollectionStore } from "./page-collection.store";
+import { PageCollectionStore } from "./page-collection.store";
 import type { ICodingJobStore } from "./coding-job.store";
 import { CodingJobStore } from "./coding-job.store";
 import type { ICodingMachineStore } from "./coding-machine.store";
@@ -113,11 +129,19 @@ export class CoreRootStore {
   workItemFilters: IWorkItemFilterStore;
   powerK: IPowerKStore;
   timelineStore: ITimelineStore;
+  workItemSchema: IWorkItemSchemaStore;
+  release: IReleaseStore;
+  milestone: IMilestoneStore;
+  initiative: IInitiativeStore;
   agentChat: IAgentChatStore;
   chat: IChatStore;
+  timeLog: ITimeLogStore;
+  pageCollection: IPageCollectionStore;
   codingJob: ICodingJobStore;
   codingMachine: ICodingMachineStore;
   botMember: IBotMemberStore;
+  customer: ICustomerStore;
+  portal: IPortalStore;
 
   constructor() {
     this.router = new RouterStore();
@@ -150,11 +174,19 @@ export class CoreRootStore {
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
     this.timelineStore = new TimeLineStore(this);
+    this.workItemSchema = new WorkItemSchemaStore();
+    this.release = new ReleaseStore();
+    this.milestone = new MilestoneStore();
+    this.initiative = new InitiativeStore();
     this.agentChat = new AgentChatStore();
     this.chat = new ChatStore();
+    this.timeLog = new TimeLogStore();
+    this.pageCollection = new PageCollectionStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.customer = new CustomerStore();
+    this.portal = new PortalStore();
   }
 
   resetOnSignOut() {
@@ -189,15 +221,23 @@ export class CoreRootStore {
     this.workItemFilters = new WorkItemFilterStore();
     this.powerK = new PowerKStore();
     this.timelineStore = new TimeLineStore(this);
+    this.workItemSchema = new WorkItemSchemaStore();
+    this.release = new ReleaseStore();
+    this.milestone = new MilestoneStore();
+    this.initiative = new InitiativeStore();
     // Close the open agent chat (and its socket) before dropping the store.
     this.agentChat.closeChat();
     this.agentChat = new AgentChatStore();
     // Close the chat socket before dropping the store.
     this.chat.stop();
     this.chat = new ChatStore();
+    this.timeLog = new TimeLogStore();
+    this.pageCollection = new PageCollectionStore();
     this.codingJob = new CodingJobStore();
     this.codingMachine = new CodingMachineStore();
     this.botMember = new BotMemberStore();
+    this.customer = new CustomerStore();
+    this.portal = new PortalStore();
   }
 }
 

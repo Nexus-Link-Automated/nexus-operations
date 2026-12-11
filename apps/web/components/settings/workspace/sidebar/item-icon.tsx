@@ -9,7 +9,9 @@ import {
   AgentOutline,
   BillingsOutline,
   BuildingOutline,
+  CustomersOutline,
   ExportOutline,
+  GlobeOutline,
   KeyOutline,
   MembersOutline,
   MonitorOutline,
@@ -28,4 +30,6 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   "ai-providers": KeyOutline,
   "coding-machines": MonitorOutline,
   "bot-members": AgentOutline,
+  "customer-properties": CustomersOutline,
+  "customer-portal": GlobeOutline,
 };

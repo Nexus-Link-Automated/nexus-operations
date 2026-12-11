@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "Süre",
+    "retry": "Tekrar dene",
+    "unknown_member": "Eski üye",
+    "tabs": {
+      "mine": "Sürem",
+      "report": "Proje raporu"
+    },
+    "panel": {
+      "title": "Süre",
+      "log_time": "Süre kaydet",
+      "total": "{logged} kaydedildi",
+      "total_of_estimate": "{estimate} tahminden {logged} kaydedildi",
+      "over_estimate": "({over} fazla)",
+      "entries": "Süre kayıtları",
+      "empty": "Henüz süre kaydedilmedi.",
+      "load_failed": "Süre kayıtları yüklenemedi.",
+      "logged": "Süre kaydedildi",
+      "updated": "Süre kaydı güncellendi",
+      "deleted": "Süre kaydı silindi",
+      "save_failed": "Süre kaydı kaydedilemedi",
+      "delete_failed": "Süre kaydı silinemedi",
+      "edit_aria": "{duration} kaydını düzenle",
+      "delete_aria": "{duration} kaydını sil"
+    },
+    "form": {
+      "create_title": "Süre kaydet",
+      "edit_title": "Süre kaydını düzenle",
+      "duration": "Harcanan süre",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "Örneğin 1h 30m, 90m, 1.5h veya 1:30",
+      "duration_invalid": "1h 30m, 90m veya 1.5h gibi bir süre girin.",
+      "day": "Tarih",
+      "day_required": "İşin yapıldığı günü seçin.",
+      "day_future": "Tarih gelecekte olamaz.",
+      "note": "Not",
+      "note_placeholder": "Ne üzerinde çalıştınız?",
+      "log": "Süre kaydet",
+      "save": "Kaydet"
+    },
+    "delete_dialog": {
+      "title": "Bu süre kaydı silinsin mi?",
+      "description": "{duration} kaydı iş öğesinden ve tüm raporlardan kaldırılır.",
+      "confirm": "Sil",
+      "confirming": "Siliniyor"
+    },
+    "range": {
+      "label": "Dönem",
+      "this_week": "Bu hafta",
+      "last_week": "Geçen hafta",
+      "last_7_days": "Son 7 gün",
+      "this_month": "Bu ay",
+      "last_month": "Geçen ay",
+      "custom": "Özel",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "incomplete": "Her iki tarihi de seçin.",
+      "reversed": "Başlangıç tarihi bitiş tarihinden sonra.",
+      "too_long": "En fazla bir yıllık bir dönem seçin."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "Bu dönemde hiç süre kaydetmediniz.",
+      "load_failed": "Süreniz yüklenemedi.",
+      "truncated": "{total} kaydın en yeni {shown} tanesi gösteriliyor. Toplamlar hepsini sayar."
+    },
+    "report": {
+      "project": "Proje",
+      "no_projects": "Süre raporunu görmek için bir projeye katılın.",
+      "total": "{count, plural, one {# kayıtta} other {# kayıtta}} {logged} kaydedildi",
+      "empty": "Bu dönemde bu projede hiç süre kaydedilmedi.",
+      "load_failed": "Süre raporu yüklenemedi.",
+      "by_member": "Üyeye göre",
+      "by_work_item": "İş öğesine göre",
+      "member": "Üye",
+      "members": "Kim",
+      "work_item": "İş öğesi",
+      "entries": "Kayıtlar",
+      "time": "Süre",
+      "share": "Pay",
+      "export": "CSV olarak dışa aktar",
+      "export_failed": "Süre raporu dışa aktarılamadı",
+      "export_truncated": "CSV, {total} kaydın en yeni {shown} tanesini içerir. Geri kalanı için daha kısa bir dönem seçin."
+    },
+    "errors": {
+      "forbidden": "Bu projede bunu yapma izniniz yok.",
+      "generic": "Bir hata oluştu. Lütfen tekrar deneyin."
+    }
+  }
+}
