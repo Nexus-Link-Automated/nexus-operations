@@ -12,8 +12,9 @@ from plane.nexus.views.base import session_view
 
 from .customer import routes as customer_routes
 from .features import project_feature_routes
+from .page import collection_routes
 from .release import routes as release_routes
-from .work_item import relation_routes
+from .work_item import relation_routes, worklog_routes
 from .work_item_type import app_routes as work_item_type_routes
 
 urlpatterns = [
@@ -24,4 +25,7 @@ urlpatterns = [
     *project_feature_routes(session_view, prefix="nexus-app"),
     # Initiatives, releases and milestones.
     *release_routes(session_view, prefix="nexus-app"),
+    # Time tracking and page collections.
+    *worklog_routes(session_view, prefix="nexus-app"),
+    *collection_routes(session_view, prefix="nexus-app"),
 ]

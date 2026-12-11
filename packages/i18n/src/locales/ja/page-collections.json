@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "コレクション",
+      "all": "すべてのコレクション",
+      "empty": "このタブには、このコレクションに入っているページがありません。"
+    },
+    "privacy": {
+      "public": "公開",
+      "private": "非公開"
+    },
+    "access": {
+      "view": "閲覧可能",
+      "comment": "コメント可能",
+      "edit": "編集可能"
+    },
+    "picker": {
+      "none": "コレクションなし",
+      "aria": "コレクション: {name}。変更する",
+      "remove": "コレクションから外す",
+      "moved": "ページを {name} に移動しました",
+      "removed": "ページをコレクションから外しました",
+      "failed": "ページのコレクションを変更できませんでした"
+    },
+    "manage": {
+      "open": "コレクション",
+      "title": "コレクション",
+      "create_title": "新しいコレクション",
+      "name": "名前",
+      "name_placeholder": "仕様、手順書、議事録…",
+      "name_required": "コレクションに名前を付けてください。",
+      "privacy": "公開範囲",
+      "privacy_hint": "公開範囲はコレクション作成時に一度だけ設定されます。非公開コレクションはそのメンバーだけが閲覧できます。そこに入れたプロジェクトのページは、プロジェクトのアクセス権を維持します。",
+      "create": "作成",
+      "created": "コレクション {name} を作成しました",
+      "create_failed": "コレクションを作成できませんでした",
+      "renamed": "コレクション名を {name} に変更しました",
+      "rename_failed": "コレクション名を変更できませんでした",
+      "deleted": "コレクション {name} を削除しました",
+      "delete_failed": "コレクションを削除できませんでした",
+      "empty": "コレクションはまだありません。作成してページをまとめましょう。",
+      "list": "コレクション",
+      "page_count": "{count, plural, one {このプロジェクトのページ # 件} other {このプロジェクトのページ # 件}}",
+      "members_aria": "{name} のメンバー",
+      "rename_aria": "{name} の名前を変更",
+      "delete_aria": "{name} を削除",
+      "back": "戻る"
+    },
+    "delete": {
+      "description": "コレクション {name} を削除しますか？ページは残り、コレクションから外されるだけです。",
+      "archive_pages": "ページもアーカイブする",
+      "private_note": "非公開コレクション内のワークスペースページは、全員に表示されないよう、いずれにしてもアーカイブされます。",
+      "confirm": "コレクションを削除"
+    },
+    "members": {
+      "title": "{name} のメンバー",
+      "public_hint": "ここでより低いレベルが設定されたメンバーを除き、ワークスペースの全員が公開コレクションを編集できます。",
+      "private_hint": "この非公開コレクションを閲覧できるのは、これらのメンバーだけです。",
+      "load_failed": "メンバーを読み込めませんでした。",
+      "owner": "（所有者）",
+      "unknown": "元メンバー",
+      "access_aria": "{name} のアクセスレベル",
+      "remove_aria": "{name} を削除",
+      "add_title": "メンバーを追加",
+      "member": "メンバー",
+      "pick": "メンバーを選択",
+      "access": "アクセス",
+      "add": "追加",
+      "add_failed": "メンバーを追加できませんでした",
+      "update_failed": "アクセスレベルを変更できませんでした",
+      "remove_failed": "メンバーを削除できませんでした"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "プロジェクトのページをコレクションに入れるには、そのプロジェクトのメンバーロールが必要です。",
+      "ALREADY_MEMBER": "その人はすでにこのコレクションのメンバーです。",
+      "PAGE_IN_OTHER_COLLECTION": "そのページはすでに別のコレクションに入っています。",
+      "forbidden": "このコレクションを変更する権限がありません。",
+      "generic": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "work_item_pages": {
+    "title": "ページ",
+    "add": "ページをリンク",
+    "empty": "リンクされたページはありません。",
+    "load_failed": "リンクされたページを読み込めませんでした。",
+    "search_placeholder": "このプロジェクトのページを検索",
+    "results": "ページ",
+    "no_results": "リンクできるページがありません。",
+    "linked": "{name} をリンクしました",
+    "unlinked": "{name} のリンクを解除しました",
+    "link_failed": "ページをリンクできませんでした",
+    "unlink_failed": "ページのリンクを解除できませんでした",
+    "unlink_aria": "{name} のリンクを解除",
+    "workspace_page": "ワークスペースページ"
+  }
+}

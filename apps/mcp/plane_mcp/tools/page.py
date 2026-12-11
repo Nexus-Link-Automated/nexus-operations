@@ -65,8 +65,9 @@ ACTIONS = (
     Action(
         "set_collection",
         ("page_id", "collection_id"),
-        note="files a page into a collection, or moves it out of the one it is in; workspace pages only, "
-        "and collection_id comes from the collection tool",
+        ("project_id",),
+        note="files a page into a collection, or moves it out of the one it is in; project_id for a project page, "
+        "collection_id from the collection tool",
     ),
     Action("list_workitem_pages", ("project_id", "workitem_id"), read=True),
     Action("attach_to_workitem", ("project_id", "workitem_id", "page_id")),
@@ -193,8 +194,6 @@ def register(mcp: FastMCP) -> None:
                 return error
             if parent_id and collection_id:
                 return "Error: pass parent_id or collection_id, not both. A nested page takes its parent's collection."
-            if collection_id and project_id:
-                return "Error: collections hold workspace pages only. Omit project_id, or omit collection_id."
             data = CreatePage(
                 name=name,
                 description_html=description_html,
@@ -214,7 +213,12 @@ def register(mcp: FastMCP) -> None:
             if error := needs(action, page_id=page_id, collection_id=collection_id):
                 return error
 
-            filed = client.pages.retrieve_workspace_page(workspace_slug=workspace_slug, page_id=page_id)
+            if project_id:
+                filed = client.pages.retrieve_project_page(
+                    workspace_slug=workspace_slug, project_id=project_id, page_id=page_id
+                )
+            else:
+                filed = client.pages.retrieve_workspace_page(workspace_slug=workspace_slug, page_id=page_id)
 
             if not filed.collection_id:
                 added = client.collections.pages.add(

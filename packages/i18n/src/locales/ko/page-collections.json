@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "컬렉션",
+      "all": "모든 컬렉션",
+      "empty": "이 탭에는 이 컬렉션에 포함된 페이지가 없습니다."
+    },
+    "privacy": {
+      "public": "공개",
+      "private": "비공개"
+    },
+    "access": {
+      "view": "보기 가능",
+      "comment": "댓글 가능",
+      "edit": "편집 가능"
+    },
+    "picker": {
+      "none": "컬렉션 없음",
+      "aria": "컬렉션: {name}. 변경",
+      "remove": "컬렉션에서 제거",
+      "moved": "페이지를 {name}(으)로 이동했습니다",
+      "removed": "페이지를 컬렉션에서 제거했습니다",
+      "failed": "페이지의 컬렉션을 변경할 수 없습니다"
+    },
+    "manage": {
+      "open": "컬렉션",
+      "title": "컬렉션",
+      "create_title": "새 컬렉션",
+      "name": "이름",
+      "name_placeholder": "사양, 런북, 회의록…",
+      "name_required": "컬렉션 이름을 입력하세요.",
+      "privacy": "공개 범위",
+      "privacy_hint": "공개 범위는 컬렉션을 만들 때 한 번만 설정됩니다. 비공개 컬렉션은 멤버만 볼 수 있습니다. 여기에 포함된 프로젝트 페이지는 해당 프로젝트의 접근 권한을 유지합니다.",
+      "create": "만들기",
+      "created": "컬렉션 {name}을(를) 만들었습니다",
+      "create_failed": "컬렉션을 만들 수 없습니다",
+      "renamed": "컬렉션 이름을 {name}(으)로 변경했습니다",
+      "rename_failed": "컬렉션 이름을 변경할 수 없습니다",
+      "deleted": "컬렉션 {name}을(를) 삭제했습니다",
+      "delete_failed": "컬렉션을 삭제할 수 없습니다",
+      "empty": "아직 컬렉션이 없습니다. 컬렉션을 만들어 페이지를 묶어 보세요.",
+      "list": "컬렉션",
+      "page_count": "{count, plural, one {이 프로젝트의 페이지 #개} other {이 프로젝트의 페이지 #개}}",
+      "members_aria": "{name} 멤버",
+      "rename_aria": "{name} 이름 변경",
+      "delete_aria": "{name} 삭제",
+      "back": "뒤로"
+    },
+    "delete": {
+      "description": "컬렉션 {name}을(를) 삭제할까요? 페이지는 유지되며 컬렉션에서만 제거됩니다.",
+      "archive_pages": "페이지도 아카이브",
+      "private_note": "비공개 컬렉션의 작업 공간 페이지는 모든 사람에게 표시되지 않도록 어쨌든 아카이브됩니다.",
+      "confirm": "컬렉션 삭제"
+    },
+    "members": {
+      "title": "{name} 멤버",
+      "public_hint": "여기서 더 낮은 수준이 지정된 멤버를 제외하고 작업 공간의 모든 사람이 공개 컬렉션을 편집할 수 있습니다.",
+      "private_hint": "이 비공개 컬렉션은 이 멤버들만 볼 수 있습니다.",
+      "load_failed": "멤버를 불러올 수 없습니다.",
+      "owner": "(소유자)",
+      "unknown": "이전 멤버",
+      "access_aria": "{name}의 접근 수준",
+      "remove_aria": "{name} 제거",
+      "add_title": "멤버 추가",
+      "member": "멤버",
+      "pick": "멤버 선택",
+      "access": "접근 권한",
+      "add": "추가",
+      "add_failed": "멤버를 추가할 수 없습니다",
+      "update_failed": "접근 수준을 변경할 수 없습니다",
+      "remove_failed": "멤버를 제거할 수 없습니다"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "프로젝트 페이지를 컬렉션에 넣으려면 해당 프로젝트의 멤버 역할이 필요합니다.",
+      "ALREADY_MEMBER": "이미 이 컬렉션의 멤버입니다.",
+      "PAGE_IN_OTHER_COLLECTION": "이 페이지는 이미 다른 컬렉션에 있습니다.",
+      "forbidden": "이 컬렉션을 변경할 권한이 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도해 주세요."
+    }
+  },
+  "work_item_pages": {
+    "title": "페이지",
+    "add": "페이지 연결",
+    "empty": "연결된 페이지가 없습니다.",
+    "load_failed": "연결된 페이지를 불러올 수 없습니다.",
+    "search_placeholder": "이 프로젝트의 페이지 검색",
+    "results": "페이지",
+    "no_results": "연결할 페이지가 없습니다.",
+    "linked": "{name} 연결됨",
+    "unlinked": "{name} 연결 해제됨",
+    "link_failed": "페이지를 연결할 수 없습니다",
+    "unlink_failed": "페이지 연결을 해제할 수 없습니다",
+    "unlink_aria": "{name} 연결 해제",
+    "workspace_page": "작업 공간 페이지"
+  }
+}

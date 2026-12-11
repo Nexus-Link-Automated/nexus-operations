@@ -123,6 +123,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(":workspaceSlug/agents", "./(all)/[workspaceSlug]/(projects)/agents/page.tsx"),
         ]),
 
+        // Time tracking (plane.nexus work logs): my time and project time reports
+        layout("./(all)/[workspaceSlug]/(projects)/time/layout.tsx", [
+          route(":workspaceSlug/time", "./(all)/[workspaceSlug]/(projects)/time/page.tsx"),
+        ]),
+
         // Stickies
         layout("./(all)/[workspaceSlug]/(projects)/stickies/layout.tsx", [
           route(":workspaceSlug/stickies", "./(all)/[workspaceSlug]/(projects)/stickies/page.tsx"),

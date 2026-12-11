@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any, Literal
 
 from fastmcp import FastMCP
+from plane.api.base_resource import BaseResource
 from plane.models.collections import (
     AddCollectionPages,
     Collection,
@@ -57,8 +59,8 @@ ACTIONS = (
     Action(
         "search_pages",
         ("collection_id",),
-        ("search",),
-        note="pages not yet in this collection, to pick ids for add_pages",
+        ("search", "project_id"),
+        note="unfiled pages for add_pages; project_id for a project's",
         read=True,
     ),
     Action("add_pages", ("collection_id", "page_ids"), note="files existing pages; use page create to make new ones"),
@@ -83,13 +85,27 @@ FOOTER = (
     f"access is one of: {', '.join(ACCESS)} -- a private collection is visible only to its members, "
     "and the level cannot be changed once the collection exists. "
     f"member_access is one of: {', '.join(MEMBER_ACCESS)} and is a separate scale from access. "
-    "Collections group workspace pages only; a project's pages cannot be filed in one. "
+    "Project pages can be filed too; that never changes who sees them. "
     "To file or move a page, use `page set_collection` -- it works out which collection holds the "
     "page for you, so it needs no membership id."
 )
 
 # A new resource: nothing was ever advertised under another name.
 LEGACY: dict[str, str] = {}
+
+
+class CollectionEndpoints(BaseResource):
+    """The project page search, which plane-sdk's `pages.search` cannot ask for (it sends `search` only)."""
+
+    def __init__(self, config: Any) -> None:
+        super().__init__(config, "/workspaces/")
+
+    def search_pages(self, workspace_slug: str, collection_id: str, params: Mapping[str, Any]) -> Any:
+        return self._get(f"{workspace_slug}/collections/{collection_id}/pages-search", params=params)
+
+
+def collection_endpoints(client: Any) -> CollectionEndpoints:
+    return CollectionEndpoints(client.config)
 
 
 def register(mcp: FastMCP) -> None:
@@ -123,6 +139,7 @@ def register(mcp: FastMCP) -> None:
         page_ids: IdList = "",
         page_collection_id: str = "",
         parent_id: str = "",
+        project_id: str = "",
         search: str = "",
         # Tri-state: the server's own default is true, which is not the same as unset.
         archive_pages: bool | None = None,
@@ -195,6 +212,9 @@ def register(mcp: FastMCP) -> None:
             return envelope(response)
 
         if action == "search_pages":
+            if project_id:
+                params = {"project_id": project_id, **({"search": search} if search else {})}
+                return collection_endpoints(client).search_pages(workspace_slug, collection_id, params)
             return collections.pages.search(
                 workspace_slug=workspace_slug, collection_id=collection_id, search=opt(search)
             )

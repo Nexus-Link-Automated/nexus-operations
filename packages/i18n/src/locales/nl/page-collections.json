@@ -1,0 +1,96 @@
+{
+  "page_collections": {
+    "filter": {
+      "label": "Verzameling",
+      "all": "Alle verzamelingen",
+      "empty": "Geen pagina's op dit tabblad zijn in deze verzameling opgenomen."
+    },
+    "privacy": {
+      "public": "Openbaar",
+      "private": "Privé"
+    },
+    "access": {
+      "view": "Kan bekijken",
+      "comment": "Kan reageren",
+      "edit": "Kan bewerken"
+    },
+    "picker": {
+      "none": "Geen verzameling",
+      "aria": "Verzameling: {name}. Wijzigen",
+      "remove": "Uit verzameling verwijderen",
+      "moved": "Pagina verplaatst naar {name}",
+      "removed": "Pagina uit haar verzameling verwijderd",
+      "failed": "Kan de verzameling van de pagina niet wijzigen"
+    },
+    "manage": {
+      "open": "Verzamelingen",
+      "title": "Verzamelingen",
+      "create_title": "Nieuwe verzameling",
+      "name": "Naam",
+      "name_placeholder": "Specificaties, runbooks, vergadernotities…",
+      "name_required": "Geef de verzameling een naam.",
+      "privacy": "Privacy",
+      "privacy_hint": "Privacy wordt één keer ingesteld, bij het aanmaken van de verzameling. Een privéverzameling is alleen zichtbaar voor haar leden. Projectpagina's erin behouden de toegang van hun project.",
+      "create": "Aanmaken",
+      "created": "Verzameling {name} aangemaakt",
+      "create_failed": "Kan de verzameling niet aanmaken",
+      "renamed": "Verzameling hernoemd naar {name}",
+      "rename_failed": "Kan de verzameling niet hernoemen",
+      "deleted": "Verzameling {name} verwijderd",
+      "delete_failed": "Kan de verzameling niet verwijderen",
+      "empty": "Nog geen verzamelingen. Maak er een aan om pagina's te groeperen.",
+      "list": "Verzamelingen",
+      "page_count": "{count, plural, one {# pagina in dit project} other {# pagina's in dit project}}",
+      "members_aria": "Leden van {name}",
+      "rename_aria": "{name} hernoemen",
+      "delete_aria": "{name} verwijderen",
+      "back": "Terug"
+    },
+    "delete": {
+      "description": "De verzameling {name} verwijderen? De pagina's blijven bestaan; ze worden er alleen uit gehaald.",
+      "archive_pages": "Ook de pagina's archiveren",
+      "private_note": "Werkruimtepagina's in een privéverzameling worden hoe dan ook gearchiveerd, zodat ze niet voor iedereen zichtbaar worden.",
+      "confirm": "Verzameling verwijderen"
+    },
+    "members": {
+      "title": "Leden van {name}",
+      "public_hint": "Iedereen in de werkruimte kan een openbare verzameling bewerken, tenzij een lid hier een lager niveau heeft.",
+      "private_hint": "Alleen deze leden zien deze privéverzameling.",
+      "load_failed": "Kan de leden niet laden.",
+      "owner": "(eigenaar)",
+      "unknown": "Voormalig lid",
+      "access_aria": "Toegangsniveau van {name}",
+      "remove_aria": "{name} verwijderen",
+      "add_title": "Lid toevoegen",
+      "member": "Lid",
+      "pick": "Kies een lid",
+      "access": "Toegang",
+      "add": "Toevoegen",
+      "add_failed": "Kan het lid niet toevoegen",
+      "update_failed": "Kan het toegangsniveau niet wijzigen",
+      "remove_failed": "Kan het lid niet verwijderen"
+    },
+    "errors": {
+      "NOT_PROJECT_MEMBER": "Om een projectpagina in een verzameling op te nemen, moet je lid zijn van het project.",
+      "ALREADY_MEMBER": "Deze persoon is al lid van deze verzameling.",
+      "PAGE_IN_OTHER_COLLECTION": "Deze pagina zit al in een andere verzameling.",
+      "forbidden": "Je hebt geen toestemming om deze verzameling te wijzigen.",
+      "generic": "Er is iets misgegaan. Probeer het opnieuw."
+    }
+  },
+  "work_item_pages": {
+    "title": "Pagina's",
+    "add": "Pagina koppelen",
+    "empty": "Geen gekoppelde pagina's.",
+    "load_failed": "Kan de gekoppelde pagina's niet laden.",
+    "search_placeholder": "Zoek in de pagina's van dit project",
+    "results": "Pagina's",
+    "no_results": "Geen pagina's om te koppelen.",
+    "linked": "{name} gekoppeld",
+    "unlinked": "{name} ontkoppeld",
+    "link_failed": "Kan de pagina niet koppelen",
+    "unlink_failed": "Kan de pagina niet ontkoppelen",
+    "unlink_aria": "{name} ontkoppelen",
+    "workspace_page": "Werkruimtepagina"
+  }
+}
