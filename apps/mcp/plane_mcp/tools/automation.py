@@ -16,7 +16,7 @@ from plane_mcp.toolkit import Action, build_annotations, build_description, need
 NAME = "automation"
 TITLE = "Automation rules"
 
-RUN_STATUSES = ("queued", "running", "not_matched", "succeeded", "failed", "skipped")
+RUN_STATUSES = ("queued", "running", "waiting", "not_matched", "succeeded", "failed", "skipped")
 _DEFINITION = (
     "trigger_config",
     "conditions",

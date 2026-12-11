@@ -350,7 +350,8 @@
       "fix_errors": "Corectați câmpurile evidențiate.",
       "yes": "Da",
       "no": "Nu",
-      "owner_note": "Salvarea modificărilor vă face proprietarul acestei reguli; sarcinile ei de cod vor rula pe mașinile dvs."
+      "owner_note": "Salvarea modificărilor vă face proprietarul acestei reguli; sarcinile ei de cod vor rula pe mașinile dvs.",
+      "owner_note_agent": "Salvând modificări deveniți proprietarul acestei reguli: agentul ei lucrează cu drepturile dvs. și publică unde puteți citi."
     },
     "triggers": {
       "work_item_created": "Activitate creată",
@@ -377,7 +378,8 @@
       "notify": "Trimite un mesaj",
       "start_coding_job": "Pornește o sarcină de programare",
       "call_webhook": "Apelează un webhook",
-      "create_work_item": "Creează activitate"
+      "create_work_item": "Creează activitate",
+      "run_agent_task": "Rulează un agent"
     },
     "fields": {
       "field": "Câmp",
@@ -412,7 +414,12 @@
       "project_id": "Proiect",
       "name": "Titlu",
       "description": "Descriere",
-      "assignee_ids": "Responsabili"
+      "assignee_ids": "Responsabili",
+      "agent_id": "Agent",
+      "prompt": "Prompt",
+      "permission_level": "Ce poate face agentul",
+      "output": "Publică răspunsul",
+      "max_minutes": "Limită de timp (minute)"
     },
     "values": {
       "add": "Adaugă",
@@ -436,7 +443,12 @@
       "write_test": "Scrie test",
       "write_and_run_test": "Scrie și rulează test",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Doar citire",
+      "ask_writes": "Citire și propuneri de modificări",
+      "channel": "Într-un canal",
+      "owner_dm": "Într-un mesaj direct către proprietarul regulii",
+      "work_item_comment": "Ca un comentariu la elementul de lucru"
     },
     "operators": {
       "eq": "este",
@@ -484,6 +496,7 @@
     "run_status": {
       "queued": "În coadă",
       "running": "În execuție",
+      "waiting": "Așteaptă agentul",
       "not_matched": "Condiții neîndeplinite",
       "succeeded": "Reușit",
       "failed": "Eșuat",
@@ -520,7 +533,11 @@
       "actions": "Acțiuni",
       "no_actions": "Nu a rulat nicio acțiune.",
       "refresh": "Reîmprospătează",
-      "load_more": "Încarcă rulări mai vechi"
+      "load_more": "Încarcă rulări mai vechi",
+      "agent": "Agent {name}",
+      "attempts": "{count, plural, one {# încercare} few {# încercări} other {# de încercări}}",
+      "refused": "{count, plural, one {# modificare refuzată} few {# modificări refuzate} other {# de modificări refuzate}}",
+      "open_answer": "Deschide răspunsul"
     },
     "toasts": {
       "created": "Regulă creată",
@@ -541,9 +558,44 @@
       "generic": "Ceva nu a funcționat. Te rugăm să încerci din nou.",
       "work_item_key": "Introdu o cheie de activitate precum APP-12.",
       "work_item_not_found": "Nu există nicio activitate cu această cheie.",
-      "RULE_RUN_NOT_ALLOWED": "Doar administratorii sau proprietarul regulii pot rula o regulă care pornește o sarcină de cod sau apelează un webhook. O puteți totuși testa."
+      "RULE_RUN_NOT_ALLOWED": "Doar adminii sau proprietarul regulii pot rula o regulă care pornește un job de cod sau un agent, ori apelează un webhook. O puteți totuși testa."
     },
     "runs_as": "Rulează ca {name}",
-    "test_button": "Testează"
+    "test_button": "Testează",
+    "recipes": {
+      "heading": "Pornește de la o rețetă",
+      "label": "Rețetă",
+      "placeholder": "Alegeți o rețetă…",
+      "fill_in": "Alegeți agentul și canalul, verificați promptul, apoi salvați.",
+      "names": {
+        "morning_intake_triage": "Trierea de dimineață a intrărilor",
+        "weekly_project_status": "Starea săptămânală a proiectului",
+        "stale_item_sweep": "Verificarea elementelor blocate"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Niciun agent nu este activat. Un admin al instanței poate adăuga agenți în God mode.",
+      "prompt_hint": "Ce trebuie să facă agentul. Variabilele sunt completate când rulează regula.",
+      "variables": "Inserează o variabilă",
+      "level_hint": {
+        "read_only": "Agentul poate doar să citească. Nimeni nu urmărește sesiunea, deci nu poate schimba nimic.",
+        "ask_writes": "Agentul poate citi și încearcă modificările pe care le-ar face: nimeni nu le poate aproba, deci niciuna nu se face, iar fiecare apare sub răspuns ca propunere."
+      },
+      "no_work_item": "Acest declanșator nu are un element de lucru de comentat.",
+      "channel_hint": "Doar canalele în care sunteți: răspunsul este publicat acolo.",
+      "owner_hint": "Agentul lucrează cu drepturile proprietarului regulii. Rularea așteaptă răspunsul lui.",
+      "status": {
+        "queued": "Pornește",
+        "running": "Lucrează",
+        "succeeded": "A răspuns",
+        "failed": "Eșuat",
+        "timed_out": "Timp expirat"
+      },
+      "visibility": {
+        "channel": "Agentul citește cu drepturile proprietarului regulii. Într-o regulă de proiect, membrii canalului care nu sunt membri ai proiectului văd doar că o automatizare a postat; într-o regulă de spațiu de lucru, toți cei din canal citesc răspunsul.",
+        "owner_dm": "Doar proprietarul regulii citește răspunsul, într-un mesaj direct de la botul Automatizare.",
+        "work_item_comment": "Oricine poate vedea elementul de lucru citește răspunsul, inclusiv invitații. Agentul citește cu drepturile proprietarului regulii, deci răspunsul poate menționa alte elemente de lucru."
+      }
+    }
   }
 }

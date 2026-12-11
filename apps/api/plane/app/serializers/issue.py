@@ -42,7 +42,9 @@ from plane.db.models import (
     IssueDescriptionVersion,
     ProjectMember,
     EstimatePoint,
+    IssueType,
 )
+from plane.db.models.issue_type import ProjectIssueType
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
@@ -97,6 +99,10 @@ class IssueCreateSerializer(BaseSerializer):
         child=serializers.PrimaryKeyRelatedField(queryset=User.objects.all()),
         write_only=True,
         required=False,
+    )
+    # The work item type, one imported into the project (checked in validate). Also writable as `type`.
+    type_id = serializers.PrimaryKeyRelatedField(
+        source="type", queryset=IssueType.objects.all(), required=False, allow_null=True
     )
     project_id = serializers.UUIDField(source="project.id", read_only=True)
     workspace_id = serializers.UUIDField(source="workspace.id", read_only=True)
@@ -176,6 +182,18 @@ class IssueCreateSerializer(BaseSerializer):
                     id__in=label_ids,
                 ).values_list("id", flat=True)
             )
+
+        # A type must be one imported into this project: the field's queryset is every
+        # workspace's types, so without this any type id was accepted.
+        if (
+            attrs.get("type") is not None
+            and not ProjectIssueType.objects.filter(
+                issue_type_id=attrs["type"].pk,
+                project_id=self.context.get("project_id"),
+                issue_type__deleted_at__isnull=True,
+            ).exists()
+        ):
+            raise serializers.ValidationError({"type_id": "This work item type is not enabled in this project."})
 
         # Check state is from the project only else raise validation error
         if (
@@ -789,6 +807,7 @@ class IssueIntakeSerializer(DynamicBaseSerializer):
 class IssueSerializer(DynamicBaseSerializer):
     # ids
     cycle_id = serializers.PrimaryKeyRelatedField(read_only=True)
+    type_id = serializers.UUIDField(read_only=True)
     module_ids = serializers.ListField(child=serializers.UUIDField(), required=False)
 
     # Many to many
@@ -828,6 +847,7 @@ class IssueSerializer(DynamicBaseSerializer):
             "link_count",
             "is_draft",
             "archived_at",
+            "type_id",
         ]
         read_only_fields = fields
 

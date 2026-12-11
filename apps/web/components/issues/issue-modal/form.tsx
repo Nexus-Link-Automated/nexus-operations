@@ -45,6 +45,7 @@ import {
 } from "@/components/issues/issue-modal/components";
 // helpers
 // hooks
+import { WorkItemModalProperties, WorkItemModalTypeAndTemplate } from "@/components/work-item-schema/modal-fields";
 import { useIssueModal } from "@/hooks/context/use-issue-modal";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
@@ -202,6 +203,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
     if (workItemTemplateId && editorRef.current) {
       handleTemplateChange({
         workspaceSlug: workspaceSlug?.toString(),
+        projectId,
         reset,
         editorRef,
       });
@@ -226,6 +228,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
         projectId: projectId,
         workspaceSlug: workspaceSlug?.toString(),
         watch: watch,
+        isDraft: isDraft || is_draft_issue,
       })
     )
       return;
@@ -237,7 +240,8 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
           project_id: getValues<"project_id">("project_id"),
           id: data.id,
           description_html: formData.description_html ?? "<p></p>",
-          type_id: getValues<"type_id">("type_id"),
+          // The type is changed in the work item's sidebar; sent only when this form changed it.
+          ...(dirtyFields.type_id ? { type_id: getValues<"type_id">("type_id") } : {}),
         };
 
     // this condition helps to move the issues from draft to project issues
@@ -249,6 +253,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
         if (isCreateMoreToggleEnabled && workItemTemplateId) {
           handleTemplateChange({
             workspaceSlug: workspaceSlug?.toString(),
+            projectId: getValues<"project_id">("project_id"),
             reset,
             editorRef,
           });
@@ -373,6 +378,13 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                     disabled={!!data?.id || !!data?.sourceIssueId || isProjectSelectionDisabled}
                     handleFormChange={handleFormChange}
                   />
+                  {!data?.id && (
+                    <WorkItemModalTypeAndTemplate
+                      workspaceSlug={workspaceSlug?.toString()}
+                      projectId={projectId}
+                      disabled={isDisabled}
+                    />
+                  )}
                 </div>
               </div>
               {watch("parent_id") && selectedParentIssue && (
@@ -429,6 +441,13 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
                 handleFormChange={handleFormChange}
                 setSelectedParentIssue={setSelectedParentIssue}
               />
+              {!data?.id && !isDraft && (
+                <WorkItemModalProperties
+                  workspaceSlug={workspaceSlug?.toString()}
+                  projectId={projectId}
+                  disabled={isDisabled}
+                />
+              )}
             </div>
           </DialogMain>
           {showActionButtons && (

@@ -26,7 +26,7 @@ from plane.chat.serializers import (
     ChannelUpdateSerializer,
     DirectMessageOpenSerializer,
 )
-from plane.chat.views.base import ChatBaseEndpoint, annotate_channels
+from plane.chat.views.base import ChatBaseEndpoint, ChatPublicEndpoint, annotate_channels
 from plane.db.models import User
 
 DUPLICATE_NAME = "A channel with this name already exists."
@@ -43,15 +43,23 @@ class ChannelPayloadMixin:
         return ChannelSerializer(annotate_channels(queryset, self.request.user).get()).data
 
 
-class ChannelEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class ChannelMixin(ChannelPayloadMixin):
     rate_limits = {"POST": "channel"}
 
     def get(self, request, slug):
-        """Every channel and DM the caller can see. `?archived=true` lists archived channels instead."""
+        """Every channel and DM the caller can see. `?archived=true` lists archived channels instead.
+
+        `?member=true` keeps those the caller is in, `?member=false` the public channels they could join.
+        """
         archived = request.query_params.get("archived", "false").lower()
         if archived not in ("true", "false"):
             raise BadRequest("archived must be true or false.")
         queryset = visible_channels(request.user, slug, self.role).filter(archived_at__isnull=archived == "false")
+        member = request.query_params.get("member", "").lower()
+        if member not in ("", "true", "false"):
+            raise BadRequest("member must be true or false.")
+        if member:
+            queryset = queryset.filter(is_member=member == "true")
         channels = annotate_channels(queryset, request.user).order_by("kind", "name", "created_at")
         return Response(ChannelSerializer(channels, many=True).data)
 
@@ -88,7 +96,7 @@ class ChannelAccessEndpoint(ChatBaseEndpoint):
         return Response([{"id": str(channel_id), "is_member": is_member} for channel_id, is_member in rows])
 
 
-class ChannelDetailEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class ChannelDetailMixin(ChannelPayloadMixin):
     def get(self, request, slug, channel_id):
         return Response(self.channel_payload(self.get_channel(channel_id).id))
 
@@ -121,7 +129,7 @@ class ChannelDetailEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
         return Response(self.channel_payload(channel.id))
 
 
-class ChannelArchiveEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class ChannelArchiveMixin(ChannelPayloadMixin):
     """Archived channels stay readable but take no new messages, edits, removals or members."""
 
     def post(self, request, slug, channel_id):
@@ -146,7 +154,7 @@ class ChannelArchiveEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
         return Response(self.channel_payload(channel.id))
 
 
-class DirectMessageEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
+class DirectMessageMixin(ChannelPayloadMixin):
     rate_limits = {"POST": "channel"}
 
     def post(self, request, slug):
@@ -175,3 +183,35 @@ class DirectMessageEndpoint(ChannelPayloadMixin, ChatBaseEndpoint):
         return Response(
             self.channel_payload(channel.id), status=status.HTTP_201_CREATED if created else status.HTTP_200_OK
         )
+
+
+class ChannelEndpoint(ChannelMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelAPIEndpoint(ChannelMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelDetailEndpoint(ChannelDetailMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelDetailAPIEndpoint(ChannelDetailMixin, ChatPublicEndpoint):
+    pass
+
+
+class ChannelArchiveEndpoint(ChannelArchiveMixin, ChatBaseEndpoint):
+    pass
+
+
+class ChannelArchiveAPIEndpoint(ChannelArchiveMixin, ChatPublicEndpoint):
+    pass
+
+
+class DirectMessageEndpoint(DirectMessageMixin, ChatBaseEndpoint):
+    pass
+
+
+class DirectMessageAPIEndpoint(DirectMessageMixin, ChatPublicEndpoint):
+    pass

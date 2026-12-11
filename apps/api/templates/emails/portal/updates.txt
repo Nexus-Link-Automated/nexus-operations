@@ -1,0 +1,14 @@
+{% autoescape off %}Hello {{ name }},
+
+There {% if items|length == 1 %}is an update{% else %}are updates{% endif %} on your requests in the {{ portal_name }} portal:
+{% for item in items %}
+{{ item.title }}: {{ item.text }}{% if item.preview %}
+"{{ item.preview }}"{% endif %}{% if item.url %}
+{{ item.url }}{% endif %}
+{% endfor %}{% if more %}
+And {{ more }} more.
+{% endif %}{% if portal_url %}
+Open the portal: {{ portal_url }}
+{% endif %}
+This email was sent to {{ email }} because you are a contact in the {{ portal_name }} customer portal.
+{% endautoescape %}

@@ -1,0 +1,91 @@
+{
+  "time_logs": {
+    "title": "시간",
+    "retry": "다시 시도",
+    "unknown_member": "이전 멤버",
+    "tabs": {
+      "mine": "내 시간",
+      "report": "프로젝트 보고서"
+    },
+    "panel": {
+      "title": "시간",
+      "log_time": "시간 기록",
+      "total": "{logged} 기록됨",
+      "total_of_estimate": "추정 {estimate} 중 {logged} 기록됨",
+      "over_estimate": "({over} 초과)",
+      "entries": "시간 기록",
+      "empty": "아직 기록된 시간이 없습니다.",
+      "load_failed": "시간 기록을 불러올 수 없습니다.",
+      "logged": "시간이 기록되었습니다",
+      "updated": "시간 기록이 업데이트되었습니다",
+      "deleted": "시간 기록이 삭제되었습니다",
+      "save_failed": "시간 기록을 저장할 수 없습니다",
+      "delete_failed": "시간 기록을 삭제할 수 없습니다",
+      "edit_aria": "{duration} 기록 편집",
+      "delete_aria": "{duration} 기록 삭제"
+    },
+    "form": {
+      "create_title": "시간 기록",
+      "edit_title": "시간 기록 편집",
+      "duration": "소요 시간",
+      "duration_placeholder": "1h 30m",
+      "duration_hint": "예: 1h 30m, 90m, 1.5h 또는 1:30",
+      "duration_invalid": "1h 30m, 90m 또는 1.5h와 같은 형식으로 시간을 입력하세요.",
+      "day": "날짜",
+      "day_required": "작업한 날짜를 선택하세요.",
+      "day_future": "미래 날짜는 선택할 수 없습니다.",
+      "note": "메모",
+      "note_placeholder": "어떤 작업을 했나요?",
+      "log": "시간 기록",
+      "save": "저장"
+    },
+    "delete_dialog": {
+      "title": "이 시간 기록을 삭제할까요?",
+      "description": "{duration} 기록이 작업 항목과 모든 보고서에서 제거됩니다.",
+      "confirm": "삭제",
+      "confirming": "삭제 중"
+    },
+    "range": {
+      "label": "기간",
+      "this_week": "이번 주",
+      "last_week": "지난주",
+      "last_7_days": "최근 7일",
+      "this_month": "이번 달",
+      "last_month": "지난달",
+      "custom": "사용자 지정",
+      "from": "시작",
+      "to": "종료",
+      "incomplete": "두 날짜를 모두 선택하세요.",
+      "reversed": "시작 날짜가 종료 날짜보다 늦습니다.",
+      "too_long": "1년 이하의 기간을 선택하세요."
+    },
+    "my_time": {
+      "range_total": "{from} – {to}",
+      "empty": "이 기간에 기록한 시간이 없습니다.",
+      "load_failed": "내 시간을 불러올 수 없습니다.",
+      "truncated": "전체 {total}개 중 최신 {shown}개를 표시합니다. 합계에는 모두 포함됩니다."
+    },
+    "report": {
+      "project": "프로젝트",
+      "no_projects": "시간 보고서를 보려면 프로젝트에 참여하세요.",
+      "total": "{count, plural, one {#개 항목} other {#개 항목}}에서 {logged} 기록됨",
+      "empty": "이 기간에 이 프로젝트에서 기록된 시간이 없습니다.",
+      "load_failed": "시간 보고서를 불러올 수 없습니다.",
+      "by_member": "멤버별",
+      "by_work_item": "작업 항목별",
+      "member": "멤버",
+      "members": "담당자",
+      "work_item": "작업 항목",
+      "entries": "항목 수",
+      "time": "시간",
+      "share": "비율",
+      "export": "CSV 내보내기",
+      "export_failed": "시간 보고서를 내보낼 수 없습니다",
+      "export_truncated": "CSV에는 전체 {total}개 중 최신 {shown}개가 포함됩니다. 나머지는 더 짧은 기간을 선택하세요."
+    },
+    "errors": {
+      "forbidden": "이 프로젝트에서 해당 작업을 수행할 권한이 없습니다.",
+      "generic": "문제가 발생했습니다. 다시 시도해 주세요."
+    }
+  }
+}

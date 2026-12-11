@@ -350,7 +350,8 @@
       "fix_errors": "Correggi i campi evidenziati.",
       "yes": "Sì",
       "no": "No",
-      "owner_note": "Salvando le modifiche diventi il proprietario di questa regola; i suoi job di codice verranno eseguiti sulle tue macchine."
+      "owner_note": "Salvando le modifiche diventi il proprietario di questa regola; i suoi job di codice verranno eseguiti sulle tue macchine.",
+      "owner_note_agent": "Salvando le modifiche diventi il proprietario di questa regola: il suo agente lavora con i tuoi permessi e pubblica dove puoi leggere."
     },
     "triggers": {
       "work_item_created": "Elemento di lavoro creato",
@@ -377,7 +378,8 @@
       "notify": "Invia un messaggio",
       "start_coding_job": "Avvia un job di codice",
       "call_webhook": "Chiama un webhook",
-      "create_work_item": "Crea elemento di lavoro"
+      "create_work_item": "Crea elemento di lavoro",
+      "run_agent_task": "Esegui un agente"
     },
     "fields": {
       "field": "Campo",
@@ -412,7 +414,12 @@
       "project_id": "Progetto",
       "name": "Titolo",
       "description": "Descrizione",
-      "assignee_ids": "Assegnatari"
+      "assignee_ids": "Assegnatari",
+      "agent_id": "Agente",
+      "prompt": "Prompt",
+      "permission_level": "Cosa può fare l'agente",
+      "output": "Pubblica la risposta",
+      "max_minutes": "Limite di tempo (minuti)"
     },
     "values": {
       "add": "Aggiungi",
@@ -436,7 +443,12 @@
       "write_test": "Scrivi test",
       "write_and_run_test": "Scrivi ed esegui test",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Solo lettura",
+      "ask_writes": "Leggere e proporre modifiche",
+      "channel": "In un canale",
+      "owner_dm": "In un messaggio diretto al proprietario della regola",
+      "work_item_comment": "Come commento sull'elemento di lavoro"
     },
     "operators": {
       "eq": "è",
@@ -484,6 +496,7 @@
     "run_status": {
       "queued": "In coda",
       "running": "In esecuzione",
+      "waiting": "In attesa dell'agente",
       "not_matched": "Condizioni non soddisfatte",
       "succeeded": "Riuscita",
       "failed": "Non riuscita",
@@ -520,7 +533,11 @@
       "actions": "Azioni",
       "no_actions": "Nessuna azione eseguita.",
       "refresh": "Aggiorna",
-      "load_more": "Carica esecuzioni precedenti"
+      "load_more": "Carica esecuzioni precedenti",
+      "agent": "Agente {name}",
+      "attempts": "{count, plural, one {# tentativo} other {# tentativi}}",
+      "refused": "{count, plural, one {# modifica rifiutata} other {# modifiche rifiutate}}",
+      "open_answer": "Apri la risposta"
     },
     "toasts": {
       "created": "Regola creata",
@@ -541,9 +558,44 @@
       "generic": "Qualcosa è andato storto. Riprova.",
       "work_item_key": "Inserisci una chiave di elemento di lavoro come APP-12.",
       "work_item_not_found": "Nessun elemento di lavoro con questa chiave.",
-      "RULE_RUN_NOT_ALLOWED": "Solo gli amministratori o il proprietario della regola possono eseguire una regola che avvia un job di codice o chiama un webhook. Puoi comunque provarla."
+      "RULE_RUN_NOT_ALLOWED": "Solo gli admin o il proprietario della regola possono eseguire una regola che avvia un job di codice o un agente, o chiama un webhook. Puoi comunque testarla."
     },
     "runs_as": "Viene eseguita come {name}",
-    "test_button": "Prova"
+    "test_button": "Prova",
+    "recipes": {
+      "heading": "Parti da una ricetta",
+      "label": "Ricetta",
+      "placeholder": "Scegli una ricetta…",
+      "fill_in": "Scegli l'agente e il canale, controlla il prompt, poi salva.",
+      "names": {
+        "morning_intake_triage": "Triage mattutino dell'intake",
+        "weekly_project_status": "Stato settimanale del progetto",
+        "stale_item_sweep": "Revisione degli elementi fermi"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Nessun agente è abilitato. Un admin dell'istanza può aggiungere agenti in God mode.",
+      "prompt_hint": "Cosa deve fare l'agente. Le variabili vengono compilate quando la regola viene eseguita.",
+      "variables": "Inserisci una variabile",
+      "level_hint": {
+        "read_only": "L'agente può solo leggere. Nessuno segue la sessione, quindi non può modificare nulla.",
+        "ask_writes": "L'agente può leggere e prova le modifiche che farebbe: nessuno può approvarle, quindi nessuna viene fatta, e ognuna è elencata sotto la risposta come proposta."
+      },
+      "no_work_item": "Questo trigger non ha un elemento di lavoro da commentare.",
+      "channel_hint": "Solo i canali di cui fai parte: la risposta viene pubblicata lì.",
+      "owner_hint": "L'agente lavora con i permessi del proprietario della regola. L'esecuzione attende la sua risposta.",
+      "status": {
+        "queued": "Avvio",
+        "running": "In corso",
+        "succeeded": "Risposto",
+        "failed": "Non riuscito",
+        "timed_out": "Tempo scaduto"
+      },
+      "visibility": {
+        "channel": "L'agente legge con i permessi del proprietario della regola. In una regola di progetto, i membri del canale che non sono membri del progetto vedono solo che un'automazione ha pubblicato; in una regola dello spazio di lavoro, tutto il canale legge la risposta.",
+        "owner_dm": "Solo il proprietario della regola legge la risposta, in un messaggio diretto dal bot Automazione.",
+        "work_item_comment": "Chiunque possa vedere l'elemento di lavoro legge la risposta, ospiti inclusi. L'agente legge con i permessi del proprietario della regola, quindi la risposta può citare altri elementi di lavoro."
+      }
+    }
   }
 }

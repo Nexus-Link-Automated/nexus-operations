@@ -1,0 +1,215 @@
+{
+  "portal": {
+    "loading": "Načítava sa portál…",
+    "not_found": "Tento portál neexistuje alebo je uzavretý.",
+    "load_failed": "Portál sa nepodarilo načítať.",
+    "retry": "Skúsiť znova",
+    "cancel": "Zrušiť",
+    "sign_out": "Odhlásiť sa",
+    "sign_out_failed": "Odhlásenie zlyhalo. Skontrolujte pripojenie a skúste to znova.",
+    "signed_in_as": "{name}, {customer}",
+    "status": {
+      "received": "Prijaté",
+      "in_progress": "Rieši sa",
+      "done": "Hotovo",
+      "closed": "Uzavreté"
+    },
+    "sign_in": {
+      "title": "Prihlásiť sa do {name}",
+      "description": "Zadajte svoju e-mailovú adresu a pošleme vám odkaz na prihlásenie.",
+      "email": "E-mailová adresa",
+      "email_invalid": "Zadajte platnú e-mailovú adresu.",
+      "submit": "Poslať odkaz na prihlásenie",
+      "sending": "Odosiela sa…",
+      "sent": "Ak je táto adresa registrovaná, poslali sme na ňu odkaz na prihlásenie. Odkaz funguje len raz a vyprší za 15 minút.",
+      "failed": "Odkaz sa nepodarilo odoslať. Skúste to znova.",
+      "too_many": "Príliš veľa pokusov. Počkajte niekoľko minút a skúste to znova.",
+      "needed": "Prihláste sa, aby ste videli túto požiadavku."
+    },
+    "verify": {
+      "signing_in": "Prihlasuje sa…",
+      "failed": "Tento odkaz už neplatí: bol použitý, bol odoslaný novší odkaz alebo po 15 minútach vypršal.",
+      "new_link": "Požiadať o nový odkaz"
+    },
+    "requests": {
+      "title": "Vaše požiadavky",
+      "new": "Nová požiadavka",
+      "empty": "Zatiaľ žiadne požiadavky.",
+      "load_failed": "Vaše požiadavky sa nepodarilo načítať.",
+      "not_found": "Táto požiadavka neexistuje alebo nie je vaša.",
+      "more": "Zobraziť viac",
+      "back": "Všetky požiadavky",
+      "opened_on": "Otvorené {date}",
+      "fields": {
+        "title": "Názov",
+        "description": "Popis"
+      },
+      "problems": {
+        "title_required": "Zadajte svojej požiadavke názov.",
+        "title_too_long": "Názov môže mať najviac 255 znakov.",
+        "description_too_long": "Popis môže mať najviac 20 000 znakov."
+      },
+      "submit": "Odoslať požiadavku",
+      "sending": "Odosiela sa…",
+      "create_failed": "Vašu požiadavku sa nepodarilo odoslať."
+    },
+    "comments": {
+      "title": "Konverzácia",
+      "none": "Zatiaľ žiadne správy.",
+      "add": "Pridať správu",
+      "placeholder": "Napíšte správu tímu",
+      "send": "Odoslať",
+      "sending": "Odosiela sa…",
+      "empty_body": "Najprv napíšte správu.",
+      "failed": "Vašu správu sa nepodarilo odoslať.",
+      "not_yet": "Tímu môžete písať, keď sa tejto požiadavky ujme.",
+      "you": "Vy",
+      "author": "Portál: {name}",
+      "customer": "Zákazník",
+      "from_portal": "Z portálu",
+      "shared": "Zdieľané so zákazníkom ({request})",
+      "visible_help": "Kontakty zákazníka to čítajú pri požiadavke „{request}“ na portáli.",
+      "share": "Odpovedať zákazníkovi: {customer}, {request}",
+      "unshare": "Prestať zdieľať so zákazníkom",
+      "share_dialog": {
+        "title": "Zdieľať tento komentár so zákazníkom {customer}?",
+        "content": "Jeho kontakty si ho prečítajú pri požiadavke „{request}“ v portáli a dostanú e-mail. Neskoršie úpravy komentára sa tam tiež zobrazia.",
+        "confirm": "Zdieľať so zákazníkom",
+        "confirming": "Zdieľanie…"
+      },
+      "reply_to": "Odpovedať zákazníkovi ({customer}: {request})",
+      "reply_to_customer": "Odpovedať zákazníkovi",
+      "reply_request": "Požiadavka zákazníka",
+      "reply_help": "Kontakty zákazníka tento komentár uvidia a dostanú e-mail.",
+      "toasts": {
+        "shared": "Zdieľané so zákazníkom.",
+        "unshared": "Už sa nezdieľa so zákazníkom.",
+        "failed": "Nepodarilo sa zmeniť, kto tento komentár vidí.",
+        "not_shared": "Komentár bol pridaný, ale nepodarilo sa ho zdieľať so zákazníkom."
+      }
+    },
+    "customer": {
+      "tab": "Portál",
+      "title": "Zákaznícky portál",
+      "enable": "Prístup na portál pre tohto zákazníka",
+      "enable_help": "Kontakty nižšie sa môžu prihlásiť odkazom zaslaným e-mailom a vidieť požiadavky tohto zákazníka, ich stav a komentáre, ktoré s nimi boli zdieľané. Všetko na karte Požiadavky je pre nich viditeľné.",
+      "requests_visible": "Portál tohto zákazníka je zapnutý: jeho kontakty vidia každú tu uvedenú požiadavku vrátane názvu, popisu a stavu.",
+      "address": "Adresa portálu:",
+      "workspace_off": "Portál pracovného priestoru je vypnutý, takže sa zatiaľ nikto nemôže prihlásiť.",
+      "open_settings": "Otvoriť nastavenia portálu",
+      "email_off": "E-mail nie je na tejto inštancii nastavený, takže sa nedajú odosielať odkazy na prihlásenie.",
+      "load_failed": "Portál tohto zákazníka sa nepodarilo načítať.",
+      "loading": "Načítava sa portál zákazníka…",
+      "toasts": {
+        "enabled": "Portál bol pre tohto zákazníka zapnutý.",
+        "disabled": "Portál bol pre tohto zákazníka vypnutý. Jeho kontakty boli odhlásené.",
+        "update_failed": "Portál tohto zákazníka sa nepodarilo zmeniť."
+      }
+    },
+    "contacts": {
+      "title": "Kontakty",
+      "empty": "Zatiaľ žiadne kontakty. Pridajte ľudí z tohto zákazníka, ktorí majú mať prístup.",
+      "columns": {
+        "name": "Kontakt",
+        "status": "Stav",
+        "last_login": "Posledné prihlásenie"
+      },
+      "active": "Aktívny",
+      "deactivated": "Deaktivovaný",
+      "never": "Nikdy",
+      "invited_on": "Pozvaný {date}",
+      "invite": "Poslať odkaz na prihlásenie",
+      "invite_aria": "Poslať odkaz na prihlásenie kontaktu {name}",
+      "deactivate": "Deaktivovať",
+      "deactivate_aria": "Deaktivovať kontakt {name}",
+      "activate": "Aktivovať",
+      "activate_aria": "Aktivovať kontakt {name}",
+      "remove": "Odstrániť",
+      "removing": "Odstraňuje sa…",
+      "remove_aria": "Odstrániť kontakt {name}",
+      "remove_dialog": {
+        "title": "Odstrániť kontakt {name}?",
+        "description": "Bude okamžite odhlásený a už sa nebude môcť prihlásiť. Jeho komentáre zostanú."
+      },
+      "add_title": "Pridať kontakt",
+      "add": "Pridať kontakt",
+      "send_invite": "Poslať mu hneď e-mailom odkaz na prihlásenie",
+      "not_added": "Kontakt nebol pridaný.",
+      "fields": {
+        "email": "E-mail",
+        "name": "Meno"
+      },
+      "errors": {
+        "email_required": "Zadajte e-mailovú adresu.",
+        "email_invalid": "Zadajte platnú e-mailovú adresu.",
+        "name_too_long": "Meno môže mať najviac 255 znakov."
+      },
+      "toasts": {
+        "added": "Kontakt bol pridaný.",
+        "added_invited": "Kontakt bol pridaný a odkaz na prihlásenie odoslaný.",
+        "add_failed": "Kontakt sa nepodarilo pridať.",
+        "invited": "Odkaz na prihlásenie bol odoslaný na adresu {email}.",
+        "invite_failed": "Odkaz na prihlásenie sa nepodarilo odoslať.",
+        "update_failed": "Kontakt sa nepodarilo zmeniť.",
+        "remove_failed": "Kontakt sa nepodarilo odstrániť."
+      }
+    },
+    "settings": {
+      "title": "Zákaznícky portál",
+      "description": "Umožnite kontaktom svojich zákazníkov prihlásiť sa, sledovať svoje požiadavky, pridávať nové a komunikovať s vaším tímom.",
+      "enable": "Zákaznícky portál",
+      "enable_help": "Zapnite portál pre pracovný priestor a potom pre každého zákazníka na jeho karte Portál. Vypnutím sa odhlásia všetky kontakty.",
+      "address": "Adresa portálu:",
+      "email_off": "E-mail nie je na tejto inštancii nastavený: kontakty nedostanú odkazy na prihlásenie, kým to nenastavíte.",
+      "branding": "Značka a požiadavky",
+      "fields": {
+        "display_name": "Názov portálu",
+        "display_name_placeholder": "Predvolene názov pracovného priestoru",
+        "logo_url": "Adresa loga (https, voliteľné)",
+        "intake_project": "Projekt pre nové požiadavky",
+        "no_project": "Žiadny projekt",
+        "intake_project_help": "Požiadavka pridaná kontaktom sa tu stane pracovnou položkou (v intake, ak ho projekt má), aby ju váš tím videl. Bez projektu môžu kontakty komentovať, až keď niekto k požiadavke pripojí pracovnú položku."
+      },
+      "errors": {
+        "logo_https": "Použite adresu https."
+      },
+      "save": "Uložiť",
+      "load_failed": "Nastavenia portálu sa nepodarilo načítať.",
+      "loading": "Načítavajú sa nastavenia portálu…",
+      "toasts": {
+        "enabled": "Zákaznícky portál bol zapnutý.",
+        "disabled": "Zákaznícky portál bol vypnutý. Všetky kontakty boli odhlásené.",
+        "saved": "Nastavenia portálu boli uložené.",
+        "failed": "Nastavenia portálu sa nepodarilo uložiť."
+      }
+    },
+    "errors": {
+      "CONTACT_EXISTS": "Táto adresa je už kontaktom portálu v tomto pracovnom priestore.",
+      "INVALID_EMAIL": "Zadajte platnú e-mailovú adresu.",
+      "PORTAL_DISABLED": "Najprv zapnite portál pracovného priestoru.",
+      "CUSTOMER_DISABLED": "Najprv zapnite portál pre tohto zákazníka.",
+      "CONTACT_INACTIVE": "Tento kontakt je deaktivovaný.",
+      "EMAIL_NOT_CONFIGURED": "E-mail nie je na tejto inštancii nastavený.",
+      "INVITE_TOO_SOON": "Odkaz bol práve odoslaný. Pred odoslaním ďalšieho počkajte minútu.",
+      "INVITE_LIMIT": "Tento pracovný priestor už túto hodinu odoslal maximum pozvánok. Skúste to neskôr.",
+      "NO_BASE_URL": "Webová adresa Plane nie je nastavená, takže sa nedá vytvoriť odkaz.",
+      "INVALID_LOGO_URL": "Pre logo použite adresu https.",
+      "PROJECT_NOT_FOUND": "Tento projekt už v tomto pracovnom priestore nie je.",
+      "ALREADY_SHARED": "Tento komentár je už zdieľaný so zákazníkom.",
+      "BOT_COMMENT": "Komentáre botov sa nedajú zdieľať so zákazníkom.",
+      "FORBIDDEN": "Na to nemáte oprávnenie.",
+      "network": "Niečo sa pokazilo. Skontrolujte pripojenie a skúste to znova.",
+      "too_many_requests": "Príliš veľa požiadaviek za krátky čas. Počkajte minútu a skúste to znova."
+    },
+    "attachments": {
+      "title": "Súbory",
+      "add": "Pripojiť súbor",
+      "uploading": "Nahráva sa…",
+      "failed": "Súbor sa nepodarilo pripojiť.",
+      "upload_unavailable": "Súbory teraz nie je možné pridať. Skúste to neskôr.",
+      "file_unavailable": "Tento súbor teraz nie je možné stiahnuť. Skúste to neskôr.",
+      "download_failed": "Súbor sa nepodarilo stiahnuť.",
+      "load_failed": "Súbory sa nepodarilo načítať."
+    }
+  }
+}

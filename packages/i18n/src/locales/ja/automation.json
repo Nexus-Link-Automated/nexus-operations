@@ -350,7 +350,8 @@
       "fix_errors": "強調表示された項目を修正してください。",
       "yes": "はい",
       "no": "いいえ",
-      "owner_note": "変更を保存すると、あなたがこのルールの所有者になります。コーディングジョブはあなたのマシンで実行されます。"
+      "owner_note": "変更を保存すると、あなたがこのルールの所有者になります。コーディングジョブはあなたのマシンで実行されます。",
+      "owner_note_agent": "変更を保存すると、あなたがこのルールのオーナーになります。エージェントはあなたの権限で動作し、あなたが読める場所に投稿します。"
     },
     "triggers": {
       "work_item_created": "作業項目が作成されたとき",
@@ -377,7 +378,8 @@
       "notify": "メッセージを送信",
       "start_coding_job": "コーディングジョブを開始",
       "call_webhook": "Webhook を呼び出す",
-      "create_work_item": "作業項目を作成"
+      "create_work_item": "作業項目を作成",
+      "run_agent_task": "エージェントを実行"
     },
     "fields": {
       "field": "フィールド",
@@ -412,7 +414,12 @@
       "project_id": "プロジェクト",
       "name": "タイトル",
       "description": "説明",
-      "assignee_ids": "担当者"
+      "assignee_ids": "担当者",
+      "agent_id": "エージェント",
+      "prompt": "プロンプト",
+      "permission_level": "エージェントに許可すること",
+      "output": "回答の投稿先",
+      "max_minutes": "制限時間（分）"
     },
     "values": {
       "add": "追加",
@@ -436,7 +443,12 @@
       "write_test": "テストを作成",
       "write_and_run_test": "テストを作成して実行",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "読み取りのみ",
+      "ask_writes": "読み取りと変更の提案",
+      "channel": "チャンネルに",
+      "owner_dm": "ルールのオーナーへのDMで",
+      "work_item_comment": "作業項目へのコメントとして"
     },
     "operators": {
       "eq": "等しい",
@@ -484,6 +496,7 @@
     "run_status": {
       "queued": "待機中",
       "running": "実行中",
+      "waiting": "エージェントを待機中",
       "not_matched": "条件を満たさず",
       "succeeded": "成功",
       "failed": "失敗",
@@ -520,7 +533,11 @@
       "actions": "アクション",
       "no_actions": "実行されたアクションはありません。",
       "refresh": "再読み込み",
-      "load_more": "以前の実行を読み込む"
+      "load_more": "以前の実行を読み込む",
+      "agent": "エージェント {name}",
+      "attempts": "{count, plural, other {# 回試行}}",
+      "refused": "{count, plural, other {# 件の変更を拒否}}",
+      "open_answer": "回答を開く"
     },
     "toasts": {
       "created": "ルールを作成しました",
@@ -541,9 +558,44 @@
       "generic": "問題が発生しました。もう一度お試しください。",
       "work_item_key": "APP-12 などの作業項目キーを入力してください。",
       "work_item_not_found": "そのキーの作業項目はありません。",
-      "RULE_RUN_NOT_ALLOWED": "コーディングジョブを開始する、または Webhook を呼び出すルールを実行できるのは、管理者またはルールの所有者のみです。テストは引き続き可能です。"
+      "RULE_RUN_NOT_ALLOWED": "コーディングジョブやエージェントを開始する、またはWebhookを呼び出すルールを実行できるのは、管理者またはルールのオーナーのみです。テストは可能です。"
     },
     "runs_as": "{name} として実行",
-    "test_button": "テスト"
+    "test_button": "テスト",
+    "recipes": {
+      "heading": "レシピから始める",
+      "label": "レシピ",
+      "placeholder": "レシピを選択…",
+      "fill_in": "エージェントとチャンネルを選び、プロンプトを確認して保存してください。",
+      "names": {
+        "morning_intake_triage": "朝のインテーク仕分け",
+        "weekly_project_status": "週次プロジェクト状況",
+        "stale_item_sweep": "停滞項目の洗い出し"
+      }
+    },
+    "agent_task": {
+      "no_agents": "有効なエージェントがありません。インスタンス管理者がGod modeでエージェントを追加できます。",
+      "prompt_hint": "エージェントにしてほしいこと。変数はルールの実行時に埋められます。",
+      "variables": "変数を挿入",
+      "level_hint": {
+        "read_only": "エージェントは読み取りのみ可能です。セッションを見ている人はいないため、何も変更できません。",
+        "ask_writes": "エージェントは読み取りができ、行いたい変更を試みます。承認できる人がいないため変更は行われず、それぞれが回答の下に提案として一覧表示されます。"
+      },
+      "no_work_item": "このトリガーにはコメントする作業項目がありません。",
+      "channel_hint": "参加しているチャンネルのみ：回答はそこに投稿されます。",
+      "owner_hint": "エージェントはルールのオーナーの権限で動作します。実行は回答を待ちます。",
+      "status": {
+        "queued": "開始中",
+        "running": "作業中",
+        "succeeded": "回答済み",
+        "failed": "失敗",
+        "timed_out": "タイムアウト"
+      },
+      "visibility": {
+        "channel": "エージェントはルール所有者の権限で読み取ります。プロジェクトのルールでは、プロジェクトのメンバーでないチャンネルメンバーには自動化が投稿したことだけが表示されます。ワークスペースのルールでは、チャンネルの全員が回答を読めます。",
+        "owner_dm": "回答を読めるのはルールの所有者だけです（自動化ボットからのDM）。",
+        "work_item_comment": "作業項目を閲覧できる人はゲストを含め全員が回答を読めます。エージェントはルール所有者の権限で読み取るため、回答が他の作業項目に触れることがあります。"
+      }
+    }
   }
 }

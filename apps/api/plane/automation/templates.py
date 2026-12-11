@@ -27,6 +27,9 @@ VARIABLES = {
     "work_item.state": "Its state's name",
     "work_item.priority": "Its priority",
     "project.name": "The project's name",
+    "project.identifier": "The project's identifier, such as APP",
+    "workspace.name": "The workspace's name",
+    "workspace.slug": "The workspace's slug, as in its links",
     "rule.name": "This rule's name",
     "actor.name": "Who made the change that set the rule off",
     "event.comment": "The new comment, as plain text (comment_added)",
@@ -49,7 +52,12 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
     from plane.automation.events import customer_names
     from plane.db.models import User
 
-    values = {"rule.name": rule.name, "now.date": timezone.now().date().isoformat()}
+    values = {
+        "rule.name": rule.name,
+        "now.date": timezone.now().date().isoformat(),
+        "workspace.name": rule.workspace.name,
+        "workspace.slug": rule.workspace.slug,
+    }
     if issue is not None:
         project = issue.project
         values.update(
@@ -64,10 +72,12 @@ def variables_for(rule, issue, event, origin: str = "") -> dict:
                 "work_item.state": issue.state.name if issue.state_id else "",
                 "work_item.priority": issue.priority or "none",
                 "project.name": project.name,
+                "project.identifier": project.identifier,
             }
         )
     elif rule.project_id:
         values["project.name"] = rule.project.name
+        values["project.identifier"] = rule.project.identifier
     actor_id = (event or {}).get("actor_id")
     if actor_id:
         actor = User.objects.filter(pk=actor_id).only("display_name", "first_name").first()

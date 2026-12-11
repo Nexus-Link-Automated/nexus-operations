@@ -350,7 +350,8 @@
       "fix_errors": "Herstel de gemarkeerde velden.",
       "yes": "Ja",
       "no": "Nee",
-      "owner_note": "Door wijzigingen op te slaan word je eigenaar van deze regel; de codeertaken ervan draaien dan op jouw machines."
+      "owner_note": "Door wijzigingen op te slaan word je eigenaar van deze regel; de codeertaken ervan draaien dan op jouw machines.",
+      "owner_note_agent": "Door wijzigingen op te slaan word je eigenaar van deze regel: de agent werkt met jouw rechten en plaatst waar jij kunt lezen."
     },
     "triggers": {
       "work_item_created": "Werkitem aangemaakt",
@@ -377,7 +378,8 @@
       "notify": "Bericht sturen",
       "start_coding_job": "Codeertaak starten",
       "call_webhook": "Webhook aanroepen",
-      "create_work_item": "Werkitem aanmaken"
+      "create_work_item": "Werkitem aanmaken",
+      "run_agent_task": "Een agent uitvoeren"
     },
     "fields": {
       "field": "Veld",
@@ -412,7 +414,12 @@
       "project_id": "Project",
       "name": "Titel",
       "description": "Beschrijving",
-      "assignee_ids": "Toegewezenen"
+      "assignee_ids": "Toegewezenen",
+      "agent_id": "Agent",
+      "prompt": "Prompt",
+      "permission_level": "Wat de agent mag",
+      "output": "Antwoord plaatsen",
+      "max_minutes": "Tijdslimiet (minuten)"
     },
     "values": {
       "add": "Toevoegen",
@@ -436,7 +443,12 @@
       "write_test": "Test schrijven",
       "write_and_run_test": "Test schrijven en uitvoeren",
       "codex": "Codex",
-      "claude": "Claude"
+      "claude": "Claude",
+      "read_only": "Alleen lezen",
+      "ask_writes": "Lezen en wijzigingen voorstellen",
+      "channel": "In een kanaal",
+      "owner_dm": "In een DM aan de eigenaar van de regel",
+      "work_item_comment": "Als opmerking bij het werkitem"
     },
     "operators": {
       "eq": "is",
@@ -484,6 +496,7 @@
     "run_status": {
       "queued": "In wachtrij",
       "running": "Wordt uitgevoerd",
+      "waiting": "Wacht op de agent",
       "not_matched": "Voorwaarden niet vervuld",
       "succeeded": "Geslaagd",
       "failed": "Mislukt",
@@ -520,7 +533,11 @@
       "actions": "Acties",
       "no_actions": "Er zijn geen acties uitgevoerd.",
       "refresh": "Vernieuwen",
-      "load_more": "Oudere runs laden"
+      "load_more": "Oudere runs laden",
+      "agent": "Agent {name}",
+      "attempts": "{count, plural, one {# poging} other {# pogingen}}",
+      "refused": "{count, plural, one {# wijziging geweigerd} other {# wijzigingen geweigerd}}",
+      "open_answer": "Antwoord openen"
     },
     "toasts": {
       "created": "Regel aangemaakt",
@@ -541,9 +558,44 @@
       "generic": "Er is iets misgegaan. Probeer het opnieuw.",
       "work_item_key": "Voer een werkitemsleutel in, zoals APP-12.",
       "work_item_not_found": "Geen werkitem met die sleutel.",
-      "RULE_RUN_NOT_ALLOWED": "Alleen beheerders of de eigenaar van de regel kunnen een regel uitvoeren die een codeertaak start of een webhook aanroept. Testen kan wel."
+      "RULE_RUN_NOT_ALLOWED": "Alleen beheerders of de eigenaar van de regel kunnen een regel uitvoeren die een codeertaak of een agent start, of een webhook aanroept. Je kunt hem wel testen."
     },
     "runs_as": "Draait als {name}",
-    "test_button": "Testen"
+    "test_button": "Testen",
+    "recipes": {
+      "heading": "Beginnen met een recept",
+      "label": "Recept",
+      "placeholder": "Kies een recept…",
+      "fill_in": "Kies de agent en het kanaal, controleer de prompt en sla op.",
+      "names": {
+        "morning_intake_triage": "Ochtendtriage van intake",
+        "weekly_project_status": "Wekelijkse projectstatus",
+        "stale_item_sweep": "Opruimronde stilstaande items"
+      }
+    },
+    "agent_task": {
+      "no_agents": "Er zijn geen agents ingeschakeld. Een instantiebeheerder kan agents toevoegen in God mode.",
+      "prompt_hint": "Wat de agent moet doen. Variabelen worden ingevuld wanneer de regel draait.",
+      "variables": "Variabele invoegen",
+      "level_hint": {
+        "read_only": "De agent kan alleen lezen. Niemand kijkt mee, dus hij kan niets wijzigen.",
+        "ask_writes": "De agent kan lezen en probeert de wijzigingen die hij zou maken: niemand kan ze goedkeuren, dus er wordt er geen gemaakt, en elke wijziging staat onder zijn antwoord als voorstel."
+      },
+      "no_work_item": "Deze trigger heeft geen werkitem om op te reageren.",
+      "channel_hint": "Alleen kanalen waarin je zit: het antwoord wordt daar geplaatst.",
+      "owner_hint": "De agent werkt met de rechten van de eigenaar van de regel. De run wacht op zijn antwoord.",
+      "status": {
+        "queued": "Starten",
+        "running": "Bezig",
+        "succeeded": "Beantwoord",
+        "failed": "Mislukt",
+        "timed_out": "Tijd verstreken"
+      },
+      "visibility": {
+        "channel": "De agent leest met de rechten van de eigenaar van de regel. Bij een projectregel zien kanaalleden die geen lid van het project zijn alleen dat een automatisering iets plaatste; bij een werkruimteregel leest iedereen in het kanaal het antwoord.",
+        "owner_dm": "Alleen de eigenaar van de regel leest het antwoord, in een direct bericht van de Automatisering-bot.",
+        "work_item_comment": "Iedereen die het werkitem kan zien leest het antwoord, gasten inbegrepen. De agent leest met de rechten van de eigenaar van de regel, dus het antwoord kan andere werkitems noemen."
+      }
+    }
   }
 }

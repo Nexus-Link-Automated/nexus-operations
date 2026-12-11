@@ -7,10 +7,13 @@
 import { AutomationServiceError } from "@plane/services";
 import type {
   TAutomationAction,
+  TAutomationActionResult,
   TAutomationActionTypeInfo,
+  TAutomationAgentTaskDetail,
   TAutomationComparison,
   TAutomationCondition,
   TAutomationConditionGroup,
+  TAutomationRecipe,
   TAutomationRule,
   TAutomationRuleWrite,
   TAutomationRunStatus,
@@ -102,11 +105,58 @@ export type TBadgeVariant = "neutral" | "success" | "warning" | "danger";
 export const RUN_STATUS_VARIANT: Record<TAutomationRunStatus, TBadgeVariant> = {
   queued: "neutral",
   running: "neutral",
+  waiting: "neutral",
   not_matched: "neutral",
   succeeded: "success",
   failed: "danger",
   skipped: "warning",
 };
+
+/** Whether an action, set up as `config`, acts on the run's work item (always, or only with some settings). */
+export const actionNeedsWorkItem = (
+  info: Pick<TAutomationActionTypeInfo, "needs_work_item" | "needs_work_item_when"> | undefined,
+  config: Record<string, unknown> | undefined
+): boolean => {
+  if (!info) return false;
+  if (info.needs_work_item) return true;
+  const when = info.needs_work_item_when;
+  return !!when && Object.entries(when).every(([key, value]) => config?.[key] === value);
+};
+
+// --------------------------------------------------------------------------- agent tasks
+
+export const AGENT_TASK = "run_agent_task";
+
+/** A run_agent_task's state in the run log (its action result's `detail`), or null for any other action. */
+export const agentTaskDetail = (result: TAutomationActionResult): TAutomationAgentTaskDetail | null => {
+  if (result.type !== AGENT_TASK) return null;
+  const detail = result.detail as Partial<TAutomationAgentTaskDetail> | undefined;
+  return detail && typeof detail.agent_task_id === "string" ? (detail as TAutomationAgentTaskDetail) : null;
+};
+
+export const AGENT_TASK_STATUS_VARIANT: Record<TAutomationAgentTaskDetail["status"], TBadgeVariant> = {
+  queued: "neutral",
+  running: "neutral",
+  succeeded: "success",
+  failed: "danger",
+  timed_out: "danger",
+};
+
+/** Config keys required only when another key has a value; the API checks them too. */
+const REQUIRED_WHEN: Record<string, Record<string, Record<string, unknown>>> = {
+  [AGENT_TASK]: { channel_id: { output: "channel" } },
+};
+
+/** A new rule's form, filled from a recipe; what only the user can choose (`to_fill`) is left empty. */
+export const recipeToForm = (recipe: TAutomationRecipe): TRuleForm => ({
+  ...emptyRuleForm(),
+  name: recipe.rule.name,
+  description: recipe.description,
+  trigger_type: recipe.rule.trigger_type,
+  trigger_config: { ...recipe.rule.trigger_config },
+  conditions: conditionsToForm(recipe.rule.conditions),
+  actions: recipe.rule.actions.map((action) => ({ type: action.type, config: { ...action.config } })),
+});
 
 // --------------------------------------------------------------------------- conditions
 
@@ -360,8 +410,13 @@ export const validateRuleForm = (
   if (form.actions.length === 0) errors.actions = t("automation_rules.builder.actions_required");
   form.actions.forEach((action, index) => {
     const info = types.actions.find((item) => item.key === action.type);
-    if (info)
-      Object.assign(errors, prefixed(`actions[${index}].config`, validateConfig(t, info.config_schema, action.config)));
+    if (!info) return;
+    const found = validateConfig(t, info.config_schema, action.config);
+    for (const [key, when] of Object.entries(REQUIRED_WHEN[action.type] ?? {})) {
+      const applies = Object.entries(when).every(([other, value]) => action.config[other] === value);
+      if (applies && isBlank(action.config[key]) && !found[key]) found[key] = required;
+    }
+    Object.assign(errors, prefixed(`actions[${index}].config`, found));
   });
 
   const runs = form.max_runs_per_hour;
