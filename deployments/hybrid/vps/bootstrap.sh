@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prepares a fresh Ubuntu LTS VPS: Docker, firewall, automatic security updates,
-# swap, the daily backup timer and the agent network firewall. Safe to run again.
+# swap, the nightly backup and weekly restore test timers, and the agent network
+# firewall. Safe to run again.
 # Run as root.
 set -euo pipefail
 
@@ -12,7 +13,7 @@ install_dir="$(cd "$(dirname "$0")" && pwd)"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y ca-certificates curl openssl ufw unattended-upgrades
+apt-get install -y ca-certificates curl jq openssl ufw unattended-upgrades
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -41,33 +42,10 @@ if [ ! -e /swapfile ]; then
   echo '/swapfile none swap sw 0 0' >>/etc/fstab
 fi
 
-cat >/etc/systemd/system/nexus-ops-backup.service <<EOF
-[Unit]
-Description=Nexus Operations off-server backup
-Wants=network-online.target
-After=network-online.target docker.service
-
-[Service]
-Type=oneshot
-ExecStart=$install_dir/backup.sh
-# Staging runs tar over every volume; keep it from starving the application.
-Nice=10
-IOSchedulingClass=best-effort
-IOSchedulingPriority=7
-EOF
-
-cat >/etc/systemd/system/nexus-ops-backup.timer <<EOF
-[Unit]
-Description=Daily Nexus Operations backup
-
-[Timer]
-OnCalendar=*-*-* 02:30:00
-RandomizedDelaySec=15m
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-EOF
+# The nightly backup and the weekly restore test, from the unit files in systemd/.
+for unit in nexus-ops-backup.service nexus-ops-backup.timer nexus-ops-backup-verify.service nexus-ops-backup-verify.timer; do
+  sed "s#@INSTALL_DIR@#$install_dir#g" "$install_dir/systemd/$unit" >"/etc/systemd/system/$unit"
+done
 
 # Agents run shell commands in agent-runner; keep them off the tailnet, private
 # networks and this host. Re-applied whenever Docker starts, and checked every minute
@@ -113,6 +91,7 @@ EOF
 
 systemctl daemon-reload
 systemctl enable --now nexus-ops-backup.timer
+systemctl enable --now nexus-ops-backup-verify.timer
 systemctl enable --now nexus-ops-agents-firewall.service
 systemctl enable --now nexus-ops-agents-firewall-check.timer
 
