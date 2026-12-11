@@ -24,6 +24,7 @@ import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // local imports
 import { InboxIssueStatus } from "../inbox-issue-status";
+import { UnverifiedSender } from "../unverified-sender";
 
 type InboxIssueListItemProps = {
   workspaceSlug: string;
@@ -130,12 +131,16 @@ export const InboxIssueListItem = observer(function InboxIssueListItem(props: In
                 </>
               )}
             </div>
-            {/* created by */}
-            {createdByDetails && createdByDetails.email?.includes("intake@plane.so") ? (
-              <Avatar alt="Plane" fallback="P" size="xs" />
-            ) : createdByDetails ? (
-              <ButtonAvatars showTooltip={false} userIds={createdByDetails?.id} />
-            ) : null}
+            <div className="flex items-center gap-2">
+              {/* An email or form sender is not verified: anyone could have forged it. */}
+              <UnverifiedSender source={inboxIssue.source} compact />
+              {/* created by */}
+              {createdByDetails && createdByDetails.email?.includes("intake@plane.so") ? (
+                <Avatar alt="Plane" fallback="P" size="xs" />
+              ) : createdByDetails ? (
+                <ButtonAvatars showTooltip={false} userIds={createdByDetails?.id} />
+              ) : null}
+            </div>
           </div>
         </Row>
       </Link>

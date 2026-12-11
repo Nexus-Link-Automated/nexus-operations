@@ -115,6 +115,7 @@ INSTALLED_APPS = [
     "plane.portal",
     "plane.automation",
     "plane.sla",
+    "plane.inbound",
     # Third-party things
     "rest_framework",
     "corsheaders",
@@ -504,6 +505,8 @@ CELERY_IMPORTS = (
     "plane.automation.tasks",
     # SLA timers: warnings, breaches, escalations, recomputes
     "plane.sla.tasks",
+    # inbound intake: IMAP polling and AI triage suggestions
+    "plane.inbound.tasks",
 )
 
 # Customer portal (plane.portal): how long a sign-in link and a session last, how many links one address or one
@@ -564,6 +567,13 @@ AUTOMATION_RUN_RETENTION_DAYS = os.environ.get("AUTOMATION_RUN_RETENTION_DAYS", 
 # limit a run waits and tries again; past the rule's, it fails (its previous agent task is still running).
 AUTOMATION_AGENT_TASKS_PER_WORKSPACE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_WORKSPACE", "3")
 AUTOMATION_AGENT_TASKS_PER_RULE = os.environ.get("AUTOMATION_AGENT_TASKS_PER_RULE", "1")
+# Inbound intake (plane.inbound): the largest email a channel may accept, IMAP hosts on a private network that
+# channels may reach (comma-separated host names; none by default), and an extra CA bundle for IMAP servers.
+INBOUND_MAX_MESSAGE_BYTES = int(os.environ.get("INBOUND_MAX_MESSAGE_BYTES", 25 * 1024 * 1024))
+INBOUND_IMAP_ALLOWED_HOSTS = [h for h in os.environ.get("INBOUND_IMAP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+INBOUND_IMAP_CA_FILE = os.environ.get("INBOUND_IMAP_CA_FILE", "")
+# AI triage calls per project per hour (each new intake item asks once); past it, items wait for a person.
+INBOUND_TRIAGE_HOURLY_LIMIT = int(os.environ.get("INBOUND_TRIAGE_HOURLY_LIMIT", 60))
 
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")

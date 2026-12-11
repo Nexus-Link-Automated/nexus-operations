@@ -32,7 +32,7 @@ SAMPLES: dict[str, object] = {
     "network": 2,
     "timezone": "UTC",
     "workitem_identifier": "ENG-42",
-    "kind": "workitem",
+    "kind": {"template": "workitem", "intake_channel": "webhook"},
     "template_data": '{"name": "Spec"}',
     "job_action": "fix_bug",
     "agent": "codex",
@@ -81,6 +81,7 @@ CONDITIONAL: dict[tuple[str, str], dict[str, object]] = {
     ("automation", "update"): {"name": "Renamed"},
     # A dry run of a saved rule; without one it needs the definition to test.
     ("automation", "test"): {"rule_id": "r"},
+    ("intake_channel", "update"): {"name": "Renamed"},
 }
 
 # Actions whose guard clause legitimately answers without calling the SDK.

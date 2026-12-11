@@ -14,6 +14,7 @@ export * from "./coding-job";
 export * from "./coding-machine";
 export * from "./customer";
 export * from "./portal";
+export * from "./inbound";
 export * from "./ai";
 export * from "./analytics";
 export * from "./api_token";
