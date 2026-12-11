@@ -1,6 +1,6 @@
 # The tool surface
 
-**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 240 actions in total.
+**33 tools**, one per Plane resource, each taking an `action` parameter that selects the operation. 241 actions in total.
 
 ```python
 workitem(action="create", project_id=..., name="Fix login")
